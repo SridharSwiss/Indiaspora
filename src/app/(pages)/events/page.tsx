@@ -1,4 +1,5 @@
 export const revalidate = 0;
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -112,6 +113,13 @@ type EventItem = {
   daysUntil?: number;
   _parsed: Date;
 };
+
+const PAGE_FAQS: Faq[] = [
+  { q: "Where can I find Indian events in Switzerland?", a: "This page lists upcoming Indian community events across Switzerland, including festivals, cultural evenings, spiritual events and networking, each linked to the organiser's official page." },
+  { q: "How do I submit my event to Indiaspora?", a: "Use the event submission form with the title, date, venue, organiser and an official link or poster. We review every event before it goes live.", links: [{ label: "Submit an event", href: "/events/submit" }] },
+  { q: "When is Diwali celebrated in Switzerland?", a: "Indian associations hold Diwali celebrations across Switzerland from late October into December, often on weekends after the festival date. Check this page and the organisers' sites for confirmed dates.", links: [{ label: "Festivals guide", href: "/culture/festivals" }] },
+  { q: "Are events listed here verified?", a: "Curated events are only added when the date, title and organiser can be confirmed on the organiser's own website. Community-submitted events are reviewed before publication." },
+];
 
 export default async function EventsPage() {
   const dbEvents = await getDbEvents();
@@ -330,6 +338,7 @@ export default async function EventsPage() {
           </Link>
         </div>
       </div>
+      <FaqSection faqs={PAGE_FAQS} />
     </div>
   );
 }

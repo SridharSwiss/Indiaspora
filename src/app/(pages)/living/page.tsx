@@ -1,3 +1,4 @@
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
@@ -22,6 +23,14 @@ const guides = [
   { icon: Train, label: "Transport", href: "/living/transport", desc: "SBB trains, local networks, Half-Fare card, GA Travelcard and travel apps", color: "from-green-500 to-emerald-600" },
   { icon: Scale, label: "Legal & Immigration", href: "/living/legal", desc: "Residence permits, OCI cards, naturalization, family reunification and work permits", color: "from-amber-500 to-orange-600" },
   { icon: Languages, label: "Language Learning", href: "/living/language", desc: "German, French or Italian — courses, apps, integration classes and community practice", color: "from-cyan-500 to-blue-600" },
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "What should I do in my first 30 days in Switzerland?", a: "Our First 30 Days checklist covers registration with your commune, health insurance, bank account, phone, transport and permits in the order you need them.", links: [{ label: "First 30 days", href: "/living/first-30-days" }, { label: "Welcome guide", href: "/living/welcome" }] },
+  { q: "How do I renew my Indian passport in Switzerland?", a: "Apply online on the Global Passport Seva portal, then submit documents to VFS Global in Bern or the Consulate General of India in Geneva. Our guide lists documents, CHF fees and processing times.", links: [{ label: "Passport renewal guide", href: "/living/indian-passport-renewal-switzerland" }] },
+  { q: "How does health insurance work in Switzerland?", a: "Basic health insurance is compulsory for residents. Our health insurance guide explains premiums, deductibles (franchise) and how to choose a provider.", links: [{ label: "Health insurance", href: "/living/krankenkasse" }, { label: "Healthcare", href: "/living/healthcare" }] },
+  { q: "What permits do Indians need to live and work in Switzerland?", a: "Non-EU nationals usually start on an L or B permit tied to employment and can later apply for a C permit. Our permits guide explains each step.", links: [{ label: "Permits L → B → C", href: "/living/permits" }] },
+  { q: "Can my parents visit me in Switzerland?", a: "Yes, with a Schengen visa. Our Parents Visiting guide covers invitation letters, insurance and practical tips.", links: [{ label: "Parents visiting", href: "/living/parents-visiting" }] },
 ];
 
 export default function LivingPage() {
@@ -71,6 +80,7 @@ export default function LivingPage() {
           </div>
         </div>
       </section>
+      <FaqSection faqs={PAGE_FAQS} />
     </div>
   );
 }

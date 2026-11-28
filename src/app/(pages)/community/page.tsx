@@ -1,3 +1,4 @@
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -33,6 +34,14 @@ const orgs = [
   { name: "Bruhan Maharashtra Mandal Switzerland", url: "https://bruhan-mms.org", city: "Nationwide", desc: "Marathi culture, Ganesh Chaturthi, language and community welfare for Maharashtrians in Switzerland." },
   { name: "Swiss Tamil Sangam", url: "https://swisstamilsangam.com", city: "Nationwide", desc: "Tamil cultural events, Pongal celebrations, and Tamil language community across Switzerland." },
   { name: "Hindu Swayamsevak Sangh Switzerland", url: "https://hssworld.org", city: "Nationwide", desc: "Hindu cultural values, shakha, yoga, and youth development programmes." },
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "How do I find an Indian association near me in Switzerland?", a: "Our associations directory lists Indian community associations, cultural clubs and regional-language groups across Switzerland, each linked to its official website so you can contact them directly.", links: [{ label: "Associations & clubs", href: "/community/associations" }] },
+  { q: "Where are Indian temples and gurdwaras in Switzerland?", a: "The Temples & Spiritual page lists Hindu temples, gurdwaras, ISKCON and meditation centres with their official websites.", links: [{ label: "Temples & spiritual", href: "/community/spiritual" }] },
+  { q: "Are there groups for Indian women and students?", a: "Yes. See our Women's Network and Students pages for professional networks, student associations at Swiss universities and support organisations.", links: [{ label: "Women's network", href: "/community/women" }, { label: "Students", href: "/community/students" }] },
+  { q: "How can my association get listed on Indiaspora?", a: "Send your association's name, city and official website through the contact form. We check details against your website before publishing, and you can add a free 'Listed on Indiaspora' badge to your site.", links: [{ label: "Get listed", href: "/get-verified" }, { label: "Contact us", href: "/contact" }] },
+  { q: "Where can I ask the community a question?", a: "Use Seek Advice to ask about moving, paperwork, schools or work in Switzerland; members who have been through it reply.", links: [{ label: "Seek advice", href: "/advice" }] },
 ];
 
 export default function CommunityPage() {
@@ -88,6 +97,7 @@ export default function CommunityPage() {
           ))}
         </div>
       </section>
+      <FaqSection faqs={PAGE_FAQS} />
     </div>
   );
 }

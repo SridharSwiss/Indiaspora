@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
@@ -35,6 +37,18 @@ const workPermitTypes = [
   { permit: "C Permit (Settlement)", eligibility: "After 10 years of legal residence for Indian nationals. Requires language proficiency and integration. Unrestricted work rights.", link: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht_eu_efta/ausweis_c__niederlassungsbewilligung.html" },
   { permit: "G Permit (Cross-border)", eligibility: "Live in EU border country (France, Germany, Italy, Austria) and work in Switzerland", link: "https://www.sem.admin.ch/sem/en/home/themen/arbeit/nicht-eu_efta-angehoerige/grenzgaengerbewilligung.html" },
 ];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "How do I network with Indian professionals in Switzerland?", a: "Our Networking & Chambers page lists chambers of commerce, professional networks and business associations connecting India and Switzerland, with links to their official sites.", links: [{ label: "Networking & chambers", href: "/business/networking" }] },
+  { q: "Where can Indians find jobs in Switzerland?", a: "The Jobs page covers job portals, sectors that hire internationally, Swiss CV conventions and work-permit basics for Indian nationals.", links: [{ label: "Jobs & careers", href: "/business/jobs" }, { label: "Permits guide", href: "/living/permits" }] },
+  { q: "How can I promote my business to the Indian community?", a: "See Advertise for banners, newsletter features and sponsored listings, or get your business listed for free.", links: [{ label: "Advertise", href: "/advertise" }, { label: "Get listed", href: "/get-verified" }] },
+];
+
+export const metadata: Metadata = {
+  title: "Indian Business Network in Switzerland: Jobs, Chambers, Startups",
+  description: "Business resources for Indians in Switzerland: India–Swiss chambers of commerce and networks, jobs and work permits, Indian-founded startups and professional services.",
+  alternates: { canonical: "https://indiaspora.ch/business" },
+};
 
 export default function BusinessPage() {
   return (
@@ -172,6 +186,7 @@ export default function BusinessPage() {
           </div>
         </section>
       </div>
+      <FaqSection faqs={PAGE_FAQS} />
     </div>
   );
 }

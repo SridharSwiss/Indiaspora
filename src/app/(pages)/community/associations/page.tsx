@@ -2,6 +2,7 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionTabs from "@/components/ui/SectionTabs";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
   title: "Indian Associations & Clubs in Switzerland",
@@ -17,16 +18,16 @@ type Org = { name: string; url: string | null; city: string; desc: string };
 // ── Umbrella & city-level associations ───────────────────────────────────────
 // Sources: Embassy of India Bern listing (indembassybern.gov.in/page/indian-associations-in-switzerland-and-liechtenstein/) Aug 2026
 const umbrella: Org[] = [
-  { name: "IAGZ – Indian Association of Greater Zurich", url: "https://iagz.ch", city: "Zurich", desc: "Founded 2010. Pan-Indian community organisation in Greater Zurich. Holi, Dandiya, Diwali Gala, Hindi School and 70+ member families. Non-political, non-communal." },
-  { name: "Indian Association Berne (IAB)", url: "https://www.india-bern.ch", city: "Bern", desc: "Founded 15 June 1972. One of Switzerland's oldest Indian associations. Cultural, non-profit, non-political. 120+ members; Ambassador of India is patron." },
+  { name: "IAGZ – Indian Association of Greater Zurich", url: "https://iagz.ch", city: "Zurich", desc: "Founded 2010. Pan-Indian community organisation in Greater Zurich. Rang Barse (Holi), Raas Garba, Summer Picnic and an annual Gala; 100+ member families. Non-political, non-communal." },
+  { name: "Indian Association Berne (IAB)", url: "https://iabern.org/", city: "Bern", desc: "Founded 1972. One of Switzerland's oldest Indian associations. Cultural, non-profit, non-political. 120+ members; Ambassador of India is patron." },
   { name: "Bharatiya Association Berne (BAB)", url: "https://www.india-bab.ch", city: "Bern", desc: "Founded July 1996. Promotes companionship and goodwill among members and fosters contact with Swiss institutions and culture." },
-  { name: "Indian Association Geneva (IAG)", url: "https://indianassociationgeneva.com", city: "Geneva", desc: "Founded 1947 — one of the world's oldest continuously active Indian associations. 500+ members in the Lake Geneva region. Full festival calendar including Diwali, Holi and Independence Day." },
+  { name: "Indian Association Geneva (IAG)", url: "https://indianassociationgeneva.com", city: "Geneva", desc: "Founded 1947 — one of the world's oldest continuously active Indian associations. Over 500 members and participants in the Lake Geneva region. Full festival calendar including Diwali, Holi and Independence Day." },
   { name: "Indian Association Lausanne (IAL)", url: "https://www.ialausanne.com/", city: "Lausanne", desc: "Founded 1995. Non-profit socio-cultural organisation for Indians in Lausanne and French-speaking cantons (Romandy). Diwali, Holi, Independence Day and integration events." },
-  { name: "Indian Association Basel (IA Basel)", url: "https://iabasel.com/", city: "Basel", desc: "Non-profit organisation for the Indian community in Basel. Cooperates with associations in Bern, Wettingen, Baden and Zurich. Organises the Independence Cup cricket tournament and community events." },
+  { name: "Indian Association Basel (IA Basel)", url: null, city: "Basel", desc: "Non-profit organisation for the Indian community in Basel. No working official website found (Nov 2026)." },
   { name: "Indian Cultural Association of Switzerland (ICAS)", url: "https://icas-online.com", city: "Basel", desc: "Founded 2005. Provides a platform for the Indian community in the Basel area to organise events and meet on festive occasions." },
   { name: "Swiss Bharathiya Association Basel (SBA)", url: "https://sbabasel.ch/", city: "Basel", desc: "Non-profit celebrating and promoting Indian cultural heritage through cultural events, yoga, traditional sports, classes and seminars. Organises Diwali and sports days." },
-  { name: "Association of the Friends of India Basel (AFIB)", url: "http://www.afib.ch/", city: "Basel", desc: "Founded early 1960s. One of the oldest India-Switzerland cultural associations, founded jointly by Swiss and Indian nationals to promote intercultural relations. Bilingual German/English." },
-  { name: "Indian Association Baden (IAB Baden)", url: "https://iabaden.ch/", city: "Baden, Aargau", desc: "Founded 1969. One of Switzerland's oldest Indian associations. Year-round community events promoting Indian-Swiss cultural understanding in the Aargau region." },
+  { name: "Association of the Friends of India Basel (AFIB)", url: "http://www.afib.ch/EN-home.html", city: "Basel", desc: "One of the older India-Switzerland cultural associations, founded jointly by Swiss and Indian nationals to promote intercultural relations. Bilingual German/English." },
+  { name: "Indian Association Baden (IAB Baden)", url: "https://iabaden.ch/", city: "Baden, Aargau", desc: "Year-round community events promoting Indian-Swiss cultural understanding in the Aargau region." },
   { name: "Indian Association Wettingen (IAW)", url: "https://www.iawettingen.ch/", city: "Wettingen, Aargau", desc: "Non-profit for the Indian community in the Wettingen/Baden corridor. Cultural, sports, leisure and charitable events." },
   { name: "Swiss Indian Verein Rhine Valley (SIVRV)", url: "https://sivrv.ch/", city: "Buchs, St. Gallen", desc: "Community association celebrating Indian culture in eastern Switzerland (Rhine Valley region bordering Liechtenstein). Registered under Swiss Civil Code, HQ Buchs SG." },
   { name: "Association of Indian Sports & Culture Zug (AISCZ)", url: "https://www.aiscz.ch/", city: "Zug", desc: "Social platform for Indians, South Asians and Swiss in the greater Zug region. Sports and cultural events promoting Indian values and culture." },
@@ -36,7 +37,7 @@ const umbrella: Org[] = [
 // ── Regional & language communities ──────────────────────────────────────────
 // Sub-grouped by language community
 const marathi: Org[] = [
-  { name: "Bruhan Maharashtra Mandal Switzerland (BMMS)", url: "https://bruhan-mms.org", city: "Nationwide", desc: "Non-profit, secular forum for the Marathi-speaking community in Switzerland. Promotes Marathi language, literature, culture and Ganesh Chaturthi celebrations." },
+  { name: "Bruhan Maharashtra Mandal Switzerland (BMMS)", url: null, city: "Nationwide", desc: "Non-profit, secular forum for the Marathi-speaking community in Switzerland. Promotes Marathi language, literature, culture and Ganesh Chaturthi celebrations." },
 ];
 
 const gujarati: Org[] = [
@@ -50,7 +51,7 @@ const tamil: Org[] = [
   { name: "Swiss Tamil Professionals Association (STPA)", url: "https://www.tamilprofessionals.ch", city: "Zurich", desc: "Network for Tamil professionals — collaboration, innovation and cross-industry mentoring." },
   { name: "Basel Tamil Sangam", url: "https://baseltamilsangam.com/", city: "Basel", desc: "Cultural organisation connecting Tamil families, students and professionals in Basel through events and learning programmes." },
   { name: "Geneva Tamil Sangam", url: null, city: "Geneva", desc: "Founded 20 November 2017 (Rue de Cornavin 5, Geneva). Registered under Swiss Civil Code. Cultivates, promotes and transmits Tamil language and cultural heritage within Geneva's Tamil population." },
-  { name: "Swiss Tamil Economic Development Organisation (STEDO)", url: "https://stedo.ch", city: "Hendschiken, Aargau", desc: "Founded November 2025. Focused on economic empowerment and integration of Tamil entrepreneurs, professionals, and businesses in Switzerland. Provides regulatory guidance, networking and knowledge-sharing." },
+  { name: "Swiss Tamil Economic Development Organisation (STEDO)", url: "https://stedo.ch", city: "Hendschiken, Aargau", desc: "Focused on economic empowerment and integration of Tamil entrepreneurs, professionals, and businesses in Switzerland. Provides regulatory guidance, networking and knowledge-sharing." },
 ];
 
 const telugu: Org[] = [
@@ -80,7 +81,7 @@ const kannada: Org[] = [
 // ── Professional & business networks ─────────────────────────────────────────
 const professional: Org[] = [
   { name: "SICC – Swiss-Indian Chamber of Commerce", url: "https://sicc.ch", city: "Zurich", desc: "Founded 1985. Bi-national non-profit with 400+ Swiss and Indian members. Offices in Zurich, Mumbai, New Delhi, Bengaluru and Pune. Hosts 50+ events annually." },
-  { name: "TiE Zurich (The Indus Entrepreneurs)", url: "https://tie.org", city: "Zurich", desc: "Global entrepreneurship network founded 1992 in Silicon Valley. Swiss chapter fosters mentoring, networking and education for entrepreneurs with Indus-region roots." },
+  { name: "TiE (The Indus Entrepreneurs)", url: "https://tie.org", city: "Global", desc: "Global entrepreneurship network founded 1992 in Silicon Valley, offering mentoring, networking and education for entrepreneurs with Indus-region roots. Global site; no verified Swiss chapter page." },
   { name: "Swiss Tamil Professionals Association (STPA)", url: "https://www.tamilprofessionals.ch", city: "Zurich", desc: "Network for Tamil professionals — collaboration, innovation and cross-industry mentoring. Cross-listed under Tamil associations." },
   { name: "Swiss India Professional Network (SIPN)", url: "https://sipn.ch/", city: "Geneva / Basel / Zurich", desc: "Recently launched registered non-profit (Canton of Geneva). Brings together Indian-origin professionals, entrepreneurs, researchers and business leaders across sectors. Launch event held in Basel with participation of the Consul General." },
 ];
@@ -107,8 +108,8 @@ const sports: Org[] = [
 const cultural: Org[] = [
   { name: "Swiss Indian Fine Arts Association (SIFAA)", url: "https://www.sifaa.ch/", city: "Zurich", desc: "Founded 25 November 2021. Non-profit, non-religious association promoting Swiss and Indian arts through classical music, dance and arts programmes. Organises major events including Shri Ram Mahotsav. Listed by Embassy of India Bern." },
   { name: "Hindu Swayamsevak Sangh (HSS) Switzerland", url: "https://www.hssworld.org", city: "Nationwide", desc: "Hindu cultural values, weekly shakha, Sanskrit classes, seva projects and youth development programmes across Switzerland." },
-  { name: "Art of Living Switzerland", url: "https://www.artofliving.org/ch-en", city: "Nationwide", desc: "Centres in Zurich, Geneva, Basel, Bern, Lucerne, Lugano and Neuchâtel. Sudarshan Kriya, meditation, yoga and wellness programmes by Sri Sri Ravi Shankar." },
-  { name: "Chinmaya Mission Switzerland", url: "https://chinmayamission.com", city: "Zurich", desc: "Vedanta classes, Gita study groups, Bala Vihar for children and spiritual programmes. Part of Chinmaya Mission Europe." },
+  { name: "Art of Living Switzerland", url: "https://www.artofliving.org/ch-en/", city: "Nationwide", desc: "Sudarshan Kriya, meditation, yoga and wellness programmes by Sri Sri Ravi Shankar." },
+  { name: "Chinmaya Mission Switzerland", url: "https://chinmayamission.com", city: "Zurich", desc: "Vedanta classes, Gita study groups, Bala Vihar for children and spiritual programmes. Link goes to the global Chinmaya Mission site." },
   { name: "Swiss Vedic Bhakti Foundation (SVBF)", url: "https://swissvbf.com/", city: "Glattbrugg, Zurich", desc: "Non-profit encouraging Vedic, Bhakti and devotional activities following Sanathana Dharma. Also supports cultural, charitable, educational and social activities. Listed by Embassy of India Bern." },
   { name: "Centre Védantique Genève (Ramakrishna Mission)", url: "https://geneva.rkmm.org/", city: "Geneva", desc: "Branch of the Ramakrishna Mission, Belur Math, established 1962. One of the oldest Indian spiritual organisations in Switzerland. Daily worship, scriptural classes, inter-religious meets and festival celebrations." },
   { name: "Schweizerischer Dachverband für Hinduismus (SDH)", url: "https://www.hindus.ch/en", city: "Winterthur (national)", desc: "Founded 2017. Umbrella body representing approximately 60,000 Hindus in Switzerland across communities and traditions. Member of the Hindu Forum of Europe. Represents Swiss Hindus in inter-religious dialogue." },
@@ -117,8 +118,17 @@ const cultural: Org[] = [
 // ── Civil society & binational platforms ─────────────────────────────────────
 const civil: Org[] = [
   { name: "Be Friends Switzerland (BFS)", url: "https://befriends.ch/", city: "Nationwide", desc: "Binational organisation strengthening civil society bridges between India and Switzerland. Cultivates cultural interaction and contributes to community resilience. Listed by Embassy of India Bern." },
-  { name: "Indo-Swiss Center", url: "https://www.indo-swiss.center/", city: "Adliswil, Zurich", desc: "Builds India-Switzerland partnerships with government, business and non-profit organisations. Promotes collaboration in trade, technology, tourism, education, culture and development. Listed by Embassy of India Bern." },
+  { name: "Indo-Swiss Center", url: null, city: "Adliswil, Zurich", desc: "Builds India-Switzerland partnerships with government, business and non-profit organisations. Promotes collaboration in trade, technology, tourism, education, culture and development. Listed by Embassy of India Bern." },
   { name: "SICC – Swiss-Indian Chamber of Commerce", url: "https://sicc.ch", city: "Zurich", desc: "Also operates as a binational civil society platform — see Professional Networks." },
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "What are the main Indian associations in Zurich?", a: "The Indian Association of Greater Zurich (IAGZ), formed in 2010 with 100+ member families, runs Rang Barse (Holi), Raas Garba and an annual Gala.", links: [{ label: "iagz.ch", href: "https://iagz.ch/" }] },
+  { q: "Is there an official list of Indian associations in Switzerland?", a: "Yes. The Embassy of India in Berne publishes a list of Indian associations in Switzerland and Liechtenstein.", links: [{ label: "Embassy list", href: "https://www.indembassybern.gov.in/page/indian-associations-in-switzerland-and-liechtenstein/" }] },
+  { q: "How do I join an Indian association in Switzerland?", a: "Most associations have yearly membership. For example, at the Indian Association Geneva anyone over 18 who shares its interests can join by paying an annual fee covering the calendar year.", links: [{ label: "IAG Geneva", href: "https://indianassociationgeneva.com/" }] },
+  { q: "Which is the oldest Indian association in Switzerland?", a: "The Indian Association Geneva was established in 1947 and describes itself as probably the world's oldest Indian association running without interruption.", links: [{ label: "IAG Geneva", href: "https://indianassociationgeneva.com/" }] },
+  { q: "Is there an Indian association in Bern?", a: "Yes. The Indian Association of Bern was founded in 1972 and has over 120 members. The Bharatiya Association Berne was founded in July 1996.", links: [{ label: "iabern.org", href: "https://iabern.org/" }, { label: "india-bab.ch", href: "https://www.india-bab.ch/" }] },
+  { q: "Is there an Indian business network in Switzerland?", a: "The Swiss-Indian Chamber of Commerce (SICC) was founded in 1985. It has about 400 members and holds 50+ events per year.", links: [{ label: "sicc.ch", href: "https://sicc.ch/" }] },
 ];
 
 // ── Shared card component ─────────────────────────────────────────────────────
@@ -158,7 +168,7 @@ export default function AssociationsPage() {
       <PageHeader
         title="Indian Associations & Clubs in Switzerland"
         subtitle="The most complete directory of Indian associations in Switzerland — from city-level pan-Indian organisations to language communities, professional networks, student bodies, arts groups and civil society."
-        badge="🏛️ 60+ Associations"
+        badge="🏛️ 50+ Associations"
         heroImage="/hero-events.webp"
         heroImageAlt="Indiaspora Switzerland community event"
         heroImagePosition="center 30%"
@@ -272,6 +282,7 @@ export default function AssociationsPage() {
           </p>
         </div>
       </div>
+      <FaqSection faqs={PAGE_FAQS} />
     </div>
   );
 }

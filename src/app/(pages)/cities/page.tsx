@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import PageHeader from "@/components/ui/PageHeader";
 import Link from "next/link";
 
@@ -43,6 +45,18 @@ const cities = [
     color: "from-rose-600 to-pink-700",
   },
 ];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "Which Swiss cities have the largest Indian communities?", a: "Zurich, Geneva, Basel, Bern and Lausanne all have active Indian communities, associations and Indian shops. Each city guide covers community groups, food, events and practical tips.", links: [{ label: "Zurich", href: "/cities/zurich" }, { label: "Geneva", href: "/cities/geneva" }, { label: "Basel", href: "/cities/basel" }] },
+  { q: "Where can I find Indian groceries in my city?", a: "Each city has a grocery page with addresses and Google Maps links.", links: [{ label: "Zurich", href: "/food/zurich" }, { label: "Geneva", href: "/food/geneva" }, { label: "Basel", href: "/food/basel" }, { label: "Bern", href: "/food/bern" }, { label: "Lausanne", href: "/food/lausanne" }] },
+  { q: "What is it like for Indians living in Zurich?", a: "Our Zurich guide covers the Indian community, associations, temples, Indian food and practical tips for living in Zurich.", links: [{ label: "Indians in Zurich", href: "/cities/zurich" }] },
+];
+
+export const metadata: Metadata = {
+  title: "Indian Community by City: Zurich, Geneva, Basel, Bern, Lausanne",
+  description: "City guides for Indians in Switzerland: Indian associations, temples, Indian grocery stores and restaurants, events and practical tips in Zurich, Geneva, Basel, Bern and Lausanne.",
+  alternates: { canonical: "https://indiaspora.ch/cities" },
+};
 
 export default function CitiesPage() {
   return (
@@ -96,6 +110,7 @@ export default function CitiesPage() {
           </a>
         </div>
       </div>
+      <FaqSection faqs={PAGE_FAQS} />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import SwissTourismExplorer from "@/components/tourism/SwissTourismExplorer";
@@ -116,6 +117,13 @@ const GOLDEN_RULES = [
   },
 ];
 
+const PAGE_FAQS: Faq[] = [
+  { q: "What are the best day trips in Switzerland from Zurich, Geneva or Basel?", a: "Use the hub filter on this page to see day trips from Zürich, Basel, Geneva, Lausanne, Bern and Zug, with travel times and tips for each trip." },
+  { q: "Which Swiss travel pass should I buy?", a: "It depends on how much you travel: the pass calculator on this page compares options such as the Half Fare Card and day passes against your planned trips." },
+  { q: "Is Switzerland travel suitable for parents visiting from India?", a: "Yes. Many trips need little walking thanks to trains, cable cars and boats. See our Parents Visiting guide for visas, insurance and practical tips.", links: [{ label: "Parents visiting", href: "/living/parents-visiting" }] },
+  { q: "How do I check the weather on a mountain before going?", a: "Check the summit webcam and the operator's website on the morning of your trip before buying tickets; cloud often sits on peaks even when the valley is clear." },
+];
+
 export default function TravelPage() {
   return (
     <>
@@ -174,6 +182,7 @@ export default function TravelPage() {
           </div>
         </div>
       </div>
+      <FaqSection faqs={PAGE_FAQS} />
     </>
   );
 }

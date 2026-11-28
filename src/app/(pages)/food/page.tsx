@@ -1,3 +1,4 @@
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
@@ -31,6 +32,13 @@ const subCategories = [
   { label: "Grocery & Spices", href: "/food/grocery", icon: <ShoppingCart style={{ width: 28, height: 28, color: "var(--sf)" }} />, desc: "Indian grocery stores and online delivery" },
   { label: "Catering & Home Chefs", href: "/food/catering", icon: <ChefHat style={{ width: 28, height: 28, color: "var(--sf)" }} />, desc: "Home chefs, tiffin services, and event catering" },
   { label: "Cooking Classes", href: "/food/cooking", icon: <Flame style={{ width: 28, height: 28, color: "var(--sf)" }} />, desc: "Learn to cook regional Indian cuisines" },
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "Where is the nearest Indian grocery store?", a: "Our grocery directory lists Indian grocery shops by city with addresses, phone numbers and Google Maps links, plus online shops that deliver across Switzerland.", links: [{ label: "Indian grocery stores", href: "/food/grocery" }, { label: "Zurich", href: "/food/zurich" }, { label: "Geneva", href: "/food/geneva" }] },
+  { q: "Can I order Indian groceries online in Switzerland?", a: "Yes. Several Swiss shops deliver Indian groceries nationwide; they are listed in the online section of our grocery page.", links: [{ label: "Online delivery", href: "/food/grocery" }] },
+  { q: "Where can I find Indian catering or tiffin services?", a: "See Catering & Home Chefs for caterers, home chefs and tiffin services for events and daily meals.", links: [{ label: "Catering & home chefs", href: "/food/catering" }] },
+  { q: "Which Swiss supermarket products work for Indian cooking?", a: "The Supermarket Decoder explains which Migros, Coop and other supermarket products replace Indian staples, and what to buy at an Indian store instead.", links: [{ label: "Supermarket decoder", href: "/food/supermarket" }] },
 ];
 
 export default function FoodPage() {
@@ -137,6 +145,7 @@ export default function FoodPage() {
           </button>
         </div>
       </div>
+      <FaqSection faqs={PAGE_FAQS} />
     </div>
   );
 }
