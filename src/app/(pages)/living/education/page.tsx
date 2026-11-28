@@ -1,21 +1,57 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+
+// Sources (checked 28 Nov 2026):
+//  About Switzerland (FDFA), compulsory education: https://www.aboutswitzerland.eda.admin.ch/en/compulsory-education
+//  Federal Constitution Art. 19 & 62 (free basic education): https://www.fedlex.admin.ch/eli/cc/1999/404/en
+//  Canton Zurich, school entry for newcomers: https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/schulinfo-schule-migration/schulinfo-einschulung-neuzugezogene.html
+//  Canton Zurich, DaZ: https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-schulinfo-besonderer-bildungsbedarf/volksschule-angebote-regelschule/volksschule-schulinfo-deutsch-als-zweitsprache-daz.html
+//  Canton Zurich, Sekundarschule: https://www.zh.ch/de/bildung/schulen/volksschule/sekundarschule.html
+//  Canton Zurich, Langgymnasium exam: https://www.zh.ch/de/bildung/schulen/maturitaetsschule/zentrale-aufnahmepruefung/pruefung-fuer-das-langgymnasium.html
+//  Canton Zurich, Kurzgymnasium exam: https://www.zh.ch/de/bildung/schulen/maturitaetsschule/zentrale-aufnahmepruefung/pruefung-fuer-das-kurzgymnasium.html
+//  ETH Zurich Master's admission, international Bachelor: https://ethz.ch/en/studies/master/application/international-bachelor/prerequisites.html
+//  ETH Zurich Master's application dates: https://ethz.ch/en/studies/master/application/dates.html
+//  School websites: https://www.icsz.ch/ , https://www.zis.ch/ , https://www.iil.ch/
+
+const SRC = {
+  about: "https://www.aboutswitzerland.eda.admin.ch/en/compulsory-education",
+  const: "https://www.fedlex.admin.ch/eli/cc/1999/404/en",
+  zhNew: "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/schulinfo-schule-migration/schulinfo-einschulung-neuzugezogene.html",
+  zhDaz: "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/volksschule-schulinfo-besonderer-bildungsbedarf/volksschule-angebote-regelschule/volksschule-schulinfo-deutsch-als-zweitsprache-daz.html",
+  zhSek: "https://www.zh.ch/de/bildung/schulen/volksschule/sekundarschule.html",
+  zhLang: "https://www.zh.ch/de/bildung/schulen/maturitaetsschule/zentrale-aufnahmepruefung/pruefung-fuer-das-langgymnasium.html",
+  zhKurz: "https://www.zh.ch/de/bildung/schulen/maturitaetsschule/zentrale-aufnahmepruefung/pruefung-fuer-das-kurzgymnasium.html",
+  ethPre: "https://ethz.ch/en/studies/master/application/international-bachelor/prerequisites.html",
+  ethDates: "https://ethz.ch/en/studies/master/application/dates.html",
+  famz: "https://www.bsv.admin.ch/en/family-allowances-benefits-and-conditions",
+};
+const lnk = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{label}</a>;
 
 export const metadata: Metadata = {
-  title: "Education & Schools in Switzerland for Indians",
-  description: "Swiss public schools, international schools, Indian heritage language classes, and university options for Indian families.",
-  openGraph: {
-    title: "Education & Schools in Switzerland for Indians",
-    description: "Swiss public schools, international schools, Indian heritage language classes, and university options for Indian families.",
-  },
+  title: "Swiss School System Explained for Indian Parents (2026)",
+  description: "Swiss school system for Indian families: compulsory school from age 4, free public schools by address, DaZ language support, Sek I tracks, Gymnasium vs apprenticeship.",
+  keywords: ["swiss school system", "school in switzerland for indian children", "harmos", "kindergarten switzerland age", "gymnasium zurich exam", "ETH admission indian degree"],
+  alternates: { canonical: "https://indiaspora.ch/living/education" },
 };
 
+const PAGE_FAQS: Faq[] = [
+  { q: "At what age does school start in Switzerland?", a: "Compulsory schooling lasts 11 years and starts at about age 4 with Kindergarten, which usually lasts two years. Exact cut-off dates are set by the canton." },
+  { q: "Is public school free?", a: "Yes. The Federal Constitution guarantees sufficient basic education free of charge in public schools." },
+  { q: "How is the school chosen?", a: "Communes organise schooling, and children normally go to the public school assigned for their address. Ask your commune's school office after registering." },
+  { q: "My child speaks no German or French. What happens?", a: "Cantons offer language support. In Canton Zurich, children whose first language is not German are entitled to DaZ (German as a second language) lessons, and communes can run reception classes for newcomers." },
+  { q: "What happens after primary school?", a: "Lower secondary (Sek I), usually 3 years, follows after primary school with tracks by level. Afterwards students choose between vocational education and training (apprenticeship) and general education such as Gymnasium leading to the Matura." },
+  { q: "How do children get into Gymnasium in Zurich?", a: "By passing the central entrance exam (ZAP), held once a year in early March: after 6th grade for the 6-year Langgymnasium, or from Sek 2nd/3rd year for the 4-year Kurzgymnasium. There is a probation period after entry." },
+  { q: "Can I study at ETH with an Indian Bachelor's degree?", a: "Yes, if the degree is from a recognised university, covers at least 3 years / 180 ECTS and is equivalent to the ETH Bachelor; good to very good grades are required. Foreign-degree applicants apply in the international window (for autumn 2027 entry: 1–30 November 2026)." },
+  { q: "Do I still get family allowances when my child is at Gymnasium or in an apprenticeship?", a: "Yes. From 15 (at the earliest) the education allowance of at least CHF 268 per month is paid while the child is in post-compulsory education, up to age 25 at the latest." },
+];
+
 const schoolTypes = [
-  { name: "Swiss Public Schools", url: "https://www.edk.ch/en/education-system/compulsory-schooling", desc: "Free, high quality, and language-immersive. Children are placed by age group. The first 6–12 months can be linguistically challenging — most cantons provide language support (Deutsch als Zweitsprache / DaZ) at no extra cost. Compulsory from age 4 (Kindergarten) to 15.", icon: "🏫" },
-  { name: "International Schools", url: "https://www.icsz.ch/", desc: "English-medium education following the IB, British, or American curriculum. Popular with families on short-term assignments or planning to return to India. Annual fees typically range from CHF 20,000–40,000. Examples: Inter-Community School Zurich (ICS), Zurich International School (ZIS), Institut International de Lancy (Geneva).", icon: "🌍" },
-  { name: "Indian / CBSE-Curriculum Schools", url: "https://www.indembassybern.gov.in/page/schools/", desc: "A small number of Indian schools operate in Switzerland, primarily in the Zurich area, following the CBSE or ICSE curriculum. These are best for families with definite plans to return to India. The Indian Embassy maintains a list of recognised Indian associations that may run such programmes.", icon: "🇮🇳" },
-  { name: "Heritage Language Classes", url: "https://iagz.ch", desc: "Indian community organisations run weekend Hindi, Tamil, Telugu, Malayalam, and Gujarati classes. In Zurich, the Hindi School Zürich (run under the Indian community) offers regular classes for children. The Indian Association of Greater Zurich (IAGZ, iagz.ch) coordinates many cultural and educational events.", icon: "📚" },
+  { name: "Swiss Public Schools", url: SRC.about, desc: "Free of charge (Federal Constitution Art. 19) and taught in the local language. 11 compulsory years, starting with Kindergarten at about age 4. Your commune assigns the school by address. Language support for newcomers is offered (e.g. DaZ in Canton Zurich).", icon: "🏫" },
+  { name: "International Schools", url: "https://www.icsz.ch/", desc: "Private, mostly English-medium schools (IB, British or American programmes). Examples with official websites: Inter-Community School Zurich (icsz.ch), Zurich International School (zis.ch), Institut International de Lancy, Geneva (iil.ch). Check fees and admission directly on each school's website.", icon: "🌍" },
+  { name: "Heritage Language Classes", url: "https://iagz.ch", desc: "Some Indian community associations organise language and cultural activities for children. Ask associations such as IAGZ (iagz.ch) or see our community associations page for current offers.", icon: "📚" },
 ];
 
 const cantonal: { name: string; url: string; city: string; note: string }[] = [
