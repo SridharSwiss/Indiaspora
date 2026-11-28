@@ -2,33 +2,78 @@ import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
-import { Plane, Home, Heart, GraduationCap, Building2, Train, Scale, Languages } from "lucide-react";
+import {
+  Plane, Home, Heart, GraduationCap, Building2, Train, Scale, Languages, ClipboardCheck, ShieldCheck,
+  Baby, Users, Receipt, PiggyBank, BookUser, Car, Recycle, Stethoscope, type LucideIcon,
+} from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Living in Switzerland — Complete Guide for Indians & Expats",
-  description: "The complete guide to living in Switzerland for Indian expats — B permit to C permit, work permits, apartment hunting in Zurich, health insurance, banking with Indian passport, Pillar 3a, OCI renewal, and more.",
-  keywords: ["moving to Switzerland from India", "Indian expat guide Switzerland", "B permit to C permit India", "work permit Switzerland IT", "Swiss permit guide Indians", "apartment Zurich Indian expat", "health insurance Switzerland expat", "bank account Switzerland Indian passport"],
+  title: "Moving to Switzerland from India: Complete Living Guide",
+  description: "Step-by-step guide for Indians moving to Switzerland: permits, first 30 days, finding an apartment, health and household insurance, kids and schools, banking, taxes and pensions.",
+  keywords: ["moving to Switzerland from India", "living in Switzerland guide", "Indian expat Switzerland", "find apartment Switzerland", "health insurance Switzerland", "household insurance Switzerland", "schools in Switzerland for expats", "first steps Switzerland"],
+  alternates: { canonical: "https://indiaspora.ch/living" },
   openGraph: {
-    title: "Living in Switzerland — Indian Expat Guide",
-    description: "Permits, housing, healthcare, banking, schools, and daily life guides for Indians moving to Switzerland.",
+    title: "Moving to Switzerland from India: Living Guide",
+    description: "Permits, housing, insurance, family and schools, banking, taxes: every step of moving to Switzerland.",
   },
 };
 
-const guides = [
-  { icon: Plane, label: "Welcome Guide", href: "/living/welcome", desc: "First steps — registration, permits, SIM card, bank account in your first 2 weeks", color: "from-orange-500 to-amber-500" },
-  { icon: Home, label: "Housing & Real Estate", href: "/living/housing", desc: "Finding an apartment, required documents, rights as a tenant and useful portals", color: "from-blue-500 to-indigo-600" },
-  { icon: Heart, label: "Healthcare", href: "/living/healthcare", desc: "Mandatory health insurance, choosing your insurer, doctors and emergencies", color: "from-rose-500 to-pink-600" },
-  { icon: GraduationCap, label: "Education & Schools", href: "/living/education", desc: "Swiss school system, international schools, universities and Indian weekend schools", color: "from-purple-500 to-violet-600" },
-  { icon: Building2, label: "Banking & Finance", href: "/living/banking", desc: "Opening a bank account, digital banks, sending money to India and taxes", color: "from-teal-500 to-cyan-600" },
-  { icon: Train, label: "Transport", href: "/living/transport", desc: "SBB trains, local networks, Half-Fare card, GA Travelcard and travel apps", color: "from-green-500 to-emerald-600" },
-  { icon: Scale, label: "Legal & Immigration", href: "/living/legal", desc: "Residence permits, OCI cards, naturalization, family reunification and work permits", color: "from-amber-500 to-orange-600" },
-  { icon: Languages, label: "Language Learning", href: "/living/language", desc: "German, French or Italian — courses, apps, integration classes and community practice", color: "from-cyan-500 to-blue-600" },
+type Guide = { icon: LucideIcon; label: string; href: string; desc: string; isNew?: boolean };
+type Stage = { step: string; title: string; when: string; guides: Guide[] };
+
+const STAGES: Stage[] = [
+  {
+    step: "1", title: "Before you move", when: "1–3 months before",
+    guides: [
+      { icon: Scale, label: "Permits L → B → C", href: "/living/permits", desc: "Which permit you get, what it allows, and how to move up to a C permit." },
+      { icon: BookUser, label: "Legal & immigration", href: "/living/legal", desc: "Family reunification, OCI, naturalisation and where to get legal help." },
+      { icon: Plane, label: "Welcome to Switzerland", href: "/living/welcome", desc: "What to expect and what to bring: documents, money, culture." },
+    ],
+  },
+  {
+    step: "2", title: "Your first 30 days", when: "On arrival",
+    guides: [
+      { icon: ClipboardCheck, label: "First 30 days checklist", href: "/living/first-30-days", desc: "Register with your commune, insurance, bank, phone: in the right order." },
+      { icon: Home, label: "Finding an apartment", href: "/living/housing", desc: "Where to look, the application dossier, deposits and tenant rights." },
+      { icon: Heart, label: "Health insurance", href: "/living/krankenkasse", desc: "Compulsory basic cover: premiums, deductibles and how to choose." },
+      { icon: ShieldCheck, label: "Other insurance", href: "/living/insurance", desc: "Household contents, liability, legal protection: what's compulsory.", isNew: true },
+      { icon: Building2, label: "Banking", href: "/living/banking", desc: "Opening an account, cards, and sending money to India." },
+    ],
+  },
+  {
+    step: "3", title: "Settling in", when: "First months",
+    guides: [
+      { icon: Train, label: "Transport", href: "/living/transport", desc: "SBB trains, local networks, Half Fare Card and travel passes." },
+      { icon: Languages, label: "Learning the language", href: "/living/language", desc: "German, French or Italian: courses, integration classes, apps." },
+      { icon: Stethoscope, label: "Healthcare", href: "/living/healthcare", desc: "Doctors, pharmacies, emergencies and how the system works." },
+      { icon: Car, label: "Driving licence", href: "/living/driving-license", desc: "Converting your Indian licence and the deadlines that apply." },
+      { icon: Recycle, label: "Waste & recycling", href: "/living/recycling", desc: "Bin bags, collection days and what goes where." },
+    ],
+  },
+  {
+    step: "4", title: "Family life", when: "Kids, schools, parents",
+    guides: [
+      { icon: Baby, label: "Moving with kids", href: "/living/family", desc: "Childcare, family allowances, parental leave and kids' health.", isNew: true },
+      { icon: GraduationCap, label: "Schools & education", href: "/living/education", desc: "Kindergarten to university: how Swiss schooling works for newcomers." },
+      { icon: Users, label: "Parents visiting", href: "/living/parents-visiting", desc: "Schengen visa, invitation letter, travel insurance for parents." },
+    ],
+  },
+  {
+    step: "5", title: "Money & the long term", when: "Year one and beyond",
+    guides: [
+      { icon: Receipt, label: "Taxes & India–Swiss treaty", href: "/living/taxes", desc: "Withholding tax, tax returns and avoiding double taxation." },
+      { icon: PiggyBank, label: "Swiss pension system", href: "/living/pension", desc: "AHV, pension fund and pillar 3a explained." },
+      { icon: BookUser, label: "Indian passport renewal", href: "/living/indian-passport-renewal-switzerland", desc: "Steps, documents, CHF fees and processing times." },
+    ],
+  },
 ];
 
 const PAGE_FAQS: Faq[] = [
-  { q: "What should I do in my first 30 days in Switzerland?", a: "Our First 30 Days checklist covers registration with your commune, health insurance, bank account, phone, transport and permits in the order you need them.", links: [{ label: "First 30 days", href: "/living/first-30-days" }, { label: "Welcome guide", href: "/living/welcome" }] },
+  { q: "What should I do in my first 30 days in Switzerland?", a: "Register with your commune, take out compulsory health insurance, open a bank account and get a Swiss phone number. Our First 30 Days checklist puts every step in order.", links: [{ label: "First 30 days", href: "/living/first-30-days" }] },
+  { q: "How do I find an apartment in Switzerland?", a: "Search the listing portals and housing cooperatives, prepare a complete application dossier (including a debt-collection extract) and apply quickly. Our housing guide covers where to look, deposits and tenant rights.", links: [{ label: "Finding an apartment", href: "/living/housing" }] },
+  { q: "Which insurances are compulsory in Switzerland?", a: "Basic health insurance is compulsory for every resident, and employees are insured against accidents through their employer. Household contents, liability and legal protection insurance are usually optional but common; our insurance guide explains which ones you need.", links: [{ label: "Insurance guide", href: "/living/insurance" }, { label: "Health insurance", href: "/living/krankenkasse" }] },
+  { q: "How does school work for children who move to Switzerland?", a: "Public schools are free and children attend the school assigned to their address, taught in the local language. Our education and family guides explain the system, language support and childcare.", links: [{ label: "Schools", href: "/living/education" }, { label: "Moving with kids", href: "/living/family" }] },
   { q: "How do I renew my Indian passport in Switzerland?", a: "Apply online on the Global Passport Seva portal, then submit documents to VFS Global in Bern or the Consulate General of India in Geneva. Our guide lists documents, CHF fees and processing times.", links: [{ label: "Passport renewal guide", href: "/living/indian-passport-renewal-switzerland" }] },
-  { q: "How does health insurance work in Switzerland?", a: "Basic health insurance is compulsory for residents. Our health insurance guide explains premiums, deductibles (franchise) and how to choose a provider.", links: [{ label: "Health insurance", href: "/living/krankenkasse" }, { label: "Healthcare", href: "/living/healthcare" }] },
   { q: "What permits do Indians need to live and work in Switzerland?", a: "Non-EU nationals usually start on an L or B permit tied to employment and can later apply for a C permit. Our permits guide explains each step.", links: [{ label: "Permits L → B → C", href: "/living/permits" }] },
   { q: "Can my parents visit me in Switzerland?", a: "Yes, with a Schengen visa. Our Parents Visiting guide covers invitation letters, insurance and practical tips.", links: [{ label: "Parents visiting", href: "/living/parents-visiting" }] },
 ];
@@ -37,47 +82,59 @@ export default function LivingPage() {
   return (
     <div>
       <PageHeader
-        title="Living in Switzerland"
-        subtitle="Your complete guide to every aspect of life in Switzerland — from arriving with a suitcase to raising a family and planning your future."
-        badge="🇨🇭 The Complete Guide"
+        title="Moving to Switzerland: your step-by-step guide"
+        subtitle="Everything an Indian moving to Switzerland needs, in the order you'll need it: from permits and your first apartment to schools, insurance, taxes and pensions."
+        badge="Living guide"
         gradient="from-blue-500 to-indigo-600"
         heroImage="/hero-community.webp"
         heroImageAlt="Living in Switzerland guide for Indians"
         heroImagePosition="center 45%"
         breadcrumbs={[{ label: "Living in Switzerland" }]}
       />
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
-          {guides.map((g) => (
-            <Link key={g.label} href={g.href} className="glass rounded-2xl p-6 card-hover group block">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/images/topics/${g.href.split("/").pop()}.webp`} alt="" loading="lazy" className="w-full object-cover rounded-xl mb-4" style={{ height: 130 }} />
-              <h2 className="font-bold text-base mb-2 group-hover:text-orange-400 transition-colors leading-snug" style={{ color: "var(--text)" }}>{g.label}</h2>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>{g.desc}</p>
-            </Link>
-          ))}
-        </div>
 
-        {/* Quick facts */}
-        <div className="glass rounded-2xl p-6 sm:p-8">
-          <h2 className="text-xl font-bold mb-5" style={{ color: "var(--text)" }}>Key Facts for Indian Residents</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
-            {[
-              ["🗺 Register at Gemeinde", "Within 14 days of moving to a new address — mandatory for all residents"],
-              ["🏥 Health Insurance", "Mandatory within 3 months. Fine: CHF 50-300/month for late enrolment"],
-              ["💳 Bank Account", "PostFinance and Neon easiest to open for new arrivals without Swiss salary history"],
-              ["🚄 Half-Fare Card", "CHF 185/year. Halves the price of all SBB, tram, bus and lake boat tickets"],
-              ["📋 Betreibungsauszug", "Debt register extract — needed for apartment rentals. Free from your Gemeindeverwaltung"],
-              ["🌐 Official Info Portal", "ch.ch is the official Swiss government portal for residents — available in English"],
-            ].map(([title, desc]) => (
-              <div key={title as string} className="flex gap-3">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
+        {/* Jump bar */}
+        <nav aria-label="Moving journey" className="flex flex-wrap gap-2 mb-10">
+          {STAGES.map(s => (
+            <a key={s.step} href={`#stage-${s.step}`} className="px-4 py-2 rounded-full text-xs font-bold"
+              style={{ border: "1px solid var(--border-2)", color: "var(--text)", textDecoration: "none" }}>
+              <span style={{ color: "var(--in)" }}>{s.step}</span> · {s.title}
+            </a>
+          ))}
+        </nav>
+
+        <ol className="space-y-14" style={{ listStyle: "none", padding: 0 }}>
+          {STAGES.map(s => (
+            <li key={s.step} id={`stage-${s.step}`} style={{ scrollMarginTop: 90 }}>
+              <div className="flex items-baseline gap-4 mb-5">
+                <span aria-hidden style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "2.6rem", lineHeight: 1, fontWeight: 800, color: "var(--in)" }}>{s.step}</span>
                 <div>
-                  <div className="font-medium text-sm" style={{ color: "var(--text)" }}>{(title as string).split(' ').slice(1).join(' ')}</div>
-                  <div className="text-xs mt-0.5" style={{ color: "var(--text-2)" }}>{desc as string}</div>
+                  <h2 className="text-2xl font-bold" style={{ color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>{s.title}</h2>
+                  <p className="text-xs uppercase tracking-widest mt-1" style={{ color: "var(--text-3)" }}>{s.when}</p>
                 </div>
               </div>
-            ))}
-          </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {s.guides.map(g => (
+                  <Link key={g.href} href={g.href} className="glass rounded-2xl p-5 card-hover group block" style={{ textDecoration: "none" }}>
+                    <div className="flex items-center justify-between mb-3">
+                      <g.icon size={22} style={{ color: "var(--in)" }} aria-hidden />
+                      {g.isNew && <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: "var(--in)", color: "#1A1410" }}>New</span>}
+                    </div>
+                    <h3 className="font-bold text-base mb-1 group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{g.label}</h3>
+                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>{g.desc}</p>
+                  </Link>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div className="glass rounded-2xl p-6 sm:p-8 mt-16">
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Stuck on something?</h2>
+          <p className="text-sm" style={{ color: "var(--text-2)" }}>
+            Ask people who have already made the move. <Link href="/advice" style={{ color: "var(--in)", fontWeight: 700 }}>Seek advice from the community →</Link>
+            {" "}The official Swiss portal <a href="https://www.ch.ch/en/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 700 }}>ch.ch</a> also answers most questions about authorities, in English.
+          </p>
         </div>
       </section>
       <FaqSection faqs={PAGE_FAQS} />

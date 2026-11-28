@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Living
     { url: `${base}/living`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/living/indian-passport-renewal-switzerland`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/living/insurance`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/living/family`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/living/welcome`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/living/housing`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${base}/living/healthcare`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
