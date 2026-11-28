@@ -19,7 +19,7 @@ type Org = { name: string; url: string | null; city: string; desc: string };
 // Sources: Embassy of India Bern listing (indembassybern.gov.in/page/indian-associations-in-switzerland-and-liechtenstein/) Aug 2026
 const umbrella: Org[] = [
   { name: "IAGZ – Indian Association of Greater Zurich", url: "https://iagz.ch", city: "Zurich", desc: "Founded 2010. Pan-Indian community organisation in Greater Zurich. Rang Barse (Holi), Raas Garba, Summer Picnic and an annual Gala; 100+ member families. Non-political, non-communal." },
-  { name: "Indian Association Berne (IAB)", url: "https://iabern.org/", city: "Bern", desc: "Founded 1972. One of Switzerland's oldest Indian associations. Cultural, non-profit, non-political. 120+ members; Ambassador of India is patron." },
+  { name: "Indian Association Berne (IAB)", url: "https://iabern.org/", city: "Bern", desc: "Founded 1972. One of Switzerland's oldest Indian associations. Cultural, non-profit, non-political. 120+ members" },
   { name: "Bharatiya Association Berne (BAB)", url: "https://www.india-bab.ch", city: "Bern", desc: "Founded July 1996. Promotes companionship and goodwill among members and fosters contact with Swiss institutions and culture." },
   { name: "Indian Association Geneva (IAG)", url: "https://indianassociationgeneva.com", city: "Geneva", desc: "Founded 1947 — one of the world's oldest continuously active Indian associations. Over 500 members and participants in the Lake Geneva region. Full festival calendar including Diwali, Holi and Independence Day." },
   { name: "Indian Association Lausanne (IAL)", url: "https://www.ialausanne.com/", city: "Lausanne", desc: "Founded 1995. Non-profit socio-cultural organisation for Indians in Lausanne and French-speaking cantons (Romandy). Diwali, Holi, Independence Day and integration events." },
@@ -56,12 +56,12 @@ const tamil: Org[] = [
 
 const telugu: Org[] = [
   { name: "Telugu Association of Switzerland (TeluguSwiss / TAS)", url: "https://teluguswiss.org", city: "Nationwide", desc: "Ugadi and other Telugu cultural events and community networking. The affiliated Swiss Telugu NRI Forum (STNRI) runs Mana Badi, a Telugu language programme for children." },
-  { name: "Swiss Telugu NRI Forum (STNRI)", url: "https://swisstelugunri.com/", city: "Opfikon / Zurich", desc: "Registered with the City of Opfikon. Non-profit encouraging Telugu-speaking people in Switzerland to participate in community progress. Runs Mana Badi Telugu language classes and organises the STNRI Cricket League, Ganesh Mahotsav and Sankranthi festivals." },
+  { name: "Swiss Telugu NRI Forum (STNRI)", url: "https://swisstelugunri.com/", city: "Nationwide", desc: "Non-profit encouraging Telugu-speaking people across Switzerland to take part in community life, with cultural events and festivals." },
 ];
 
 const malayalam: Org[] = [
   { name: "World Malayalee Council Switzerland (WMC Swiss)", url: "https://wmcswiss.com/", city: "Seuzach / Rümlang (Zurich)", desc: "Founded April 1995. Connects Malayalees in Switzerland and neighbouring regions to foster social and cultural bonds. Part of the global World Malayalee Council network." },
-  { name: "Keli Swiss (KELI)", url: "https://www.keliswiss.org/", city: "Schlieren, Zurich", desc: "Founded 24 October 1998 (inaugurated by the Permanent Mission of India). Non-profit, non-sectarian Indo-Swiss Socio-Cultural Organisation. Renowned for the annual Kalamela arts event and social outreach." },
+  { name: "Keli Swiss (KELI)", url: "https://www.keliswiss.org/", city: "Zurich area", desc: "Founded 24 October 1998 (inaugurated by the Permanent Mission of India). Non-profit, non-sectarian Indo-Swiss Socio-Cultural Organisation. Renowned for the annual Kalamela arts event and social outreach." },
   { name: "Swiss Malayalee Association Basel (SMA Basel)", url: "https://www.smabasel.ch/", city: "Basel", desc: "Non-profit cultural organisation for people from Kerala in Switzerland, based in Basel. Known for its annual Ponnonam / Onam celebration with classical music, dance and folk art." },
   { name: "Bharatheeya Kalalayam Switzerland", url: "https://bharatheeyakalalayam.org", city: "Zurich", desc: "Kerala cultural arts organisation in Zurich. Organises Onam, Vishu and Malayalam-language cultural events." },
   { name: "Changathi Kootam", url: null, city: "Zurich", desc: "Kerala community cultural group in the Zurich area. Organises Onam and other Kerala festivals. No verified public website; consistently referenced alongside Keliswiss and Keralam." },
@@ -69,7 +69,7 @@ const malayalam: Org[] = [
 ];
 
 const bengali: Org[] = [
-  { name: "SwissPuja", url: "http://www.swisspuja.org/", city: "Baden / Zurich area", desc: "Founded 2003 by Bengalis in Switzerland. Non-profit promoting Indian culture and values. Organises Durga Puja, Bijaya Sammelani and publishes the multilingual Swisspuja Patrika annually." },
+  { name: "SwissPuja", url: "http://www.swisspuja.org/", city: "Zurich area", desc: "Founded 2003 by Bengalis in Switzerland. Non-profit promoting Indian culture and values. Organises Durga Puja, Bijaya Sammelani and publishes the multilingual Swisspuja Patrika annually." },
   { name: "PrangaN@Swiss", url: "https://pranganswiss.org", city: "Lausanne", desc: "First women-led non-profit of the Bengali diaspora in Switzerland. Organised around a 'Taste of Bengal' ethos. Organises Vasant Utsav and Sarbojanin Durga Puja." },
   { name: "Bengali Cultural Society Switzerland", url: null, city: "Zurich / Geneva", desc: "Durga Puja, Rabindra Jayanti and Bengali cultural events. No verified standalone public website." },
 ];

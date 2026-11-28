@@ -256,7 +256,7 @@ export const UPCOMING_EVENTS = [
     date: "Sat 23 Jan 2027, 17:00–22:00",
     location: "Baden (venue not listed)",
     category: "Community",
-    description: "The annual general body meeting of the Indian Association Baden for members.",
+    description: "General Body Meeting of the Indian Association Baden.",
     organiser: "Indian Association Baden",
     color: "bg-emerald-500",
     url: "https://iabaden.ch/event/gbm/",
