@@ -24,7 +24,16 @@ const MONTHS: Record<string, number> = {
   nov: 10, november: 10, dec: 11, december: 11,
 };
 
+import { parseEventDate as parseLoose } from "@/lib/campaigns/events";
+
 function parseEventDate(dateStr: string): Date {
+  const strict = parseStrict(dateStr);
+  if (strict.getFullYear() !== 9999) return strict;
+  const loose = parseLoose(dateStr ?? "");
+  return loose ? new Date(loose.getUTCFullYear(), loose.getUTCMonth(), loose.getUTCDate()) : strict;
+}
+
+function parseStrict(dateStr: string): Date {
   if (!dateStr) return new Date(9999, 0, 1);
   // Normalise ordinal suffixes: "29th" → "29", "1st" → "1"
   const s = dateStr.trim().replace(/(\d+)(st|nd|rd|th)\b/gi, "$1");
@@ -180,8 +189,21 @@ export default async function EventsPage() {
     ?? curatedUpcoming.find(e => e.image) ?? curatedUpcoming[0] ?? null;
   const featured = featuredRaw ? (({ _parsed: _, ...e }) => e)(featuredRaw) : undefined;
 
+  // Event structured data for Google and AI answer engines (upcoming events with a known date)
+  const eventsLd = [...submittedUpcoming, ...curatedUpcoming].slice(0, 30).map(e => ({
+    "@context": "https://schema.org", "@type": "Event", name: e.title,
+    startDate: `${e._parsed.getFullYear()}-${String(e._parsed.getMonth() + 1).padStart(2, "0")}-${String(e._parsed.getDate()).padStart(2, "0")}`,
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", eventStatus: "https://schema.org/EventScheduled",
+    location: { "@type": "Place", name: e.location, address: { "@type": "PostalAddress", addressLocality: e.location, addressCountry: "CH" } },
+    ...(e.description ? { description: e.description } : {}),
+    ...(e.organiser ? { organizer: { "@type": "Organization", name: e.organiser, ...(e.url ? { url: e.url } : {}) } } : {}),
+    ...(e.url ? { url: e.url } : {}),
+    ...(e.image ? { image: e.image.startsWith("http") ? e.image : `https://indiaspora.ch${e.image}` } : {}),
+  }));
+
   return (
     <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsLd) }} />
       <PageHeader
         title="Indian Events in Switzerland 2026"
         subtitle="From Diwali melas and Garba nights to business summits and food festivals — never miss an event in the Swiss-Indian calendar."

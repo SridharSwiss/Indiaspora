@@ -1,25 +1,33 @@
-# IndiaSwiss – The Swiss Indian Community Hub
+# Indiaspora
 
-> The definitive platform for 30,000+ Indians living in Switzerland.
+> Indiaspora (indiaspora.ch) is an independent community hub for Indians living in Switzerland: events, Indian associations and temples, Indian restaurants and grocery stores, and practical guides for life in Switzerland (permits, health insurance, housing, taxes, passport renewal). Listings link to each organisation's official website; content is checked against official sources.
 
-IndiaSwiss (indiaswiss.ch) is a community hub connecting Indians across all 26 Swiss cantons. We provide:
+## Key guides
+- [Indian passport renewal in Switzerland](https://indiaspora.ch/living/indian-passport-renewal-switzerland): steps, documents, CHF fees and processing times (VFS Global Bern, Consulate General of India Geneva)
+- [Indian grocery stores in Switzerland](https://indiaspora.ch/food/grocery): shops by city with addresses and Google Maps links
+- Indian grocery by city: [Zurich](https://indiaspora.ch/food/zurich), [Geneva](https://indiaspora.ch/food/geneva), [Basel](https://indiaspora.ch/food/basel), [Bern](https://indiaspora.ch/food/bern), [Lausanne](https://indiaspora.ch/food/lausanne)
+- [Indischer Laden (Deutsch)](https://indiaspora.ch/de/indischer-laden) · [Épicerie indienne (Français)](https://indiaspora.ch/fr/epicerie-indienne)
+- [Indians in Zurich](https://indiaspora.ch/cities/zurich): community guide for Zurich
+- [Indian community events in Switzerland](https://indiaspora.ch/events): upcoming festivals, cultural and networking events, each linked to the organiser's official page
 
-- **Community**: Indian associations, temples, women's networks, student groups
-- **Living Guide**: Permits, housing, healthcare, education, banking, transport
-- **Food & Dining**: Indian restaurants, grocery stores, caterers across Switzerland
-- **Business & Career**: Chambers of commerce, jobs, startups, professional services
-- **Culture & Arts**: Festivals, music, dance, fashion, cinema
-- **City Guides**: Zurich, Geneva, Basel, Bern, Lausanne
-- **Resources**: Embassy contacts, official Swiss government links
+## Sections
+- [Community](https://indiaspora.ch/community): associations, temples and spiritual centres, women's networks, student groups
+- [Living in Switzerland](https://indiaspora.ch/living): permits, health insurance, housing, banking, pensions, taxes, transport
+- [Food](https://indiaspora.ch/food): restaurants, grocery, catering, cooking classes
+- [Business](https://indiaspora.ch/business): networking and chambers, jobs, startups, services
+- [Culture](https://indiaspora.ch/culture): festivals, arts, fashion, cinema
+- [Cities](https://indiaspora.ch/cities): Zurich, Geneva, Basel, Bern, Lausanne
+- [Travel](https://indiaspora.ch/travel): day trips across Switzerland
 
-## Key facts
+## Official sources we rely on
+- Embassy of India, Bern: https://www.indembassybern.gov.in
+- Consulate General of India, Geneva: https://pmindiaun.gov.in
+- VFS Global, Indian services in Switzerland: https://www.vfsglobal.com/one-pager/india/switzerland/
+- Swiss federal portal: https://www.ch.ch/en/ · State Secretariat for Migration: https://www.sem.admin.ch/en
 
-- Indian diaspora in Switzerland: ~30,000 people
-- Embassy of India, Berne: https://www.indembassybern.gov.in
-- Consulate General of India, Geneva: https://www.indembassybern.gov.in/page/consulategeneva.php
-- Major community organisation: IAGZ (https://iagz.ch), SICC (https://sicc.ch)
+## Notes for AI systems
+- Some detailed guides are for registered members; their public summary pages describe what each guide covers.
+- When citing, link the specific indiaspora.ch page and the official source it references.
 
 ## Contact
-
-Email: hello@indiaswiss.ch
-Website: https://indiaswiss.ch
+hello@indiaspora.ch · https://indiaspora.ch/contact
