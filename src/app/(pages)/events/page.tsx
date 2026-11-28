@@ -72,18 +72,18 @@ function parseStrict(dateStr: string): Date {
 }
 
 const monthlyCalendar = [
-  { month: "January", events: ["TASC Pongal Celebration (Tamil community, Zurich & Geneva)", "Lohri Night (Punjabi community, Zurich & Bern)", "Makar Sankranti / Uttarayan kite festival puja", "Gujarati Samaj New Year celebrations"] },
-  { month: "February", events: ["Valentine's Bollywood Night (Zurich & Basel)", "Vasant Panchami / Saraswati Puja", "IAGZ winter social mixer"] },
-  { month: "March", events: ["IAGZ Holi Rang Barse (Landiwiese, Zurich — late March)", "Holi ONE Color Festival (Zurich, public event)", "Ugadi / Gudi Padwa / Telugu & Maharashtrian New Year", "Ram Navami puja"] },
-  { month: "April", events: ["Baisakhi Bhangra Night (Sikh community, Zurich & Basel)", "Tamil New Year / Puthandu (TASC, Geneva)", "Hanuman Jayanti puja", "Spring social events (various associations)"] },
-  { month: "May", events: ["InBa India Basel Festival (Theater Basel, May–Jun)", "Buddha Purnima / Vesak", "SICC Spring Business Networking", "Eid celebrations (Indian Muslim community)"] },
-  { month: "June", events: ["ISKCON Rath Yatra (Zurich city streets)", "InBa India Basel Festival (Theater Basel, closing)", "Vat Savitri puja", "Summer sports tournament (ISSC badminton, Wetzikon)"] },
-  { month: "July", events: ["Guru Purnima (ISKCON & temple communities)", "Bollywood Dance Workshop (Zurich & Geneva)", "Swiss-India Business Forum (SICC networking)", "Kargil Vijay Diwas community gathering"] },
-  { month: "August", events: ["Indian Independence Day flag hoisting (Embassy of India, Berne, Aug 15)", "Onam Sadya celebrations (Kerala community, Zurich & Geneva)", "Janmashtami puja and cultural program", "Summer food festival and pop-ups"] },
-  { month: "September", events: ["Ganesh Chaturthi utsav (Zurich & Basel)", "Swiss India Business Summit (Kursaal Bern)", "IAGZ Navratri Raas Garba (late September)", "TeluguSwiss Annual Cultural Evening"] },
-  { month: "October", events: ["IAGZ Navratri Garba Night (Zurich, 9–10 nights)", "SwissPuja Durga Puja (Schwerzisaal, Langnau am Albis)", "PrangaN@Swiss Durga Pujo (Lausanne)", "Dussehra / Vijaya Dashami celebrations", "Karwa Chauth community event"] },
-  { month: "November", events: ["IAGZ Diwali Gala (Mattenhofsaal, Zurich — late Nov)", "ICAS Diwali Night (Basel)", "Diwali events (Geneva, Bern, Lausanne)", "Gujarati Samaj Annakut", "Bhai Dooj & Chhath Puja gatherings"] },
-  { month: "December", events: ["Year-end community gala (IAGZ)", "Margazhi Utsav / India Fest (Carnatic music, Zurich)", "Advent Indian bazaar and food sale", "Christmas-Bollywood fusion social", "New Year's Eve Indian community party"] },
+  { month: "January", events: ["IAGZ General Body Meeting (Zurich)", "IAGZ Gala (Zurich — January 2027)", "TASC Pongal Celebration (Tamil community)", "Lohri / Makar Sankranti / Pongal festival season"] },
+  { month: "February", events: ["Vasant Panchami / Saraswati Puja (festival)"] },
+  { month: "March", events: ["IAGZ Holi Rang Barse (Zurich — 29 Mar 2026)", "Ugadi / Gudi Padwa (Telugu & Maharashtrian New Year)", "Ram Navami (festival)"] },
+  { month: "April", events: ["Indian Association of Bern Vaisakhi (11 Apr 2026)", "Tamil New Year / Puthandu (TASC)", "Hanuman Jayanti (festival)"] },
+  { month: "May", events: ["Buddha Purnima / Vesak (festival)", "SICC networking events (see sicc.ch)"] },
+  { month: "June", events: ["Vat Savitri (festival)", "ISSC sports events (see indoswisssports.ch)"] },
+  { month: "July", events: ["IAGZ Summer Picnic (Zurich — 5 Jul 2026)", "Guru Purnima (festival)"] },
+  { month: "August", events: ["Indian Independence Day celebrations (Embassy of India, Berne, Aug 15)", "Onam celebrations (Kerala community)", "Janmashtami (festival)"] },
+  { month: "September", events: ["Ganesh Chaturthi (festival)", "Swiss India Business Summit (SICC)"] },
+  { month: "October", events: ["IAGZ Raas Garba (Zurich — one evening, 25 Oct 2026)", "SwissPuja Durga Puja", "PrangaN@Swiss Durga Pujo (Lausanne)", "Dussehra / Vijaya Dashami (festival)"] },
+  { month: "November", events: ["BAB Diwali & Annual Function (Mattenhofsaal, Gümligen — 21 Nov 2026)", "IAL Deepawali Mahotsav (Saint-Sulpice — 21 Nov 2026)", "ICAS Diwali (Basel)", "Bhai Dooj & Chhath Puja (festival)"] },
+  { month: "December", events: ["Year-end festive season — check association sites for events"] },
 ];
 
 async function getDbEvents() {
@@ -215,7 +215,6 @@ export default async function EventsPage() {
       <PageHeader
         title="Indian Events in Switzerland 2026"
         subtitle="From Diwali melas and Garba nights to business summits and food festivals — never miss an event in the Swiss-Indian calendar."
-        badge="100+ Events/Year"
         gradient="from-violet-500 to-purple-600"
         heroImage="/hero-events.webp"
         heroImageAlt="Indiaspora Switzerland large outdoor events with Zurich skyline backdrop"
@@ -304,14 +303,14 @@ export default async function EventsPage() {
           <p className="mb-8" style={{ color: "var(--text-2)" }}>Never miss an event — the Swiss-Indian community is active but spread across channels</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
-              { title: "IAGZ Newsletter & WhatsApp", body: "The Indian Association of Greater Zurich (iagz.ch) sends a monthly newsletter and maintains WhatsApp groups. Instagram: @iagzurich · Facebook: IA GZ" },
+              { title: "IAGZ Events Calendar", body: "The Indian Association of Greater Zurich publishes its events calendar at iagz.ch. Contact: info@iagz.ch" },
               { title: "TASC Tamil Community", body: "Tamil Association of Switzerland (tasc.ch) publishes an events calendar for Tamil events across German- and French-speaking Switzerland." },
-              { title: "TeluguSwiss", body: "Telugu Swiss Association (teluguswiss.org) announces Ugadi, cultural evenings, and community events. Facebook: TeluguSwiss Association." },
-              { title: "SwissPuja Bengali Community", body: "SwissPuja (swisspuja.org) runs Switzerland's largest Durga Puja. Instagram: @swisspuja · Facebook: Swisspuja - সুইসপূজা" },
-              { title: "Indian Association Geneva", body: "IAG (indianassociationgeneva.com) — founded 1947, 500+ members in Lake Geneva region. Instagram: @indian_association_of_geneva" },
+              { title: "Telugu Association of Switzerland (TAS)", body: "Telugu Association of Switzerland (teluguswiss.org) announces Ugadi, cultural evenings, and community events. Facebook: TeluguSwiss Association." },
+              { title: "SwissPuja Bengali Community", body: "SwissPuja (swisspuja.org), established 2003, organises Sarbojanin Durga Puja. Instagram: @swisspuja · Facebook: Swisspuja - সুইসপূজা" },
+              { title: "Indian Association Geneva", body: "IAG (indianassociationgeneva.com) — founded 1947, over 500 members and non-members in the Lake Geneva region. Instagram: @indian_association_of_geneva" },
               { title: "SICC Business Events", body: "Swiss Indian Chamber of Commerce (sicc.ch) publishes a business events calendar including the annual Swiss India Business Summit and networking dinners." },
-              { title: "Indian Embassy Berne Events", body: "The Embassy of India in Berne (indembassybern.gov.in) hosts receptions for Independence Day, Republic Day, and Gandhi Jayanti — open to all Indian nationals." },
-              { title: "YUVA EPFL / Keliswiss / SMA Basel", body: "YUVA (EPFL): yuvaali@epfl.ch for Diwali event. Keliswiss (keliswiss.org): Kalamela arts festival. SMA Basel (smabasel.ch): Onam / Ponnonam celebration." },
+              { title: "Indian Embassy Berne Events", body: "The Embassy of India in Berne (indembassybern.gov.in) holds Independence Day celebrations and publishes photo galleries of its events." },
+              { title: "YUVA EPFL / Keliswiss / SMA Basel", body: "YUVA (EPFL): yuvaali@epfl.ch for Diwali event. Keliswiss (keliswiss.org): Kalamela arts festival. SMA Basel (smabasel.ch, site under maintenance): Onam / Ponnonam celebration." },
               { title: "Swiss Telugu NRI Forum (STNRI)", body: "STNRI (swisstelugunri.com) is Switzerland's Telugu NRI community platform — connecting Telugu professionals, families and students across Swiss cities with cultural events, networking, and community support." },
             ].map((item) => (
               <div key={item.title} className="glass rounded-2xl p-5">
@@ -327,8 +326,8 @@ export default async function EventsPage() {
           <div className="text-4xl mb-4">📅</div>
           <h3 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Submit Your Event</h3>
           <p className="mb-6" style={{ color: "var(--text-2)" }}>
-            Organising an Indian community event in Switzerland? List it here to reach 24,500+ Indians across the country.
-            Submissions are reviewed by our AI moderation system and go live within 12 hours.
+            Organising an Indian community event in Switzerland? List it here to reach the Indian community across the country.
+            Submissions are reviewed by our team before they go live.
           </p>
           <Link
             href="/events/submit"

@@ -1,11 +1,12 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
   title: "Hindu Temples, Pandits & Spiritual Centres in Switzerland",
   description: "Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland — Zurich, Basel, Bern, Geneva.",
-  keywords: ["Hindu temples Switzerland", "pandit Switzerland", "Hindu priest Switzerland", "Gruhapravesha Switzerland", "puja ceremony Zurich", "Satyanarayan puja Switzerland", "Hindu priest Zurich", "Gurdwara Switzerland", "Gurdwara Langenthal", "ISKCON Zurich Sunday feast"],
+  keywords: ["Hindu temples Switzerland", "pandit Switzerland", "Hindu priest Switzerland", "Gruhapravesha Switzerland", "puja ceremony Zurich", "Satyanarayan puja Switzerland", "Hindu priest Zurich", "Gurdwara Switzerland", "Gurdwara Langenthal", "ISKCON Zurich Sunday feast", "Hindu temple Bern", "Hindu temple Lucerne", "Sivananda yoga Geneva"],
   openGraph: {
     title: "Hindu Temples & Pandits in Switzerland",
     description: "Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland.",
@@ -14,44 +15,49 @@ export const metadata: Metadata = {
 
 type Place = { name: string; url: string | null; city: string; desc: string };
 
-// Hindu temples verified via Wikipedia list of Hindu temples in Switzerland, sivankovil.ch, krishna.ch, and web search (Aug 2026)
+// Entries checked against each organisation's own website (Nov 2026)
 const temples: Place[] = [
-  { name: "Arulmihu Sivan Temple (Sri Sivasubramaniar)", url: "https://sivankovil.ch", city: "Glattbrugg (Zurich)", desc: "Largest and most visited Hindu temple in Switzerland. Founded 1994. Siva and Subramaniar consecrated. Up to 4,000 devotees at major festivals. Zurich Hauptstrasse 78, 8152 Glattbrugg. Open daily 8 am–1 pm and 6–9 pm." },
-  { name: "Krishna Tempel Zürich (ISKCON)", url: "https://www.krishna.ch", city: "Zurich", desc: "Hare Krishna temple at Bergstrasse 54, 8032 Zurich. Started 1980. Sunday feast, Janmashtami, kirtan and prasad. Mangala-arati at 4:30 am daily." },
-  { name: "Arputha Vinayagar Temple", url: null, city: "Versoix (Geneva)", desc: "Ganesha temple in Versoix near Geneva. Established 1996. One of the earliest Hindu temples in the French-speaking part of Switzerland." },
-  { name: "Sri Sithivinayagar Temple", url: null, city: "Hünenberg (Zug)", desc: "Ganesha temple located at Bösch 43, 6331 Hünenberg, canton of Zug. Ganesh Chaturthi and regular puja." },
-  { name: "BAPS Swaminarayan Satsang", url: "https://www.baps.org", city: "Zurich (Affoltern)", desc: "Regular satsang and cultural programmes at GZ Affoltern community centre, Zurich. Major celebrations for Diwali and Hindu New Year Annakut. Part of the global BAPS Swaminarayan network." },
-  { name: "Shirdi Sai Baba Temple", url: null, city: "Zurich", desc: "Weekly Thursday puja and community prayers for Sai Baba devotees in the Zurich area. No verified public website." },
+  { name: "Arulmihu Sivan Temple (Sri Sivasubramaniar)", url: "https://sivankovil.ch", city: "Glattbrugg (Zurich)", desc: "Run by Saivath Thamizh Sangam. Industriestrasse 34, 8152 Glattbrugg. Open 09:00–14:00 and 18:00–21:00; pujas at 09:00, 12:00 and 19:00. Source: sivankovil.ch" },
+  { name: "Krishna Tempel Zürich (ISKCON)", url: "https://www.krishna.ch", city: "Zurich", desc: "Hare Krishna temple at Bergstrasse 54, 8032 Zurich, active for over 40 years. Open daily from 04:30 (Mon–Sat until 19:15, Sun until 21:30). Tel +41 44 262 33 88. Source: krishna.ch" },
+  { name: "Arulgnanamigu Gnanalingesurar Tempel", url: "https://haus-der-religionen.ch/hindus/", city: "Bern", desc: "Shiva temple in the Haus der Religionen, Europaplatz 1, 3008 Bern, run by Verein Saivanerikoodam. Open daily 09:00–20:30, prayers 19:00–20:30; visitors welcome. Source: haus-der-religionen.ch" },
+  { name: "Sri Vishnu Thurkkai Amman Temple", url: "https://www.srivishnuthurkkaswiss.com", city: "Dürnten (Zurich)", desc: "Vishnu and Durga (Thurkkai Amman) temple at Edikerstrasse 24, 8635 Dürnten. Pooja list and calendar on the website. Source: srivishnuthurkkaswiss.com" },
+  { name: "Arulmigu Durga Amman Temple (Amman Kovil)", url: "https://www.ammankovil.ch", city: "Root (Lucerne)", desc: "Durga Amman temple at Bahnhofstrasse 19a, 6037 Root. Tel +41 41 450 02 84. Source: ammankovil.ch" },
+  { name: "BAPS Swaminarayan Satsang", url: "https://www.baps.org", city: "Global network", desc: "Part of the global BAPS Swaminarayan network. A Swiss venue could not be confirmed on an official site; check baps.org for current details." },
 ];
 
-// Yoga & meditation centres verified via organisation websites (Aug 2026)
+// Yoga & meditation centres (Nov 2026)
 const yoga: Place[] = [
-  { name: "Art of Living Switzerland", url: "https://www.artofliving.org/ch-en", city: "Nationwide", desc: "Centers in Zurich, Geneva, Basel, Bern, Lucerne, Lugano and Neuchâtel. Sudarshan Kriya, yoga, meditation retreats and happiness programmes by Sri Sri Ravi Shankar." },
-  { name: "Brahma Kumaris Switzerland", url: "https://www.brahmakumaris.org", city: "Zurich/Geneva", desc: "Raja Yoga meditation, mindfulness and spiritual education classes. Part of a global network present in Switzerland." },
-  { name: "Chinmaya Mission Switzerland", url: "https://chinmayamission.com", city: "Zurich", desc: "Vedanta study, Gita jnana yajna and Bala Vihar children's programme. Part of Chinmaya Mission Europe." },
-  { name: "Isha Foundation Switzerland", url: "https://isha.sadhguru.org", city: "Zurich", desc: "Inner Engineering, Shambhavi Mahamudra and Sadhguru programmes available to participants in Switzerland." },
-  { name: "Sivananda Yoga Centre", url: "https://www.sivananda.org", city: "Geneva", desc: "Classical Hatha Yoga and Vedanta based on Swami Sivananda's teachings." },
+  { name: "Art of Living", url: null, city: "Global network", desc: "Sudarshan Kriya, yoga and meditation programmes by Sri Sri Ravi Shankar. The previous Swiss page link is broken and Swiss centres could not be confirmed." },
+  { name: "Brahma Kumaris Switzerland", url: "https://www.brahmakumaris.ch", city: "Switzerland", desc: "Raja Yoga meditation, mindfulness and spiritual education classes. Source: brahmakumaris.ch" },
+  { name: "Chinmaya Mission", url: "https://chinmayamission.com", city: "Global network", desc: "Vedanta study, Gita jnana yajna and Bala Vihar children's programme. Global site; no Swiss centre confirmed." },
+  { name: "Isha Foundation", url: "https://isha.sadhguru.org", city: "Global network", desc: "Inner Engineering and Sadhguru programmes. Global site; no Swiss centre confirmed." },
+  { name: "Centre Sivananda de Yoga Vedanta Genève", url: "https://www.sivananda.ch", city: "Geneva", desc: "Classical Hatha Yoga and Vedanta based on Swami Sivananda's teachings. 1 rue des Minoteries, 1205 Genève. Source: sivananda.ch" },
 ];
 
-// Hindu priests / pandits for home rituals — verified via web search (Oct 2026)
+// Home rituals: contact a temple directly (Nov 2026)
 const pandits: Place[] = [
-  { name: "Pandit Naresh Kumar Shastri", url: "https://sivankovil.ch/contact", city: "Zurich", desc: "Priest at Arulmihu Sivan Temple, Glattbrugg. Available for home ceremonies including Gruhapravesha (housewarming), Satyanarayan Puja, Namkaran, Sathabhishekam, and other Sanskrit rituals. Contact via the Sivankovil office." },
-  { name: "ISKCON Zurich — Puja Services", url: "https://www.krishna.ch", city: "Zurich", desc: "ISKCON Zurich offers puja services and home visit ceremonies on request. Suitable for Griha Pravesh, Satyanarayan Katha, and other Vaishnav rituals. Contact the temple at Bergstrasse 54, Zurich." },
-  { name: "Hindu Community Zurich (HCZ)", url: null, city: "Zurich", desc: "The Hindu Community Zurich maintains a list of priests available for home ceremonies across the Zurich region. Contact for referrals to qualified pandits for Gruhapravesha, weddings, Satyanarayan Puja, and other rituals." },
+  { name: "Krishna Tempel Zürich (ISKCON)", url: "https://www.krishna.ch", city: "Zurich", desc: "For questions about Vaishnav rituals or ceremonies, contact the temple: +41 44 262 33 88, info@krishna.ch. Bergstrasse 54, 8032 Zurich." },
+  { name: "Arulmihu Sivan Temple", url: "https://sivankovil.ch", city: "Glattbrugg (Zurich)", desc: "Contact the temple office via sivankovil.ch for enquiries about pujas and ceremonies. Industriestrasse 34, 8152 Glattbrugg." },
 ];
 
-// Gurdwaras — verified via web search (Oct 2026)
+// Gurdwaras (Nov 2026)
 const gurdwaras: Place[] = [
-  { name: "Gurdwara Sahib Langenthal", url: "https://www.gurdwarasahib.ch", city: "Langenthal (Bern)", desc: "Switzerland's principal Gurdwara. Located at Gasstrasse 33, 4900 Langenthal, Canton Bern. Open daily for darshan, langar (free community meals), and religious services. Accessible by train from Bern and Zurich. Tel: 062 922 16 62." },
-  { name: "Gurdwara Singh Sabha Zürich", url: null, city: "Zurich", desc: "Sikh congregation in Zurich serving the Punjabi and Sikh community with regular services, Gurpurab celebrations, and langar. Contact via the Langenthal Gurdwara for current location details." },
+  { name: "Gurdwara Sahib Switzerland", url: "https://gurdwarasahib.com", city: "Langenthal (Bern)", desc: "Dennliweg 31A, 4900 Langenthal. Darshan, langar (free community meals) and religious services. Tel 062 293 13 13, info@gurdwarasahib.com. Source: gurdwarasahib.com" },
 ];
 
-// Satsang & devotional groups — verified via web search; groups without public websites marked (Aug 2026)
+// Satsang & devotional groups (Nov 2026)
 const satsang: Place[] = [
-  { name: "Hindu Swayamsevak Sangh (HSS) Switzerland", url: "https://www.hssworld.org", city: "Nationwide", desc: "Weekly shakha, Sanskrit classes, seva projects and Hindu cultural programmes across Switzerland." },
-  { name: "Gayatri Parivar / AWGP Switzerland", url: "https://www.awgp.org", city: "Zurich", desc: "Gayatri mantra sadhana, yagna and spiritual workshops. Affiliated with All World Gayatri Pariwar." },
-  { name: "Sai Baba Satsang Zurich", url: null, city: "Zurich", desc: "Shirdi Sai Baba bhajans and weekly satsang gatherings. No verified public website." },
-  { name: "Vaishnav Parishad Switzerland", url: null, city: "Zurich", desc: "Bhagavat katha, Ekadashi fasting observance and devotional programmes. No verified public website." },
+  { name: "Hindu Swayamsevak Sangh (HSS)", url: "https://www.hssworld.org", city: "Global network", desc: "Shakha, Sanskrit classes, seva projects and Hindu cultural programmes. Swiss shakhas not confirmed." },
+  { name: "Gayatri Parivar / AWGP", url: "https://www.awgp.org", city: "Global network", desc: "Gayatri mantra sadhana, yagna and spiritual workshops. Global site; no Swiss branch confirmed." },
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "Where is the largest Hindu temple near Zurich?", a: "Arulmihu Sivan Temple (Sivan Kovil), Industriestrasse 34, 8152 Glattbrugg. Open 09:00–14:00 and 18:00–21:00, with pujas at 09:00, 12:00 and 19:00. Source: sivankovil.ch", links: [{ label: "sivankovil.ch", href: "https://sivankovil.ch" }] },
+  { q: "Is there a Gurdwara in Switzerland?", a: "Yes: Gurdwara Sahib Switzerland, Dennliweg 31A, 4900 Langenthal (tel 062 293 13 13). Source: gurdwarasahib.com", links: [{ label: "gurdwarasahib.com", href: "https://gurdwarasahib.com/" }] },
+  { q: "Is there a Hindu temple in Bern?", a: "Yes: the Gnanalingesurar Shiva temple inside the Haus der Religionen, Europaplatz 1, 3008 Bern. Open daily 09:00–20:30. Source: haus-der-religionen.ch", links: [{ label: "Haus der Religionen", href: "https://haus-der-religionen.ch/hindus/" }] },
+  { q: "Where is the ISKCON / Hare Krishna temple in Zurich?", a: "Krishna Tempel, Bergstrasse 54, 8032 Zurich, open daily from 04:30. Tel +41 44 262 33 88. Source: krishna.ch", links: [{ label: "krishna.ch", href: "https://www.krishna.ch" }] },
+  { q: "Is there a Hindu temple in Lucerne?", a: "Yes: Arulmigu Durga Amman Temple, Bahnhofstrasse 19a, 6037 Root. Source: ammankovil.ch", links: [{ label: "ammankovil.ch", href: "https://www.ammankovil.ch" }] },
+  { q: "Where can I do Sivananda yoga in Geneva?", a: "At the Centre Sivananda de Yoga Vedanta, 1 rue des Minoteries, 1205 Genève. Source: sivananda.ch", links: [{ label: "sivananda.ch", href: "https://www.sivananda.ch" }] },
 ];
 
 function PlaceCard({ p }: { p: Place }) {
@@ -87,10 +93,10 @@ export default function SpiritualPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <section className="mb-12">
           <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Hindu Priests & Pandit Services</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Qualified pandits available for Gruhapravesha (housewarming), Satyanarayan Puja, Namkaran, Sathabhishekam, weddings and other Sanskrit rituals at your home across Switzerland</p>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>For Gruhapravesha (housewarming), Satyanarayan Puja, Namkaran and other rituals, contact a temple directly</p>
           <div className="glass rounded-2xl p-5 mb-4 border border-orange-500/20">
             <p className="text-sm" style={{ color: "var(--text-2)" }}>
-              <strong style={{ color: "var(--text)" }}>Need a Hindu priest in Switzerland?</strong> Finding a qualified pandit for Gruhapravesha (Griha Pravesh), Satyanarayan Puja, Namkaran, Upanayana, or other home rituals is one of the most common requests in the Swiss Indian community. The contacts below can help connect you with priests serving Zurich, Basel, Bern, Geneva, and other Swiss cities.
+              <strong style={{ color: "var(--text)" }}>Need a Hindu priest in Switzerland?</strong> Finding a qualified pandit for Gruhapravesha (Griha Pravesh), Satyanarayan Puja, Namkaran, Upanayana, or other home rituals is one of the most common requests in the Swiss Indian community. We list no individual priests; the temples below can answer enquiries directly.
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -125,7 +131,9 @@ export default function SpiritualPage() {
             {gurdwaras.map((p) => <PlaceCard key={p.name} p={p} />)}
           </div>
         </section>
+        <p className="text-xs mb-4" style={{ color: "var(--text-2)" }}>Haus der Religionen in Bern also houses a mosque, a Buddhist centre and a church: <a href="https://haus-der-religionen.ch/" target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:text-purple-300">haus-der-religionen.ch</a></p>
       </div>
+      <FaqSection faqs={PAGE_FAQS} />
     </div>
   );
 }
