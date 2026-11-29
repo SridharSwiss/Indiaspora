@@ -92,8 +92,8 @@ export default function FamilyPage() {
         title="Moving to Switzerland with Kids"
         subtitle="A practical family guide: allowances, childcare, parental leave, health insurance, school and paperwork for a baby born here."
         badge="Living guide"
-        heroImage="/images/heroes/living-education.webp"
-        heroImageAlt="Family life in Switzerland"
+        heroImage="/images/heroes/living-family.webp"
+        heroImageAlt="Family walking together in a park"
         breadcrumbs={[{ label: "Living", href: "/living" }, { label: "Family" }]}
       />
 

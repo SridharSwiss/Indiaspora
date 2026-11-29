@@ -1,174 +1,205 @@
-import EmojiIcon from "@/components/ui/EmojiIcon";
+/*
+ * Sources (checked 28 November 2026):
+ * https://www.schweiz-indien.eda.admin.ch/en/visa-entry-to-and-residence-in-switzerland
+ * https://www.sem.admin.ch/sem/en/home/themen/einreise/visumantragsformular.html
+ * https://www.ch.ch/en/entering-switzerland-visa/
+ * https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/umziehen-melden/verpflichtungserklaerung.html
+ * https://www.bern.ch/themen/auslanderinnen-und-auslander/einreise-und-aufenthalt/visum-und-verpflichtungserklaerung
+ * https://www.ge.ch/en/apply-return-visa-visa-extension/visa-extension
+ * https://www.sem.admin.ch/sem/en/home/sem/kontakt.html
+ * https://visa.vfsglobal.com/one-pager/switzerland/india/english/
+ */
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
-  title: "Parents Visiting Switzerland from India — Schengen Visa Guide & Companion Finder",
-  description: "Complete guide for Indian parents visiting Switzerland on a Schengen visa: Verpflichtungserklärung, travel insurance, VFS application, and connecting visiting parents with Indian seniors near Zurich, Basel, and Geneva.",
-  keywords: ["Indian parents visiting Switzerland", "Schengen visa parents India Switzerland", "Verpflichtungserklärung Switzerland", "parents visitor insurance Switzerland", "6 month visitor visa Switzerland India", "VFS Global India Switzerland visa", "Indian seniors Zurich companionship", "parents Schengen health insurance"],
+  title: "Indian Parents Visiting Switzerland: Schengen Visa, Guarantee & Insurance",
+  description: "Schengen visa for Indian parents: VFS application, 90/180-day rule, host guarantee (Verpflichtungserklärung) in Zurich and Bern, EUR 30,000 insurance and extensions.",
+  keywords: ["Indian parents visiting Switzerland", "Schengen visa parents India", "Verpflichtungserklärung Zurich", "visitor insurance Switzerland 30000", "VFS Switzerland India", "extend Schengen visa Switzerland"],
+  alternates: { canonical: "https://indiaspora.ch/living/parents-visiting" },
   openGraph: {
-    title: "Indian Parents Visiting Switzerland — Schengen Visa Guide",
-    description: "Schengen visa checklist for Indian parents visiting Switzerland, plus connecting visiting seniors with Indian community companions near their postcode.",
+    title: "Indian Parents Visiting Switzerland: Schengen Visa Guide",
+    description: "VFS application, host guarantee, insurance, 90/180 rule and extensions.",
   },
 };
 
-const parentsSchema = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Apply for a Schengen Visa for Indian Parents Visiting Switzerland",
-  "description": "Step-by-step guide for Swiss-based Indians to sponsor their parents' Schengen visa for visiting Switzerland.",
-  "step": [
-    { "@type": "HowToStep", "name": "Get Verpflichtungserklärung (financial guarantee)", "text": "Have your Gemeinde notarise a Verpflichtungserklärung declaring you will cover all costs of your parents' stay in Switzerland. Cost ~CHF 30–60 at most Gemeinde offices." },
-    { "@type": "HowToStep", "name": "Obtain Schengen travel insurance for parents", "text": "Purchase travel insurance with minimum €30,000 medical coverage for the full duration of the visit. Swiss providers: Helsana, Zurich Insurance, AXA, or TCS. Cost ~CHF 80–200 for 90 days." },
-    { "@type": "HowToStep", "name": "Prepare the visa application documents", "text": "Required: Completed Schengen visa form, passport (valid 6 months beyond travel dates), 2 recent photos, bank statements (3–6 months), invitation letter, your Swiss residence permit copy, Verpflichtungserklärung, flight bookings, and hotel/accommodation proof." },
-    { "@type": "HowToStep", "name": "Apply at VFS Global in India", "text": "Submit at VFS Global Switzerland application centres in New Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad, Ahmedabad, or Chandigarh. Apply 3 months before travel (maximum). Current processing time: 15–30 working days." },
-  ]
+const SRC = {
+  eda: "https://www.schweiz-indien.eda.admin.ch/en/visa-entry-to-and-residence-in-switzerland",
+  vfs: "https://visa.vfsglobal.com/one-pager/switzerland/india/english/",
+  semForm: "https://www.sem.admin.ch/sem/en/home/themen/einreise/visumantragsformular.html",
+  chch: "https://www.ch.ch/en/entering-switzerland-visa/",
+  zhVE: "https://www.stadt-zuerich.ch/de/lebenslagen/einwohner-services/umziehen-melden/verpflichtungserklaerung.html",
+  beVE: "https://www.bern.ch/themen/auslanderinnen-und-auslander/einreise-und-aufenthalt/visum-und-verpflichtungserklaerung",
+  geExt: "https://www.ge.ch/en/apply-return-visa-visa-extension/visa-extension",
+  semContact: "https://www.sem.admin.ch/sem/en/home/sem/kontakt.html",
 };
+
+const PAGE_FAQS: Faq[] = [
+  { q: "How long can my parents stay?", a: "A Schengen visa (type C) allows up to 90 days within any 180-day period, for Switzerland and the Schengen area together." },
+  { q: "Where do my parents apply?", a: "At a VFS Global centre in India (Delhi, Ahmedabad, Bangalore, Hyderabad, Lucknow, Jalandhar, Jaipur, Chandigarh, Kolkata, Cochin, Mumbai, Chennai or Pune). The Embassy of Switzerland in New Delhi processes all applications." },
+  { q: "How early can they apply, and how long does it take?", a: "Not earlier than 6 months before entry. Processing is normally 10 to 15 working days after submission at VFS, according to the Swiss Embassy in India." },
+  { q: "Do I have to sign a guarantee (Verpflichtungserklärung)?", a: "Only if the Swiss mission asks for it. The mission gives the form to your parents during the visa process; you cannot download it in advance. In the City of Zurich you guarantee CHF 30,000 and pay CHF 60; in the City of Bern the fee is CHF 50." },
+  { q: "How much travel insurance do they need?", a: "Cover of at least EUR 30,000 (or the CHF equivalent) for illness and accident for the whole stay, per the City of Bern checklist. Zurich notes that the mission may ask for CHF 50,000 cover." },
+  { q: "Can the visa be extended if a parent falls ill?", a: "Only in exceptional cases: force majeure, humanitarian reasons (such as serious, sudden illness) or important personal reasons. Apply to the cantonal migration office before the visa expires (example: Geneva OCPM)." },
+  { q: "What about doctor visits during the stay?", a: "Their travel insurance must cover illness and accident for the entire stay, so keep the policy with you." },
+];
+
+function A({ href, children }: { href: string; children: React.ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }} className="hover:underline">{children}</a>;
+}
+
+const resources: { group: string; items: { name: string; what: string; url: string }[] }[] = [
+  { group: "Official information", items: [
+    { name: "Embassy of Switzerland in India: Visa", what: "Where and when Indians apply, processing time, contact", url: SRC.eda },
+    { name: "SEM: Schengen visa application form", what: "Official form in English–German or English–French", url: SRC.semForm },
+    { name: "ch.ch: Entering Switzerland", what: "Federal portal on visas and entry", url: SRC.chch },
+  ] },
+  { group: "Forms & how to apply", items: [
+    { name: "VFS Global: Switzerland in India", what: "Appointments, checklists, service fee", url: SRC.vfs },
+    { name: "City of Zurich: Verpflichtungserklärung", what: "Host guarantee: CHF 30,000, CHF 60 fee, documents", url: SRC.zhVE },
+    { name: "City of Bern: Visa & guarantee", what: "CHF 50 fee, checklist, insurance minimum", url: SRC.beVE },
+  ] },
+  { group: "During the stay", items: [
+    { name: "Geneva OCPM: Visa extension", what: "When and how an extension is possible", url: SRC.geExt },
+    { name: "SEM: Contacts", what: "Points you to the competent cantonal migration office", url: SRC.semContact },
+  ] },
+  { group: "Community", items: [
+    { name: "IAGZ", what: "Indian Association Greater Zurich, community events", url: "https://iagz.ch" },
+    { name: "Embassy of India, Berne", what: "Community and consular information", url: "https://www.indembassybern.gov.in" },
+  ] },
+];
 
 export default function ParentsVisitingPage() {
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(parentsSchema) }} />
-      <div>
-        <PageHeader
-          title="Your Parents Visiting Switzerland"
-          subtitle="Schengen visa checklist, travel insurance, VFS application guide, and connecting your visiting parents with the Indian community near their postcode."
-          badge="👪 Parents Visiting"
-          gradient="from-rose-500 to-pink-600"
+    <div>
+      <PageHeader
+        title="Your Parents Visiting Switzerland"
+        subtitle="Schengen visa, host guarantee, travel insurance and what to do if they need to stay longer."
+        badge="Parents Visiting"
+        gradient="from-rose-500 to-pink-600"
         heroImage="/images/heroes/living-parents-visiting.webp"
         heroImageAlt="Indian parents visiting Switzerland travel guide"
         heroImagePosition="center 35%"
-          breadcrumbs={[
-            { label: "Living in Switzerland", href: "/living" },
-            { label: "Parents Visiting" },
-          ]}
-        />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        breadcrumbs={[
+          { label: "Living", href: "/living" },
+          { label: "Parents Visiting" },
+        ]}
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
+        <section className="glass rounded-2xl p-6 border border-rose-500/30">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>In short</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Indian parents need a <strong>Schengen visa</strong>: max. <strong>90 days in any 180</strong> (<A href={SRC.zhVE}>City of Zurich</A>).</li>
+            <li>• They apply via <strong>VFS</strong> in India, not earlier than 6 months before travel; processing 10–15 working days (<A href={SRC.eda}>Swiss Embassy</A>).</li>
+            <li>• If the mission asks, you sign a <strong>Verpflichtungserklärung</strong> (Zurich: CHF 30,000 guarantee, CHF 60 fee).</li>
+            <li>• Travel insurance: at least <strong>EUR 30,000</strong> for illness and accident, whole stay (<A href={SRC.beVE}>City of Bern</A>).</li>
+            <li>• Extensions only for force majeure, humanitarian or serious personal reasons (<A href={SRC.geExt}>Geneva</A>).</li>
+          </ul>
+        </section>
 
-          {/* Intro */}
-          <div className="glass rounded-2xl p-6 mb-10 border border-rose-500/20">
-            <p className="text-sm" style={{ color: "var(--text-2)" }}>
-              <strong style={{ color: "var(--text)" }}>One of the most heartfelt challenges in the Swiss-Indian community:</strong> When parents visit for 3–6 months, they often feel isolated during weekdays while their children are at work. This guide covers both the visa process and how to connect visiting parents with Indian seniors nearby for morning walks, chai, and temple visits.
-            </p>
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Step by step</h2>
+          <ol className="space-y-3">
+            {[
+              "Agree dates. Count the 90 days across all Schengen countries your parents will visit.",
+              "Write an invitation letter (relationship, dates, address, who pays) and send copies of your permit and passport.",
+              "Your parents book a VFS appointment and submit the application, not earlier than 6 months before entry. They must have lived in India for at least the last six months.",
+              "If the Swiss mission requires a guarantee, it hands your parents the Verpflichtungserklärung. They fill it in and send it to you.",
+              "You sign it and submit it with your documents at your commune (Zurich: Personenmeldeamt, Stadthaus; Bern: Service-Center). The office checks it and forwards it.",
+              "Your parents buy travel insurance covering the whole stay and the Schengen area.",
+              "The Embassy in New Delhi decides. Check status with VFS.",
+            ].map((t, i) => (
+              <li key={i} className="glass rounded-xl p-4 flex gap-3" style={{ color: "var(--text-2)" }}>
+                <span className="shrink-0 w-7 h-7 rounded-full bg-rose-500/20 text-rose-400 font-bold flex items-center justify-center">{i + 1}</span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>Sources: <A href={SRC.eda}>Swiss Embassy in India</A>, <A href={SRC.zhVE}>City of Zurich</A>, <A href={SRC.beVE}>City of Bern</A>.</p>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Host guarantee: Zurich vs Bern</h2>
+          <div className="glass rounded-2xl p-2" style={{ overflowX: "auto" }}>
+            <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <thead><tr style={{ color: "var(--text)" }}><th className="p-3"></th><th className="p-3">City of Zurich</th><th className="p-3">City of Bern</th></tr></thead>
+              <tbody style={{ color: "var(--text-2)" }}>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3 font-medium">Fee</td><td className="p-3">CHF 60</td><td className="p-3">CHF 50</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3 font-medium">Guarantee</td><td className="p-3">CHF 30,000</td><td className="p-3">Financial guarantee (amount not stated)</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3 font-medium">Income / funds</td><td className="p-3">Payslips or bank statements, last 3 months: gross CHF 4,000/month or assets CHF 30,000</td><td className="p-3">Payslips last 3 months; bank statements last 90 days</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3 font-medium">Debt register extract</td><td className="p-3">Last 2 years, max. 1 month old</td><td className="p-3">Max. 3 months old</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3 font-medium">Insurance</td><td className="p-3">If the mission asks: min. CHF 50,000</td><td className="p-3">Min. EUR 30,000 or CHF equivalent, per person</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3 font-medium">Where</td><td className="p-3">Personenmeldeamt Zürich Süd (Stadthaus), no appointment</td><td className="p-3">Service-Center Stadt Bern</td></tr>
+              </tbody>
+            </table>
+            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>Sources: <A href={SRC.zhVE}>stadt-zuerich.ch</A>, <A href={SRC.beVE}>bern.ch</A>. Other communes have their own rules: ask your Gemeinde.</p>
           </div>
+        </section>
 
-          {/* Visa Section */}
-          <section className="mb-12">
-            <h2 className="text-xl font-bold mb-6" style={{ color: "var(--text)" }}>Schengen Visa Application Checklist</h2>
-            <div className="glass rounded-2xl p-5 mb-5 border border-amber-500/20">
-              <p className="text-sm text-amber-400 font-semibold mb-1">⏱️ Apply 3 months before travel — processing takes 15–30 working days</p>
-              <p className="text-xs" style={{ color: "var(--text-2)" }}>VFS Switzerland Switzerland centres are in: New Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad, Ahmedabad, Chandigarh, Jalandhar, Pune, Surat, Nagpur, Kochi, Thiruvananthapuram, Indore, Bhopal, Jaipur, Lucknow, and Patna.</p>
-            </div>
-            <div className="space-y-4">
-              {[
-                {
-                  title: "1. Verpflichtungserklärung (Financial Guarantee)",
-                  required: true,
-                  detail: "This is your formal written guarantee to the Swiss authorities that you will cover all costs of your parents' visit — accommodation, food, healthcare, and repatriation if needed. It must be notarised (beglaubigt) by your local Gemeinde.",
-                  tip: "Cost: ~CHF 30–60 at most Gemeinde offices. Make an appointment in advance. Bring your Swiss residence permit, passport, and proof of your parents' identity.",
-                  icon: "📋"
-                },
-                {
-                  title: "2. Schengen Travel Insurance (Minimum €30,000)",
-                  required: true,
-                  detail: "Your parents must have travel insurance covering the entire Schengen period with a minimum medical coverage of €30,000. This must be valid in all 26 Schengen countries.",
-                  tip: "Recommended Swiss providers: Helsana (helsana.ch/travel), TCS Travel Insurance (tcs.ch), AXA, or Zurich Insurance. Cost: ~CHF 80–200 for 90 days. Print the policy certificate — it must be included in the visa application.",
-                  icon: "🏥"
-                },
-                {
-                  title: "3. Your Invitation Letter",
-                  required: true,
-                  detail: "Write a formal invitation letter stating: relationship, purpose of visit, dates, your address in Switzerland, and your commitment to cover all costs. Include your Swiss permit details.",
-                  tip: "The letter must be signed and dated. Include a copy of your Swiss residence permit (front and back) and a copy of your employment contract or payslips to prove financial stability.",
-                  icon: "✉️"
-                },
-                {
-                  title: "4. Bank Statements (3–6 months)",
-                  required: true,
-                  detail: "Both your Swiss bank statements AND your parents' Indian bank statements showing sufficient funds. Swiss statements demonstrate your ability to sponsor; Indian statements show they are not economic migrants.",
-                  tip: "Parents' Indian account should ideally show CHF 2,000–5,000 equivalent balance. Fixed deposits also help. Get bank statements stamped and signed by the bank.",
-                  icon: "🏦"
-                },
-                {
-                  title: "5. Accommodation Proof",
-                  required: true,
-                  detail: "If parents stay with you, provide a copy of your rental agreement showing your address, and an ownership proof or landlord confirmation that you may have guests.",
-                  tip: "If staying in a hotel for any part of the trip, include hotel booking confirmation. A full itinerary with accommodation details for each city strengthens the application.",
-                  icon: "🏠"
-                },
-                {
-                  title: "6. Flight Itinerary",
-                  required: true,
-                  detail: "Provide a flight booking (reservation, not full ticket purchase) showing entry and exit from the Schengen area. Return flights must be booked.",
-                  tip: "Use a 'dummy ticket' booking service (costs ~INR 500–1000) for the visa application. Alternatively, use hold/reserve option on Emirates, Swiss, or Lufthansa.",
-                  icon: "✈️"
-                },
-              ].map((item) => (
-                <div key={item.title} className="glass rounded-xl p-5">
-                  <div className="flex items-start gap-3">
-                    <span className="text-xl shrink-0">{item.icon}</span>
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <h3 className="font-semibold" style={{ color: "var(--text)" }}>{item.title}</h3>
-                        {item.required && <span className="text-xs px-2 py-0.5 rounded-full bg-red-500/15 text-red-400">Required</span>}
-                      </div>
-                      <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>{item.detail}</p>
-                      <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3 text-xs text-emerald-400">
-                        <strong>💡 Tip:</strong> {item.tip}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
+        <section className="glass rounded-2xl p-6 border border-amber-500/20">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Health care for visiting parents</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Travel insurance must cover illness and accident for the whole stay (<A href={SRC.beVE}>Bern</A>). Declare pre-existing conditions when buying it and check exclusions.</li>
+            <li>• Bring enough regular medicines and the prescriptions, with generic names.</li>
+          </ul>
+        </section>
 
-          {/* Parents Companion Section */}
-          <section className="mb-12">
-            <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>The "Parents in Town" Community — Morning Walks & Chai</h2>
-            <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>When parents visit for months, weekday isolation is a real challenge. The Indiaspora community is building a network to connect visiting seniors by language and neighbourhood.</p>
+        <section className="glass rounded-2xl p-6 border border-sky-500/20">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Already living here? Repeat visits</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Track the 90/180 days from earlier trips before booking the next one.</li>
+            <li>• Each new Verpflichtungserklärung needs fresh documents (debt extract max. 1 month old in Zurich).</li>
+            <li>• If a parent becomes ill and cannot fly, apply for an extension at the cantonal migration office before the visa expires (<A href={SRC.geExt}>Geneva example</A>).</li>
+          </ul>
+        </section>
 
-            <div className="glass rounded-2xl p-6 border border-purple-500/20 mb-6">
-              <h3 className="font-semibold mb-3" style={{ color: "var(--text)" }}>Popular gathering points by city</h3>
-              <div className="grid sm:grid-cols-2 gap-4 text-sm">
-                {[
-                  { city: "Zurich — Oerlikon / Glattbrugg", spots: "Oerlikon Park (Max-Bill-Platz), Leutschenpark, Glattpark near Wallisellen", lang: "Hindi, Tamil, Telugu, Gujarati" },
-                  { city: "Zurich — Adliswil / Kilchberg", spots: "Sihl riverside walks, Adliswil Zentrum", lang: "Hindi, Gujarati, Marathi" },
-                  { city: "Basel — Riehen / Kleinhüningen", spots: "Riehen village walks, Rhine riverside (Rheinuferweg)", lang: "Hindi, Tamil, Gujarati" },
-                  { city: "Geneva — Carouge / Vernier", spots: "Parc Bertrand, Lac Léman promenade, Carouge market area", lang: "Hindi, Tamil, Kannada, Telugu" },
-                  { city: "Lausanne — Renens / Ecublens", spots: "Parc de Valency, EPFL campus lakefront, Ouchy promenade", lang: "Hindi, Tamil, Telugu" },
-                  { city: "Bern — Köniz / Ostermundigen", spots: "Bernese Rose Garden (Rosengarten), Aare riverside loop", lang: "Hindi, Punjabi, Gujarati" },
-                ].map((loc) => (
-                  <div key={loc.city} className="rounded-lg p-3 border" style={{ borderColor: "var(--border)", background: "var(--surface)" }}>
-                    <div className="font-semibold text-purple-400 mb-1">{loc.city}</div>
-                    <div className="text-xs mb-1" style={{ color: "var(--text-2)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="📍" size={17} /></span>{loc.spots}</div>
-                    <div className="text-xs" style={{ color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🗣️" size={17} /></span>Languages: {loc.lang}</div>
-                  </div>
-                ))}
+        <section className="glass rounded-2xl p-6 border border-red-500/20">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Searching online for the Verpflichtungserklärung form: it is only issued by the mission during the visa process.</li>
+            <li>• Applying more than 6 months before travel.</li>
+            <li>• Insurance that does not cover the full stay or the whole Schengen area.</li>
+            <li>• Staying beyond 90 days in 180 without an approved extension.</li>
+          </ul>
+        </section>
+
+        <section className="glass rounded-2xl p-6 border border-orange-500/20" style={{ color: "var(--text-2)" }}>
+          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Keeping parents connected</h2>
+          <p>Weekdays can feel long while you work. Community associations such as <A href="https://iagz.ch">IAGZ</A> run events, and temples and cultural centres welcome visitors. See <Link href="/community/associations" style={{ color: "var(--in)" }}>associations</Link> and <Link href="/community/spiritual" style={{ color: "var(--in)" }}>temples &amp; spiritual centres</Link>.</p>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <div className="space-y-4">
+            {resources.map((g) => (
+              <div key={g.group} className="glass rounded-2xl p-5">
+                <h3 className="font-semibold text-rose-400 mb-3">{g.group}</h3>
+                <ul className="space-y-2">
+                  {g.items.map((r) => (<li key={r.url} style={{ color: "var(--text-2)" }}><A href={r.url}>{r.name}</A> — {r.what}</li>))}
+                </ul>
               </div>
-            </div>
-
-            <div className="glass rounded-xl p-5 border border-orange-500/20">
-              <p className="text-sm" style={{ color: "var(--text-2)" }}>
-                <strong style={{ color: "var(--text)" }}>Connect your parents with the community:</strong> Post in the <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">IAGZ community groups</a>, local WhatsApp groups (ask at your nearest temple), or the <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">Embassy of India Berne</a> diaspora networks. Arulmihu Sivan Temple Glattbrugg and ISKCON Zurich regularly welcome visiting seniors.
-              </p>
-            </div>
-          </section>
-
-          {/* Healthcare for visitors */}
-          <section>
-            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Healthcare for Visiting Parents</h2>
-            <div className="glass rounded-xl p-5">
-              <ul className="space-y-3 text-sm" style={{ color: "var(--text-2)" }}>
-                <li><strong style={{ color: "var(--text)" }}>Travel insurance is mandatory</strong> for any medical treatment in Switzerland. Without it, a single emergency room visit can cost CHF 2,000–10,000+.</li>
-                <li><strong style={{ color: "var(--text)" }}>Pre-existing conditions:</strong> Declare all pre-existing conditions when purchasing insurance. Some policies exclude them — read the fine print.</li>
-                <li><strong style={{ color: "var(--text)" }}>Indian pharmacies in Zurich:</strong> Most Indian medicine names have Swiss equivalents. Ask your GP or pharmacist for the generic name. India-specific brands (Zandu, Dabur) are available at Indian stores.</li>
-                <li><strong style={{ color: "var(--text)" }}>English-speaking GPs:</strong> Most Swiss doctors in urban centres (Zurich, Basel, Geneva) speak English. Your GP can provide referrals to Hindi-speaking specialists when needed.</li>
-              </ul>
-            </div>
-          </section>
-        </div>
+            ))}
+          </div>
+        </section>
       </div>
-    </>
+
+      <FaqSection faqs={PAGE_FAQS} />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
+        <section className="glass rounded-2xl p-6" style={{ color: "var(--text-2)" }}>
+          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
+          <ul className="space-y-1">
+            <li>• <A href={SRC.eda}>Embassy of Switzerland in India: Visa</A></li>
+            <li>• <A href={SRC.semForm}>SEM: Visa application form</A></li>
+            <li>• <A href={SRC.zhVE}>City of Zurich: Verpflichtungserklärung</A> · <A href={SRC.beVE}>City of Bern</A></li>
+            <li>• <A href={SRC.geExt}>Geneva: Visa extension</A></li>
+          </ul>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026.</p>
+          <p className="mt-3">Related: <Link href="/living/family" style={{ color: "var(--in)" }}>Family</Link> · <Link href="/living/insurance" style={{ color: "var(--in)" }}>Insurance</Link> · <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link></p>
+        </section>
+      </div>
+    </div>
   );
 }

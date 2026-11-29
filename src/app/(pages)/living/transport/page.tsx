@@ -1,37 +1,102 @@
+/*
+ * Sources (checked 28 November 2026):
+ * - https://www.sbb.ch/en/offers/half-fare-travelcard (Half Fare: adults CHF 190 → 195 from 13 Dec 2026; loyalty 170 → 175; youth 16–24 CHF 120, loyalty 100)
+ * - https://www.sbb.ch/en/offers/ga-travelcard (GA adults: 2nd class CHF 3,995; 1st class CHF 6,520)
+ * - https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/ (foreign licence 12 months; test for most non-EU; eye test)
+ * - Operator facts link to each operator's own website.
+ */
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
-  title: "Transport in Switzerland",
-  description: "Swiss public transport guide — SBB trains, Half-Fare Travelcard, GA pass, and local city networks for Indian residents.",
+  title: "Public Transport in Switzerland for Indians — Half Fare, GA, City Passes",
+  description: "Swiss transport guide for Indians: Half Fare Travelcard CHF 190 (CHF 195 from 13 Dec 2026), GA CHF 3,995, city networks and driving with an Indian licence.",
+  alternates: { canonical: "https://indiaspora.ch/living/transport" },
   openGraph: {
-    title: "Transport in Switzerland",
-    description: "Swiss public transport guide — SBB trains, Half-Fare Travelcard, GA pass, and local city networks for Indian residents.",
+    title: "Public Transport in Switzerland for Indians",
+    description: "Half Fare Travelcard, GA, city networks and driving with an Indian licence.",
   },
 };
 
+const IN_SHORT = [
+  "Half Fare Travelcard: CHF 190/year for adults (CHF 195 from 13 December 2026); ages 16–24 CHF 120.",
+  "GA Travelcard (unlimited travel): CHF 3,995 2nd class, CHF 6,520 1st class for adults.",
+  "For daily commuting inside one city/region, a local zone pass from your network (ZVV, Unireso, TNW, Mobilis…) can be cheaper.",
+  "Buy tickets before boarding — via the SBB app, your local network's app or machines.",
+  "Your Indian driving licence is valid for 12 months after you move here; then you must exchange it.",
+];
+
 const passes = [
-  { name: "Half-Fare Travelcard (Halbtax)", url: "https://www.sbb.ch/en/travelcards-and-tickets/railpasses/half-fare-travelcard.html", price: "CHF 190/year (first year); CHF 170/year thereafter", desc: "Halves the price of virtually all public transport tickets nationwide — trains, buses, trams, boats, and most cable cars. Best value for most residents. Under-25 pay CHF 100/year.", recommended: true },
-  { name: "GA Travelcard (Generalabonnement)", url: "https://www.sbb.ch/en/travelcards-and-tickets/railpasses/ga.html", price: "~CHF 3,995/year 2nd class; ~CHF 6,885 1st class", desc: "Unlimited travel on all SBB trains, most city trams and buses, regional railways, and boats. Worth it for heavy commuters travelling long distances daily.", recommended: false },
-  { name: "Day Pass", url: "https://www.sbb.ch/en/travelcards-and-tickets/tickets/day-pass.html", price: "~CHF 52 (with Halbtax)", desc: "Unlimited travel anywhere in Switzerland on one day. Great for weekend day-trips. Available via the SBB app.", recommended: false },
-  { name: "Zone Subscription", url: "https://www.sbb.ch/en/travelcards-and-tickets/railpasses/zone-passes.html", price: "Varies by city and zone", desc: "Monthly or annual pass for a specific fare zone in your city (e.g., ZVV in Zurich, TPG in Geneva). More economical than GA if you commute locally within one zone.", recommended: false },
+  { name: "Half Fare Travelcard (Halbtax)", url: "https://www.sbb.ch/en/offers/half-fare-travelcard", price: "Adults CHF 190 (from 13 Dec 2026: CHF 195) · renewal CHF 170 (→ 175) · 16–24: CHF 120", desc: "Reduces most public transport fares in Switzerland. The usual first purchase for new residents.", recommended: true },
+  { name: "GA Travelcard", url: "https://www.sbb.ch/en/offers/ga-travelcard", price: "Adults: CHF 3,995 2nd class · CHF 6,520 1st class", desc: "Unlimited travel on most public transport. Check the SBB page for prices from 13 December 2026.", recommended: false },
+  { name: "Local zone passes", url: "https://www.zvv.ch/zvv/en/home.html", price: "Prices set by each network", desc: "Monthly or annual passes for your fare zones — e.g. ZVV (Zurich), Unireso (Geneva), TNW (Basel), Mobilis (Vaud), Libero (Bern). See links below.", recommended: false },
 ];
 
 const cities = [
-  { city: "Zurich", network: "ZVV", note: "Trams, S-Bahn regional trains, buses, and lake boats — all integrated under ZVV (zvv.ch). ZVV app for tickets and real-time departures. Tram 10 & 14, and the S-Bahn, are the main routes for Indian communities in Zurich and surrounds." },
-  { city: "Geneva", network: "TPG", note: "Trams and buses operated by TPG (tpg.ch). Tip: hotel guests receive a free Tout Genève pass for unlimited free travel within the canton during their stay. Geneva also has cross-border lines into France." },
-  { city: "Basel", network: "BVB / BLT", note: "Trams across the city and into neighbouring France and Germany — a unique trilingual cross-border network. BVB runs city trams; BLT covers suburban routes." },
-  { city: "Bern", network: "BERNMOBIL", note: "Trams and buses run by BERNMOBIL. The capital is compact and very walkable. The S-Bahn network connects surrounding towns." },
-  { city: "Lausanne", network: "TL / Metro", note: "The automated Metro M2 (steepest metro in the world) + bus network TL. An M3 metro extension is under construction. Good connections to Geneva via direct trains every 20 minutes." },
+  { city: "Zurich", network: "ZVV", url: "https://www.zvv.ch/zvv/en/home.html", note: "Integrated fare network for trams, buses, S-Bahn and boats in the canton of Zurich." },
+  { city: "Geneva", network: "TPG / Unireso", url: "https://www.unireso.com/", note: "TPG runs trams and buses; Unireso is the Geneva fare network." },
+  { city: "Basel", network: "BVB / TNW", url: "https://www.tnw.ch/", note: "BVB runs Basel's city trams and buses; TNW is the regional fare network." },
+  { city: "Bern", network: "BERNMOBIL / Libero", url: "https://www.bernmobil.ch", note: "BERNMOBIL runs city trams and buses; Libero is the Bern fare network." },
+  { city: "Lausanne", network: "tl / Mobilis", url: "https://www.t-l.ch", note: "tl runs the metro and buses; Mobilis is the Vaud fare network." },
 ];
+
+const others = [
+  { title: "Mobility car sharing", url: "https://www.mobility.ch/en/", note: "Swiss car-sharing cooperative — book by app for occasional trips." },
+  { title: "PubliBike", url: "https://www.publibike.ch/en/", note: "Bike-sharing in many Swiss towns, booked by app." },
+  { title: "Zurich Airport", url: "https://www.flughafen-zuerich.ch/en/passengers", note: "Train station under the airport; check onward connections in the SBB app." },
+  { title: "Geneva Airport", url: "https://www.gva.ch/en", note: "Airport with its own train station; see the airport's access information." },
+  { title: "Nightjet", url: "https://www.nightjet.com/en", note: "ÖBB overnight trains to other European cities." },
+];
+
+const RESOURCES: { group: string; items: { name: string; what: string; href: string }[] }[] = [
+  { group: "Tickets & passes", items: [
+    { name: "SBB — Half Fare Travelcard", what: "Prices, including the 13 Dec 2026 change", href: "https://www.sbb.ch/en/offers/half-fare-travelcard" },
+    { name: "SBB — GA Travelcard", what: "Unlimited-travel pass prices", href: "https://www.sbb.ch/en/offers/ga-travelcard" },
+    { name: "SBB timetable and tickets", what: "Journey planner and online tickets", href: "https://www.sbb.ch/en" },
+  ] },
+  { group: "Local networks by canton", items: [
+    { name: "Zurich — ZVV", what: "Zone passes and tickets, canton of Zurich", href: "https://www.zvv.ch/zvv/en/home.html" },
+    { name: "Geneva — Unireso", what: "Geneva fare network", href: "https://www.unireso.com/" },
+    { name: "Geneva — TPG", what: "Geneva public transport operator", href: "https://www.tpg.ch/en" },
+    { name: "Basel — TNW", what: "Northwestern Switzerland fare network", href: "https://www.tnw.ch/" },
+    { name: "Basel — BVB", what: "Basel trams and buses", href: "https://www.bvb.ch/en/" },
+    { name: "Bern — BERNMOBIL", what: "Bern trams and buses", href: "https://www.bernmobil.ch" },
+    { name: "Vaud — Mobilis", what: "Vaud fare network", href: "https://www.mobilis-vaud.ch/" },
+    { name: "Lausanne — tl", what: "Lausanne metro and buses", href: "https://www.t-l.ch" },
+  ] },
+  { group: "Driving licence — official", items: [
+    { name: "ch.ch — Exchanging your driving licence", what: "12-month rule, test, eye exam", href: "https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/" },
+    { name: "Zurich — Strassenverkehrsamt", what: "Road traffic office, canton of Zurich", href: "https://www.zh.ch/de/sicherheitsdirektion/strassenverkehrsamt.html" },
+    { name: "Geneva — Office cantonal des véhicules", what: "Road traffic office, Geneva", href: "https://www.ge.ch/organisation/office-cantonal-vehicules" },
+    { name: "Bern — SVSA", what: "Road traffic office, canton of Bern", href: "https://www.svsa.sid.be.ch/" },
+    { name: "Vaud — Service des automobiles", what: "Road traffic office, Vaud", href: "https://www.vd.ch/san" },
+  ] },
+  { group: "Other mobility", items: [
+    { name: "Mobility", what: "Car sharing", href: "https://www.mobility.ch/en/" },
+    { name: "PubliBike", what: "Bike sharing", href: "https://www.publibike.ch/en/" },
+  ] },
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "How much is the Half Fare Travelcard?", a: "CHF 190 for adults 25+ (CHF 195 from 13 December 2026); CHF 170 loyalty price on renewal (CHF 175 from 13 December 2026). Ages 16–24 pay CHF 120." },
+  { q: "Is the GA worth it?", a: "The adult GA costs CHF 3,995 (2nd class). It pays off only if your yearly ticket spending with Half Fare would be higher — compare with your commute price." },
+  { q: "Half Fare or a local zone pass?", a: "For a daily commute within one region, a zone pass from your local network is often the better fit; many people combine it with a Half Fare for other trips." },
+  { q: "How long can I drive with my Indian licence?", a: "12 months after moving to Switzerland. After that you need a Swiss licence; for most non-EU licences a driving test is required, plus an eye test.", links: [{ label: "Driving licence guide", href: "/living/driving-license" }] },
+  { q: "What if I exchange my licence late?", a: "Exchange is still possible after the year, but you may have to pay a fine." },
+  { q: "Are there discounts for children?", a: "Ask SBB or your local network — family and child offers are set by them." , links: [{ label: "Family guide", href: "/living/family" }] },
+];
+
+const linkCls = "text-sky-400 hover:underline";
 
 export default function TransportPage() {
   return (
     <div>
       <PageHeader
         title="Transport in Switzerland"
-        subtitle="Switzerland's public transport is among the world's best — punctual, clean, and comprehensive. Here's how to make the most of it."
+        subtitle="Passes, city networks and driving with an Indian licence — for newcomers and long-term residents."
         badge="Transport Guide"
         gradient="from-sky-500 to-blue-500"
         heroImage="/images/heroes/living-transport.webp"
@@ -44,19 +109,26 @@ export default function TransportPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+        <div className="glass rounded-2xl p-6 border border-sky-500/30">
+          <h2 className="text-lg font-bold mb-3 text-sky-400">In short</h2>
+          <ul className="space-y-2 text-sm" style={{ color: "var(--text)" }}>
+            {IN_SHORT.map((b) => (<li key={b} className="flex gap-2"><span className="text-sky-400">•</span>{b}</li>))}
+          </ul>
+        </div>
+
         <section>
           <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Travel Passes</h2>
-          <p className="text-sm/50 mb-6" style={{ color: "var(--text)" }}>All passes and tickets can be purchased via the SBB app or at any SBB ticket counter. The SBB app (sbb.ch/en) allows mobile tickets and real-time journey planning across all Swiss transport operators.</p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Prices from SBB, checked 28 November 2026.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {passes.map((p) => (
               <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className={`glass card-hover rounded-2xl p-5 block group ${p.recommended ? 'border border-sky-500/40' : ''}`}>
                 <div className="flex items-start justify-between mb-2">
                   <OrgLogo name={p.name} />
                   <h3 className="text-base font-semibold group-hover:text-sky-400 transition-colors" style={{ color: "var(--text)" }}>{p.name}</h3>
-                  {p.recommended && <span className="text-xs px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Recommended</span>}
+                  {p.recommended && <span className="text-xs px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300">Start here</span>}
                 </div>
-                <p className="text-sm text-sky-400 font-medium mb-2">{p.price}</p>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{p.desc}</p>
+                <p className="text-sm text-sky-400 font-medium mb-2" style={{ fontVariantNumeric: "tabular-nums" }}>{p.price}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{p.desc}</p>
               </a>
             ))}
           </div>
@@ -66,31 +138,24 @@ export default function TransportPage() {
           <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>City Networks</h2>
           <div className="space-y-3">
             {cities.map((c) => (
-              <div key={c.city} className="glass rounded-2xl p-5 flex items-start gap-4">
-                <div className="w-16 text-center flex-shrink-0">
+              <a key={c.city} href={c.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 flex items-start gap-4">
+                <div className="w-24 text-center flex-shrink-0">
                   <p className="text-sm font-bold" style={{ color: "var(--text)" }}>{c.city}</p>
                   <p className="text-xs text-sky-400">{c.network}</p>
                 </div>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{c.note}</p>
-              </div>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{c.note}</p>
+              </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Beyond Trains — Other Ways to Get Around</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Beyond Trains</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {[
-              { title: "Mobility Car-Sharing", url: "https://www.mobility.ch/en/", note: "Switzerland's national car-sharing cooperative with 3,000+ vehicles at SBB stations and throughout cities. Book by the hour or day via app. Pay-as-you-go and flat monthly membership options. No need to own a car for occasional trips." },
-              { title: "PubliBike", url: "https://www.publibike.ch/en/", note: "Switzerland's national bike-sharing network in 90+ cities. Electric and standard bikes; rent by the minute via app. Ideal for the last kilometre from a train station." },
-              { title: "Zurich Airport Rail (ZRH)", url: "https://www.flughafen-zuerich.ch/en/passengers/access-and-parking/public-transport", note: "Direct SBB trains run to Zurich HB every 10 minutes — journey time 10 minutes. Trains to Bern, Basel, Winterthur, and St. Gallen depart directly from the airport underground station without going to Zurich HB." },
-              { title: "Geneva Airport (GVA)", url: "https://www.gva.ch/en/Site/Passengers/Access/PublicTransport", note: "The main TPG tram and SBB train station is in the basement of Terminal 1. Trains reach Geneva Cornavin in 7 minutes; Lausanne in 40 minutes. The UNIRESO zone pass for Geneva covers airport travel." },
-              { title: "SBB Night Trains", url: "https://www.sbb.ch/en/leisure-holidays/travel-offers/night-trains.html", note: "ÖBB Nightjet overnight trains depart from Zurich to Vienna, Hamburg, Amsterdam, Berlin, and Rome — great for weekend travel without a hotel. Book in advance for best prices; includes couchette and private sleeper options." },
-              { title: "Swiss Travel Pass (for visitors)", url: "https://www.sbb.ch/en/leisure-holidays/travel-offers/swiss-travel-pass.html", note: "If family visits from India, the Swiss Travel Pass gives unlimited travel on all trains, buses, and most boats for 3–15 consecutive days. Cheaper than buying individual tickets and includes many mountain railways and city transport." },
-            ].map(item => (
+            {others.map(item => (
               <a key={item.title} href={item.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 block group">
                 <h3 className="text-sm font-semibold mb-2 group-hover:text-sky-400 transition-colors" style={{ color: "var(--text)" }}>{item.title}</h3>
-                <p className="text-xs/60" style={{ color: "var(--text)" }}>{item.note}</p>
+                <p className="text-xs" style={{ color: "var(--text-2)" }}>{item.note}</p>
               </a>
             ))}
           </div>
@@ -98,8 +163,60 @@ export default function TransportPage() {
 
         <div className="glass rounded-2xl p-6 border border-sky-500/20">
           <h3 className="text-base font-semibold text-sky-400 mb-2">Driving in Switzerland with an Indian Licence</h3>
-          <p className="text-sm/70 mb-3" style={{ color: "var(--text)" }}>An Indian driving licence is valid in Switzerland for <strong style={{ color: "var(--text)" }}>12 months from the date on your Swiss residence permit</strong>. If your licence is not in English, carry a certified translation. You must carry the original licence at all times while driving.</p>
-          <p className="text-sm/70" style={{ color: "var(--text)" }}>After 12 months, you must convert to a Swiss licence. As an Indian national (non-EU country), this typically requires passing both the <strong style={{ color: "var(--text)" }}>Swiss theory test</strong> and a <strong style={{ color: "var(--text)" }}>practical control ride</strong> with an approved examiner. Start the process early — missing the deadline means re-taking the full Swiss driving school course. Contact your cantonal road traffic office (Strassenverkehrsamt / Office des automobiles) for the process in your canton. See also: <span className="text-sky-400">eda.admin.ch/countries/india</span> (Swiss Embassy guidance for Indian residents).</p>
+          <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>If you live in Switzerland, you may drive with your foreign licence for <strong style={{ color: "var(--text)" }}>12 months</strong> after moving here. Then you must exchange it for a Swiss licence at your cantonal road traffic office.</p>
+          <p className="text-sm" style={{ color: "var(--text-2)" }}>For most non-EU/EEA licences, including Indian ones, you must pass a driving test; everyone must bring the original licence and take an eye test. Late exchange is possible but may cost a fine. Details: <a href="https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/" target="_blank" rel="noopener noreferrer" className={linkCls}>ch.ch</a> · <Link href="/living/driving-license" className={linkCls}>our driving licence guide</Link>.</p>
+        </div>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <ul className="glass rounded-2xl p-6 space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
+            <li>• <strong style={{ color: "var(--text)" }}>Renew your Half Fare without a break</strong> to get the loyalty price (CHF 170, CHF 175 from 13 December 2026) instead of CHF 190/195.</li>
+            <li>• <strong style={{ color: "var(--text)" }}>Turning 25?</strong> The youth price (CHF 120) ends; the adult price applies.</li>
+            <li>• <strong style={{ color: "var(--text)" }}>Changed job or home?</strong> Re-check whether a local zone pass, Half Fare or GA fits your new commute.</li>
+            <li>• <strong style={{ color: "var(--text)" }}>Moved commune?</strong> Update your address (see <Link href="/living/first-30-days" className={linkCls}>First 30 days</Link>).</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <ul className="glass rounded-2xl p-6 space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
+            <li>• Boarding without a valid ticket — buy before you travel.</li>
+            <li>• Buying a GA before checking whether Half Fare or a zone pass is cheaper for you.</li>
+            <li>• Forgetting the 12-month deadline for your Indian driving licence.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <div className="space-y-6">
+            {RESOURCES.map((g) => (
+              <div key={g.group}>
+                <h3 className="text-sm font-bold uppercase tracking-wide mb-3 text-sky-400">{g.group}</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  {g.items.map((r) => (
+                    <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-xl p-4 block">
+                      <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{r.name} ↗</p>
+                      <p className="text-xs" style={{ color: "var(--text-3)" }}>{r.what}</p>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <FaqSection faqs={PAGE_FAQS} />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="glass rounded-2xl p-6 text-xs" style={{ color: "var(--text-3)" }}>
+          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
+          <ul className="space-y-1 break-all">
+            <li><a className={linkCls} href="https://www.sbb.ch/en/offers/half-fare-travelcard" target="_blank" rel="noopener noreferrer">SBB — Half Fare Travelcard</a></li>
+            <li><a className={linkCls} href="https://www.sbb.ch/en/offers/ga-travelcard" target="_blank" rel="noopener noreferrer">SBB — GA Travelcard</a></li>
+            <li><a className={linkCls} href="https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/" target="_blank" rel="noopener noreferrer">ch.ch — Exchanging your driving licence</a></li>
+          </ul>
+          <p className="mt-3">Information checked 28 November 2026.</p>
         </div>
       </div>
     </div>

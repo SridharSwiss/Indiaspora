@@ -1,4 +1,4 @@
-// Royalty-free photos (Pixabay Content License), hosted locally in /public/images.
+// Royalty-free photos (Pixabay Content License unless 'site' says otherwise, e.g. CC0), hosted locally in /public/images.
 export const IMAGE_CREDITS = [
   {
     "event": "SICC India Night",
@@ -671,5 +671,19 @@ export const IMAGE_CREDITS = [
     "file": "/images/quick/emergency.webp",
     "photographer": "AlexDE",
     "source": "https://pixabay.com/photos/rescue-service-ambulance-4936321/"
+  },
+  {
+    "event": "Living guide: moving with kids",
+    "file": "/images/heroes/living-family.webp",
+    "photographer": "Guste Cibulskyte",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/19468adec3/"
+  },
+  {
+    "event": "Living guide: insurance",
+    "file": "/images/heroes/living-insurance.webp",
+    "photographer": "rawpixel",
+    "site": "rawpixel (CC0)",
+    "source": "https://www.rawpixel.com/image/5969541/house-keys"
   }
 ] as const;
