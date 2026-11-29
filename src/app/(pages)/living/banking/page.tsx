@@ -49,7 +49,7 @@ const banks = [
 ];
 
 const transferOptions = [
-  { name: "Wise", url: "https://wise.com/ch/", note: "Online money transfer service." },
+  { name: "Wise", url: "https://wise.com/invite/dic/sridharg7", note: "Online money transfer service. This invite link gives a fee-free first transfer." },
   { name: "Western Union", url: "https://www.westernunion.com/ch/en/home.html", note: "Bank, online and cash-pickup transfers." },
   { name: "Your Swiss bank", url: "", note: "International (SWIFT) transfer from your own account — check your bank's price list." },
 ];
