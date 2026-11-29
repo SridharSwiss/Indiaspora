@@ -1,109 +1,206 @@
-import OrgLogo from "@/components/ui/OrgLogo";
+/*
+ * Sources (checked 28 November 2026):
+ * - SEM ordinary naturalisation: https://www.sem.admin.ch/en/ordinary-naturalisation
+ * - SEM becoming a Swiss citizen: https://www.sem.admin.ch/en/becoming-a-swiss-citizen
+ * - ch.ch regular naturalisation: https://www.ch.ch/en/regular-naturalisation
+ * - Language levels (fide/SEM): https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf
+ * - Embassy of India Bern, OCI instructions: https://www.indembassybern.gov.in/content/General-Instructions-for-New-OCI-Registration.pdf
+ * - VFS Switzerland surrender/renunciation checklist:
+ *   https://www.vfsglobal.com/one-pager/india/switzerland/consular-services/pdf/Print-Surrender-of-Indian-Passport-Renunciation-of-Indian-Nationality-Checklist-July-2025.pdf
+ * - Swiss Civil Procedure Code (SR 272) Art. 113: https://www.fedlex.admin.ch/eli/cc/2010/262/en
+ * - ch.ch labour disputes: https://www.ch.ch/en/labour-disputes
+ * - ch.ch rental agreements: https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/
+ */
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
-  title: "Swiss Permits & Indian Docs Guide for Indians",
-  description: "Swiss B permit to C permit guide for Indians, non-EU work permit IT tech quota, Indian embassy Bern passport renewal, OCI card renewal — complete guide for Indian residents.",
-  keywords: [
-    "B permit C permit Switzerland Indians",
-    "non-EU work permit IT Switzerland",
-    "Indian embassy Bern passport renewal",
-    "OCI card renewal Switzerland",
-    "Swiss residence permit guide Indians",
-    "Swiss B to C permit upgrade Indians",
-    "tech quota Switzerland non-EU",
-    "passport renewal appointment Bern",
-  ] as string[],
-  openGraph: {
-    title: "Swiss B to C Permit & Indian Documents Guide",
-    description: "Step-by-step guide: Swiss B permit to C permit for Indians, non-EU IT tech quota work permits, Indian embassy Bern passport renewal appointments, and OCI card renewal from Switzerland.",
-  },
+  title: "Swiss Citizenship, OCI and Legal Help for Indians in Switzerland",
+  description: "Swiss naturalisation for Indians (10 years, C permit, B1/A2), surrendering your Indian passport, OCI from Bern, and free conciliation for tenancy and job disputes.",
+  keywords: ["Swiss naturalisation Indian", "Swiss citizenship 10 years C permit", "surrender Indian passport Switzerland", "OCI Switzerland Bern VFS", "free legal advice Switzerland", "Schlichtungsbehörde tenancy dispute", "labour dispute Switzerland"],
+  alternates: { canonical: "https://indiaspora.ch/living/legal" },
 };
 
-const SEO_INTRO = "Indian nationals in Switzerland navigating the Swiss B permit to C permit upgrade must complete 10 years of uninterrupted legal residence as a non-EU/EFTA national, though exceptional integration can shorten this to 5 years. For those on non-EU work permits under the IT or tech quota, the annual quota limits set by the Swiss federal government apply and your employer must apply early in the year. The Indian Embassy in Bern handles passport renewal appointments via the Passport Seva portal — book well in advance as slots fill quickly, especially before Indian public holidays."
+const A = "text-slate-300 underline hover:text-white";
 
-const permits = [
-  { code: "L", name: "Short-term permit", duration: "Up to 1 year", url: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht_eu_efta/ausweis_l__kurzaufenthaltsbewilligung.html", desc: "For fixed-term employment contracts under 12 months. Renewable. Fewer rights than B permit — you cannot freely change employer or canton. Issued by the cantonal migration authority (Migrationsamt)." },
-  { code: "B", name: "Residence permit", duration: "1 year (renewable)", url: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht_eu_efta/ausweis_b__aufenthaltsbewilligung.html", desc: "The standard permit for employees with a contract of at least 12 months or unlimited duration. Renewable as long as you maintain qualifying employment. Your spouse and dependent children can join you on a B permit via family reunification." },
-  { code: "C", name: "Settlement permit", duration: "Permanent (5-year renewal)", url: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht_eu_efta/ausweis_c__niederlassungsbewilligung.html", desc: "Granted after 10 years of uninterrupted legal residence as a third-country national (Indians). With exceptional integration, this can be shortened to 5 years. No renewal of permission needed — only address updates. Full freedom in the labour market." },
-  { code: "G", name: "Cross-border permit", duration: "1 year (renewable)", url: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht_eu_efta/ausweis_g__grenzgaengerbewilligung.html", desc: "For Indian nationals residing in a bordering country (Germany, France, Italy, Austria, Liechtenstein) and working in Switzerland. Must return to the country of residence at least once a week." },
+const RESOURCES: { group: string; items: [string, string, string][] }[] = [
+  { group: "Swiss citizenship", items: [
+    ["SEM: ordinary naturalisation", "Federal requirements and which permits count", "https://www.sem.admin.ch/en/ordinary-naturalisation"],
+    ["SEM: becoming a Swiss citizen", "Overview of ordinary and simplified naturalisation", "https://www.sem.admin.ch/en/becoming-a-swiss-citizen"],
+    ["ch.ch: regular naturalisation", "Plain-language steps and where to apply", "https://www.ch.ch/en/regular-naturalisation"],
+    ["Swiss Citizenship Act (SR 141.0)", "The federal law", "https://www.fedlex.admin.ch/eli/cc/2016/404/en"],
+    ["fide language levels", "B1 oral / A2 written and recognised tests", "https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf"],
+  ]},
+  { group: "Indian documents", items: [
+    ["Embassy of India, Bern", "Consular services, notices and forms", "https://www.indembassybern.gov.in"],
+    ["OCI instructions (Embassy Bern)", "Document list for new OCI after naturalisation", "https://www.indembassybern.gov.in/content/General-Instructions-for-New-OCI-Registration.pdf"],
+    ["OCI online portal", "Fill in the OCI application", "https://ociservices.gov.in"],
+    ["VFS Global Switzerland (India)", "Submission centre for OCI, passport and consular services", "https://www.vfsglobal.com/one-pager/india/switzerland/"],
+    ["Surrender / renunciation checklist", "VFS checklist for surrendering an Indian passport", "https://www.vfsglobal.com/one-pager/india/switzerland/consular-services/pdf/Print-Surrender-of-Indian-Passport-Renunciation-of-Indian-Nationality-Checklist-July-2025.pdf"],
+    ["Passport Seva", "Indian passport services", "https://www.passportindia.gov.in"],
+  ]},
+  { group: "Disputes & legal help", items: [
+    ["ch.ch: labour disputes", "Steps and contacts if you have a problem at work", "https://www.ch.ch/en/labour-disputes"],
+    ["ch.ch: rental agreements", "Tenants' rights and the conciliation authority", "https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/"],
+    ["Civil Procedure Code (SR 272)", "Art. 113: no court costs in tenancy and many job disputes at conciliation", "https://www.fedlex.admin.ch/eli/cc/2010/262/en"],
+    ["Swiss Tenants' Association", "Advice for members on rent and leases", "https://www.mieterverband.ch"],
+    ["Stiftung für Konsumentenschutz", "Consumer protection advice", "https://www.konsumentenschutz.ch"],
+    ["Zürcher Anwaltsverband", "Zurich Bar Association, incl. legal information services", "https://www.zav.ch"],
+    ["Zurich courts", "Courts and conciliation offices in canton Zurich", "https://www.gerichte-zh.ch"],
+  ]},
+  { group: "Swiss records", items: [
+    ["Swiss criminal record extract", "Order your Strafregisterauszug online", "https://www.e-service.admin.ch/crex/cms/content/strafregister/strafregister_de"],
+  ]},
 ];
 
-const indianDocs = [
-  { title: "OCI Card (Overseas Citizen of India)", url: "https://ociservices.gov.in", desc: "The OCI card grants visa-free, multi-purpose, multi-entry, lifelong entry to India. It is the most important document for NRIs. Apply via the Indian government's OCI portal. Processing typically takes 6–10 weeks." },
-  { title: "Passport Renewal", url: "https://www.passportindia.gov.in", desc: "Indian passports can be renewed at the Embassy of India in Bern. Book an appointment via the Passport Seva portal. Processing typically takes 4–6 weeks; Tatkal (urgent) processing is available." },
-  { title: "Power of Attorney (PoA)", url: "https://www.indembassybern.gov.in/page/attestation/", desc: "Required for property transactions, banking instructions, or legal matters in India. Must be drafted correctly, notarised by a Swiss notary, and apostilled at the competent Swiss cantonal authority." },
-  { title: "Police Clearance Certificate (PCC)", url: "https://www.indembassybern.gov.in/page/police-clearance-certificate/", desc: "Required for various Indian applications (OCI, visa, PIO). Obtain from the Embassy — you will need your Swiss criminal record extract (Strafregisterauszug) from the Federal Office of Justice." },
+const PAGE_FAQS: Faq[] = [
+  { q: "When can I apply for Swiss citizenship?", a: "According to SEM, after you have lived in Switzerland for ten years and hold a C permit. Years between ages 8 and 18 count double, but you must have actually lived here for at least six years. Cantons also require two to five years of residence in the canton and commune." },
+  { q: "Which permits count towards the ten years?", a: "SEM: time on a B or C permit, a legitimation card or a Ci permit counts fully; time on an F permit counts half; time in the asylum procedure (N) or on an L permit does not count." },
+  { q: "What language level do I need?", a: "At least B1 oral and A2 written in a national language, according to the fide/SEM overview. Cantons may ask for more." },
+  { q: "Do I have to give up my Indian passport?", a: "India does not allow dual citizenship. After you become Swiss, you must surrender your Indian passport and get a surrender certificate through the Embassy of India in Bern (via VFS). You need the cancelled passport and the surrender certificate to apply for OCI." },
+  { q: "Can my Swiss-born children get OCI?", a: "OCI is for foreign citizens of Indian origin. Apply online at ociservices.gov.in and submit the documents to VFS Global in Bern. For minors, both parents must sign the application and give their consent (Embassy of India, Bern)." },
+  { q: "Does going to conciliation cost money?", a: "Under Art. 113 of the Civil Procedure Code, no court costs are charged at conciliation for disputes about renting a home or business premises, or about an employment contract with a value up to CHF 30,000. No party costs are awarded at conciliation." },
+  { q: "My landlord gave me notice. What can I do?", a: "According to ch.ch, you have 30 days to contest the termination at your commune's conciliation authority." },
 ];
+
+function Box({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="glass rounded-2xl p-6">
+      <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{title}</h2>
+      <div className="text-sm space-y-2" style={{ color: "var(--text-2)" }}>{children}</div>
+    </section>
+  );
+}
 
 export default function LegalPage() {
   return (
     <div>
       <PageHeader
-        title="Legal & Documents"
-        subtitle="Understanding Swiss residence permits and managing Indian documents from abroad."
+        title="Legal, Citizenship & Indian Documents"
+        subtitle="Swiss naturalisation, surrendering your Indian passport, OCI for you and your children, and where to get low-cost help with rent and job disputes."
         badge="Legal Guide"
         gradient="from-slate-500 to-gray-600"
         heroImage="/images/heroes/living-legal.webp"
         heroImageAlt="Legal services for Indians in Switzerland"
         heroImagePosition="center 35%"
-        breadcrumbs={[
-          { label: "Living in Switzerland", href: "/living" },
-          { label: "Legal & Permits" },
-        ]}
+        breadcrumbs={[{ label: "Living in Switzerland", href: "/living" }, { label: "Legal & Citizenship" }]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
+        <Box title="In short">
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Swiss citizenship: <strong>10 years</strong> of residence and a <strong>C permit</strong>. Language <strong>B1 oral / A2 written</strong> (SEM, fide).</li>
+            <li>Cantons and communes run the procedure. SEM issues the federal naturalisation permit.</li>
+            <li>India has no dual citizenship: after naturalising, surrender your Indian passport through the Embassy in Bern / VFS, then apply for <strong>OCI</strong>.</li>
+            <li>Tenancy and job disputes go first to a conciliation authority. It charges no court costs for housing disputes, or for job disputes up to CHF 30,000 (CPC Art. 113).</li>
+            <li>For permits (L/B/C), see <a href="/living/permits" className={A}>our permits guide</a>.</li>
+          </ul>
+        </Box>
+
+        <Box title="Step by step: becoming Swiss">
+          <ol className="list-decimal pl-5 space-y-1">
+            <li>Check that you have 10 years of counting residence (B, C or Ci fully; L does not count) and a C permit.</li>
+            <li>Check the canton and commune residence period (two to five years, depending on the canton).</li>
+            <li>Get a recognised language certificate (B1 oral, A2 written, or higher if your canton asks for it).</li>
+            <li>Apply to your canton or commune. Expect an assessment of your integration and familiarity with Swiss life.</li>
+            <li>After you receive Swiss citizenship: surrender your Indian passport and get the surrender certificate, then apply for OCI.</li>
+          </ol>
+        </Box>
+
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Swiss Residence Permits</h2>
-          <p className="text-sm/50 mb-6" style={{ color: "var(--text)" }}>Permits for Indian nationals (third-country / non-EU/EFTA nationals) are subject to an annual quota set by the federal government. Your employer typically initiates the permit application. The authoritative source is the State Secretariat for Migration: <span className="" style={{ color: "var(--text-2)" }}>sem.admin.ch</span></p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {permits.map((p) => (
-              <a key={p.code} href={p.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 block group">
-                <div className="flex items-center gap-3 mb-3">
-                  <span className="w-10 h-10 rounded-full bg-slate-500/30 flex items-center justify-center text-lg font-bold group-hover:bg-slate-500/50 transition-colors" style={{ color: "var(--text)" }}>{p.code}</span>
-                  <div>
-                    <OrgLogo name={p.name} />
-                    <h3 className="text-base font-semibold group-hover:text-slate-300 transition-colors" style={{ color: "var(--text)" }}>{p.name}</h3>
-                    <p className="text-xs" style={{ color: "var(--text-2)" }}>{p.duration}</p>
-                  </div>
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Which years count towards naturalisation</h2>
+          <div style={{ overflowX: "auto" }}>
+            <table className="w-full text-xs border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <thead><tr style={{ borderBottom: "2px solid var(--border)" }}>
+                {["Status", "Counts"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{h}</th>)}
+              </tr></thead>
+              <tbody>
+                {[["B permit, C permit, Ci permit, legitimation card", "Fully"], ["F permit (temporary admission)", "Half"], ["L permit, N (asylum procedure)", "Not at all"], ["Years aged 8–18", "Double (min. 6 actual years)"]].map(([s, c]) => (
+                  <tr key={s} style={{ borderBottom: "1px solid var(--border)" }}>
+                    <td className="py-2 pr-3" style={{ color: "var(--text)" }}>{s}</td>
+                    <td className="py-2 text-teal-400 font-semibold">{c}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>Source: <a href="https://www.sem.admin.ch/en/ordinary-naturalisation" target="_blank" rel="noopener noreferrer" className={A}>SEM, ordinary naturalisation</a>.</p>
+        </section>
+
+        <Box title="Indian passport surrender and OCI">
+          <p>The Embassy of India in Bern says OCI applications for naturalised former Indians need: your Swiss or foreign passport, the <strong>cancelled/surrendered Indian passport</strong> with the <strong>surrender certificate</strong>, the renunciation certificate, and your naturalisation certificate (Einbürgerungsurkunde / Bürgerrechtsnachweis). You fill in the form at <a href="https://ociservices.gov.in" target="_blank" rel="noopener noreferrer" className={A}>ociservices.gov.in</a> and submit it to VFS Global, Weststrasse 2, 3005 Bern. OCI payments go only through the VFS bank account. If you hold an Indian Voter ID or ration card, you must surrender it and give an undertaking with the application.</p>
+          <p>For <strong>minors</strong>, both parents must sign the application and give consent. Attach the parents&apos; passports, residence permits and marriage certificate.</p>
+          <p className="text-xs" style={{ color: "var(--text-3)" }}>Fees and processing times change. Check the <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" className={A}>Embassy</a> and the <a href="https://www.vfsglobal.com/one-pager/india/switzerland/consular-services/pdf/Print-Surrender-of-Indian-Passport-Renunciation-of-Indian-Nationality-Checklist-July-2025.pdf" target="_blank" rel="noopener noreferrer" className={A}>VFS surrender checklist</a> before you apply.</p>
+        </Box>
+
+        <Box title="Low-cost help with disputes">
+          <ul className="list-disc pl-5 space-y-2">
+            <li><strong>Rent:</strong> contact your commune&apos;s conciliation authority (Schlichtungsbehörde / autorité de conciliation). To contest a termination, you have 30 days (<a href="https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>). The Swiss Tenants&apos; Association advises its members.</li>
+            <li><strong>Work:</strong> raise the problem with your employer in writing first. If that fails, the cantonal civil court decides; some cantons require conciliation first (<a href="https://www.ch.ch/en/labour-disputes" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>).</li>
+            <li><strong>Costs:</strong> no court costs at conciliation for housing disputes, or for job disputes up to CHF 30,000. If you cannot afford a lawyer, ask about cantonal legal aid (CPC Art. 113).</li>
+          </ul>
+        </Box>
+
+        <Box title="Already living here?">
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Long-term residents: keep the dates of all your permits. You must show your residence history for naturalisation.</li>
+            <li>If your children were born in Switzerland, their years aged 8–18 count double.</li>
+            <li>After naturalising, the OCI document list asks you to surrender any Indian Voter ID or ration card.</li>
+          </ul>
+        </Box>
+
+        <Box title="Common mistakes to avoid">
+          <ul className="list-disc pl-5 space-y-1">
+            <li>Counting L permit years towards citizenship (they do not count).</li>
+            <li>Travelling on your Indian passport after becoming Swiss. Your Indian citizenship ends, so surrender the passport.</li>
+            <li>Missing the 30-day deadline to contest a rental termination.</li>
+          </ul>
+        </Box>
+      </div>
+
+      <FaqSection faqs={PAGE_FAQS} />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10 text-sm">
+        <section>
+          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <div className="space-y-6">
+            {RESOURCES.map((g) => (
+              <div key={g.group}>
+                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{g.group}</h3>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {g.items.map(([n, d, u]) => (
+                    <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-xl p-4 block">
+                      <div className="text-sm font-semibold" style={{ color: "var(--text)" }}>{n} ↗</div>
+                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{d}</div>
+                    </a>
+                  ))}
                 </div>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{p.desc}</p>
-              </a>
+              </div>
             ))}
           </div>
         </section>
 
+        <section className="glass rounded-2xl p-6">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Official sources</h2>
+          <ul className="list-disc pl-5 space-y-1 text-xs" style={{ color: "var(--text-2)" }}>
+            <li><a href="https://www.sem.admin.ch/en/ordinary-naturalisation" target="_blank" rel="noopener noreferrer" className={A}>SEM: Ordinary naturalisation</a></li>
+            <li><a href="https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf" target="_blank" rel="noopener noreferrer" className={A}>fide: Language skills in residence, settlement and citizenship law</a></li>
+            <li><a href="https://www.indembassybern.gov.in/content/General-Instructions-for-New-OCI-Registration.pdf" target="_blank" rel="noopener noreferrer" className={A}>Embassy of India Bern: General instructions for new OCI registration</a></li>
+            <li><a href="https://www.fedlex.admin.ch/eli/cc/2010/262/en" target="_blank" rel="noopener noreferrer" className={A}>Civil Procedure Code, SR 272, Art. 113</a></li>
+            <li><a href="https://www.ch.ch/en/labour-disputes" target="_blank" rel="noopener noreferrer" className={A}>ch.ch: Labour disputes</a> · <a href="https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch: Rental agreements</a></li>
+          </ul>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026. This page is general information, not legal advice.</p>
+        </section>
+
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Indian Documents from Switzerland</h2>
-          <p className="text-sm/50 mb-6" style={{ color: "var(--text)" }}>All consular services for Indian nationals are handled by the Embassy of India in Bern (Kirchenfeldstrasse 28, 3005 Berne) and the Consulate General of India in Geneva. Register as an Indian national at <span className="" style={{ color: "var(--text-2)" }}>indembassybern.gov.in</span></p>
-          <div className="space-y-4">
-            {indianDocs.map((d) => (
-              <a key={d.title} href={d.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 block group">
-                <h3 className="text-base font-semibold mb-2 group-hover:text-slate-300 transition-colors" style={{ color: "var(--text)" }}>{d.title}</h3>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{d.desc}</p>
-              </a>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>
+          <div className="flex flex-wrap gap-2">
+            {[["Permits", "/living/permits"], ["Indian passport renewal", "/living/indian-passport-renewal-switzerland"], ["Housing", "/living/housing"], ["Taxes", "/living/taxes"], ["Family", "/living/family"]].map(([l, h]) => (
+              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{l}</a>
             ))}
           </div>
         </section>
-
-        <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Permit Renewal & Practical Steps</h2>
-          <div className="glass rounded-2xl p-6 text-sm space-y-3" style={{ color: "var(--text)" }}>
-            <p><strong style={{ color: "var(--text)" }}>B permit renewal:</strong> Your employer initiates renewal 2–3 months before expiry. You will receive a new Ausländerausweis (foreigner ID card) in the post. Keep your current permit valid at all times — travel outside Switzerland on an expired permit risks re-entry complications.</p>
-            <p><strong style={{ color: "var(--text)" }}>Ausländerausweis (foreigner ID card):</strong> The physical credit-card-sized biometric card issued for L, B, C, and G permits. Carry it at all times — police can request it, and you will need it to open a bank account, register with a Gemeinde, or access many public services.</p>
-            <p><strong style={{ color: "var(--text)" }}>Permit F, N, S:</strong> These are protection/asylum-related permits (F = temporary admission; N = asylum seeker; S = protection status). They carry significant restrictions on movement and employment. Contact the cantonal migration authority (Migrationsamt) for specifics.</p>
-            <p><strong style={{ color: "var(--text)" }}>Apostille for Indian documents:</strong> Swiss public documents (birth certificates, marriage certificates, police clearance) sent to India must carry an apostille — a standardised authentication stamp issued by the cantonal chancellery (Staatskanzlei). The apostille confirms the document is genuine; India is a Hague Apostille Convention member. Cost: CHF 30–60 per document. Allow 1–2 weeks.</p>
-            <p><strong style={{ color: "var(--text)" }}>OCI and Indian citizenship:</strong> Holding an OCI card does not require you to renounce Indian citizenship. OCI holders retain full Indian citizenship and can freely repatriate earnings. The only restriction is participation in Indian elections.</p>
-            <p><strong style={{ color: "var(--text)" }}>Swiss criminal record extract (Strafregisterauszug):</strong> Required for PCC applications, some Swiss job applications, and permit renewals. Order online from the Federal Office of Justice at <a href="https://www.strafregister.admin.ch" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-slate-300">strafregister.admin.ch</a> — costs CHF 20 and arrives by post in 2–5 days.</p>
-          </div>
-        </section>
-
-        <div className="glass rounded-2xl p-6 border border-slate-500/20">
-          <h3 className="text-base font-semibold mb-2" style={{ color: "var(--text-2)" }}>Path to Swiss Citizenship</h3>
-          <p className="text-sm/70" style={{ color: "var(--text)" }}>Indian nationals can apply for Swiss naturalisation after <strong style={{ color: "var(--text)" }}>10 years</strong> of total legal residence (years spent in Switzerland between ages 8–18 count double). You must hold a C permit, demonstrate language proficiency (A2 written + B1 oral in your canton's language), have a clean criminal and debt record, and show integration into Swiss civic life. Processing is handled at the cantonal and communal level and typically takes 1–3 years. Source: <span style={{ color: "var(--text-2)" }}>sem.admin.ch</span></p>
-        </div>
       </div>
     </div>
   );
