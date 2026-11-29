@@ -28,7 +28,7 @@ const FED = "https://www.fedlex.admin.ch/eli/cc/2007/758/en";
 const PERMITS = [
   {
     code: "L", name: "Short-stay permit", color: "border-amber-500/30 bg-amber-500/5", accent: "text-amber-400",
-    duration: "Up to one year; can be extended by up to two years (FNIA Art. 32).",
+    duration: "Up to one year; can be extended up to a total of two years (FNIA Art. 32).",
     rules: "Granted for a specific purpose. A change of job is only possible for good cause. It may only be granted again after an appropriate break from Switzerland.",
     pathway: "L years count towards the 10 years for a C permit (Art. 34), but not towards naturalisation (SEM).",
   },
@@ -192,7 +192,7 @@ export default function PermitsPage() {
             </table>
           </div>
           <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>
-            Source: <a href="https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf" target="_blank" rel="noopener noreferrer" className={A}>fide language skills overview (SEM)</a>. The language is the national language spoken where you live. Integration criteria (Art. 58a FNIA): public safety and order, respect for the Constitution&apos;s values, language skills, and participation in working life or education.
+            Source: <a href="https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf" target="_blank" rel="noopener noreferrer" className={A}>fide language skills overview</a>. The language is the national language spoken where you live. Integration criteria (Art. 58a FNIA): public safety and order, respect for the Constitution&apos;s values, language skills, and participation in working life or education.
           </p>
         </section>
 

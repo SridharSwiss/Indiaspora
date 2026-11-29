@@ -90,7 +90,7 @@ export default function LegalPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <Box title="In short">
           <ul className="list-disc pl-5 space-y-1">
-            <li>Swiss citizenship: <strong>10 years</strong> of residence and a <strong>C permit</strong>. Language <strong>B1 oral / A2 written</strong> (SEM, fide).</li>
+            <li>Swiss citizenship: <strong>10 years</strong> of residence and a <strong>C permit</strong>. Language <strong>B1 oral / A2 written</strong> (fide).</li>
             <li>Cantons and communes run the procedure. SEM issues the federal naturalisation permit.</li>
             <li>India has no dual citizenship: after naturalising, surrender your Indian passport through the Embassy in Bern / VFS, then apply for <strong>OCI</strong>.</li>
             <li>Tenancy and job disputes go first to a conciliation authority. It charges no court costs for housing disputes, or for job disputes up to CHF 30,000 (CPC Art. 113).</li>
@@ -137,8 +137,8 @@ export default function LegalPage() {
         <Box title="Low-cost help with disputes">
           <ul className="list-disc pl-5 space-y-2">
             <li><strong>Rent:</strong> contact your commune&apos;s conciliation authority (Schlichtungsbehörde / autorité de conciliation). To contest a termination, you have 30 days (<a href="https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>). The Swiss Tenants&apos; Association advises its members.</li>
-            <li><strong>Work:</strong> raise the problem with your employer in writing first. If that fails, the cantonal civil court decides; some cantons require conciliation first (<a href="https://www.ch.ch/en/labour-disputes" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>).</li>
-            <li><strong>Costs:</strong> no court costs at conciliation for housing disputes, or for job disputes up to CHF 30,000. If you cannot afford a lawyer, ask about cantonal legal aid (CPC Art. 113).</li>
+            <li><strong>Work:</strong> raise the problem with your employer in writing first. If that fails, you normally go first to the conciliation authority (CPC Art. 197), then to the labour court (<a href="https://www.ch.ch/en/labour-disputes" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>).</li>
+            <li><strong>Costs:</strong> no court costs at conciliation for housing disputes, or for job disputes up to CHF 30,000. If you cannot afford a lawyer, ask about cantonal legal aid (CPC Art. 117 ff.).</li>
           </ul>
         </Box>
 

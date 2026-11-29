@@ -33,7 +33,7 @@ const TAX_TRACKS = [
       "If you do not have a C permit and work for a Swiss employer, your employer deducts tax at source from each salary (unless you are married to a Swiss citizen or C permit holder).",
       "Flat-rate deductions are built into the tariff. To claim real costs, such as pillar 3a, pension buy-ins, childcare or professional costs, you can apply for a subsequent ordinary assessment (NOV).",
       "Deadline: 31 March of the following year. It cannot be extended (Canton Zurich).",
-      "Once you have a NOV, it applies to that year and all later years until tax at source ends (Canton Thurgau practice).",
+      "Once you have a NOV, it applies to that year and all later years until tax at source ends (Federal Direct Tax Act, DBG Art. 89a).",
     ],
     warning: "The application is voluntary, but once granted it continues. Check whether it pays off for you before you apply.",
   },
@@ -42,7 +42,7 @@ const TAX_TRACKS = [
     color: "border-blue-500/30", accent: "text-blue-400",
     steps: [
       "Mandatory if your gross salary is at least CHF 120,000 a year. Spouses' salaries are not added together for this test (Canton Zurich).",
-      "In Zurich it is also mandatory if you have other income of at least CHF 3,000 that is not taxed at source, or worldwide wealth of at least CHF 80,000 (CHF 160,000 for married couples). Other cantons set their own triggers.",
+      "In Zurich it is also mandatory if you have other income of at least CHF 3,000 that is not taxed at source, or wealth of at least CHF 80,000 (CHF 160,000 for married couples). Property abroad does not count towards these triggers. Other cantons set their own triggers.",
       "C permit holders and Swiss citizens are not taxed at source. They file an ordinary tax return every year.",
       "Declare worldwide income and assets. Under the DTA, Indian property income is exempt in Switzerland but counts towards your tax rate.",
     ],
@@ -88,7 +88,7 @@ const RESOURCES: { group: string; items: [string, string, string][] }[] = [
 
 const PAGE_FAQS: Faq[] = [
   { q: "Who pays tax at source (Quellensteuer)?", a: "In general, people working for a Swiss employer who do not hold a C permit or Swiss citizenship, and who are not married to a Swiss citizen or C permit holder (Canton Zurich). Your employer deducts it from each salary." },
-  { q: "When is an ordinary assessment (NOV/TOU) mandatory?", a: "When your gross salary is at least CHF 120,000 a year. In Zurich, also when you have other income of at least CHF 3,000 that is not taxed at source, or worldwide wealth of at least CHF 80,000 (CHF 160,000 for couples). Other cantons may use different triggers, so check your cantonal tax office." },
+  { q: "When is an ordinary assessment (NOV/TOU) mandatory?", a: "When your gross salary is at least CHF 120,000 a year. In Zurich, also when you have other income of at least CHF 3,000 that is not taxed at source, or wealth of at least CHF 80,000 (CHF 160,000 for couples); property abroad does not count towards these triggers. Other cantons may use different triggers, so check your cantonal tax office." },
   { q: "Can I claim pillar 3a if I am taxed at source?", a: "Yes. Apply for a subsequent ordinary assessment (NOV) by 31 March of the following year. The deadline cannot be extended, and the NOV then continues in later years (cantons Zurich and Thurgau)." },
   { q: "How much can I pay into pillar 3a?", a: "2026: CHF 7,258 with a pension fund, or 20% of earned income up to CHF 36,288 without one. 2027: CHF 7,373 and CHF 36,864 (FSIO)." },
   { q: "Is my rental income from India taxed in Switzerland?", a: "Under the DTA (Art. 6 and 23), India may tax it and Switzerland exempts it. Switzerland may still include it when it sets the tax rate on your other income, so you must declare it." },
@@ -201,7 +201,7 @@ export default function TaxesPage() {
           <ul className="list-disc pl-5 space-y-1" style={{ color: "var(--text-2)" }}>
             <li><strong>Just got your C permit?</strong> Tax at source stops and you move to the ordinary return. Expect forms from your commune or canton.</li>
             <li><strong>Pay rise to CHF 120,000 or more?</strong> The NOV becomes mandatory and continues in later years.</li>
-            <li><strong>Bought property in India or built up savings?</strong> In Zurich, wealth of CHF 80,000 or more (CHF 160,000 for couples) triggers a mandatory NOV.</li>
+            <li><strong>Built up savings?</strong> In Zurich, wealth of CHF 80,000 or more (CHF 160,000 for couples) triggers a mandatory NOV. Property abroad (for example in India) does not count towards this trigger.</li>
             <li><strong>Leaving Switzerland?</strong> In Zurich, you must apply for a NOV no later than your deregistration date.</li>
           </ul>
         </section>

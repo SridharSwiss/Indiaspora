@@ -211,7 +211,7 @@ function Pillar2() {
       <SectionCard>
         <h3 style={H3}>Leaving Switzerland for India?</h3>
         <KVList rows={[
-          ["Cash payment", "If you leave Switzerland permanently, you can ask for your vested benefits to be paid out in cash. The block on the mandatory part only applies when you move to an EU state, Iceland or Norway and stay compulsorily insured there; Liechtenstein is excluded (FSIO FAQ)."],
+          ["Cash payment", "If you leave Switzerland permanently, you can ask for your vested benefits to be paid out in cash. The block on the mandatory part only applies when you move to an EU state, Iceland or Norway and stay compulsorily insured there; no cash payment is possible if you move to Liechtenstein (FSIO FAQ)."],
           ["Spouse", "If you are married, your spouse must give written consent."],
           ["Where to apply", "Apply to your pension fund, or to the vested benefits institution (bank or insurer) that holds your money."],
           ["Lost track of an old account?", "The 2nd pillar Central Office (sfbvg.ch) helps you find unclaimed vested benefits."],
@@ -331,7 +331,7 @@ export default function PensionPage() {
           {[
             { num: "1", title: "State Pension", sub: "AHV / OASI", note: "Pay-as-you-go. Mandatory for all.", color: ACCENT },
             { num: "2", title: "Occupational Pension", sub: "BVG / LPP", note: "Employer + employee funded.", color: "#80A8D0" },
-            { num: "3", title: "Private Savings", sub: "Pillar 3a / 3b", note: "Voluntary. Huge tax benefits.", color: "#70BC92" },
+            { num: "3", title: "Private Savings", sub: "Pillar 3a / 3b", note: "Voluntary. 3a contributions are tax-deductible.", color: "#70BC92" },
           ].map(({ num, title, sub, note, color }) => (
             <div key={num} style={{
               background: "var(--surface)", border: `1px solid ${color}33`,
