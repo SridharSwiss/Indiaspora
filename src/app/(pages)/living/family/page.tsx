@@ -14,7 +14,7 @@ import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 //  VFS Global, India in Switzerland, newborn passport & birth registration: https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/pdf/PASSPORT%20ISSUE%20NEWBORN%20&%20BIRTH%20REGISTRATION.pdf
 //  Embassy of India Berne, misc. consular services: https://indembassybern.gov.in/page/misc-services-information
 //  Permanent Mission / Consulate of India Geneva, passport for a minor: https://pmindiaun.gov.in/pages/NzM,
-//  BAG premium comparison (age categories 0-18, 19-25, 26+; priminfo.ch): https://www.bag.admin.ch/bag/en/home/versicherungen/krankenversicherung/krankenversicherung-versicherte-mit-wohnsitz-in-der-schweiz/praemien-kostenbeteiligung/praemienvergleich.html
+//  BAG premium comparison (age categories 0-18, 19-25, 26+; priminfo.ch): https://www.priminfo.admin.ch/
 
 const S = {
   famz: "https://www.bsv.admin.ch/en/family-allowances-benefits-and-conditions",
@@ -27,7 +27,7 @@ const S = {
   vfsBirth: "https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/pdf/PASSPORT%20ISSUE%20NEWBORN%20&%20BIRTH%20REGISTRATION.pdf",
   berne: "https://indembassybern.gov.in/page/misc-services-information",
   geneva: "https://pmindiaun.gov.in/pages/NzM,",
-  prem: "https://www.bag.admin.ch/bag/en/home/versicherungen/krankenversicherung/krankenversicherung-versicherte-mit-wohnsitz-in-der-schweiz/praemien-kostenbeteiligung/praemienvergleich.html",
+  prem: "https://www.priminfo.admin.ch/",
 };
 const CHECKED = "28 November 2026";
 

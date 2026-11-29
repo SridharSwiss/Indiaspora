@@ -1,7 +1,7 @@
 /*
  * Sources (checked 28 November 2026):
  * - https://www.sbb.ch/en/offers/half-fare-travelcard (Half Fare: adults CHF 190 → 195 from 13 Dec 2026; loyalty 170 → 175; youth 16–24 CHF 120, loyalty 100)
- * - https://www.sbb.ch/en/offers/ga-travelcard (GA adults: 2nd class CHF 3,995; 1st class CHF 6,520)
+ * - https://www.sbb.ch/en/offers/ga-travelcard (GA adults 2nd class CHF 3,995; CHF 4,095 from 13 Dec 2026 per SBB price announcement)
  * - https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/ (foreign licence 12 months; test for most non-EU; eye test)
  * - Operator facts link to each operator's own website.
  */
@@ -13,7 +13,7 @@ import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
   title: "Public Transport in Switzerland for Indians — Half Fare, GA, City Passes",
-  description: "Swiss transport guide for Indians: Half Fare Travelcard CHF 190 (CHF 195 from 13 Dec 2026), GA CHF 3,995, city networks and driving with an Indian licence.",
+  description: "Swiss transport guide for Indians: Half Fare Travelcard CHF 190 (CHF 195 from 13 Dec 2026), GA CHF 3,995 (CHF 4,095 from 13 Dec 2026), city networks and driving with an Indian licence.",
   alternates: { canonical: "https://indiaspora.ch/living/transport" },
   openGraph: {
     title: "Public Transport in Switzerland for Indians",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 const IN_SHORT = [
   "Half Fare Travelcard: CHF 190/year for adults (CHF 195 from 13 December 2026); ages 16–24 CHF 120.",
-  "GA Travelcard (unlimited travel): CHF 3,995 2nd class, CHF 6,520 1st class for adults.",
+  "GA Travelcard (unlimited travel): CHF 3,995 2nd class for adults, rising to CHF 4,095 from 13 December 2026. Check sbb.ch for the current 1st-class price.",
   "For daily commuting inside one city/region, a local zone pass from your network (ZVV, Unireso, TNW, Mobilis…) can be cheaper.",
   "Buy tickets before boarding — via the SBB app, your local network's app or machines.",
   "Your Indian driving licence is valid for 12 months after you move here; then you must exchange it.",
@@ -31,7 +31,7 @@ const IN_SHORT = [
 
 const passes = [
   { name: "Half Fare Travelcard (Halbtax)", url: "https://www.sbb.ch/en/offers/half-fare-travelcard", price: "Adults CHF 190 (from 13 Dec 2026: CHF 195) · renewal CHF 170 (→ 175) · 16–24: CHF 120", desc: "Reduces most public transport fares in Switzerland. The usual first purchase for new residents.", recommended: true },
-  { name: "GA Travelcard", url: "https://www.sbb.ch/en/offers/ga-travelcard", price: "Adults: CHF 3,995 2nd class · CHF 6,520 1st class", desc: "Unlimited travel on most public transport. Check the SBB page for prices from 13 December 2026.", recommended: false },
+  { name: "GA Travelcard", url: "https://www.sbb.ch/en/offers/ga-travelcard", price: "Adults 2nd class: CHF 3,995 · CHF 4,095 from 13 Dec 2026 (1st class: see sbb.ch)", desc: "Unlimited travel on most public transport. Check the SBB page for prices from 13 December 2026.", recommended: false },
   { name: "Local zone passes", url: "https://www.zvv.ch/zvv/en/home.html", price: "Prices set by each network", desc: "Monthly or annual passes for your fare zones — e.g. ZVV (Zurich), Unireso (Geneva), TNW (Basel), Mobilis (Vaud), Libero (Bern). See links below.", recommended: false },
 ];
 
@@ -82,7 +82,7 @@ const RESOURCES: { group: string; items: { name: string; what: string; href: str
 
 const PAGE_FAQS: Faq[] = [
   { q: "How much is the Half Fare Travelcard?", a: "CHF 190 for adults 25+ (CHF 195 from 13 December 2026); CHF 170 loyalty price on renewal (CHF 175 from 13 December 2026). Ages 16–24 pay CHF 120." },
-  { q: "Is the GA worth it?", a: "The adult GA costs CHF 3,995 (2nd class). It pays off only if your yearly ticket spending with Half Fare would be higher — compare with your commute price." },
+  { q: "Is the GA worth it?", a: "The adult 2nd-class GA costs CHF 3,995, rising to CHF 4,095 from 13 December 2026. It pays off only if your yearly ticket spending with Half Fare would be higher — compare with your commute price." },
   { q: "Half Fare or a local zone pass?", a: "For a daily commute within one region, a zone pass from your local network is often the better fit; many people combine it with a Half Fare for other trips." },
   { q: "How long can I drive with my Indian licence?", a: "12 months after moving to Switzerland. After that you need a Swiss licence; for most non-EU licences a driving test is required, plus an eye test.", links: [{ label: "Driving licence guide", href: "/living/driving-license" }] },
   { q: "What if I exchange my licence late?", a: "Exchange is still possible after the year, but you may have to pay a fine." },

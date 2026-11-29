@@ -309,36 +309,54 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "sections": []
   },
   "/living/banking": {
-    "title": "Bank Account & Pillar 3a Switzerland Indian Expat",
+    "title": "Bank Account & Pillar 3a in Switzerland for Indians",
     "heading": "Banking & Finance",
-    "description": "Opening a bank account in Switzerland with Indian passport — Neon, PostFinance, Yuh reviewed. Pillar 3a options for expats, send money India Switzerland best rate.",
-    "subtitle": "Managing money in Switzerland and sending remittances to India — your complete guide to Swiss banking for Indians.",
+    "description": "Open a Swiss bank account as an Indian, compare digital and traditional banks, send money to India, and use Pillar 3a: CHF 7,258 in 2026, CHF 7,373 in 2027.",
+    "subtitle": "Opening an account, protecting your savings, Pillar 3a and sending money to India — for newcomers and long-term residents.",
     "heroImage": "/images/heroes/living-banking.webp",
     "sections": [
+      "In short",
+      "Step by step: your first Swiss account",
       "Choosing a Bank",
       "Sending Money to India",
-      "Swiss Pensions & 2nd Pillar (BVG)"
+      "Pillar 3a — official limits",
+      "Already living here? Yearly money check",
+      "Common mistakes to avoid",
+      "Useful resources"
     ]
   },
   "/living/driving-license": {
-    "title": "Convert Indian Driving License in Switzerland — Kontrollfahrt Guide",
-    "heading": "Converting Your Indian Driving License in Switzerland",
-    "description": "How to convert your Indian driving license in Switzerland. The Kontrollfahrt (practical driving test) must be passed within 12 months of arrival. One attempt only — step-by-step guide for Zurich, Basel, Geneva, and Bern.",
-    "subtitle": "Everything you need to know about the Kontrollfahrt — the mandatory practical driving test you must pass within 12 months of arrival.",
+    "title": "Convert an Indian Driving Licence in Switzerland (Kontrollfahrt)",
+    "heading": "Converting Your Indian Driving Licence",
+    "description": "Exchange your Indian licence within 12 months: control drive (one attempt), eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud, plus checks from age 75.",
+    "subtitle": "12 months to exchange it, a control drive with one attempt, and what each canton asks for.",
     "heroImage": "/images/heroes/living-driving-license.webp",
-    "sections": []
+    "sections": [
+      "In short",
+      "Step by step (Zurich example)",
+      "By canton",
+      "Tips for Indians",
+      "Already living here?",
+      "Common mistakes to avoid",
+      "Useful resources",
+      "Official sources"
+    ]
   },
   "/living/education": {
-    "title": "Education & Schools in Switzerland for Indians",
+    "title": "Swiss School System Explained for Indian Parents (2026)",
     "heading": "Education in Switzerland",
-    "description": "Swiss public schools, international schools, Indian heritage language classes, and university options for Indian families.",
+    "description": "Swiss school system for Indian families: compulsory school from age 4, free public schools by address, DaZ language support, Sek I tracks, Gymnasium vs apprenticeship.",
     "subtitle": "From nursery to university — navigating Swiss education as an Indian family.",
-    "heroImage": "/images/heroes/living-education.webp",
+    "heroImage": "/images/heroes/living-education-zurich.webp",
     "sections": [
+      "Step by step for new arrivals",
+      "School stages and transitions",
+      "University admission with an Indian degree (ETH example)",
       "School Options",
       "Cantonal & Federal Universities",
       "Universities of Applied Sciences (Fachhochschulen)",
-      "Arts, Music & Design Universities"
+      "Arts, Music & Design Universities",
+      "Useful resources"
     ]
   },
   "/living/education/zurich": {
@@ -351,13 +369,35 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "Education Questions?"
     ]
   },
+  "/living/family": {
+    "title": "Moving to Switzerland with Kids: Family Guide for Indians (2026)",
+    "heading": "Moving to Switzerland with Kids",
+    "description": "Moving to Switzerland with children: family allowances (CHF 215/268 minimum), childcare, maternity and paternity leave, child health insurance, and Indian birth registration.",
+    "subtitle": "A practical family guide: allowances, childcare, parental leave, health insurance, school and paperwork for a baby born here.",
+    "heroImage": "/images/heroes/living-family.webp",
+    "sections": [
+      "Timeline for families",
+      "Step by step",
+      "Key facts",
+      "Childcare",
+      "Baby born in Switzerland: Indian paperwork",
+      "Already living here? Changes as children grow",
+      "Family reunification",
+      "Useful resources"
+    ]
+  },
   "/living/first-30-days": {
     "title": "First 30 Days in Switzerland — Indian Expat Checklist",
     "heading": "First 30 Days in Switzerland",
-    "description": "Step-by-step checklist for Indians arriving in Switzerland: Gemeinde registration, SIM card, bank account, health insurance, Zürisack, and settling-in essentials for Zurich, Basel, Geneva, and Lausanne.",
-    "subtitle": "Your complete step-by-step settling-in checklist — from Zurich Airport to your first month living like a local.",
+    "description": "Checklist for Indians arriving in Switzerland: register at the commune within 14 days, health insurance within 3 months, bank, SIM, Serafe fee and transport.",
+    "subtitle": "Your step-by-step settling-in checklist — from landing to your first month living like a local.",
     "heroImage": "/images/heroes/living-first-30-days.webp",
-    "sections": []
+    "sections": [
+      "In short",
+      "Already living here?",
+      "Useful resources",
+      "Official sources"
+    ]
   },
   "/living/healthcare": {
     "title": "Best Health Insurance Switzerland Expat Family",
@@ -373,15 +413,20 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/housing": {
-    "title": "How to Find an Apartment in Zurich — Indian Expat",
-    "heading": "Housing & Rentals",
-    "description": "How to find an apartment in Zurich as an Indian expat — rental documents Switzerland Indian, top portals, Betreibungsauszug, deposit rules, and tenant rights.",
-    "subtitle": "Finding an apartment in Switzerland requires preparation. Here's everything you need to know about the Swiss rental market.",
+    "title": "How to Find an Apartment in Switzerland (2026): Guide for Indians",
+    "heading": "How to Find an Apartment in Switzerland",
+    "description": "Find a flat in Switzerland: vacancy rate 0.93%, where to search, the rental dossier and Betreibungsauszug, deposit max 3 months, notice periods, scams and tenant help.",
+    "subtitle": "A step-by-step guide for Indians arriving in Switzerland: the market, the dossier, your lease rights, scams to avoid, and what changes when you stay long term.",
     "heroImage": "/images/heroes/living-housing.webp",
     "sections": [
-      "Where to Search",
-      "Documents You'll Need",
-      "Community Tips"
+      "In short",
+      "How the Swiss rental market works",
+      "Apartment search plan: 10 steps",
+      "Where to look",
+      "Choosing where to live",
+      "Your application dossier: checklist",
+      "Key lease rules and their legal source",
+      "Handover protocol, reference rate and utilities"
     ]
   },
   "/living/indian-passport-renewal-switzerland": {
@@ -389,6 +434,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "heading": "Indian Passport Renewal in Switzerland",
     "description": "How to renew an Indian passport in Switzerland: online form on Global Passport Seva, documents, fees in CHF (from CHF 118 for an adult), processing time of 5–7 weeks, and where to submit in Bern (VFS Global) or Geneva.",
     "subtitle": "Steps, documents, fees in CHF and processing times for renewing (re-issuing) an Indian passport while living in Switzerland.",
+    "heroImage": "/images/cities/gallery/bern-2.webp",
     "sections": [
       "Who handles Indian passport renewal in Switzerland?",
       "Step by step (Bern / VFS Global)",
@@ -399,119 +445,179 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "Official sources"
     ]
   },
+  "/living/insurance": {
+    "title": "Insurance in Switzerland: What Is Compulsory and What You Need (2026)",
+    "heading": "Insurance in Switzerland",
+    "description": "Which insurances are compulsory in Switzerland: health, accident, car liability, contents in some cantons. Plus liability, legal protection, checklists and switching rules.",
+    "subtitle": "What is compulsory, what is worth having, and how to arrange, compare and cancel it. For newcomers and long-term residents.",
+    "heroImage": "/images/heroes/living-insurance.webp",
+    "sections": [
+      "Compulsory vs recommended: overview",
+      "First-week insurance checklist for a family",
+      "The main types explained",
+      "Already living here: review, switch and adjust",
+      "Tips for Indians",
+      "Common mistakes to avoid",
+      "Useful resources",
+      "Official sources"
+    ]
+  },
   "/living/krankenkasse": {
-    "title": "Swiss Health Insurance (Krankenkasse) Guide for Indians — Deductible, Tiers Payant & Provider Comparison",
+    "title": "Swiss Health Insurance (Krankenkasse) Guide for Indians 2027",
     "heading": "Swiss Health Insurance (Krankenkasse) Guide",
-    "description": "Complete Krankenkasse guide for Indians in Switzerland: choosing your annual deductible (Franchise CHF 300–2,500), Tiers payant vs. Tiers garant, mandatory vs. supplemental coverage, and how to switch providers in November.",
-    "subtitle": "Choose your deductible, model, and provider with confidence. From mandatory enrolment deadlines to Tiers payant vs. Tiers garant — the complete Indian expat guide.",
+    "description": "Krankenkasse for Indians in Switzerland: enrol within 3 months, 2027 average premium CHF 412/month, deductibles CHF 300–2,500, switch by 30 November.",
+    "subtitle": "Deadlines, 2027 premiums, deductibles, models and switching — explained for Indians new to Switzerland and those already living here.",
     "heroImage": "/images/heroes/living-krankenkasse.webp",
     "sections": [
-      "Annual Deductible (Franchise) — 2025 Premium Estimates",
-      "Tiers Payant vs. Tiers Garant",
-      "English-Friendly Providers",
-      "Switching Insurers"
+      "In short",
+      "Step by step for newcomers",
+      "2027 average monthly premiums (official)",
+      "What you pay on top of the premium",
+      "Insurance models",
+      "Insurers (examples)",
+      "Already living here? Review every autumn",
+      "Common mistakes to avoid"
     ]
   },
   "/living/language": {
-    "title": "Language Learning in Switzerland for Indians",
-    "heading": "Language Learning",
-    "description": "Learn German, French, or Italian. Language schools, apps, integration courses, and tips for Indian residents.",
-    "subtitle": "Switzerland has four national languages. Learning the local language opens doors socially, professionally, and legally.",
+    "title": "Language Requirements & Integration Courses in Switzerland for Indians",
+    "heading": "Language Requirements & Courses",
+    "description": "Language levels for the C permit and Swiss citizenship, the fide test and its fees, subsidised German and French courses in Zurich, Basel, Geneva, Bern and Vaud.",
+    "subtitle": "Which level you need for a C permit or Swiss citizenship, how the fide test works, and where to find subsidised courses.",
     "heroImage": "/images/heroes/living-language.webp",
     "sections": [
-      "Switzerland's Languages",
-      "Learning Resources"
+      "In short",
+      "Step by step",
+      "Minimum levels",
+      "Tips for Indians",
+      "Already living here?",
+      "Common mistakes to avoid",
+      "Useful resources",
+      "Official sources"
     ]
   },
   "/living/legal": {
-    "title": "Swiss Permits & Indian Docs Guide for Indians",
-    "heading": "Legal & Documents",
-    "description": "Swiss B permit to C permit guide for Indians, non-EU work permit IT tech quota, Indian embassy Bern passport renewal, OCI card renewal — complete guide for Indian residents.",
-    "subtitle": "Understanding Swiss residence permits and managing Indian documents from abroad.",
+    "title": "Swiss Citizenship, OCI and Legal Help for Indians in Switzerland",
+    "heading": "Legal, Citizenship & Indian Documents",
+    "description": "Swiss naturalisation for Indians (10 years, C permit, B1/A2), surrendering your Indian passport, OCI from Bern, and free conciliation for tenancy and job disputes.",
+    "subtitle": "Swiss naturalisation, surrendering your Indian passport, OCI for you and your children, and where to get low-cost help with rent and job disputes.",
     "heroImage": "/images/heroes/living-legal.webp",
     "sections": [
-      "Swiss Residence Permits",
-      "Indian Documents from Switzerland",
-      "Permit Renewal & Practical Steps"
+      "Which years count towards naturalisation",
+      "Useful resources",
+      "Official sources",
+      "Related guides"
     ]
   },
   "/living/parents-visiting": {
-    "title": "Parents Visiting Switzerland from India — Schengen Visa Guide & Companion Finder",
+    "title": "Indian Parents Visiting Switzerland: Schengen Visa, Guarantee & Insurance",
     "heading": "Your Parents Visiting Switzerland",
-    "description": "Complete guide for Indian parents visiting Switzerland on a Schengen visa: Verpflichtungserklärung, travel insurance, VFS application, and connecting visiting parents with Indian seniors near Zurich, Basel, and Geneva.",
-    "subtitle": "Schengen visa checklist, travel insurance, VFS application guide, and connecting your visiting parents with the Indian community near their postcode.",
+    "description": "Schengen visa for Indian parents: VFS application, 90/180-day rule, host guarantee (Verpflichtungserklärung) in Zurich and Bern, EUR 30,000 insurance and extensions.",
+    "subtitle": "Schengen visa, host guarantee, travel insurance and what to do if they need to stay longer.",
     "heroImage": "/images/heroes/living-parents-visiting.webp",
     "sections": [
-      "Schengen Visa Application Checklist",
-      "The \"Parents in Town\" Community — Morning Walks & Chai",
-      "Healthcare for Visiting Parents"
+      "In short",
+      "Step by step",
+      "Host guarantee: Zurich vs Bern",
+      "Health care for visiting parents",
+      "Already living here? Repeat visits",
+      "Common mistakes to avoid",
+      "Keeping parents connected",
+      "Useful resources"
     ]
   },
   "/living/pension": {
-    "title": "The Marriage Penalty",
-    "heading": "The Marriage Penalty",
+    "title": "Tax on the payout",
+    "heading": "Tax on the payout",
     "description": "The three-pillar system explained — state pension (AHV), occupational pension (BVG), and private savings (Pillar 3). Your complete guide as an Indian in Switzerland.",
     "subtitle": "The three-pillar system explained — state pension (AHV), occupational pension (BVG), and private savings (Pillar 3). Your complete guide as an Indian in Switzerland.",
     "heroImage": "/images/heroes/living-pension.webp",
     "sections": [
-      "Have a Pension Question?"
+      "In short",
+      "Have a Pension Question?",
+      "Useful resources",
+      "Official sources",
+      "Related guides"
     ]
   },
   "/living/permits": {
-    "title": "Swiss Residence Permits Guide for Indians — L, B, C Permit Transitions",
+    "title": "Swiss Residence Permits for Indians: L, B, C, G Permits, C Permit After 5 or 10 Years",
     "heading": "Swiss Residence Permits for Indians",
-    "description": "Complete guide to Swiss residence permits for Indian nationals: Permit L (short stay), Permit B (annual residence), Permit C (settlement/permanent). Transition rules, canton migration, employer change notifications, and the C permit 10-year timeline for non-EU citizens.",
-    "subtitle": "From Permit L to the 10-year path to Permit C — timelines, employer-change rules, canton migration, and the integration requirements that unlock permanent residency.",
-    "heroImage": "/images/cities/gallery/bern-4.webp",
+    "description": "Swiss permits for Indian nationals: L, B, C and G rules from the Foreign Nationals Act, C permit after 10 or 5 years, language levels, family reunification and permit lapse.",
+    "subtitle": "L, B, C and G permits explained from the Foreign Nationals Act: the 10-year and 5-year routes to a C permit, language levels, family reunification, changing canton and staying abroad.",
+    "heroImage": "/images/cities/gallery/bern-6.webp",
     "sections": [
-      "The Four Permit Types",
-      "Critical Rules for Indians on Permit B",
-      "Cantonal Migration Offices"
+      "The four permit types",
+      "Language levels required",
+      "Useful resources",
+      "Official sources",
+      "Related guides"
     ]
   },
   "/living/recycling": {
-    "title": "Waste & Recycling in Zurich — Complete Guide for Indians in Switzerland",
-    "heading": "Waste & Recycling in Switzerland",
-    "description": "How garbage collection works in Zurich: Züri-Sack, waste separation, recycling stations, organic waste (Grüngut), e-waste, and bulk item disposal. A practical guide for Indian residents in Switzerland.",
-    "subtitle": "How garbage collection works — Züri-Sack, waste separation, Grüngut, recycling stations, and what happens if you get it wrong. A plain-language guide for Indian residents.",
+    "title": "Waste & Recycling in Switzerland: Bag Fees, Sorting & Recycling Points",
+    "heading": "Waste & Recycling",
+    "description": "How rubbish works in Zurich, Basel, Bern, Geneva and Lausanne: official fee bags (Züri-Sack, Bebbi-Sagg), what goes where, recycling points and waste apps.",
+    "subtitle": "Fee bags, sorting rules and recycling points in Zurich, Basel, Bern, Geneva and Lausanne.",
     "heroImage": "/images/heroes/living-recycling.webp",
     "sections": [
-      "Quick Reference — Waste by Type"
+      "In short",
+      "Step by step for newcomers",
+      "City by city",
+      "Example: what goes where in Basel-Stadt",
+      "Tips for Indians",
+      "Already living here?",
+      "Common mistakes to avoid",
+      "Useful resources"
     ]
   },
   "/living/taxes": {
-    "title": "Swiss Taxes for Indians — Quellensteuer, DTAA, NRE/NRO & Pillar 3a Guide",
+    "title": "Swiss Taxes for Indians: Quellensteuer, NOV, India–Switzerland DTAA and Pillar 3a",
     "heading": "Swiss Taxes for Indians",
-    "description": "Complete Swiss tax guide for Indian expats: Quellensteuer (withholding tax) vs. Steuererklärung, India-Switzerland Double Taxation Avoidance Agreement (DTAA), declaring NRE/NRO accounts, FEMA/FATCA obligations, and Pillar 3a deduction optimisation.",
-    "subtitle": "Quellensteuer, DTAA India–Switzerland, NRE/NRO declaration, FEMA/FATCA, and Pillar 3a optimisation — the complete dual-country tax guide for Indian professionals.",
+    "description": "Swiss tax guide for Indians: tax at source on a B permit, when the ordinary assessment (NOV) applies, the 31 March deadline, DTAA rules for Indian income, and pillar 3a.",
+    "subtitle": "Tax at source on a B permit, when the ordinary assessment (NOV/TOU) applies, the India–Switzerland DTA income by income, and the pillar 3a deduction.",
     "heroImage": "/images/heroes/living-taxes.webp",
     "sections": [
-      "Which Tax Track Are You On?",
-      "India–Switzerland DTAA: Income by Income",
-      "Pillar 3a — The Most Underused Indian Expat Tax Deduction"
+      "In short",
+      "Which tax track are you on?",
+      "India–Switzerland DTA, income by income",
+      "Pillar 3a: the deduction you have to claim",
+      "Already living here?",
+      "Common mistakes to avoid",
+      "Useful resources",
+      "Official sources"
     ]
   },
   "/living/transport": {
-    "title": "Transport in Switzerland",
+    "title": "Public Transport in Switzerland for Indians — Half Fare, GA, City Passes",
     "heading": "Transport in Switzerland",
-    "description": "Swiss public transport guide — SBB trains, Half-Fare Travelcard, GA pass, and local city networks for Indian residents.",
-    "subtitle": "Switzerland's public transport is among the world's best — punctual, clean, and comprehensive. Here's how to make the most of it.",
+    "description": "Swiss transport guide for Indians: Half Fare Travelcard CHF 190 (CHF 195 from 13 Dec 2026), GA CHF 3,995 (CHF 4,095 from 13 Dec 2026), city networks and driving with an Indian licence.",
+    "subtitle": "Passes, city networks and driving with an Indian licence — for newcomers and long-term residents.",
     "heroImage": "/images/heroes/living-transport.webp",
     "sections": [
+      "In short",
       "Travel Passes",
       "City Networks",
-      "Beyond Trains — Other Ways to Get Around"
+      "Beyond Trains",
+      "Already living here?",
+      "Common mistakes to avoid",
+      "Useful resources",
+      "Official sources"
     ]
   },
   "/living/welcome": {
     "title": "Welcome to Switzerland — First Steps for Indians",
     "heading": "Welcome to Switzerland",
-    "description": "Step-by-step arrival guide — Gemeinde registration, health insurance, bank account, and SIM card in your first weeks.",
+    "description": "Arriving in Switzerland from India? Register at your commune within 14 days, get health insurance within 3 months, open a bank account, SIM card and transport pass.",
     "subtitle": "Your first weeks in Switzerland can feel overwhelming. This step-by-step guide covers everything you need to do to settle in smoothly.",
     "heroImage": "/images/heroes/living-welcome.webp",
     "sections": [
+      "In short",
       "Your First 6 Steps",
-      "Practical Tips from the Community"
+      "Next steps for settling in",
+      "Already living here?",
+      "Useful resources",
+      "Official sources"
     ]
   }
 };
