@@ -1,0 +1,268 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+
+// Sources (checked 28 Nov 2026):
+//  FOPH, health insurance obligation (3 months, retroactive cover, newborns, ends when moving abroad):
+//    https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland
+//  FOPH, accident insurance, who is insured (UVG, 8 h/week rule, non-employed via health insurance):
+//    https://www.bag.admin.ch/en/accident-insurance-who-is-subject-to-compulsory-insurance
+//  Canton of Vaud, compulsory fire and natural-hazard insurance of household contents with ECA:
+//    https://www.vd.ch/securite/pompiers/assurance-incendie
+//  Canton of Basel-Stadt, compulsory motor vehicle liability insurance and insurance certificate:
+//    https://www.bs.ch/themen/mobilitaet/fahrzeuge/haftpflichtversicherung-eines-fahrzeugs
+//  Canton of Zurich, dogs (liability insurance of at least CHF 1 million for every dog):
+//    https://www.zh.ch/de/umwelt-tiere/tiere/haustiere-heimtiere/hunde.html
+//  Insurance Contract Act (VVG) amendment, Art. 2a (14-day withdrawal) and Art. 35a (cancellation after 3 years, 3 months' notice):
+//    https://fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2020/884/de/pdf-a/fedlex-data-admin-ch-eli-oc-2020-884-de-pdf-a.pdf
+//  Federal premium comparison for basic health insurance: https://www.priminfo.admin.ch/
+//  Swiss consumer protection foundation (neutral consumer info): https://www.konsumentenschutz.ch/
+
+const BAG_HEALTH = "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland";
+const BAG_UVG = "https://www.bag.admin.ch/en/accident-insurance-who-is-subject-to-compulsory-insurance";
+const VD_ECA = "https://www.vd.ch/securite/pompiers/assurance-incendie";
+const BS_CAR = "https://www.bs.ch/themen/mobilitaet/fahrzeuge/haftpflichtversicherung-eines-fahrzeugs";
+const ZH_DOGS = "https://www.zh.ch/de/umwelt-tiere/tiere/haustiere-heimtiere/hunde.html";
+const VVG = "https://fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2020/884/de/pdf-a/fedlex-data-admin-ch-eli-oc-2020-884-de-pdf-a.pdf";
+const PRIMINFO = "https://www.priminfo.admin.ch/";
+const SKS = "https://www.konsumentenschutz.ch/";
+const CHECKED = "28 November 2026";
+
+export const metadata: Metadata = {
+  title: "Insurance in Switzerland: What Is Compulsory and What You Need (2026)",
+  description: "Which insurances are compulsory in Switzerland: health, accident, car liability, contents in some cantons. Plus liability, legal protection, checklists and switching rules.",
+  keywords: ["insurance switzerland compulsory", "mandatory insurance switzerland", "household contents insurance switzerland", "liability insurance switzerland expat", "legal protection insurance switzerland", "cancel insurance switzerland", "insurance switzerland newcomers"],
+  alternates: { canonical: "https://indiaspora.ch/living/insurance" },
+};
+
+const card = "glass rounded-2xl p-6";
+const h2 = "text-2xl font-bold mb-4";
+const a = { color: "var(--in)" } as const;
+const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
+
+type Row = { name: string; compulsory: string; why: string; where: string; src?: string };
+const ROWS: Row[] = [
+  { name: "Basic health insurance (Krankenkasse / LAMal)", compulsory: "Yes, for everyone resident", why: "Must be taken out within 3 months of taking up residence; newborns within 3 months of birth", where: "Any approved health insurer you choose", src: BAG_HEALTH },
+  { name: "Accident insurance (UVG / LAA)", compulsory: "Yes, for employees", why: "All employees: occupational accidents. From 8 h/week with the same employer: also non-occupational accidents", where: "Arranged by your employer", src: BAG_UVG },
+  { name: "Accident cover for non-employed (spouse, children, < 8 h/week)", compulsory: "Yes, via health insurance", why: "People not covered under UVG must include accident cover in their basic health insurance", where: "Your health insurer", src: BAG_UVG },
+  { name: "Household contents, fire + natural hazards", compulsory: "In some cantons (e.g. Vaud)", why: "Vaud: every person domiciled in the canton must insure their contents with ECA", where: "Vaud: ECA. Elsewhere: check your canton", src: VD_ECA },
+  { name: "Household contents (theft, water etc.)", compulsory: "No", why: "Protects your own belongings", where: "Private insurer" },
+  { name: "Private liability (Privathaftpflicht / RC privée)", compulsory: "No (but required for dog owners in Zurich)", why: "Damage you cause to others, e.g. in a rented flat. Many landlords ask for proof", where: "Private insurer", src: ZH_DOGS },
+  { name: "Motor vehicle liability", compulsory: "Yes, to drive on public roads", why: "Needed to register a car; insurer sends a certificate to the road traffic office", where: "Swiss motor insurer", src: BS_CAR },
+  { name: "Legal protection (Rechtsschutz / protection juridique)", compulsory: "No", why: "Lawyer and court costs, e.g. tenancy or employment disputes", where: "Private insurer" },
+  { name: "Travel insurance", compulsory: "No", why: "Cancellation, assistance and repatriation abroad", where: "Private insurer, some credit cards" },
+  { name: "Life / risk insurance, pillar 3a", compulsory: "No", why: "Protects family income; 3a has tax rules", where: "Bank or insurer. See our pension guide" },
+];
+
+const RESOURCES: { group: string; items: [string, string, string][] }[] = [
+  { group: "Official information", items: [
+    ["FOPH: health insurance for residents", "Federal rules on compulsory basic health insurance", "https://www.bag.admin.ch/en/health-insurance-for-people-resident-in-switzerland"],
+    ["FOPH: who has accident insurance", "Who is covered under UVG and the 8-hour rule", BAG_UVG],
+    ["ch.ch", "Federal portal for everyday official information", "https://www.ch.ch/en/"],
+    ["FINMA", "Federal supervisor of insurance companies", "https://www.finma.ch/en/"],
+  ]},
+  { group: "Tools & calculators", items: [
+    ["priminfo.admin.ch", "Official comparison of basic health insurance premiums", PRIMINFO],
+    ["Suva", "UVG accident insurer: information on accident cover", "https://www.suva.ch/en"],
+  ]},
+  { group: "Forms & how to apply", items: [
+    ["VVG (Insurance Contract Act) amendment", "Legal text: 14-day withdrawal and 3-year cancellation rule", VVG],
+    ["Basel-Stadt: vehicle liability certificate", "How the insurance certificate for a car works", BS_CAR],
+  ]},
+  { group: "Contacts by canton", items: [
+    ["Zurich: GVZ Gebäudeversicherung", "Cantonal building insurance, Zurich", "https://www.gvz.ch/"],
+    ["Zurich: dogs (zh.ch)", "Dog rules incl. CHF 1 million liability cover", ZH_DOGS],
+    ["Geneva: Service de l'assurance-maladie", "Cantonal health insurance office, Geneva", "https://www.ge.ch/organisation/service-assurance-maladie"],
+    ["Basel-Stadt: Gebäudeversicherung", "Cantonal building insurance, Basel-Stadt", "https://www.gvbs.ch/"],
+    ["Bern: GVB Gebäudeversicherung", "Cantonal building insurance, Bern", "https://www.gvb.ch/"],
+    ["Vaud: ECA", "Compulsory fire and natural-hazard insurance for buildings and contents", "https://www.eca-vaud.ch/"],
+    ["Vaud: fire insurance obligation", "Canton page on the contents insurance duty", VD_ECA],
+    ["Vaud: assurance-maladie", "Cantonal health insurance information, Vaud", "https://www.vd.ch/sante-soins-et-handicap/assurance-maladie"],
+    ["VKG: cantonal building insurers", "Association of cantonal building insurers", "https://www.vkg.ch/"],
+  ]},
+  { group: "Help & advice", items: [
+    ["Ombudsman for health insurance", "Free mediation for disputes with health insurers", "https://www.om-kv.ch/"],
+    ["Ombudsman of private insurance", "Free mediation for private insurance disputes (contents, liability, car...)", "https://www.versicherungsombudsman.ch/"],
+    ["Stiftung für Konsumentenschutz", "Consumer protection, German-speaking Switzerland", SKS],
+    ["FRC", "Consumer protection, French-speaking Switzerland", "https://www.frc.ch"],
+    ["Mieterverband", "Swiss tenants' association (German-speaking)", "https://www.mieterverband.ch/"],
+    ["ASLOCA", "Tenants' association (French-speaking)", "https://www.asloca.ch/"],
+  ]},
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "Which insurances are compulsory in Switzerland?", a: "Basic health insurance for every resident, accident insurance for employees (arranged by the employer), and motor vehicle liability insurance if you drive a car. Some cantons, such as Vaud, also require household contents to be insured against fire and natural hazards. Zurich requires liability insurance of at least CHF 1 million for every dog." },
+  { q: "How long do I have to take out health insurance?", a: "Three months from taking up residence (or from a baby's birth). If you enrol in time, cover is backdated to the start of residence and you pay premiums from that date. If you are late, cover only starts on enrolment and a surcharge may apply.", links: [{ label: "Health insurance guide", href: "/living/krankenkasse" }] },
+  { q: "Does my employer's accident insurance cover my spouse and children?", a: "No. UVG covers employees only. Family members who do not work (or work under 8 hours a week for one employer) need accident cover included in their basic health insurance." },
+  { q: "Is personal liability insurance compulsory?", a: "Not by federal law. It is often asked for by landlords when you rent, and canton Zurich requires it for dog owners (minimum CHF 1 million cover). Check the rules of your own canton if you keep a dog." },
+  { q: "Can I cancel an insurance contract I just signed?", a: "Yes. Under the Insurance Contract Act (VVG, Art. 2a) you can withdraw your application or acceptance within 14 days, in writing or another form that can be proven by text. This applies to private insurance such as contents, liability or legal protection." },
+  { q: "My contract runs for 5 years. Am I locked in?", a: "No. Under VVG Art. 35a a contract can be cancelled at the end of the third year, or any later year, with three months' notice, in writing or another text form, even if a longer term was agreed. Your policy terms may allow other exits too." },
+  { q: "What happens to my insurance when I leave Switzerland?", a: "Basic health insurance ends when you move abroad (unless an agreement keeps you insured, e.g. some cross-border workers or pensioners). Inform your insurers in writing with your departure date and check your policy terms for private policies." },
+  { q: "Where can I compare insurance neutrally?", a: "For basic health insurance, use the federal premium calculator priminfo.admin.ch. For other products, the Swiss consumer protection foundation (konsumentenschutz.ch) offers neutral information." },
+];
+
+export default function InsurancePage() {
+  const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: PAGE_FAQS.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+  return (
+    <div>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <PageHeader
+        title="Insurance in Switzerland"
+        subtitle="What is compulsory, what is worth having, and how to arrange, compare and cancel it. For newcomers and long-term residents."
+        badge="Living guide"
+        heroImage="/images/topics/legal.webp"
+        breadcrumbs={[{ label: "Living", href: "/living" }, { label: "Insurance" }]}
+      />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)", lineHeight: 1.75 }}>
+        <div className={card}>
+          <p className="font-semibold" style={{ color: "var(--text)" }}>In short</p>
+          <ul className="mt-2 space-y-1">
+            <li>• <strong>Health insurance is compulsory</strong> for every family member: take it out within <strong>3 months</strong> of arrival or birth. <a href={BAG_HEALTH} {...ext} style={a}>FOPH</a></li>
+            <li>• <strong>Accident insurance</strong> comes through your employer. From <strong>8 hours/week</strong> with one employer it also covers accidents outside work. <a href={BAG_UVG} {...ext} style={a}>FOPH</a></li>
+            <li>• Non-working spouse and children: include <strong>accident cover in their health insurance</strong>.</li>
+            <li>• <strong>Car liability</strong> is compulsory to drive. In <strong>Vaud</strong>, insuring household contents against fire and natural hazards (with ECA) is compulsory.</li>
+            <li>• <strong>Liability</strong> and <strong>contents</strong> insurance are voluntary in most places but very common; landlords often ask for liability cover. Zurich requires it for dogs.</li>
+            <li>• You can withdraw from a new private contract within <strong>14 days</strong>, and cancel any contract after <strong>3 years</strong> with <strong>3 months&apos; notice</strong> (VVG).</li>
+          </ul>
+          <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>Information checked {CHECKED}. This is general information, not insurance advice. Rules differ by canton: confirm with your canton and insurer.</p>
+        </div>
+
+        <section>
+          <h2 className={h2} style={{ color: "var(--text)" }}>Compulsory vs recommended: overview</h2>
+          <div style={{ overflowX: "auto" }}>
+            <table className="w-full text-sm" style={{ borderCollapse: "collapse", fontVariantNumeric: "tabular-nums", minWidth: 640 }}>
+              <thead><tr style={{ borderBottom: "1px solid var(--border-2)", color: "var(--text)" }}>
+                <th className="text-left py-2 pr-3">Insurance</th><th className="text-left py-2 px-2">Compulsory?</th><th className="text-left py-2 px-2">Typical trigger / why</th><th className="text-left py-2 pl-2">Where to arrange</th></tr></thead>
+              <tbody>{ROWS.map(r => (
+                <tr key={r.name} style={{ borderBottom: "1px solid var(--border)", verticalAlign: "top" }}>
+                  <td className="py-2 pr-3 font-semibold" style={{ color: "var(--text)" }}>{r.name}</td>
+                  <td className="py-2 px-2">{r.compulsory}</td>
+                  <td className="py-2 px-2">{r.why}{r.src && <> (<a href={r.src} {...ext} style={a}>source</a>)</>}</td>
+                  <td className="py-2 pl-2">{r.where}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2 className={h2} style={{ color: "var(--text)" }}>First-week insurance checklist for a family</h2>
+          <ol className="space-y-2 list-decimal pl-5">
+            <li><strong>Register with your commune</strong>, then choose a health insurer for <em>each</em> family member (each person is insured individually). Deadline: 3 months. Compare premiums on <a href={PRIMINFO} {...ext} style={a}>priminfo.admin.ch</a>. Details: <Link href="/living/krankenkasse" style={a}>Krankenkasse guide</Link>.</li>
+            <li><strong>Accident cover:</strong> if you are employed at least 8 h/week, your employer covers you. For a non-working spouse and the children, ask the health insurer to include accident cover.</li>
+            <li><strong>Before signing a lease:</strong> check whether the landlord wants proof of private liability insurance.</li>
+            <li><strong>On moving in:</strong> decide on household contents insurance. In Vaud, contact an ECA agency on arrival, as contents must be insured against fire and natural hazards (<a href={VD_ECA} {...ext} style={a}>vd.ch</a>). In other cantons ask the cantonal building insurance or commune.</li>
+            <li><strong>Car:</strong> order a liability insurance certificate from a Swiss insurer before registering the vehicle (<a href={BS_CAR} {...ext} style={a}>example: Basel-Stadt</a>). See <Link href="/living/driving-license" style={a}>driving licence</Link>.</li>
+            <li><strong>Dog:</strong> check your canton&apos;s dog rules. Zurich requires liability cover of at least CHF 1 million for every dog (<a href={ZH_DOGS} {...ext} style={a}>zh.ch</a>).</li>
+            <li><strong>Later:</strong> consider legal protection, travel, and life/risk insurance or pillar 3a (<Link href="/living/pension" style={a}>pension guide</Link>).</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 className={h2} style={{ color: "var(--text)" }}>The main types explained</h2>
+          <div className="space-y-4">
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Health insurance</h3><p>Compulsory for all residents. If you enrol within 3 months, cover and premiums start from the beginning of your residence and costs since then are reimbursed. If late, cover starts only on enrolment and a surcharge may apply unless the delay is justified (<a href={BAG_HEALTH} {...ext} style={a}>FOPH</a>). Everything else (deductibles, models, supplementary cover) is in our <Link href="/living/krankenkasse" style={a}>Krankenkasse guide</Link>.</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Accident insurance (UVG / LAA)</h3><p>Every person employed in Switzerland is insured against occupational accidents and illnesses. People who work at least 8 hours a week for the same employer are also insured against non-occupational accidents. Unemployed and non-employed people must have accident cover as part of their health insurance (<a href={BAG_UVG} {...ext} style={a}>FOPH</a>). If you are fully covered by UVG, ask your health insurer whether you can exclude accident cover there.</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Household contents (Hausrat / ménage)</h3><p>Covers your own belongings. In Vaud, every person or business domiciled in the canton must insure their contents with ECA against fire and natural hazards; newcomers already insured with a licensed Swiss insurer may keep that contract until it expires, but for no more than five years (<a href={VD_ECA} {...ext} style={a}>vd.ch</a>). Theft and water damage are separate, voluntary cover. Rules differ in other cantons.</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Private liability (Privathaftpflicht / RC privée)</h3><p>Pays for damage you or your family cause to other people or their property, e.g. to a rented flat. It is not compulsory by federal law, but landlords often ask for it. Contents insurance does not cover damage to others. Zurich requires liability cover of at least CHF 1 million for all dogs (<a href={ZH_DOGS} {...ext} style={a}>zh.ch</a>).</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Legal protection (Rechtsschutz / protection juridique)</h3><p>Voluntary. Pays lawyer and procedure costs within the policy limits. Policies are often split into private, tenancy, employment and traffic modules: check that the ones you need are included and note any waiting period in the terms. Tenants can also get advice from tenants&apos; associations (<Link href="/living/legal" style={a}>legal guide</Link>).</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Car insurance</h3><p>Liability insurance is compulsory: a vehicle may only be used on public roads if liability insurance has been taken out. Your insurer sends the certificate electronically to the road traffic office; there is no cover before the date on the certificate (<a href={BS_CAR} {...ext} style={a}>bs.ch</a>). Partial and fully comprehensive cover (Teilkasko / Vollkasko) are voluntary.</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Travel, life and pillar 3a</h3><p>All voluntary. Check what your health insurance and credit cards already cover abroad before buying travel insurance. For parents visiting from India, see <Link href="/living/parents-visiting" style={a}>parents visiting</Link>. Life/risk insurance and pillar 3a are covered in the <Link href="/living/pension" style={a}>pension guide</Link>.</p></div>
+          </div>
+        </section>
+
+        <section>
+          <h2 className={h2} style={{ color: "var(--text)" }}>Already living here: review, switch and adjust</h2>
+          <p>For private insurance (contents, liability, legal protection, car, travel, life), the Insurance Contract Act sets these minimum rules (<a href={VVG} {...ext} style={a}>VVG, fedlex</a>):</p>
+          <div className="mt-3" style={{ overflowX: "auto" }}>
+            <table className="w-full text-sm" style={{ borderCollapse: "collapse", fontVariantNumeric: "tabular-nums", minWidth: 520 }}>
+              <thead><tr style={{ borderBottom: "1px solid var(--border-2)", color: "var(--text)" }}>
+                <th className="text-left py-2 pr-3">Situation</th><th className="text-left py-2 px-2">Rule</th><th className="text-left py-2 pl-2">Form</th></tr></thead>
+              <tbody>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">Just signed and changed your mind</td><td className="py-2 px-2">Withdraw within <strong>14 days</strong> (Art. 2a)</td><td className="py-2 pl-2">Written or provable text form</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">Long contract (e.g. 5 or 10 years)</td><td className="py-2 px-2">Cancel at end of year <strong>3</strong> or any later year, <strong>3 months&apos; notice</strong> (Art. 35a)</td><td className="py-2 pl-2">Written or provable text form</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">Basic health insurance</td><td className="py-2 px-2">Separate rules (KVG). See <Link href="/living/krankenkasse" style={a}>Krankenkasse guide</Link></td><td className="py-2 pl-2">Compare on <a href={PRIMINFO} {...ext} style={a}>priminfo</a></td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">Changing car insurer</td><td className="py-2 px-2">New certificate must reach the road traffic office by the time old cover ends (<a href={BS_CAR} {...ext} style={a}>bs.ch</a>)</td><td className="py-2 pl-2">New insurer sends it</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3">Your policy terms (AVB / CGA) may give you extra exit rights, for example after a claim or a premium increase. Read them before you cancel.</p>
+
+          <h3 className="font-semibold mt-6" style={{ color: "var(--text)" }}>Life events: when to review your cover</h3>
+          <div className="mt-2" style={{ overflowX: "auto" }}>
+            <table className="w-full text-sm" style={{ borderCollapse: "collapse", minWidth: 520 }}>
+              <thead><tr style={{ borderBottom: "1px solid var(--border-2)", color: "var(--text)" }}>
+                <th className="text-left py-2 pr-3">Event</th><th className="text-left py-2 pl-2">What to check</th></tr></thead>
+              <tbody>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Baby born</td><td className="py-2 pl-2">Health insurance for the child within 3 months of birth (<a href={BAG_HEALTH} {...ext} style={a}>FOPH</a>). Ask whether family liability and contents policies include the child.</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Stop working / under 8 h a week</td><td className="py-2 pl-2">Non-occupational UVG cover no longer applies: add accident cover to health insurance (<a href={BAG_UVG} {...ext} style={a}>FOPH</a>).</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Move canton</td><td className="py-2 pl-2">Health premiums depend on where you live: tell your insurer. Check the new canton&apos;s contents and building insurance rules (e.g. Vaud ECA). Re-register your car if needed, with a new insurance certificate.</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Buy property</td><td className="py-2 pl-2">Ask the cantonal building insurance office about building insurance; check owner&apos;s liability and update the contents sum insured.</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Retire</td><td className="py-2 pl-2">Accident cover moves to health insurance once UVG ends. Review life/risk insurance and pillar 3a (<Link href="/living/pension" style={a}>pension guide</Link>).</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Leave Switzerland</td><td className="py-2 pl-2">Basic health insurance ends when you move abroad, unless an agreement keeps you insured (e.g. some cross-border workers or pensioners) (<a href={BAG_HEALTH} {...ext} style={a}>FOPH</a>). Notify each insurer in writing with your departure date and check the policy terms for private contracts.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3"><strong>Once a year</strong> (autumn, when health premiums are published): compare health premiums on priminfo, check sums insured on contents, and remove double cover (e.g. accident cover in health insurance if you are fully covered by UVG).</p>
+        </section>
+
+        <section className={card}>
+          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Tips for Indians</h2>
+          <ul className="space-y-1">
+            <li>• In India, health cover often comes from the employer. In Switzerland the <strong>employer does not pay</strong> basic health insurance: each person buys their own policy.</li>
+            <li>• Indian policies (health, life, motor) usually do not replace Swiss compulsory cover. Keep them only if useful in India.</li>
+            <li>• Liability insurance is uncommon in India but is a routine request from Swiss landlords.</li>
+            <li>• Insurance letters arrive in German, French or Italian. Most insurers offer English contact; ask for it.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className={h2} style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <ul className="space-y-1">
+            <li>• Missing the 3-month health insurance deadline for a spouse, child or newborn.</li>
+            <li>• Assuming the employer&apos;s accident insurance covers the family.</li>
+            <li>• Signing a long contract without knowing the 3-year cancellation rule.</li>
+            <li>• Forgetting to tell insurers when you move canton, buy a car or leave Switzerland.</li>
+            <li>• Paying twice for the same risk (e.g. accident cover in both UVG and health insurance).</li>
+          </ul>
+        </section>
+
+        <FaqSection faqs={PAGE_FAQS} />
+
+        <section>
+          <h2 className={h2} style={{ color: "var(--text)" }}>Useful resources</h2>
+          <div className="grid gap-4 sm:grid-cols-2">
+            {RESOURCES.map(g => (
+              <div key={g.group} className={card}>
+                <h3 className="font-semibold mb-2" style={{ color: "var(--text)" }}>{g.group}</h3>
+                <ul className="space-y-2">
+                  {g.items.map(([name, what, href]) => (
+                    <li key={href}><a href={href} {...ext} style={a}>{name}</a><br /><span style={{ color: "var(--text-3)" }}>{what}</span></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className={card}>
+          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
+          <ul className="space-y-1">
+            <li>• <a href={BAG_HEALTH} {...ext} style={a}>FOPH: obligation to take out health insurance</a></li>
+            <li>• <a href={BAG_UVG} {...ext} style={a}>FOPH: accident insurance, who is insured</a></li>
+            <li>• <a href={VD_ECA} {...ext} style={a}>Canton of Vaud: fire insurance (ECA)</a></li>
+            <li>• <a href={BS_CAR} {...ext} style={a}>Canton of Basel-Stadt: vehicle liability insurance</a></li>
+            <li>• <a href={ZH_DOGS} {...ext} style={a}>Canton of Zurich: dogs</a></li>
+            <li>• <a href={VVG} {...ext} style={a}>Insurance Contract Act (VVG) amendment, Art. 2a and 35a</a></li>
+            <li>• <a href={PRIMINFO} {...ext} style={a}>priminfo.admin.ch: federal health premium comparison</a></li>
+            <li>• <a href={SKS} {...ext} style={a}>Stiftung für Konsumentenschutz (consumer information)</a></li>
+          </ul>
+          <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>Information checked {CHECKED}.</p>
+          <p className="mt-3">Related: <Link href="/living/krankenkasse" style={a}>Health insurance</Link> · <Link href="/living/pension" style={a}>Pension &amp; 3a</Link> · <Link href="/living/housing" style={a}>Housing</Link> · <Link href="/living/legal" style={a}>Legal</Link> · <Link href="/living/first-30-days" style={a}>First 30 days</Link> · <Link href="/living/banking" style={a}>Banking</Link> · <Link href="/living/taxes" style={a}>Taxes</Link></p>
+        </section>
+      </div>
+    </div>
+  );
+}

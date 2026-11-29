@@ -48,6 +48,39 @@ const PAGE_FAQS: Faq[] = [
   { q: "Do I still get family allowances when my child is at Gymnasium or in an apprenticeship?", a: "Yes. From 15 (at the earliest) the education allowance of at least CHF 268 per month is paid while the child is in post-compulsory education, up to age 25 at the latest." },
 ];
 
+const RESOURCES: { group: string; items: [string, string, string][] }[] = [
+  { group: "Official information", items: [
+    ["About Switzerland: compulsory education", "Federal overview of the school system", "https://www.aboutswitzerland.eda.admin.ch/en/compulsory-education"],
+    ["Federal Constitution (Art. 19, 62)", "Right to free basic education", "https://www.fedlex.admin.ch/eli/cc/1999/404/en"],
+    ["swissuniversities", "Umbrella body of Swiss universities, admission info", "https://www.swissuniversities.ch/en/"],
+  ]},
+  { group: "Tools & orientation", items: [
+    ["berufsberatung.ch", "Official career and apprenticeship guidance (DE)", "https://www.berufsberatung.ch/"],
+    ["orientation.ch", "Official career and study guidance (FR)", "https://www.orientation.ch/"],
+  ]},
+  { group: "Forms & how to apply", items: [
+    ["ETH Zurich: Master's prerequisites (international Bachelor)", "Admission rules for foreign degrees", "https://ethz.ch/en/studies/master/application/international-bachelor/prerequisites.html"],
+    ["ETH Zurich: application dates", "Application windows", "https://ethz.ch/en/studies/master/application/dates.html"],
+    ["EPFL: admission", "Admission to EPFL programmes", "https://www.epfl.ch/education/admission/"],
+    ["Zurich: central Gymnasium exam (ZAP)", "Dates and rules of the entrance exam", "https://www.zh.ch/de/bildung/schulen/maturitaetsschule/zentrale-aufnahmepruefung.html"],
+  ]},
+  { group: "Contacts by canton", items: [
+    ["Zurich: Volksschule", "Canton of Zurich public schools", "https://www.zh.ch/de/bildung/schulen/volksschule.html"],
+    ["Zurich: newcomers at school", "School entry for newly arrived children", "https://www.zh.ch/de/bildung/informationen-fuer-schulen/informationen-volksschule/schulinfo-schule-migration/schulinfo-einschulung-neuzugezogene.html"],
+    ["Stadt Zürich: German as a second language", "DaZ support in city schools", "https://www.stadt-zuerich.ch/web/de/bildung/volksschule/unterstuetzung-foerderung/deutsch-als-zweitsprache.html"],
+    ["Zurich: Gymnasium", "Canton of Zurich Gymnasium overview", "https://www.zh.ch/de/bildung/schulen/maturitaetsschule/gymnasium.html"],
+    ["Geneva: enrol in primary school", "Canton of Geneva enrolment", "https://www.ge.ch/inscrire-mon-enfant-ecole-primaire"],
+    ["Basel-Stadt: Volksschulen", "Basel-Stadt public schools", "https://www.bs.ch/ed/volksschulen"],
+    ["Vaud: joining compulsory school", "Enrolment of new pupils in Vaud", "https://www.vd.ch/formation/enseignement-obligatoire-et-pedagogie-specialisee/rejoindre-lecole-obligatoire"],
+    ["Vaud: how compulsory school works", "Stages of Vaud compulsory school", "https://www.vd.ch/formation/enseignement-obligatoire-et-pedagogie-specialisee/deroulement-de-lecole-obligatoire-dans-le-canton-de-vaud/"],
+  ]},
+  { group: "International schools (official sites)", items: [
+    ["Inter-Community School Zurich", "IB school, Zumikon", "https://www.icsz.ch/"],
+    ["Zurich International School", "International school, Zurich region", "https://www.zis.ch/"],
+    ["Institut International de Lancy", "International school, Geneva", "https://www.iil.ch/"],
+  ]},
+];
+
 const schoolTypes = [
   { name: "Swiss Public Schools", url: SRC.about, desc: "Free of charge (Federal Constitution Art. 19) and taught in the local language. 11 compulsory years, starting with Kindergarten at about age 4. Your commune assigns the school by address. Language support for newcomers is offered (e.g. DaZ in Canton Zurich).", icon: "🏫" },
   { name: "International Schools", url: "https://www.icsz.ch/", desc: "Private, mostly English-medium schools (IB, British or American programmes). Examples with official websites: Inter-Community School Zurich (icsz.ch), Zurich International School (zis.ch), Institut International de Lancy, Geneva (iil.ch). Check fees and admission directly on each school's website.", icon: "🌍" },
@@ -111,6 +144,69 @@ export default function EducationPage() {
           { label: "Education" },
         ]}
       />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)", lineHeight: 1.75 }}>
+        <div className="glass rounded-2xl p-6">
+          <p className="font-semibold" style={{ color: "var(--text)" }}>In short</p>
+          <ul className="mt-2 space-y-1">
+            <li>• School is compulsory for <strong>11 years</strong>, starting at about <strong>age 4</strong> with (usually) <strong>2 years of Kindergarten</strong> ({lnk(SRC.about, "About Switzerland")}). The HarmoS agreement between cantons harmonises these basics.</li>
+            <li>• Public school is <strong>free</strong> ({lnk(SRC.const, "Constitution Art. 19")}) and taught in the local language (German, French or Italian).</li>
+            <li>• Your <strong>commune</strong> assigns the school based on your address.</li>
+            <li>• Newcomers get language support, e.g. <strong>DaZ</strong> in Canton Zurich ({lnk(SRC.zhDaz, "zh.ch")}).</li>
+            <li>• After primary: Sek I (about 3 years), then <strong>apprenticeship (VET)</strong> or <strong>Gymnasium → Matura</strong>.</li>
+          </ul>
+        </div>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Step by step for new arrivals</h2>
+          <ol className="list-decimal pl-5 space-y-2">
+            <li>Register at your commune (see <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>first 30 days</Link>) and contact its school office.</li>
+            <li>The school holds a first meeting with you. In Canton Zurich, newly arrived school-age children are admitted to the public school straight away, regardless of residence status ({lnk(SRC.zhNew, "zh.ch")}).</li>
+            <li>Bring previous school reports so the school can place your child.</li>
+            <li>Ask about language support: DaZ lessons, and in some communes a reception class (Aufnahmeklasse) ({lnk(SRC.zhDaz, "zh.ch DaZ")}).</li>
+            <li>Ask about after-school care (Hort / Tagesschule); see our <Link href="/living/family" style={{ color: "var(--in)" }}>family guide</Link>.</li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>School stages and transitions</h2>
+          <div style={{ overflowX: "auto" }}>
+            <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <thead><tr style={{ color: "var(--text)" }}><th className="py-2 pr-4">Stage</th><th className="py-2 pr-4">Approx. age</th><th className="py-2">Key points</th></tr></thead>
+              <tbody>
+                <tr><td className="py-2 pr-4">Kindergarten</td><td className="py-2 pr-4">4–6</td><td className="py-2">Part of compulsory school, usually 2 years ({lnk(SRC.about, "source")}).</td></tr>
+                <tr><td className="py-2 pr-4">Primary</td><td className="py-2 pr-4">6–12</td><td className="py-2">A second national language and English are taught ({lnk(SRC.about, "source")}).</td></tr>
+                <tr><td className="py-2 pr-4">Lower secondary (Sek I)</td><td className="py-2 pr-4">12–15</td><td className="py-2">Usually 3 years, after an assessment around age 12. In Zurich: no exam; tracks A (most demanding) and B, some communes also C ({lnk(SRC.zhSek, "zh.ch")}).</td></tr>
+                <tr><td className="py-2 pr-4">Langgymnasium (Zurich)</td><td className="py-2 pr-4">from ~12</td><td className="py-2">6 years after 6th grade; central entrance exam (ZAP) in early March; 6-month probation ({lnk(SRC.zhLang, "zh.ch")}).</td></tr>
+                <tr><td className="py-2 pr-4">Kurzgymnasium (Zurich)</td><td className="py-2 pr-4">from ~14–15</td><td className="py-2">4 years, entry from 2nd or 3rd year of Sek via ZAP ({lnk(SRC.zhKurz, "zh.ch")}).</td></tr>
+                <tr><td className="py-2 pr-4">Upper secondary</td><td className="py-2 pr-4">~15+</td><td className="py-2">Choice between vocational education and training (apprenticeship) and the general academic route (Gymnasium/Matura) ({lnk(SRC.about, "source")}).</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3">Other cantons have their own Gymnasium rules; ask your cantonal education department. Moving commune or canton? Register at the new commune, which organises schooling and assigns the new school. Education allowance (min. CHF 268/month) is paid from 15 at the earliest while your child is in post-compulsory training, up to 25 ({lnk(SRC.famz, "BSV")}).</p>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>University admission with an Indian degree (ETH example)</h2>
+          <p>ETH Zurich admits Master&apos;s applicants with a foreign Bachelor&apos;s from a recognised university covering at least 3 years / 180 ECTS, equivalent in content to the ETH Bachelor, with good to very good grades ({lnk(SRC.ethPre, "ETH prerequisites")}). Foreign-degree applicants use the international window: for autumn 2027 it is 1–30 November 2026 ({lnk(SRC.ethDates, "ETH dates")}). For other universities, check their own admission pages linked below.</p>
+        </section>
+
+        <div className="glass rounded-2xl p-6">
+          <p className="font-semibold" style={{ color: "var(--text)" }}>Tips for Indians</p>
+          <ul className="mt-2 space-y-1">
+            <li>• An apprenticeship is a mainstream route here, not a fallback: the Swiss system offers it side by side with Gymnasium.</li>
+            <li>• The Gymnasium entrance exam in Zurich is in early March; prepare in advance.</li>
+          </ul>
+        </div>
+        <div className="glass rounded-2xl p-6">
+          <p className="font-semibold" style={{ color: "var(--text)" }}>Common mistakes to avoid</p>
+          <ul className="mt-2 space-y-1">
+            <li>• Choosing a flat before checking which school the address belongs to.</li>
+            <li>• Not asking for language support in the first weeks.</li>
+            <li>• Missing the ETH international application window (November).</li>
+          </ul>
+        </div>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
@@ -180,7 +276,7 @@ export default function EducationPage() {
 
         <div className="glass rounded-2xl p-6 border border-purple-500/20">
           <h3 className="text-base font-semibold text-purple-400 mb-2">Tip for New Arrivals</h3>
-          <p className="text-sm/70" style={{ color: "var(--text)" }}>Contact your Gemeinde (municipality) as soon as you register — they will tell you which public school your child is assigned to and what language support is available. The Swiss public school system is genuinely excellent and free of charge, including textbooks and most materials.</p>
+          <p className="text-sm/70" style={{ color: "var(--text)" }}>Contact your Gemeinde (municipality) as soon as you register — they will tell you which public school your child is assigned to and what language support is available. Public schooling is free of charge (Federal Constitution Art. 19).</p>
         </div>
 
         <div className="glass rounded-2xl p-6 border border-indigo-500/20 flex items-start justify-between gap-6">
@@ -192,6 +288,33 @@ export default function EducationPage() {
             View Guide →
           </a>
         </div>
+      </div>
+
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 text-sm" style={{ color: "var(--text-2)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+        <div className="space-y-6">
+          {RESOURCES.map(g => (
+            <div key={g.group} className="glass rounded-2xl p-6">
+              <p className="font-semibold mb-2" style={{ color: "var(--text)" }}>{g.group}</p>
+              <ul className="space-y-1">
+                {g.items.map(([n, d, u]) => <li key={u + n}><a href={u} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 600 }}>{n}</a> — {d}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <FaqSection faqs={PAGE_FAQS} />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-6 text-sm" style={{ color: "var(--text-2)" }}>
+        <div className="glass rounded-2xl p-6">
+          <p className="font-semibold" style={{ color: "var(--text)" }}>Official sources</p>
+          <ul className="mt-2 space-y-1 break-all">
+            {Object.values(SRC).map(u => <li key={u}>{lnk(u, u)}</li>)}
+          </ul>
+          <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026. University and school descriptions link to each institution&apos;s own website.</p>
+        </div>
+        <p>Related: <Link href="/living/family" style={{ color: "var(--in)" }}>Family</Link> · <Link href="/living/language" style={{ color: "var(--in)" }}>Language</Link> · <Link href="/living/housing" style={{ color: "var(--in)" }}>Housing</Link> · <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 //  BSV family allowances, benefits and conditions: https://www.bsv.admin.ch/en/family-allowances-benefits-and-conditions
 //  BSV income compensation for parents (maternity, other-parent, adoption leave): https://www.bsv.admin.ch/en/income-compensation-parents
 //  BAG health insurance requirement (3 months after arrival or birth): https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland
-//  BAG vaccinations: https://www.bag.admin.ch/bag/en/home/gesund-leben/gesundheitsfoerderung-und-praevention/impfungen-prophylaxe.html
+//  BAG vaccinations: https://www.bag.admin.ch/de/schweizerischer-impfplan
 //  Stadt Zürich childcare FAQ: https://www.stadt-zuerich.ch/de/lebenslagen/jugend-und-familie/fruehe-kindheit/familienergaenzende-kinderbetreuung/faq.html
 //  Basel-Stadt Kita Betreuungsbeiträge: https://www.bs.ch/ed/jfs/jfa/tagesbetreuung/kitas/beitraege
 //  About Switzerland, compulsory education: https://www.aboutswitzerland.eda.admin.ch/en/compulsory-education
@@ -20,7 +20,7 @@ const S = {
   famz: "https://www.bsv.admin.ch/en/family-allowances-benefits-and-conditions",
   leave: "https://www.bsv.admin.ch/en/income-compensation-parents",
   kvg: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",
-  vacc: "https://www.bag.admin.ch/bag/en/home/gesund-leben/gesundheitsfoerderung-und-praevention/impfungen-prophylaxe.html",
+  vacc: "https://www.bag.admin.ch/de/schweizerischer-impfplan",
   zhKita: "https://www.stadt-zuerich.ch/de/lebenslagen/jugend-und-familie/fruehe-kindheit/familienergaenzende-kinderbetreuung/faq.html",
   bsKita: "https://www.bs.ch/ed/jfs/jfa/tagesbetreuung/kitas/beitraege",
   school: "https://www.aboutswitzerland.eda.admin.ch/en/compulsory-education",
@@ -47,6 +47,38 @@ const PAGE_FAQS: Faq[] = [
   { q: "My baby was born in Switzerland. How do I get an Indian passport?", a: "First register the birth with the Indian mission (Embassy in Berne via VFS Global, or the Consulate General in Geneva), then apply for the child's passport. The Embassy says registration should be made within one year of birth. Check the official pages for current documents and fees." },
   { q: "What happens to the allowance when my child turns 16?", a: "The child allowance stops. If your child is in post-compulsory education or training (Gymnasium, apprenticeship, university), you get the education allowance of at least CHF 268 per month until training ends, at the latest at age 25." },
   { q: "Is childcare subsidised?", a: "Rules are set by each canton or commune. For example, the City of Zurich subsidises places at contracted Kitas, and Basel-Stadt pays income-based Betreuungsbeiträge. Ask your commune what applies where you live." },
+];
+
+const RESOURCES: { group: string; items: [string, string, string][] }[] = [
+  { group: "Official information", items: [
+    ["ch.ch: family allowances", "Plain-language federal overview of family allowances", "https://www.ch.ch/en/work/family-and-work/family-allowance"],
+    ["BSV: family allowances, benefits and conditions", "Federal minimum amounts, age limits, who pays", "https://www.bsv.admin.ch/en/family-allowances-benefits-and-conditions"],
+    ["BSV: family allowances FAQ", "Official answers to common allowance questions", "https://faq.bsv.admin.ch/en/family-allowances"],
+    ["BSV: income compensation for parents", "Maternity, other-parent and adoption leave pay", "https://www.bsv.admin.ch/en/income-compensation-parents"],
+    ["BAG: health insurance for residents", "Compulsory health insurance basics", "https://www.bag.admin.ch/en/health-insurance-for-people-resident-in-switzerland"],
+    ["BAG: Swiss vaccination schedule", "Official recommended vaccinations for children (DE/FR/IT)", "https://www.bag.admin.ch/de/schweizerischer-impfplan"],
+  ]},
+  { group: "Tools & calculators", items: [
+    ["priminfo.admin.ch", "Federal premium calculator for children's health insurance", "https://www.priminfo.admin.ch/en/praemien"],
+    ["AHV/IV information centre", "Leaflets on maternity and family allowance claims", "https://www.ahv-iv.ch/en/"],
+  ]},
+  { group: "Forms & how to apply (Indian paperwork)", items: [
+    ["VFS Global: newborn passport & birth registration (Berne)", "Checklist for a baby born in Switzerland", "https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/pdf/PASSPORT%20ISSUE%20NEWBORN%20&%20BIRTH%20REGISTRATION.pdf"],
+    ["VFS Global: passport services", "Indian passport services in Switzerland", "https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/index.html"],
+    ["Consulate General of India, Geneva", "Passport for a minor (Geneva jurisdiction)", "https://pmindiaun.gov.in/pages/NzM,"],
+  ]},
+  { group: "Contacts by canton", items: [
+    ["Zurich: Stadt Zürich childcare FAQ", "Kita places and subsidies in the city of Zurich", "https://www.stadt-zuerich.ch/de/lebenslagen/jugend-und-familie/fruehe-kindheit/familienergaenzende-kinderbetreuung/faq.html"],
+    ["Geneva: enrol a child in primary school", "Canton of Geneva school enrolment", "https://www.ge.ch/inscrire-mon-enfant-ecole-primaire"],
+    ["Geneva: after-school activities (parascolaire)", "City of Geneva after-school care registration", "https://www.geneve.ch/demarches/animation-parascolaire"],
+    ["Basel-Stadt: Kita Betreuungsbeiträge", "Income-based Kita subsidies", "https://www.bs.ch/ed/jfs/jfa/tagesbetreuung/kitas/beitraege"],
+    ["Bern: Betreuungsgutscheine", "Canton of Bern childcare vouchers", "https://www.be.ch/bg"],
+    ["Bern: kiBon", "Online application for Bern childcare vouchers", "https://www.kibon.ch/"],
+    ["Vaud: joining compulsory school", "Canton of Vaud enrolment for new pupils", "https://www.vd.ch/formation/enseignement-obligatoire-et-pedagogie-specialisee/rejoindre-lecole-obligatoire"],
+  ]},
+  { group: "Help & advice", items: [
+    ["kibesuisse", "Swiss association of childcare organisations", "https://www.kibesuisse.ch/"],
+  ]},
 ];
 
 const card = "glass rounded-2xl p-6";
@@ -181,6 +213,20 @@ export default function FamilyPage() {
           </ul>
         </div>
       </div>
+
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 text-sm" style={{ color: "var(--text-2)" }}>
+        <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+        <div className="space-y-6">
+          {RESOURCES.map(g => (
+            <div key={g.group} className="glass rounded-2xl p-6">
+              <p className="font-semibold mb-2" style={{ color: "var(--text)" }}>{g.group}</p>
+              <ul className="space-y-1">
+                {g.items.map(([n, d, u]) => <li key={u + n}><a href={u} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 600 }}>{n}</a> — {d}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <FaqSection faqs={PAGE_FAQS} />
 
