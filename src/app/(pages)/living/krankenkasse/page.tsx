@@ -1,46 +1,112 @@
+/*
+ * Sources (checked 28 November 2026):
+ * - https://www.bag.admin.ch/de/newnsb/BfuGvedj0OOX (2027 premiums: average CHF 412/month +5.0%; adults 487.60; young adults 338.80; children 128.10)
+ * - https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen (30 Nov deadline, mid-year switch, deductibles, 10% co-pay caps 700/350, CHF 15/day hospital, models, premium reductions)
+ * - https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland (3 months, backdated, late = surcharge, insurers must accept everyone, accident cover suspension)
+ * - https://www.priminfo.admin.ch/en/praemien (official premium calculator)
+ */
 import OrgLogo from "@/components/ui/OrgLogo";
-import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
-  title: "Swiss Health Insurance (Krankenkasse) Guide for Indians — Deductible, Tiers Payant & Provider Comparison",
-  description: "Complete Krankenkasse guide for Indians in Switzerland: choosing your annual deductible (Franchise CHF 300–2,500), Tiers payant vs. Tiers garant, mandatory vs. supplemental coverage, and how to switch providers in November.",
-  keywords: ["Krankenkasse India Switzerland", "Swiss health insurance Indians", "Franchise Krankenkasse CHF 2500", "Tiers payant Tiers garant Switzerland", "health insurance switch November Switzerland", "comparis.ch health insurance", "Krankenkasse English speakers Switzerland", "mandatory health insurance Switzerland deadline"],
+  title: "Swiss Health Insurance (Krankenkasse) Guide for Indians 2027",
+  description: "Krankenkasse for Indians in Switzerland: enrol within 3 months, 2027 average premium CHF 412/month, deductibles CHF 300–2,500, switch by 30 November.",
+  keywords: ["Krankenkasse India Switzerland", "Swiss health insurance Indians", "Krankenkasse 2027 premiums", "Franchise Krankenkasse CHF 2500", "health insurance switch 30 November Switzerland", "priminfo premium calculator", "Prämienverbilligung", "mandatory health insurance Switzerland deadline"],
+  alternates: { canonical: "https://indiaspora.ch/living/krankenkasse" },
 };
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
-  name: "How to Choose Swiss Health Insurance (Krankenkasse) as an Indian Expat",
-  description: "Step-by-step guide for choosing Swiss mandatory health insurance, including franchise selection and model choice.",
+  name: "How to choose Swiss basic health insurance (Krankenkasse)",
+  description: "Step-by-step guide for choosing Swiss mandatory health insurance, including deductible and model choice.",
   step: [
-    { "@type": "HowToStep", name: "Understand the mandatory deadline", text: "Register for Krankenkasse within 3 months of arrival — it is retroactive to your arrival date. Missing the deadline means the canton assigns you an insurer and you lose the right to choose." },
-    { "@type": "HowToStep", name: "Choose your annual deductible (Franchise)", text: "Low Franchise (CHF 300): Highest monthly premium (~CHF 420/mo in ZH), but you pay a maximum of CHF 300 out-of-pocket per year before the insurer covers 90%. High Franchise (CHF 2,500): Lowest monthly premium (~CHF 280/mo in ZH), but you pay the first CHF 2,500 of every claim. Choose CHF 2,500 if you rarely visit the doctor; CHF 300 if you have a family or chronic conditions." },
-    { "@type": "HowToStep", name: "Choose your insurance model", text: "Standard (Freie Arztwahl): See any doctor. Most expensive. HMO/Telmed: Must call a hotline or visit a designated HMO centre first — 10–15% cheaper. Family doctor model (Hausarzt): 10% cheaper, must register with one GP. For Indians: the Telmed model suits those comfortable with English-language phone triage." },
-    { "@type": "HowToStep", name: "Tiers payant vs. Tiers garant", text: "Tiers payant: Insurer pays the doctor directly. You pay nothing upfront. Standard in Geneva and Vaud. Preferred for frequent visits. Tiers garant: Doctor bills you; you pay, then claim reimbursement from insurer. Standard in Zurich and Basel. You need CHF 500–2,000 cash buffer for unexpected bills." },
-    { "@type": "HowToStep", name: "Compare and enrol", text: "Use comparis.ch with your PLZ to compare premiums. Enrol directly on insurer's website. Send old insurer written cancellation by 30 November to switch from 1 January." },
+    { "@type": "HowToStep", name: "Enrol within 3 months", text: "Anyone settling in Switzerland must take out basic health insurance within three months. If on time, cover starts from the beginning of residence." },
+    { "@type": "HowToStep", name: "Choose a deductible", text: "Adults choose an annual deductible between CHF 300 and CHF 2,500; children between CHF 0 and CHF 600." },
+    { "@type": "HowToStep", name: "Choose a model", text: "Standard model with free choice of doctor, or an alternative model where the first contact is a practice, a telemedicine service, a partner pharmacy, or a choice of these." },
+    { "@type": "HowToStep", name: "Compare and apply", text: "Compare premiums on priminfo.ch and apply directly to the insurer. Insurers must accept you for basic insurance." },
   ],
 };
 
-const PROVIDERS = [
-  { name: "CSS", languages: "English, German, French, Italian", model: "Standard, HMO, Telmed", note: "Large network; good English phone support", url: "https://www.css.ch/en" },
-  { name: "Helsana", languages: "English, German, French", model: "Standard, HMO, Telmed, BeneFit", note: "Strong supplemental dental; popular in ZH", url: "https://www.helsana.ch/en" },
-  { name: "Concordia", languages: "German, French", model: "Standard, HMO", note: "Budget-friendly; limited English support", url: "https://www.concordia.ch/en" },
-  { name: "Swica", languages: "English, German, French", model: "Standard, HMO, Telmed", note: "Wellness benefits; popular with expats", url: "https://www.swica.ch/en" },
-  { name: "Atupri", languages: "German, French", model: "Standard, Telmed, HMO", note: "Digital-first; cheapest Telmed in several PLZ", url: "https://www.atupri.ch/en" },
-  { name: "Assura", languages: "French, German", model: "Standard, HMO", note: "Cheapest in French-speaking cantons; limited English", url: "https://www.assura.ch/en" },
-  { name: "KPT", languages: "German, English", model: "Standard, Telmed, HMO", note: "Strong in Bern region; competitive pricing", url: "https://www.kpt.ch/en" },
+const IN_SHORT = [
+  "Mandatory for everyone living in Switzerland — enrol within 3 months of arrival; on time, cover is backdated to arrival.",
+  "2027 average premium: CHF 412/month (+5.0%). Adults CHF 487.60, young adults CHF 338.80, children CHF 128.10.",
+  "Adult deductible (Franchise): CHF 300–2,500 per year. Then you pay 10% co-pay, max CHF 700/year (children CHF 350).",
+  "Basic cover is the same by law at every insurer — premiums differ, so compare on priminfo.ch.",
+  "To switch insurer for 1 January, your cancellation must reach the insurer by 30 November.",
 ];
 
-const FRANCHISE_TABLE = [
-  { franchise: "CHF 300", monthlyZH: "~CHF 415", monthlyBS: "~CHF 440", monthlyGE: "~CHF 490", monthlyVD: "~CHF 465", bestFor: "Families, chronic conditions, frequent GP visits" },
-  { franchise: "CHF 500", monthlyZH: "~CHF 395", monthlyBS: "~CHF 418", monthlyGE: "~CHF 465", monthlyVD: "~CHF 440", bestFor: "Moderate risk; predictable annual costs" },
-  { franchise: "CHF 1,000", monthlyZH: "~CHF 360", monthlyBS: "~CHF 380", monthlyGE: "~CHF 425", monthlyVD: "~CHF 400", bestFor: "Healthy adults with 1–2 doctor visits/year" },
-  { franchise: "CHF 1,500", monthlyZH: "~CHF 340", monthlyBS: "~CHF 358", monthlyGE: "~CHF 400", monthlyVD: "~CHF 375", bestFor: "Young professionals; emergency-only coverage" },
-  { franchise: "CHF 2,000", monthlyZH: "~CHF 325", monthlyBS: "~CHF 342", monthlyGE: "~CHF 380", monthlyVD: "~CHF 355", bestFor: "Rarely visits doctor; invests premium savings" },
-  { franchise: "CHF 2,500", monthlyZH: "~CHF 308", monthlyBS: "~CHF 325", monthlyGE: "~CHF 362", monthlyVD: "~CHF 338", bestFor: "Healthy, high-earning individual — maximum savings" },
+const PREMIUMS_2027 = [
+  { group: "Average (all ages)", amount: "CHF 412.00", change: "+5.0%" },
+  { group: "Adults", amount: "CHF 487.60", change: "+4.9%" },
+  { group: "Young adults", amount: "CHF 338.80", change: "+4.8%" },
+  { group: "Children", amount: "CHF 128.10", change: "+4.6%" },
 ];
+
+const COSTS = [
+  { item: "Deductible (Franchise) — adults", value: "CHF 300 to 2,500 per year" },
+  { item: "Deductible — children & youth up to 18", value: "CHF 0 to 600 per year" },
+  { item: "Co-pay (Selbstbehalt) after deductible", value: "10% of costs" },
+  { item: "Co-pay annual cap", value: "CHF 700 adults · CHF 350 children/youth" },
+  { item: "Hospital contribution", value: "CHF 15 per day (not for children, or young adults up to 25 in training)" },
+];
+
+const MODELS = [
+  { name: "Standard", desc: "Free choice of doctor." },
+  { name: "Practice (PRAXIS)", desc: "First contact is a fixed practice, e.g. a GP or medical centre." },
+  { name: "Telemedicine / digital (TEL_DIG)", desc: "First contact by phone or app." },
+  { name: "Pharmacy (PHARM)", desc: "First contact is a partner pharmacy of the insurer." },
+  { name: "Flexible (FLEX)", desc: "Choice among several first-contact options." },
+];
+
+const PROVIDERS = [
+  { name: "CSS", url: "https://www.css.ch/en" },
+  { name: "Helsana", url: "https://www.helsana.ch/en" },
+  { name: "Concordia", url: "https://www.concordia.ch/en" },
+  { name: "Swica", url: "https://www.swica.ch/en" },
+  { name: "Atupri", url: "https://www.atupri.ch/" },
+  { name: "Assura", url: "https://www.assura.ch/" },
+  { name: "KPT", url: "https://www.kpt.ch/en" },
+];
+
+const RESOURCES: { group: string; items: { name: string; what: string; href: string }[] }[] = [
+  { group: "Official information", items: [
+    { name: "FOPH — Requirement to obtain insurance", what: "Who must insure, 3-month rule, late enrolment", href: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
+    { name: "FOPH — Premiums and costs FAQ", what: "Switching, deductibles, co-pay, models, subsidies (German)", href: "https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen" },
+    { name: "FOPH — 2027 premiums announcement", what: "Official 2027 average premiums", href: "https://www.bag.admin.ch/de/newnsb/BfuGvedj0OOX" },
+  ] },
+  { group: "Tools & calculators", items: [
+    { name: "priminfo.ch", what: "Official FOPH premium calculator for all insurers and models", href: "https://www.priminfo.admin.ch/en/praemien" },
+    { name: "priminfo.ch home", what: "Sample cancellation letters, FAQs, premium hotline", href: "https://www.priminfo.admin.ch/en/" },
+  ] },
+  { group: "Premium reductions (Prämienverbilligung) by canton", items: [
+    { name: "Zurich — SVA Zürich", what: "Individual premium reduction, canton of Zurich", href: "https://www.svazurich.ch/" },
+    { name: "Geneva — Subside d'assurance-maladie", what: "Apply for a premium subsidy in Geneva", href: "https://www.ge.ch/demander-subside-assurance-maladie" },
+    { name: "Basel-Stadt — Amt für Sozialbeiträge", what: "Premium reductions, Basel-Stadt", href: "https://www.asb.bs.ch/" },
+    { name: "Bern — Prämienverbilligung", what: "Premium reductions, canton of Bern", href: "https://www.be.ch/praemienverbilligung" },
+    { name: "Vaud — Assurance-maladie", what: "Health insurance and subsidies, canton of Vaud", href: "https://www.vd.ch/themes/sante-soins-et-handicap/assurance-maladie" },
+  ] },
+  { group: "Help & advice", items: [
+    { name: "Health insurance ombudsman", what: "Free, neutral help in disputes with your insurer", href: "https://www.om-kv.ch/" },
+    { name: "Stiftung für Konsumentenschutz", what: "Consumer protection advice", href: "https://www.konsumentenschutz.ch/" },
+  ] },
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "When must I take out health insurance after arriving?", a: "Within three months of taking up residence. If you enrol on time, cover and premiums start from your arrival date. If you are late, cover starts only on enrolment and you pay a surcharge unless the delay is justified." },
+  { q: "Can an insurer refuse me because of a health condition?", a: "No. For basic insurance, insurers must accept every applicant regardless of age or health, without waiting periods or health questionnaires." },
+  { q: "How much will I pay in 2027?", a: "It depends on canton, age, deductible, insurer and model. The 2027 national average is CHF 412 per month; for adults CHF 487.60. Get your real figure on priminfo.ch." },
+  { q: "What is the deadline to switch insurer?", a: "Your cancellation must reach your current insurer by 30 November (receipt counts, not the postmark) to switch from 1 January. FOPH recommends sending it by mid-November by registered post." },
+  { q: "Can I switch mid-year?", a: "Only if you have the standard model with the CHF 300 deductible: cancellation by end of March takes effect at the end of June (letter must arrive by 31 March)." },
+  { q: "I get accident insurance through my job — do I need it in my Krankenkasse too?", a: "If you are fully covered under the Accident Insurance Act (typically through your employer), you can ask your insurer to suspend accident cover and your premium is reduced." },
+  { q: "Can I get help paying premiums?", a: "Yes, if you have modest means. Your canton sets the rules; some reduce premiums automatically, others require an application. See the cantonal links below." },
+  { q: "What about dental, private room or other extras?", a: "Those are supplementary insurances, separate from basic insurance. See our insurance guide.", links: [{ label: "Insurance guide", href: "/living/insurance" }] },
+];
+
+const linkCls = "text-orange-400 hover:underline";
 
 export default function KrankenkassePage() {
   return (
@@ -49,120 +115,169 @@ export default function KrankenkassePage() {
       <div>
         <PageHeader
           title="Swiss Health Insurance (Krankenkasse) Guide"
-          subtitle="Choose your deductible, model, and provider with confidence. From mandatory enrolment deadlines to Tiers payant vs. Tiers garant — the complete Indian expat guide."
+          subtitle="Deadlines, 2027 premiums, deductibles, models and switching — explained for Indians new to Switzerland and those already living here."
           badge="🏥 Health Insurance"
           gradient="from-blue-500 to-teal-600"
-        heroImage="/images/heroes/living-krankenkasse.webp"
-        heroImageAlt="Swiss health insurance guide for Indians"
-        heroImagePosition="center 45%"
+          heroImage="/images/heroes/living-krankenkasse.webp"
+          heroImageAlt="Swiss health insurance guide for Indians"
+          heroImagePosition="center 45%"
           breadcrumbs={[{ label: "Living in Switzerland", href: "/living" }, { label: "Health Insurance" }]}
         />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
 
-          {/* Critical deadline */}
+          <div className="glass rounded-2xl p-6 border border-teal-500/30">
+            <h2 className="font-bold mb-3 text-teal-400">In short</h2>
+            <ul className="space-y-2 text-sm" style={{ color: "var(--text)" }}>
+              {IN_SHORT.map((b) => (<li key={b} className="flex gap-2"><span className="text-teal-400">•</span>{b}</li>))}
+            </ul>
+          </div>
+
           <div className="rounded-xl border-2 border-red-500/40 bg-red-500/5 p-5">
-            <div className="font-bold text-red-400 mb-2 text-sm">⏰ Critical Deadline</div>
+            <div className="font-bold text-red-400 mb-2 text-sm">⏰ Newcomer deadline</div>
             <p className="text-sm" style={{ color: "var(--text)" }}>
-              Register for Krankenkasse within <strong>3 months of arrival</strong>. Coverage is retroactive to your arrival date — so any hospital visit in those 3 months is covered. Miss the deadline and the canton assigns an insurer for you, removing your right to choose.
+              Take out basic insurance within <strong>3 months of arrival</strong> — for each family member individually. On time, cover is backdated to your arrival date. Late, cover only starts on enrolment and you pay a surcharge.
             </p>
           </div>
 
-          {/* Franchise table */}
           <section>
-            <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Annual Deductible (Franchise) — 2025 Premium Estimates</h2>
-            <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>Premiums vary by canton and PLZ. Verify exact premiums at <a href="https://www.comparis.ch/krankenkassen" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">comparis.ch</a>.</p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs border-collapse">
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Step by step for newcomers</h2>
+            <ol className="glass rounded-xl p-5 space-y-2 text-sm list-decimal list-inside" style={{ color: "var(--text-2)" }}>
+              <li>Register at your commune (see <Link href="/living/first-30-days" className={linkCls}>First 30 days</Link>).</li>
+              <li>Pick a deductible: adults CHF 300–2,500. Higher deductible = lower premium, more paid out of pocket.</li>
+              <li>Pick a model: standard (free choice of doctor) or an alternative model with a fixed first contact.</li>
+              <li>Compare all insurers for your postcode on <a href="https://www.priminfo.admin.ch/en/praemien" target="_blank" rel="noopener noreferrer" className={linkCls}>priminfo.ch</a>.</li>
+              <li>Apply directly to the insurer. If your employer covers accidents, ask to exclude accident cover.</li>
+            </ol>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>2027 average monthly premiums (official)</h2>
+            <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>National averages announced by FOPH. Your premium depends on canton, age, deductible, insurer and model.</p>
+            <div style={{ overflowX: "auto" }}>
+              <table className="w-full text-sm border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
                 <thead>
                   <tr style={{ borderBottom: "2px solid var(--border)" }}>
-                    <th className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>Franchise</th>
-                    <th className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>ZH/mo</th>
-                    <th className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>BS/mo</th>
-                    <th className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>GE/mo</th>
-                    <th className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>VD/mo</th>
-                    <th className="text-left py-2 font-bold" style={{ color: "var(--text)" }}>Best for</th>
+                    <th className="text-left py-2 pr-3" style={{ color: "var(--text)" }}>Group</th>
+                    <th className="text-right py-2 pr-3" style={{ color: "var(--text)" }}>2027 / month</th>
+                    <th className="text-right py-2" style={{ color: "var(--text)" }}>vs 2026</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {FRANCHISE_TABLE.map((row, i) => (
-                    <tr key={i} style={{ borderBottom: "1px solid var(--border)" }}>
-                      <td className="py-2.5 pr-3 font-bold text-orange-400">{row.franchise}</td>
-                      <td className="py-2.5 pr-3" style={{ color: "var(--text-2)" }}>{row.monthlyZH}</td>
-                      <td className="py-2.5 pr-3" style={{ color: "var(--text-2)" }}>{row.monthlyBS}</td>
-                      <td className="py-2.5 pr-3" style={{ color: "var(--text-2)" }}>{row.monthlyGE}</td>
-                      <td className="py-2.5 pr-3" style={{ color: "var(--text-2)" }}>{row.monthlyVD}</td>
-                      <td className="py-2.5 text-xs" style={{ color: "var(--text-3)" }}>{row.bestFor}</td>
+                  {PREMIUMS_2027.map((r) => (
+                    <tr key={r.group} style={{ borderBottom: "1px solid var(--border)" }}>
+                      <td className="py-2.5 pr-3" style={{ color: "var(--text-2)" }}>{r.group}</td>
+                      <td className="py-2.5 pr-3 text-right font-bold text-orange-400">{r.amount}</td>
+                      <td className="py-2.5 text-right" style={{ color: "var(--text-2)" }}>{r.change}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             </div>
-            <p className="text-xs mt-2" style={{ color: "var(--text-3)" }}>* Indicative 2025 figures for standard model (Freie Arztwahl). Add 10% Selbstbehalt (co-insurance) above deductible up to a max of CHF 700/year additional.</p>
           </section>
 
-          {/* Tiers payant vs garant */}
           <section>
-            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Tiers Payant vs. Tiers Garant</h2>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div className="glass rounded-xl p-5 border border-teal-500/20">
-                <h3 className="font-bold text-teal-400 mb-2"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="✅" size={17} /></span>Tiers Payant (recommended for Indians)</h3>
-                <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>Insurer pays the doctor directly. You pay nothing upfront for covered services.</p>
-                <ul className="text-xs space-y-1" style={{ color: "var(--text-2)" }}>
-                  <li>• Standard in Geneva and Vaud</li>
-                  <li>• No cash buffer needed for doctor visits</li>
-                  <li>• Preferred if visiting doctors frequently</li>
-                  <li>• Ask any doctor in ZH: &quot;Do you accept Tiers payant?&quot;</li>
-                </ul>
-              </div>
-              <div className="glass rounded-xl p-5 border border-orange-500/20">
-                <h3 className="font-bold text-orange-400 mb-2"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="⚡" size={18} /></span>Tiers Garant (standard in ZH, BS)</h3>
-                <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>Doctor bills you directly. You pay the full amount, then claim reimbursement from your insurer.</p>
-                <ul className="text-xs space-y-1" style={{ color: "var(--text-2)" }}>
-                  <li>• Requires CHF 500–2,000 cash buffer for large bills</li>
-                  <li>• Reimbursement takes 2–4 weeks</li>
-                  <li>• Specialist visits: bills can reach CHF 800–1,500</li>
-                  <li>• Saves nothing vs. Tiers payant — purely administrative</li>
-                </ul>
-              </div>
+            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>What you pay on top of the premium</h2>
+            <div style={{ overflowX: "auto" }}>
+              <table className="w-full text-sm border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
+                <tbody>
+                  {COSTS.map((c) => (
+                    <tr key={c.item} style={{ borderBottom: "1px solid var(--border)" }}>
+                      <td className="py-2.5 pr-3 font-semibold" style={{ color: "var(--text)" }}>{c.item}</td>
+                      <td className="py-2.5" style={{ color: "var(--text-2)" }}>{c.value}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
           </section>
 
-          {/* Provider table */}
           <section>
-            <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>English-Friendly Providers</h2>
-            <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>All major Swiss insurers offer basic (Grundversicherung) coverage at legally identical prices per canton and PLZ — the only differences are service, language, and model options.</p>
+            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Insurance models</h2>
+            <div className="grid gap-3 md:grid-cols-2">
+              {MODELS.map((m) => (
+                <div key={m.name} className="glass rounded-xl p-4">
+                  <h3 className="font-bold text-sm text-teal-400 mb-1">{m.name}</h3>
+                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{m.desc}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Insurers (examples)</h2>
+            <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>Basic insurance benefits are set by law and identical at every insurer; premiums, models and service differ. This list is not a recommendation — priminfo.ch lists all authorised insurers.</p>
             <div className="grid gap-3 md:grid-cols-2">
               {PROVIDERS.map((p) => (
-                <div key={p.name} className="glass rounded-xl p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <OrgLogo name={p.name} />
-                    <h3 className="font-bold text-sm" style={{ color: "var(--text)" }}>{p.name}</h3>
-                    <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-xs text-orange-400 hover:underline">Website ↗</a>
-                  </div>
-                  <div className="text-xs space-y-0.5" style={{ color: "var(--text-2)" }}>
-                    <div><span className="font-semibold" style={{ color: "var(--text)" }}>Languages:</span> {p.languages}</div>
-                    <div><span className="font-semibold" style={{ color: "var(--text)" }}>Models:</span> {p.model}</div>
-                    <div className="text-orange-400/80 italic mt-1">{p.note}</div>
+                <div key={p.name} className="glass rounded-xl p-4 flex items-center justify-between">
+                  <OrgLogo name={p.name} />
+                  <h3 className="font-bold text-sm" style={{ color: "var(--text)" }}>{p.name}</h3>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-xs text-orange-400 hover:underline">Website ↗</a>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Already living here? Review every autumn</h2>
+            <div className="glass rounded-xl p-5 border border-blue-500/20">
+              <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
+                <li>📅 <strong style={{ color: "var(--text)" }}>30 November:</strong> your cancellation must <em>arrive</em> at your insurer by this date to switch from 1 January. Send it by mid-November, registered or A-Post Plus, and keep proof.</li>
+                <li>📅 <strong style={{ color: "var(--text)" }}>Mid-year:</strong> only with the standard model and CHF 300 deductible — letter must arrive by 31 March, switch takes effect after end of June.</li>
+                <li>🔁 <strong style={{ color: "var(--text)" }}>Change deductible or model</strong> when you compare each autumn on priminfo.ch.</li>
+                <li>💰 <strong style={{ color: "var(--text)" }}>Premium reduction:</strong> on modest incomes your canton may reduce premiums — automatically in some cantons, by application in others.</li>
+                <li>👶 <strong style={{ color: "var(--text)" }}>New baby:</strong> insure the child within 3 months of birth; on time, cover runs from birth. See <Link href="/living/family" className={linkCls}>Family</Link>.</li>
+              </ul>
+            </div>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+            <ul className="glass rounded-xl p-5 space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
+              <li>• Waiting past 3 months — you pay a surcharge and have no cover for the gap.</li>
+              <li>• Posting the cancellation on 30 November — it must <em>arrive</em> by then.</li>
+              <li>• Paying for accident cover twice when your employer already covers you.</li>
+              <li>• Confusing basic insurance with supplementary insurance (dental, private room) — see <Link href="/living/insurance" className={linkCls}>Insurance</Link>.</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+            <div className="space-y-6">
+              {RESOURCES.map((g) => (
+                <div key={g.group}>
+                  <h3 className="text-xs font-bold uppercase tracking-wide mb-2 text-teal-400">{g.group}</h3>
+                  <div className="grid sm:grid-cols-2 gap-3">
+                    {g.items.map((r) => (
+                      <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-xl p-4 block">
+                        <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{r.name} ↗</p>
+                        <p className="text-xs" style={{ color: "var(--text-3)" }}>{r.what}</p>
+                      </a>
+                    ))}
                   </div>
                 </div>
               ))}
             </div>
           </section>
 
-          {/* Switching */}
-          <section>
-            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Switching Insurers</h2>
-            <div className="glass rounded-xl p-5 border border-blue-500/20">
-              <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                <li>📅 <strong style={{ color: "var(--text)" }}>30 November:</strong> Cancellation deadline for switching from 1 January. Send cancellation by <em>registered letter</em> (Einschreiben).</li>
-                <li>📅 <strong style={{ color: "var(--text)" }}>30 June:</strong> Deadline to switch from 1 July (if changing franchise mid-year — only downwards, CHF 300, is allowed).</li>
-                <li>💡 <strong style={{ color: "var(--text)" }}>Free switch:</strong> You may switch mid-year if your insurer raises premiums — 30-day notice period.</li>
-                <li>🔗 <a href="https://www.comparis.ch/krankenkassen" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">comparis.ch</a> generates the cancellation letter automatically after you choose a new insurer.</li>
-              </ul>
-            </div>
-          </section>
+          <p className="text-sm" style={{ color: "var(--text-2)" }}>
+            Related: <Link href="/living/healthcare" className={linkCls}>Healthcare</Link> · <Link href="/living/insurance" className={linkCls}>Insurance</Link> · <Link href="/living/family" className={linkCls}>Family</Link> · <Link href="/living/first-30-days" className={linkCls}>First 30 days</Link>
+          </p>
+        </div>
 
+        <FaqSection faqs={PAGE_FAQS} />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+          <div className="glass rounded-2xl p-6 text-xs" style={{ color: "var(--text-3)" }}>
+            <h2 className="text-sm font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
+            <ul className="space-y-1 break-all">
+              <li><a className={linkCls} href="https://www.bag.admin.ch/de/newnsb/BfuGvedj0OOX" target="_blank" rel="noopener noreferrer">FOPH — 2027 premiums</a></li>
+              <li><a className={linkCls} href="https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen" target="_blank" rel="noopener noreferrer">FOPH — Prämien und Kosten: Antworten auf häufige Fragen</a></li>
+              <li><a className={linkCls} href="https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" target="_blank" rel="noopener noreferrer">FOPH — Requirement to obtain insurance</a></li>
+              <li><a className={linkCls} href="https://www.priminfo.admin.ch/en/praemien" target="_blank" rel="noopener noreferrer">priminfo.ch</a></li>
+            </ul>
+            <p className="mt-3">Information checked 28 November 2026.</p>
+          </div>
         </div>
       </div>
     </>

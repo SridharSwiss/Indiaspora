@@ -19,6 +19,29 @@ export const metadata: Metadata = {
 };
 
 type Guide = { icon: LucideIcon; label: string; href: string; desc: string; isNew?: boolean };
+
+// Card photos (royalty-free images already used on the guide pages)
+const IMG: Record<string, string> = {
+  "/living/permits": "/images/cities/gallery/bern-6.webp",
+  "/living/legal": "/images/heroes/living-legal.webp",
+  "/living/welcome": "/images/heroes/living-welcome.webp",
+  "/living/first-30-days": "/images/heroes/living-first-30-days.webp",
+  "/living/housing": "/images/heroes/living-housing.webp",
+  "/living/krankenkasse": "/images/heroes/living-krankenkasse.webp",
+  "/living/insurance": "/images/heroes/advice.webp",
+  "/living/banking": "/images/heroes/living-banking.webp",
+  "/living/transport": "/images/heroes/living-transport.webp",
+  "/living/language": "/images/heroes/living-language.webp",
+  "/living/healthcare": "/images/heroes/living-healthcare.webp",
+  "/living/driving-license": "/images/heroes/living-driving-license.webp",
+  "/living/recycling": "/images/heroes/living-recycling.webp",
+  "/living/family": "/images/heroes/living-education.webp",
+  "/living/education": "/images/heroes/living-education-zurich.webp",
+  "/living/parents-visiting": "/images/heroes/living-parents-visiting.webp",
+  "/living/taxes": "/images/heroes/living-taxes.webp",
+  "/living/pension": "/images/heroes/living-pension.webp",
+  "/living/indian-passport-renewal-switzerland": "/images/cities/gallery/bern-2.webp",
+};
 type Stage = { step: string; title: string; when: string; guides: Guide[] };
 
 const STAGES: Stage[] = [
@@ -116,6 +139,10 @@ export default function LivingPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {s.guides.map(g => (
                   <Link key={g.href} href={g.href} className="glass rounded-2xl p-5 card-hover group block" style={{ textDecoration: "none" }}>
+                    {IMG[g.href] && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={IMG[g.href]} alt="" loading="lazy" className="w-full object-cover rounded-xl mb-4" style={{ height: 140 }} />
+                    )}
                     <div className="flex items-center justify-between mb-3">
                       <g.icon size={22} style={{ color: "var(--in)" }} aria-hidden />
                       {g.isNew && <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: "var(--in)", color: "#1A1410" }}>New</span>}

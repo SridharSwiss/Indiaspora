@@ -62,6 +62,8 @@ export default function PassportRenewalPage() {
         title="Indian Passport Renewal in Switzerland"
         subtitle="Steps, documents, fees in CHF and processing times for renewing (re-issuing) an Indian passport while living in Switzerland."
         badge="Living guide"
+        heroImage="/images/cities/gallery/bern-2.webp"
+        heroImageAlt="Bern old town, home of the Embassy of India in Switzerland"
         breadcrumbs={[{ label: "Living", href: "/living" }, { label: "Indian passport renewal" }]}
       />
 

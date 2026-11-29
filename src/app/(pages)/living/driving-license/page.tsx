@@ -1,104 +1,222 @@
-import EmojiIcon from "@/components/ui/EmojiIcon";
+/*
+ * Sources (checked 28 November 2026):
+ * https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/auslaendischer-fuehrerausweis/auslaendischen-fuehrerausweis-umtauschen.html
+ * https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/auslaendischer-fuehrerausweis/so-bereiten-sie-sich-gut-auf-ihre-kontrollfahrt-vor.html
+ * https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/verkehrsmedizin/kontrolluntersuchung-ab75.html
+ * https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/internationaler-fuehrerschein.html
+ * https://www.ge.ch/echanger-son-permis-conduire-etranger
+ * https://www.vd.ch/mobilite/automobile-et-navigation/permis/echanger-un-permis-etranger
+ * https://www.vd.ch/mobilite/automobile-et-navigation/permis/course-de-controle
+ * https://www.vd.ch/prestation/echanger-un-permis-de-conduire-etranger
+ * https://www.bs.ch/en/node/13809
+ * https://www.bs.ch/jsd/polizei/unsere-hauptabteilungen/verkehr/motorfahrzeugkontrolle/antworten-auf-haeufige-fragen-der-mfk
+ * https://www.bs.ch/en/node/13813
+ * https://www.svsa.sid.be.ch/
+ * https://www.asa.ch/
+ * https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de (VZV)
+ */
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
-  title: "Convert Indian Driving License in Switzerland — Kontrollfahrt Guide",
-  description: "How to convert your Indian driving license in Switzerland. The Kontrollfahrt (practical driving test) must be passed within 12 months of arrival. One attempt only — step-by-step guide for Zurich, Basel, Geneva, and Bern.",
-  keywords: ["convert Indian driving license Switzerland", "Kontrollfahrt Switzerland Indians", "Indian driving license Switzerland 12 months", "Swiss driving test Strassenverkehrsamt", "driving instructor Zurich English Hindi", "Indian license exchange Switzerland", "Kontrollfahrt guide", "Führerausweis India Switzerland"],
+  title: "Convert an Indian Driving Licence in Switzerland (Kontrollfahrt)",
+  description: "Exchange your Indian licence within 12 months: control drive (one attempt), eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud, plus checks from age 75.",
+  keywords: ["convert Indian driving license Switzerland", "Kontrollfahrt", "course de contrôle", "Indian license exchange Zurich", "échange permis Genève", "Führerausweis umtauschen"],
+  alternates: { canonical: "https://indiaspora.ch/living/driving-license" },
   openGraph: {
-    title: "Convert Indian Driving License in Switzerland",
-    description: "Complete guide to converting your Indian driving license via the Kontrollfahrt — one attempt, 12-month deadline.",
+    title: "Convert an Indian Driving Licence in Switzerland",
+    description: "12-month deadline, one-attempt control drive, documents and fees by canton.",
   },
 };
 
-const drivingSchema = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to Convert an Indian Driving License in Switzerland (Kontrollfahrt)",
-  "description": "Step-by-step guide for Indian nationals to convert their Indian driving license to a Swiss Führerausweis via the mandatory Kontrollfahrt practical driving test.",
-  "totalTime": "PT2M",
-  "step": [
-    { "@type": "HowToStep", "name": "Verify your 12-month deadline", "text": "Your 12-month period starts from your official Swiss arrival/residence date (Anmeldedatum). Check your Anmeldung confirmation letter for this date. After 12 months, you must pass both theory and practical tests like any new driver." },
-    { "@type": "HowToStep", "name": "Get your Indian license officially translated", "text": "Translate your Indian driving license into German, French, or Italian via a sworn translator (vereidigter Übersetzer). Do NOT use Google Translate." },
-    { "@type": "HowToStep", "name": "Take 5–8 driving lessons with a local instructor", "text": "The Kontrollfahrt tests your knowledge of Swiss road rules and local test routes. An instructor familiar with your Strassenverkehrsamt test routes is essential." },
-    { "@type": "HowToStep", "name": "Apply at your canton Strassenverkehrsamt", "text": "Submit your application at the cantonal Strassenverkehrsamt (Road Traffic Office). Bring: Indian driving license (original + translation), passport, residence permit, passport photos, and application fee (~CHF 150–220)." },
-    { "@type": "HowToStep", "name": "Pass the Kontrollfahrt (one attempt only)", "text": "A designated examiner drives with you for 45–60 minutes. You are assessed on Swiss road rules, right-of-way, roundabouts, highway driving, and parking. You get exactly ONE attempt." },
-  ]
+const SRC = {
+  zh: "https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/auslaendischer-fuehrerausweis/auslaendischen-fuehrerausweis-umtauschen.html",
+  zhPrep: "https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/auslaendischer-fuehrerausweis/so-bereiten-sie-sich-gut-auf-ihre-kontrollfahrt-vor.html",
+  zh75: "https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/verkehrsmedizin/kontrolluntersuchung-ab75.html",
+  zhIdp: "https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/internationaler-fuehrerschein.html",
+  ge: "https://www.ge.ch/echanger-son-permis-conduire-etranger",
+  vd: "https://www.vd.ch/mobilite/automobile-et-navigation/permis/echanger-un-permis-etranger",
+  vdCourse: "https://www.vd.ch/mobilite/automobile-et-navigation/permis/course-de-controle",
+  vdForm: "https://www.vd.ch/prestation/echanger-un-permis-de-conduire-etranger",
+  bs: "https://www.bs.ch/en/node/13809",
+  bsFaq: "https://www.bs.ch/jsd/polizei/unsere-hauptabteilungen/verkehr/motorfahrzeugkontrolle/antworten-auf-haeufige-fragen-der-mfk",
+  bs75: "https://www.bs.ch/en/node/13813",
+  be: "https://www.svsa.sid.be.ch/",
+  asa: "https://www.asa.ch/",
+  vzv: "https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de",
 };
+
+const cantons = [
+  { canton: "Zurich (ZH)", office: "Strassenverkehrsamt", url: SRC.zh, facts: "12 months from entry. Identity check CHF 20 at your Gemeinde or the office. Control drive only once. Licence by post in 10–14 working days if no drive is needed." },
+  { canton: "Geneva (GE)", office: "Office cantonal des véhicules (OCV)", url: SRC.ge, facts: "12 months from taking up residence. Fee CHF 150 (CHF 200 for C, C1, D). Optician certificate under 24 months old. Apply in person." },
+  { canton: "Basel-Stadt (BS)", office: "Motorfahrzeugkontrolle (MFK)", url: SRC.bs, facts: "Apply in person at the MFK counter (Clarastrasse 38, 2nd floor). Original foreign licence is kept. After 5 years in CH, a driving-record extract from the issuing country is also needed." },
+  { canton: "Bern (BE)", office: "Strassenverkehrs- und Schifffahrtsamt (SVSA)", url: SRC.be, facts: "Check SVSA for the current form, fees and whether a control drive applies to your licence." },
+  { canton: "Vaud (VD)", office: "Service des automobiles et de la navigation (SAN)", url: SRC.vd, facts: "12 months from arrival. Licences from countries without a mutual-recognition agreement: control drive and/or medical exam." },
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "How long can I drive in Switzerland on my Indian licence?", a: "12 months from your entry into Switzerland (Zurich) or from taking up residence (Geneva). After that you may not drive in Switzerland until the licence is exchanged." },
+  { q: "Do Indians have to do a control drive (Kontrollfahrt)?", a: "Holders of licences from countries without a recognition agreement with Switzerland can be required to do a control drive and/or an extra theory test (Vaud, Geneva, Basel). The road traffic office tells you if you must, and sends the registration." },
+  { q: "How many attempts do I get?", a: "One. Zurich states the control drive can only be taken once; if you fail, you may no longer drive in Switzerland and must get a Swiss licence from scratch." },
+  { q: "What documents do I need?", a: "Typically: the application form, an eye test (Zurich: valid 2 years; Geneva: optician certificate under 24 months), a passport photo, your original foreign licence, and your ID or residence permit. A translation is required if the licence is not in Latin script (Zurich: from a consulate or embassy in Switzerland)." },
+  { q: "What does it cost?", a: "It depends on the canton. Geneva charges CHF 150 for most categories; Zurich charges CHF 20 for the identity check. Check your canton's page for the full fee list." },
+  { q: "I missed the 12-month deadline. What now?", a: "In Geneva you can still apply for the exchange as long as your foreign licence is still valid, but you may not drive in the meantime. Contact your road traffic office." },
+  { q: "Do I need an international driving permit?", a: "The Zurich page on international permits covers Swiss licence holders travelling abroad (valid three years, CHF 20, only together with the Swiss licence). For driving here on an Indian licence, ask your cantonal office what translation it accepts." },
+  { q: "What happens to my licence when I turn 75?", a: "From age 75, licence holders must have a medical check-up every two years with a recognised doctor (Zurich, based on the federal VZV). The canton sends you an invitation; in Basel-Stadt you pay the doctor yourself." },
+];
+
+function A({ href, children }: { href: string; children: React.ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }} className="hover:underline">{children}</a>;
+}
+
+const resources: { group: string; items: { name: string; what: string; url: string }[] }[] = [
+  { group: "Forms & how to apply", items: [
+    { name: "Zurich: Exchange a foreign licence", what: "Steps, documents, 12-month rule, one-attempt control drive", url: SRC.zh },
+    { name: "Zurich: Preparing for the control drive", what: "What the examiner checks and how to prepare", url: SRC.zhPrep },
+    { name: "Geneva OCV: Exchange a foreign licence", what: "Documents, CHF 150 fee, in-person counter", url: SRC.ge },
+    { name: "Vaud SAN: Exchange a foreign licence", what: "Rules for countries without an agreement", url: SRC.vd },
+    { name: "Vaud SAN: Online application", what: "Start the exchange request", url: SRC.vdForm },
+    { name: "Vaud SAN: Control drive", what: "How the course de contrôle works", url: SRC.vdCourse },
+    { name: "Basel-Stadt MFK: Exchange", what: "Application form and counter", url: SRC.bs },
+    { name: "Basel-Stadt MFK: FAQ", what: "In-person filing, 5-year rule, documents", url: SRC.bsFaq },
+    { name: "Bern SVSA", what: "Road traffic office for the canton of Bern", url: SRC.be },
+  ] },
+  { group: "Long-term residents", items: [
+    { name: "Zurich: Medical check from 75", what: "Every two years, recognised doctor", url: SRC.zh75 },
+    { name: "Basel-Stadt: Medical check", what: "Invitation and costs", url: SRC.bs75 },
+    { name: "Zurich: International driving permit", what: "For Swiss licence holders driving abroad", url: SRC.zhIdp },
+  ] },
+  { group: "Official information", items: [
+    { name: "VZV (Traffic Licensing Ordinance)", what: "Federal law on driving licences", url: SRC.vzv },
+    { name: "asa", what: "Association of Swiss road traffic offices", url: SRC.asa },
+  ] },
+];
 
 export default function DrivingLicensePage() {
   return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(drivingSchema) }} />
-      <div>
-        <PageHeader
-          title="Converting Your Indian Driving License in Switzerland"
-          subtitle="Everything you need to know about the Kontrollfahrt — the mandatory practical driving test you must pass within 12 months of arrival."
-          badge="🚗 Driving Guide"
-          gradient="from-blue-500 to-indigo-600"
+    <div>
+      <PageHeader
+        title="Converting Your Indian Driving Licence"
+        subtitle="12 months to exchange it, a control drive with one attempt, and what each canton asks for."
+        badge="Driving Guide"
+        gradient="from-blue-500 to-indigo-600"
         heroImage="/images/heroes/living-driving-license.webp"
         heroImageAlt="Swiss driving licence guide for Indians"
         heroImagePosition="center 40%"
-          breadcrumbs={[
-            { label: "Living in Switzerland", href: "/living" },
-            { label: "Driving License Conversion" },
-          ]}
-        />
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <div className="glass rounded-2xl p-5 mb-10 border border-red-500/30">
-            <p className="text-sm font-semibold text-red-400 mb-1"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="⚠️" size={17} /></span>Critical Deadline — 12 Months, One Attempt</p>
-            <p className="text-sm" style={{ color: "var(--text-2)" }}>
-              You have exactly <strong>12 months from your official Swiss arrival date</strong> (your Anmeldedatum) to convert your Indian driving license. You get <strong>only one attempt</strong> at the Kontrollfahrt. After 12 months without conversion, you must start the full Swiss licensing process from scratch (theory + practical), which takes 6–12 months and costs CHF 2,000+.
-            </p>
-          </div>
+        breadcrumbs={[
+          { label: "Living", href: "/living" },
+          { label: "Driving Licence" },
+        ]}
+      />
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
+        <section className="glass rounded-2xl p-6 border border-red-500/30">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>In short</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• You have <strong>12 months</strong> from entry to exchange your Indian licence (<A href={SRC.zh}>Zurich</A>, <A href={SRC.ge}>Geneva</A>, <A href={SRC.vd}>Vaud</A>).</li>
+            <li>• Licences from countries without an agreement can require a <strong>control drive</strong> and/or theory test.</li>
+            <li>• The control drive can be taken <strong>only once</strong>; fail it and you need a full Swiss licence (<A href={SRC.zh}>Zurich</A>).</li>
+            <li>• You need an eye test, a photo, your original licence and ID; non-Latin-script licences need a translation.</li>
+            <li>• From age 75: medical check every two years (<A href={SRC.zh75}>Zurich</A>).</li>
+          </ul>
+        </section>
 
-          <div className="space-y-6 mb-12">
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Step by step (Zurich example)</h2>
+          <ol className="space-y-3">
             {[
-              { step: "1", title: "Verify Your 12-Month Deadline", content: "Your 12-month period starts from your Anmeldedatum (registration date at your Gemeinde). Check your Anmeldung confirmation letter. If you registered at Gemeinde on 15 March, your deadline is 14 March the following year.", tip: "Set a phone reminder 6 months and 9 months after arrival to ensure you start preparation on time." },
-              { step: "2", title: "Get Your Indian License Officially Translated", content: "Your Indian driving license must be translated into German (for ZH/BS/BE/AG/ZG), French (for GE/VD), or Italian (TI) by a sworn translator (vereidigter Übersetzer). Translation costs ~CHF 80–150.", tip: "Some Strassenverkehrsamt offices accept English translations in addition to the official languages — call ahead to confirm." },
-              { step: "3", title: "Take 5–8 Driving Lessons First", content: "The Kontrollfahrt is not trivial. Swiss road rules differ significantly from India — priority from the right (Rechtsvortritt), roundabout rules, right-of-way at unmarked intersections, speed limits (50/80/120 km/h), and motorway entry/exit protocol.", tip: "Ask for an instructor who knows the specific test routes used by your local Strassenverkehrsamt. Practice the Kontrollfahrt route beforehand." },
-              { step: "4", title: "Submit Application at Strassenverkehrsamt", content: "Bring to your canton's Strassenverkehrsamt: Indian driving license (original), certified German translation, passport, Swiss residence permit (Aufenthaltsbewilligung), biometric passport photos (2), and the application fee (~CHF 150–220 depending on canton).", tip: "In Zurich: strassenverkehrsamt.zh.ch | In Geneva: ge.ch/deen | In Basel: bl.ch/motorfahrzeugkontrolle | In Bern: pom.be.ch/strassenverkehrs-und-schifffahrtsamt" },
-              { step: "5", title: "Pass the Kontrollfahrt", content: "A cantonal examiner accompanies you for 45–60 minutes of driving in local traffic. You are assessed on: Swiss priority rules, roundabouts, motorway merging, parking, and safe driving behaviour. The examiner does not give instructions — you drive as you would normally.", tip: "Remain calm. The examiner has seen hundreds of Indian drivers. Indicate every lane change, check mirrors, and drive at the correct speed limit. Overconfidence (driving 'like in India') is the most common cause of failure." },
-            ].map((s) => (
-              <div key={s.step} className="glass rounded-xl p-6">
-                <div className="flex items-start gap-4">
-                  <span className="shrink-0 w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 font-bold text-sm flex items-center justify-center">{s.step}</span>
-                  <div>
-                    <h3 className="font-semibold mb-2" style={{ color: "var(--text)" }}>{s.title}</h3>
-                    <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>{s.content}</p>
-                    <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3 text-xs text-emerald-400">
-                      <strong>💡 Tip:</strong> {s.tip}
-                    </div>
-                  </div>
-                </div>
+              "Note your entry date and put a reminder well before the 12 months are up.",
+              "Download, fill in, print and sign the exchange application.",
+              "Do the eye test at an optician or doctor; it goes on the application and is valid for 2 years.",
+              "Add a recent passport photo (or submit it digitally where offered).",
+              "Bring the original Indian licence, your passport or residence permit, and a translation if your licence is not in Latin script (from a consulate or embassy in Switzerland).",
+              "Submit in person for the identity check (CHF 20).",
+              "If a control drive is required, the office sends you the registration. Prepare with a driving school, as the office recommends.",
+            ].map((t, i) => (
+              <li key={i} className="glass rounded-xl p-4 flex gap-3" style={{ color: "var(--text-2)" }}>
+                <span className="shrink-0 w-7 h-7 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center">{i + 1}</span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>Source: <A href={SRC.zh}>Strassenverkehrsamt Zurich</A>.</p>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>By canton</h2>
+          <div className="glass rounded-2xl p-2" style={{ overflowX: "auto" }}>
+            <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">Canton</th><th className="p-3">Office</th><th className="p-3">Key facts</th></tr></thead>
+              <tbody>
+                {cantons.map((c) => (
+                  <tr key={c.canton} className="border-t align-top" style={{ borderColor: "var(--border)", color: "var(--text-2)" }}>
+                    <td className="p-3 font-medium" style={{ color: "var(--text)" }}>{c.canton}</td>
+                    <td className="p-3"><A href={c.url}>{c.office}</A></td>
+                    <td className="p-3">{c.facts}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="glass rounded-2xl p-6 border border-amber-500/20">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Tips for Indians</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Start early: the control drive is a real driving test, and there is no second try.</li>
+            <li>• Take lessons with a Swiss driving school to learn local rules such as priority from the right and roundabouts; Zurich recommends preparing with a driving school (<A href={SRC.zhPrep}>zh.ch</A>).</li>
+            <li>• Your Indian licence must still be valid; if it has expired, renew it in India first (<A href={SRC.ge}>Geneva</A>).</li>
+          </ul>
+        </section>
+
+        <section className="glass rounded-2xl p-6 border border-sky-500/20">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Past 12 months and still on an Indian licence? You may not drive. In Geneva you can still apply while the foreign licence is valid (<A href={SRC.ge}>ge.ch</A>).</li>
+            <li>• In Basel-Stadt, after five years in Switzerland you also need a driving-record extract from India (<A href={SRC.bsFaq}>MFK</A>).</li>
+            <li>• Turning 75? Expect an invitation for a medical check every two years (<A href={SRC.zh75}>Zurich</A>, <A href={SRC.bs75}>Basel-Stadt</A>).</li>
+          </ul>
+        </section>
+
+        <section className="glass rounded-2xl p-6 border border-red-500/20">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Driving after the 12 months without having exchanged the licence.</li>
+            <li>• Taking the control drive unprepared: one attempt only.</li>
+            <li>• Bringing an old eye test (Zurich: max. 2 years; Geneva: max. 24 months).</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <div className="space-y-4">
+            {resources.map((g) => (
+              <div key={g.group} className="glass rounded-2xl p-5">
+                <h3 className="font-semibold text-blue-400 mb-3">{g.group}</h3>
+                <ul className="space-y-2">
+                  {g.items.map((r) => (<li key={r.url} style={{ color: "var(--text-2)" }}><A href={r.url}>{r.name}</A> — {r.what}</li>))}
+                </ul>
               </div>
             ))}
           </div>
-
-          <div className="glass rounded-2xl p-6 border border-blue-500/20">
-            <h3 className="font-semibold mb-3" style={{ color: "var(--text)" }}>Canton Strassenverkehrsamt Contacts</h3>
-            <div className="grid sm:grid-cols-2 gap-3 text-sm">
-              {[
-                { canton: "Zurich (ZH)", url: "https://www.strassenverkehrsamt.zh.ch", city: "Zurich" },
-                { canton: "Geneva (GE)", url: "https://www.ge.ch/deen", city: "Geneva" },
-                { canton: "Basel-Stadt (BS)", url: "https://www.kantonales-laboratorium.bs.ch", city: "Basel" },
-                { canton: "Bern (BE)", url: "https://www.pom.be.ch/strassenverkehrs-und-schifffahrtsamt", city: "Bern" },
-                { canton: "Vaud (VD)", url: "https://www.vd.ch/tc", city: "Lausanne" },
-                { canton: "Zug (ZG)", url: "https://www.zg.ch/behoerden/sicherheitsdirektion/strassenverkehrsamt", city: "Zug" },
-              ].map((c) => (
-                <a key={c.canton} href={c.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 p-3 rounded-lg border hover:border-blue-400 transition-colors" style={{ borderColor: "var(--border)" }}>
-                  <span className="text-blue-400">🏛️</span>
-                  <div>
-                    <div className="font-medium" style={{ color: "var(--text)" }}>{c.canton}</div>
-                    <div className="text-xs" style={{ color: "var(--text-3)" }}>{c.url.replace("https://www.", "")}</div>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
+        </section>
       </div>
-    </>
+
+      <FaqSection faqs={PAGE_FAQS} />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
+        <section className="glass rounded-2xl p-6" style={{ color: "var(--text-2)" }}>
+          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
+          <ul className="space-y-1">
+            <li>• <A href={SRC.zh}>Strassenverkehrsamt Zurich: Exchange</A> · <A href={SRC.zh75}>Check from 75</A></li>
+            <li>• <A href={SRC.ge}>Geneva OCV</A> · <A href={SRC.vd}>Vaud SAN</A> · <A href={SRC.bs}>Basel-Stadt MFK</A> · <A href={SRC.be}>Bern SVSA</A></li>
+            <li>• <A href={SRC.vzv}>VZV, SR 741.51</A></li>
+          </ul>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026.</p>
+          <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link> · <Link href="/living/insurance" style={{ color: "var(--in)" }}>Insurance</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
+        </section>
+      </div>
+    </div>
   );
 }

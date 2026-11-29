@@ -111,7 +111,7 @@ export default function InsurancePage() {
         title="Insurance in Switzerland"
         subtitle="What is compulsory, what is worth having, and how to arrange, compare and cancel it. For newcomers and long-term residents."
         badge="Living guide"
-        heroImage="/images/topics/legal.webp"
+        heroImage="/images/heroes/advice.webp"
         breadcrumbs={[{ label: "Living", href: "/living" }, { label: "Insurance" }]}
       />
 

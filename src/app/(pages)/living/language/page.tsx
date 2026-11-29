@@ -1,108 +1,238 @@
+/*
+ * Sources (checked 28 November 2026):
+ * https://www.sem.admin.ch/en/language-requirements
+ * https://www.sem.admin.ch/en/married-with-a-swiss-citizen
+ * https://www.sem.admin.ch/en/ordinary-naturalisation
+ * https://www.zh.ch/de/migration-integration/niederlassungsbewilligung.html
+ * https://fide-service.ch/en/proofs/fide-test
+ * https://fide-service.ch/en/faq
+ * https://www.deutschkurse.bs.ch/en/discounted-courses/
+ * https://www.bs.ch/en/node/28814
+ * https://www.stadt-zuerich.ch/de/lebenslagen/unterstuetzung-und-beratung/diversitaet-und-inklusion/integration/sprachfoerderung.html
+ * https://www.zh.ch/de/migration-integration/integration/integrationsangebote.html
+ * https://www.ge.ch/dossier/geneve-soutient-integration-etrangers/outils-information/trouver-cours-francais
+ * https://www.vd.ch/population/integration-des-etrangers-et-prevention-du-racisme
+ * https://www.gsi.be.ch/de/start/themen/integration.html
+ * https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/bss/kompetenzzentrum-integration
+ * https://www.ch.ch/en/foreign-nationals-in-switzerland/integration/
+ */
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
-  title: "Language Learning in Switzerland for Indians",
-  description: "Learn German, French, or Italian. Language schools, apps, integration courses, and tips for Indian residents.",
+  title: "Language Requirements & Integration Courses in Switzerland for Indians",
+  description: "Language levels for the C permit and Swiss citizenship, the fide test and its fees, subsidised German and French courses in Zurich, Basel, Geneva, Bern and Vaud.",
+  keywords: ["language requirement C permit Switzerland", "fide test", "A2 B1 Swiss citizenship", "subsidised German course Zurich", "French course Geneva integration", "Swiss German vs Standard German"],
+  alternates: { canonical: "https://indiaspora.ch/living/language" },
   openGraph: {
-    title: "Language Learning in Switzerland for Indians",
-    description: "Learn German, French, or Italian. Language schools, apps, integration courses, and tips for Indian residents.",
+    title: "Language Requirements & Integration Courses in Switzerland",
+    description: "C permit and naturalisation language levels, the fide test and subsidised courses by canton.",
   },
 };
 
-const languages = [
-  { lang: "German", regions: "Zurich, Bern, Basel, Lucerne, St. Gallen", speakers: "~63% of Switzerland", url: "https://www.klubschule.ch/Angebote/Sprachen/Deutsch", note: "Swiss German (Schweizerdeutsch) dialects are spoken in daily conversation; High German (Hochdeutsch / Standard German) is used in writing, formal settings, and media. Learn Hochdeutsch first — it is universally understood and you will pick up dialect nuances over time." },
-  { lang: "French", regions: "Geneva, Lausanne, Neuchâtel, Fribourg, Sion", speakers: "~23% of Switzerland", url: "https://www.alliancefr.ch/en/", note: "Standard French is used — much closer to Parisian French than Swiss German is to High German. French speakers in Switzerland appreciate the effort even if your level is basic." },
-  { lang: "Italian", regions: "Lugano, Locarno, Bellinzona (Canton Ticino)", speakers: "~8% of Switzerland", url: "https://www.klubschule.ch/Angebote/Sprachen/Italienisch", note: "Standard Italian with some local vocabulary. English is more widely spoken in Ticino than in German-speaking regions. Romansh (4th national language) is spoken by ~0.5% in Graubünden." },
+const SRC = {
+  semLang: "https://www.sem.admin.ch/en/language-requirements",
+  semNat: "https://www.sem.admin.ch/en/married-with-a-swiss-citizen",
+  semOrd: "https://www.sem.admin.ch/en/ordinary-naturalisation",
+  zhC: "https://www.zh.ch/de/migration-integration/niederlassungsbewilligung.html",
+  fideTest: "https://fide-service.ch/en/proofs/fide-test",
+  fideFaq: "https://fide-service.ch/en/faq",
+  bsCourses: "https://www.deutschkurse.bs.ch/en/discounted-courses/",
+  bsNode: "https://www.bs.ch/en/node/28814",
+  zhCity: "https://www.stadt-zuerich.ch/de/lebenslagen/unterstuetzung-und-beratung/diversitaet-und-inklusion/integration/sprachfoerderung.html",
+  zhCanton: "https://www.zh.ch/de/migration-integration/integration/integrationsangebote.html",
+  ge: "https://www.ge.ch/dossier/geneve-soutient-integration-etrangers/outils-information/trouver-cours-francais",
+  geBic: "https://www.ge.ch/informations-conseils-personnes-nouvellement-arrivees-geneve/permanence-information-orientation-du-bic",
+  vd: "https://www.vd.ch/population/integration-des-etrangers-et-prevention-du-racisme",
+  beCanton: "https://www.gsi.be.ch/de/start/themen/integration.html",
+  beCity: "https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/bss/kompetenzzentrum-integration",
+  chch: "https://www.ch.ch/en/foreign-nationals-in-switzerland/integration/",
+};
+
+const levels = [
+  { step: "C permit (settlement), ordinary", spoken: "A2", written: "A1", src: SRC.zhC, note: "Language of your place of residence. Example: Canton of Zurich." },
+  { step: "Swiss citizenship (naturalisation)", spoken: "B1", written: "A2", src: SRC.semNat, note: "Proof needed when you submit the application. Cantons may ask for more." },
+  { step: "Family reunification, B and C permits", spoken: "See canton", written: "See canton", src: SRC.semLang, note: "SEM confirms proof of a national language is needed; it refers you to the cantonal migration office for your level." },
 ];
 
-const resources = [
-  { category: "Apps & Online", items: [
-    "Duolingo (duolingo.com) — free gamified daily practice for German, French, Italian; good for vocabulary building",
-    "Babbel (babbel.com/learn/german) — structured lesson paths, strong grammar focus; free trial available",
-    "Pimsleur — audio-first approach; excellent for commuters learning German or French during a train commute",
-    "Tandem (tandem.net) — language exchange app; find Swiss German or French speakers wanting to learn English",
-    "Anki — customisable vocabulary flashcards; search for shared Swiss German and Hochdeutsch decks online",
+const resources: { group: string; items: { name: string; what: string; url: string }[] }[] = [
+  { group: "Official information", items: [
+    { name: "SEM: Language requirements", what: "Who must prove a national language, and the list of recognised certificates", url: SRC.semLang },
+    { name: "SEM: Ordinary naturalisation", what: "Federal conditions for Swiss citizenship", url: SRC.semOrd },
+    { name: "SEM: Simplified naturalisation (married to a Swiss)", what: "Spoken B1 and written A2 requirement", url: SRC.semNat },
+    { name: "ch.ch: Integration", what: "Federal portal on integration for foreign nationals", url: SRC.chch },
   ] },
-  { category: "Schools", items: [
-    "Migros Klubschule (klubschule.ch) — Switzerland's largest language school, 50+ locations, courses A1–C2, in-person and online",
-    "Berlitz (berlitz.com/en-ch) — intensive one-to-one and group courses in Zurich, Geneva, Basel, Bern",
-    "Alliance Française (alliancefr.ch) — for French learners; branches in Zurich, Geneva, Bern, Basel, Lausanne",
-    "Goethe-Institut Schweiz (goethe.de/en/wwt/sch.html) — official German-language institute; courses and internationally recognised exams (Goethe-Zertifikat) in Zurich, Bern, Basel",
-    "VHS Zürich (vhszurich.ch) — affordable evening and weekend courses; subsidised rates for residents of the city",
-    "VHS Genève (cfp-genève.ch) — French-language courses and continuing education for Geneva residents",
+  { group: "Tests & proof of language", items: [
+    { name: "fide test", what: "Swiss test for everyday language, levels A1 to B1, fees and test centres", url: SRC.fideTest },
+    { name: "fide FAQ", what: "Answers on results, language passport and registration", url: SRC.fideFaq },
+    { name: "Canton of Zurich: C permit", what: "Accepted proofs (fide, telc, Goethe, ÖSD, KDE and more)", url: SRC.zhC },
   ] },
-  { category: "Integration Courses", items: [
-    "Kanton-subsidised language courses — ask your Gemeinde or cantonal migration office about Integrationsförderung vouchers covering 50–80% of course costs",
-    "FIDE (fide-ch.ch) — the federally recognised Swiss language framework; required for some permit renewals and naturalisation",
-    "A2 written + B1 oral in your canton's language is required for C permit and Swiss citizenship",
-    "FIDE test preparation materials and practice tests are free at fide-ch.ch — register and practice well before your real permit renewal deadline",
-    "Speak Local / Lingua (speaklocal.ch) — free conversation programmes run in collaboration with Swiss cantonal offices",
-  ] },
-  { category: "Community Practice", items: [
-    "Tandem language exchange (tandem.net) — pair with a Swiss German or French speaker learning English, Hindi, or another Indian language",
-    "Stammtisch — informal German conversation meetups, many advertised on Meetup.com in Zurich, Bern, Basel",
-    "Swiss German vs High German: learn Hochdeutsch (Standard German) first — it is understood everywhere. Dialect (Züridütsch, Baseldytsch, Berndütsch) varies even between cities; you will pick it up naturally over 6–12 months",
-    "Library reading groups and conversation cafés (Bibliothek der Gemeinde) — free and open to all residents; a low-pressure environment to practise",
-    "Indian community members fluent in German or French — ask in Indian WhatsApp groups or IAGZ/IAB community forums for language exchange partners",
+  { group: "Subsidised courses by canton / city", items: [
+    { name: "Zurich (city): Sprachförderung", what: "City-subsidised German courses, some with childcare", url: SRC.zhCity },
+    { name: "Zurich (canton): Integrationsangebote", what: "Database of integration and German courses across the canton", url: SRC.zhCanton },
+    { name: "Basel-Stadt: Discounted German courses", what: "Course discount for all Basel-Stadt residents", url: SRC.bsCourses },
+    { name: "Basel-Stadt: Free German course voucher", what: "80-lesson voucher for newcomers with a B permit", url: SRC.bsNode },
+    { name: "Geneva: Find a French course (BIC)", what: "Low-cost French and literacy courses search engine", url: SRC.ge },
+    { name: "Geneva: BIC information desk", what: "Orientation for newcomers, including where to learn French", url: SRC.geBic },
+    { name: "Vaud: Integration of foreigners", what: "Cantonal integration office (BCI) and French course offers", url: SRC.vd },
+    { name: "Bern (canton): Integration", what: "Cantonal integration programme and language support", url: SRC.beCanton },
+    { name: "Bern (city): Kompetenzzentrum Integration", what: "City integration centre, advice and course information", url: SRC.beCity },
   ] },
 ];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "What language level do I need for a C permit?", a: "In the Canton of Zurich, at least A2 spoken and A1 written in German. Other cantons apply the same federal minimum in their own language, but always check with your cantonal migration office." },
+  { q: "What level do I need for Swiss citizenship?", a: "At least B1 spoken and A2 written in a national language when you apply, according to SEM. Some cantons set higher levels." },
+  { q: "What is the fide test and how much does it cost?", a: "fide tests everyday language for life in Switzerland at levels A1 to B1. The full test costs CHF 250; the oral part alone CHF 170 and the written part alone CHF 120. You register directly with a test centre at least 15 days before the exam." },
+  { q: "Do I need a course before taking fide?", a: "No. fide says no preparation course is required, but many people take one to reach the level." },
+  { q: "Can I get a cheaper German or French course?", a: "Yes, most cantons and cities subsidise courses. Basel-Stadt gives every resident a discount and newcomers with a B permit a voucher for a free 80-lesson course. Zurich, Geneva, Vaud and Bern list subsidised courses on their integration pages (see Useful resources)." },
+  { q: "Should I learn Swiss German or Standard German?", a: "Start with Standard German (Hochdeutsch): it is the written language and the language of official tests such as fide. Swiss German dialects are spoken in daily life and you can pick them up later." },
+  { q: "I have lived here for years with a B permit. Is it too late?", a: "No. If you plan to apply for a C permit or citizenship, prove your level with a recognised certificate first. Results and the fide language passport arrive by post about four weeks after the test." },
+];
+
+function A({ href, children }: { href: string; children: React.ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }} className="hover:underline">{children}</a>;
+}
 
 export default function LanguagePage() {
   return (
     <div>
       <PageHeader
-        title="Language Learning"
-        subtitle="Switzerland has four national languages. Learning the local language opens doors socially, professionally, and legally."
+        title="Language Requirements & Courses"
+        subtitle="Which level you need for a C permit or Swiss citizenship, how the fide test works, and where to find subsidised courses."
         badge="Language Guide"
         gradient="from-teal-500 to-cyan-500"
         heroImage="/images/heroes/living-language.webp"
         heroImageAlt="Swiss language learning guide for Indian expats"
         heroImagePosition="center 50%"
         breadcrumbs={[
-          { label: "Living in Switzerland", href: "/living" },
-          { label: "Language Learning" },
+          { label: "Living", href: "/living" },
+          { label: "Language" },
         ]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
-        <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Switzerland's Languages</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {languages.map((l) => (
-              <a key={l.lang} href={l.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 block group">
-                <h3 className="text-xl font-bold text-teal-400 mb-1 group-hover:text-teal-300 transition-colors">{l.lang}</h3>
-                <p className="text-xs/40 mb-1" style={{ color: "var(--text)" }}>{l.regions}</p>
-                <p className="text-xs/50 mb-3" style={{ color: "var(--text)" }}>{l.speakers}</p>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{l.note}</p>
-              </a>
-            ))}
-          </div>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
+        <section className="glass rounded-2xl p-6 border border-teal-500/30">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>In short</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Family reunification, B/C permits and naturalisation require proof of a national language (<A href={SRC.semLang}>SEM</A>).</li>
+            <li>• C permit: at least <strong>A2 spoken, A1 written</strong> (Canton of Zurich, <A href={SRC.zhC}>zh.ch</A>).</li>
+            <li>• Swiss citizenship: at least <strong>B1 spoken, A2 written</strong> (<A href={SRC.semNat}>SEM</A>); cantons may ask for more.</li>
+            <li>• The <strong>fide test</strong> covers A1–B1 and costs CHF 250 for both parts (<A href={SRC.fideTest}>fide</A>).</li>
+            <li>• Cantons and cities subsidise German and French courses; start at your canton&apos;s integration office.</li>
+          </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Learning Resources</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {resources.map((r) => (
-              <div key={r.category} className="glass rounded-2xl p-5">
-                <h3 className="text-base font-semibold text-teal-400 mb-3">{r.category}</h3>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Step by step</h2>
+          <ol className="space-y-3">
+            {[
+              "Find out which language counts where you live: German (e.g. Zurich, Basel, Bern), French (Geneva, Vaud) or Italian (Ticino). The level must be in the language of your place of residence.",
+              "Check the level you need with your cantonal migration office (table below).",
+              "Enrol in a subsidised course through your canton or city integration office (see Useful resources).",
+              "When you are ready, register for the fide test or another recognised certificate at least 15 days before the date.",
+              "Keep the original certificate or fide language passport; you attach it to your C permit or naturalisation application.",
+            ].map((t, i) => (
+              <li key={i} className="glass rounded-xl p-4 flex gap-3" style={{ color: "var(--text-2)" }}>
+                <span className="shrink-0 w-7 h-7 rounded-full bg-teal-500/20 text-teal-400 font-bold flex items-center justify-center">{i + 1}</span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Minimum levels</h2>
+          <div className="glass rounded-2xl p-2" style={{ overflowX: "auto" }}>
+            <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">Situation</th><th className="p-3">Spoken</th><th className="p-3">Written</th><th className="p-3">Note</th></tr></thead>
+              <tbody>
+                {levels.map((l) => (
+                  <tr key={l.step} className="border-t" style={{ borderColor: "var(--border)", color: "var(--text-2)" }}>
+                    <td className="p-3 font-medium" style={{ color: "var(--text)" }}>{l.step}</td>
+                    <td className="p-3">{l.spoken}</td><td className="p-3">{l.written}</td>
+                    <td className="p-3">{l.note} <A href={l.src}>Source</A></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="glass rounded-2xl p-2 mt-4" style={{ overflowX: "auto" }}>
+            <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">fide test</th><th className="p-3">Fee</th><th className="p-3">Duration</th></tr></thead>
+              <tbody style={{ color: "var(--text-2)" }}>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">Full test (oral + written)</td><td className="p-3">CHF 250</td><td className="p-3">100 min</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">Oral only (speaking &amp; comprehension)</td><td className="p-3">CHF 170</td><td className="p-3">40 min</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">Written only (reading &amp; writing)</td><td className="p-3">CHF 120</td><td className="p-3">60 min</td></tr>
+              </tbody>
+            </table>
+            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>Source: <A href={SRC.fideTest}>fide-service.ch</A>. Results arrive by post after about four weeks.</p>
+          </div>
+        </section>
+
+        <section className="glass rounded-2xl p-6 border border-amber-500/20">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Tips for Indians</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Good English does not count as proof: the level must be in a Swiss national language.</li>
+            <li>• Learn Standard German first. It is used in writing, media and official tests; Swiss German dialects differ by region.</li>
+            <li>• If you move canton (e.g. Zurich to Geneva), the required language may change.</li>
+            <li>• Ask about childcare: some subsidised courses in Zurich and Bern offer it, useful for parents.</li>
+          </ul>
+        </section>
+
+        <section className="glass rounded-2xl p-6 border border-sky-500/20">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Planning a C permit or citizenship? Get your certificate before you apply, since naturalisation needs proof at the time of application (<A href={SRC.semNat}>SEM</A>).</li>
+            <li>• Already at B1 or higher? fide points you to the fide dossier instead of the test (<A href={SRC.fideTest}>fide</A>).</li>
+            <li>• A degree completed in German, or at least three years of Swiss compulsory school, can count as proof in Zurich (<A href={SRC.zhC}>zh.ch</A>).</li>
+          </ul>
+        </section>
+
+        <section className="glass rounded-2xl p-6 border border-red-500/20">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
+            <li>• Booking a certificate that is not on the SEM list of recognised certificates.</li>
+            <li>• Registering for fide too late: centres need at least 15 days.</li>
+            <li>• Assuming the federal minimum applies everywhere: some cantons ask for more for citizenship.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <div className="space-y-4">
+            {resources.map((g) => (
+              <div key={g.group} className="glass rounded-2xl p-5">
+                <h3 className="font-semibold text-teal-400 mb-3">{g.group}</h3>
                 <ul className="space-y-2">
-                  {r.items.map((item) => (
-                    <li key={item} className="text-sm/60 flex items-start gap-2" style={{ color: "var(--text)" }}>
-                      <span className="text-teal-400 mt-0.5">•</span>
-                      {item}
-                    </li>
+                  {g.items.map((r) => (
+                    <li key={r.url} style={{ color: "var(--text-2)" }}><A href={r.url}>{r.name}</A> — {r.what}</li>
                   ))}
                 </ul>
               </div>
             ))}
           </div>
         </section>
+      </div>
 
-        <div className="glass rounded-2xl p-6 border border-teal-500/20">
-          <h3 className="text-base font-semibold text-teal-400 mb-2">Why Language Matters Legally</h3>
-          <p className="text-sm/70" style={{ color: "var(--text)" }}>Proficiency in the local language is formally required for both the C permit (settlement) and Swiss naturalisation. You must demonstrate at least <strong style={{ color: "var(--text)" }}>A2 written and B1 oral</strong> ability in the official language of your canton of residence. The FIDE test (fide-ch.ch) is the recognised assessment — start preparing early.</p>
-        </div>
+      <FaqSection faqs={PAGE_FAQS} />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
+        <section className="glass rounded-2xl p-6" style={{ color: "var(--text-2)" }}>
+          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
+          <ul className="space-y-1">
+            <li>• <A href={SRC.semLang}>SEM: Language requirements</A></li>
+            <li>• <A href={SRC.semNat}>SEM: Naturalisation language levels</A></li>
+            <li>• <A href={SRC.zhC}>Canton of Zurich: Niederlassungsbewilligung</A></li>
+            <li>• <A href={SRC.fideTest}>fide: The fide test</A></li>
+            <li>• <A href={SRC.bsCourses}>Basel-Stadt: Discounted courses</A> · <A href={SRC.bsNode}>Free course voucher</A></li>
+            <li>• <A href={SRC.zhCity}>City of Zurich</A> · <A href={SRC.ge}>Geneva BIC</A> · <A href={SRC.vd}>Vaud</A> · <A href={SRC.beCanton}>Canton of Bern</A></li>
+          </ul>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026.</p>
+          <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits L, B, C</Link> · <Link href="/living/education" style={{ color: "var(--in)" }}>Education</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
+        </section>
       </div>
     </div>
   );
