@@ -206,16 +206,7 @@ export default function DrivingLicensePage() {
       <FaqSection faqs={PAGE_FAQS} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <section className="glass rounded-2xl p-6" style={{ color: "var(--text-2)" }}>
-          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="space-y-1">
-            <li>• <A href={SRC.zh}>Strassenverkehrsamt Zurich: Exchange</A> · <A href={SRC.zh75}>Check from 75</A></li>
-            <li>• <A href={SRC.ge}>Geneva OCV</A> · <A href={SRC.vd}>Vaud SAN</A> · <A href={SRC.bs}>Basel-Stadt MFK</A> · <A href={SRC.be}>Bern SVSA</A></li>
-            <li>• <A href={SRC.vzv}>VZV, SR 741.51</A></li>
-          </ul>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026.</p>
-          <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link> · <Link href="/living/insurance" style={{ color: "var(--in)" }}>Insurance</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
-        </section>
+        <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link> · <Link href="/living/insurance" style={{ color: "var(--in)" }}>Insurance</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
       </div>
     </div>
   );

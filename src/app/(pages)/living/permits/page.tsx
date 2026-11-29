@@ -246,17 +246,6 @@ export default function PermitsPage() {
           </div>
         </section>
 
-        <section className="glass rounded-2xl p-6">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="list-disc pl-5 space-y-1 text-xs" style={{ color: "var(--text-2)" }}>
-            <li><a href={FED} target="_blank" rel="noopener noreferrer" className={A}>Foreign Nationals and Integration Act, SR 142.20 (Art. 12, 32–38, 43, 44, 47, 58a, 61)</a></li>
-            <li><a href="https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf" target="_blank" rel="noopener noreferrer" className={A}>fide: Language skills in residence, settlement and citizenship law</a></li>
-            <li><a href="https://www.sem.admin.ch/en/ordinary-naturalisation" target="_blank" rel="noopener noreferrer" className={A}>SEM: Ordinary naturalisation</a></li>
-            <li><a href="https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market" target="_blank" rel="noopener noreferrer" className={A}>SEM: Basis for admission to the Swiss employment market</a></li>
-            <li><a href="https://www.ch.ch/en/foreign-nationals-in-switzerland/living-in-switzerland/family-reunification/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch: Family reunification</a></li>
-          </ul>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026. Cantonal practice can differ, so always confirm with your cantonal migration office.</p>
-        </section>
 
         <section>
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>

@@ -247,21 +247,7 @@ export default function InsurancePage() {
           </div>
         </section>
 
-        <section className={card}>
-          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="space-y-1">
-            <li>• <a href={BAG_HEALTH} {...ext} style={a}>FOPH: obligation to take out health insurance</a></li>
-            <li>• <a href={BAG_UVG} {...ext} style={a}>FOPH: accident insurance, who is insured</a></li>
-            <li>• <a href={VD_ECA} {...ext} style={a}>Canton of Vaud: fire insurance (ECA)</a></li>
-            <li>• <a href={BS_CAR} {...ext} style={a}>Canton of Basel-Stadt: vehicle liability insurance</a></li>
-            <li>• <a href={ZH_DOGS} {...ext} style={a}>Canton of Zurich: dogs</a></li>
-            <li>• <a href={VVG} {...ext} style={a}>Insurance Contract Act (VVG) amendment, Art. 2a and 35a</a></li>
-            <li>• <a href={PRIMINFO} {...ext} style={a}>priminfo.admin.ch: federal health premium comparison</a></li>
-            <li>• <a href={SKS} {...ext} style={a}>Stiftung für Konsumentenschutz (consumer information)</a></li>
-          </ul>
-          <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>Information checked {CHECKED}.</p>
-          <p className="mt-3">Related: <Link href="/living/krankenkasse" style={a}>Health insurance</Link> · <Link href="/living/pension" style={a}>Pension &amp; 3a</Link> · <Link href="/living/housing" style={a}>Housing</Link> · <Link href="/living/legal" style={a}>Legal</Link> · <Link href="/living/first-30-days" style={a}>First 30 days</Link> · <Link href="/living/banking" style={a}>Banking</Link> · <Link href="/living/taxes" style={a}>Taxes</Link></p>
-        </section>
+        <p className="mt-3">Related: <Link href="/living/krankenkasse" style={a}>Health insurance</Link> · <Link href="/living/pension" style={a}>Pension &amp; 3a</Link> · <Link href="/living/housing" style={a}>Housing</Link> · <Link href="/living/legal" style={a}>Legal</Link> · <Link href="/living/first-30-days" style={a}>First 30 days</Link> · <Link href="/living/banking" style={a}>Banking</Link> · <Link href="/living/taxes" style={a}>Taxes</Link></p>
       </div>
     </div>
   );

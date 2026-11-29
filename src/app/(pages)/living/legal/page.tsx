@@ -181,17 +181,6 @@ export default function LegalPage() {
           </div>
         </section>
 
-        <section className="glass rounded-2xl p-6">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="list-disc pl-5 space-y-1 text-xs" style={{ color: "var(--text-2)" }}>
-            <li><a href="https://www.sem.admin.ch/en/ordinary-naturalisation" target="_blank" rel="noopener noreferrer" className={A}>SEM: Ordinary naturalisation</a></li>
-            <li><a href="https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf" target="_blank" rel="noopener noreferrer" className={A}>fide: Language skills in residence, settlement and citizenship law</a></li>
-            <li><a href="https://www.indembassybern.gov.in/content/General-Instructions-for-New-OCI-Registration.pdf" target="_blank" rel="noopener noreferrer" className={A}>Embassy of India Bern: General instructions for new OCI registration</a></li>
-            <li><a href="https://www.fedlex.admin.ch/eli/cc/2010/262/en" target="_blank" rel="noopener noreferrer" className={A}>Civil Procedure Code, SR 272, Art. 113</a></li>
-            <li><a href="https://www.ch.ch/en/labour-disputes" target="_blank" rel="noopener noreferrer" className={A}>ch.ch: Labour disputes</a> · <a href="https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch: Rental agreements</a></li>
-          </ul>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026. This page is general information, not legal advice.</p>
-        </section>
 
         <section>
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>

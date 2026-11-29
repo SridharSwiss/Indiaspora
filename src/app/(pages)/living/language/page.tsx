@@ -220,19 +220,7 @@ export default function LanguagePage() {
       <FaqSection faqs={PAGE_FAQS} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <section className="glass rounded-2xl p-6" style={{ color: "var(--text-2)" }}>
-          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="space-y-1">
-            <li>• <A href={SRC.semLang}>SEM: Language requirements</A></li>
-            <li>• <A href={SRC.semNat}>SEM: Naturalisation language levels</A></li>
-            <li>• <A href={SRC.zhC}>Canton of Zurich: Niederlassungsbewilligung</A></li>
-            <li>• <A href={SRC.fideTest}>fide: The fide test</A></li>
-            <li>• <A href={SRC.bsCourses}>Basel-Stadt: Discounted courses</A> · <A href={SRC.bsNode}>Free course voucher</A></li>
-            <li>• <A href={SRC.zhCity}>City of Zurich</A> · <A href={SRC.ge}>Geneva BIC</A> · <A href={SRC.vd}>Vaud</A> · <A href={SRC.beCanton}>Canton of Bern</A></li>
-          </ul>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026.</p>
-          <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits L, B, C</Link> · <Link href="/living/education" style={{ color: "var(--in)" }}>Education</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
-        </section>
+        <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits L, B, C</Link> · <Link href="/living/education" style={{ color: "var(--in)" }}>Education</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
       </div>
     </div>
   );

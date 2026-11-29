@@ -454,18 +454,6 @@ export default function PensionPage() {
           </div>
         </section>
 
-        <section className="glass rounded-2xl p-6">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="list-disc pl-5 space-y-1 text-xs" style={{ color: "var(--text-2)" }}>
-            <li><a href="https://www.ahv-iv.ch/p/2.01.e" target="_blank" rel="noopener noreferrer" style={LNK}>AHV-IV leaflet 2.01: salary contributions</a></li>
-            <li><a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>Federal Council / FSIO, 2 October 2026: amounts from 1 January 2027</a></li>
-            <li><a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" style={LNK}>FSIO: Pillar 3a (2026 amounts, withdrawal, back-payments)</a></li>
-            <li><a href="https://www.bsv.admin.ch/dam/en/sd-web/OxwRjwKRe289/kurzuebersicht-abkommen.pdf" target="_blank" rel="noopener noreferrer" style={LNK}>FSIO: Overview of social security agreements</a></li>
-            <li><a href="https://www.zas.admin.ch/en/reimbursement-of-contributions" target="_blank" rel="noopener noreferrer" style={LNK}>ZAS: Reimbursement of contributions</a></li>
-            <li><a href="https://faq.bsv.admin.ch/en/node/469" target="_blank" rel="noopener noreferrer" style={LNK}>FSIO FAQ: LPP capital when leaving Switzerland</a></li>
-          </ul>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026.</p>
-        </section>
 
         <section>
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>

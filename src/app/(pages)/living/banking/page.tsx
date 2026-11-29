@@ -247,16 +247,6 @@ export default function BankingPage() {
       <FaqSection faqs={PAGE_FAQS} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="glass rounded-2xl p-6 text-xs" style={{ color: "var(--text-3)" }}>
-          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="space-y-1 break-all">
-            <li><a className={linkCls} href="https://www.admin.ch/de/newnsb/6ck3kzVxBNQ4" target="_blank" rel="noopener noreferrer">Federal Council — Höchstabzüge Säule 3a im Steuerjahr 2027</a></li>
-            <li><a className={linkCls} href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer">BSV — Die dritte Säule</a></li>
-            <li><a className={linkCls} href="https://www.esisuisse.ch/en" target="_blank" rel="noopener noreferrer">esisuisse — Depositor protection</a></li>
-            <li><a className={linkCls} href="https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products/" target="_blank" rel="noopener noreferrer">FINMA — Authorised institutions</a></li>
-          </ul>
-          <p className="mt-3">Information checked 28 November 2026.</p>
-        </div>
       </div>
     </div>
   );

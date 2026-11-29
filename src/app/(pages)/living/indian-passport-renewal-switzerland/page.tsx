@@ -142,16 +142,7 @@ export default function PassportRenewalPage() {
           </div>
         </section>
 
-        <section className={card}>
-          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="space-y-1">
-            <li>• <a href={VFS} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>VFS Global: Indian passport services in Switzerland</a></li>
-            <li>• <a href={GENEVA} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>Consulate General of India, Geneva</a></li>
-            <li>• <a href={EMBASSY} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>Embassy of India, Bern</a></li>
-            <li>• <a href={GPSP} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>Global Passport Seva portal</a></li>
-          </ul>
-          <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Swiss permits L → B → C</Link> · <Link href="/living/legal" style={{ color: "var(--in)" }}>Legal &amp; immigration</Link> · <Link href="/advice" style={{ color: "var(--in)" }}>Ask the community</Link></p>
-        </section>
+        <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Swiss permits L → B → C</Link> · <Link href="/living/legal" style={{ color: "var(--in)" }}>Legal &amp; immigration</Link> · <Link href="/advice" style={{ color: "var(--in)" }}>Ask the community</Link></p>
       </div>
     </div>
   );

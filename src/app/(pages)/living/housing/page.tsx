@@ -491,16 +491,6 @@ export default function HousingPage() {
           </div>
         </section>
 
-        {/* Official sources */}
-        <section className={card} aria-labelledby="sources">
-          <h2 id="sources" className={h2} style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="list-disc pl-5 space-y-1 break-words">
-            {[CO, BFS, ZH_CITY_VAC, BWO_RATE, BWO_SCHLICHTUNG, ZH_NEW, ZH_CITY_FLATS, GE_NEW, BS_EXTRACT, BE_CITY, VD, EASYGOV, FR_POLICE, LEX_KOLLER, SBVG, ESTV_EMW, WBG].map(u => (
-              <li key={u}><A href={u}>{u}</A></li>
-            ))}
-          </ul>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked {CHECKED}. This is general information, not legal advice.</p>
-        </section>
 
         {/* Related */}
         <section aria-labelledby="related">

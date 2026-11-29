@@ -238,17 +238,6 @@ export default function TaxesPage() {
           </div>
         </section>
 
-        <section className="glass rounded-2xl p-6">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="list-disc pl-5 space-y-1 text-xs" style={{ color: "var(--text-2)" }}>
-            <li><a href={DTA} target="_blank" rel="noopener noreferrer" className={L}>DTA Switzerland–India, SR 0.672.942.31</a> · <a href="https://www.estv.admin.ch/en/india-en" target="_blank" rel="noopener noreferrer" className={L}>ESTV India</a></li>
-            <li><a href={ZH_QS} target="_blank" rel="noopener noreferrer" className={L}>Canton Zurich: persons taxed at source</a> · <a href={ZH_NOV} target="_blank" rel="noopener noreferrer" className={L}>Canton Zurich: NOV</a></li>
-            <li><a href="https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung" target="_blank" rel="noopener noreferrer" className={L}>Canton Thurgau: StP 113 Nr. 3</a></li>
-            <li><a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" className={L}>FSIO: Pillar 3a</a> · <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" className={L}>FSIO: 2027 amounts</a></li>
-            <li><a href="https://www.ch.ch/en/taxes-and-finances/tax-return/" target="_blank" rel="noopener noreferrer" className={L}>ch.ch: Tax return</a></li>
-          </ul>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026. Thresholds and deadlines vary by canton. This page is general information, not tax advice.</p>
-        </section>
 
         <section>
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>

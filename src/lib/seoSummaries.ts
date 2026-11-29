@@ -338,8 +338,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "Tips for Indians",
       "Already living here?",
       "Common mistakes to avoid",
-      "Useful resources",
-      "Official sources"
+      "Useful resources"
     ]
   },
   "/living/education": {
@@ -395,8 +394,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "sections": [
       "In short",
       "Already living here?",
-      "Useful resources",
-      "Official sources"
+      "Useful resources"
     ]
   },
   "/living/healthcare": {
@@ -441,8 +439,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "Documents for an adult renewal",
       "Fees (CHF)",
       "Processing time",
-      "Frequently asked questions",
-      "Official sources"
+      "Frequently asked questions"
     ]
   },
   "/living/insurance": {
@@ -458,8 +455,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "Already living here: review, switch and adjust",
       "Tips for Indians",
       "Common mistakes to avoid",
-      "Useful resources",
-      "Official sources"
+      "Useful resources"
     ]
   },
   "/living/krankenkasse": {
@@ -492,8 +488,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "Tips for Indians",
       "Already living here?",
       "Common mistakes to avoid",
-      "Useful resources",
-      "Official sources"
+      "Useful resources"
     ]
   },
   "/living/legal": {
@@ -505,7 +500,6 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "sections": [
       "Which years count towards naturalisation",
       "Useful resources",
-      "Official sources",
       "Related guides"
     ]
   },
@@ -536,7 +530,6 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "In short",
       "Have a Pension Question?",
       "Useful resources",
-      "Official sources",
       "Related guides"
     ]
   },
@@ -550,7 +543,6 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "The four permit types",
       "Language levels required",
       "Useful resources",
-      "Official sources",
       "Related guides"
     ]
   },
@@ -585,7 +577,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "Already living here?",
       "Common mistakes to avoid",
       "Useful resources",
-      "Official sources"
+      "Related guides"
     ]
   },
   "/living/transport": {
@@ -601,8 +593,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "Beyond Trains",
       "Already living here?",
       "Common mistakes to avoid",
-      "Useful resources",
-      "Official sources"
+      "Useful resources"
     ]
   },
   "/living/welcome": {
@@ -616,8 +607,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
       "Your First 6 Steps",
       "Next steps for settling in",
       "Already living here?",
-      "Useful resources",
-      "Official sources"
+      "Useful resources"
     ]
   }
 };

@@ -209,15 +209,6 @@ export default function TransportPage() {
       <FaqSection faqs={PAGE_FAQS} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="glass rounded-2xl p-6 text-xs" style={{ color: "var(--text-3)" }}>
-          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="space-y-1 break-all">
-            <li><a className={linkCls} href="https://www.sbb.ch/en/offers/half-fare-travelcard" target="_blank" rel="noopener noreferrer">SBB — Half Fare Travelcard</a></li>
-            <li><a className={linkCls} href="https://www.sbb.ch/en/offers/ga-travelcard" target="_blank" rel="noopener noreferrer">SBB — GA Travelcard</a></li>
-            <li><a className={linkCls} href="https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/" target="_blank" rel="noopener noreferrer">ch.ch — Exchanging your driving licence</a></li>
-          </ul>
-          <p className="mt-3">Information checked 28 November 2026.</p>
-        </div>
       </div>
     </div>
   );

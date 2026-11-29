@@ -307,13 +307,6 @@ export default function EducationPage() {
       <FaqSection faqs={PAGE_FAQS} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-6 text-sm" style={{ color: "var(--text-2)" }}>
-        <div className="glass rounded-2xl p-6">
-          <p className="font-semibold" style={{ color: "var(--text)" }}>Official sources</p>
-          <ul className="mt-2 space-y-1 break-all">
-            {Object.values(SRC).map(u => <li key={u}>{lnk(u, u)}</li>)}
-          </ul>
-          <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026. University and school descriptions link to each institution&apos;s own website.</p>
-        </div>
         <p>Related: <Link href="/living/family" style={{ color: "var(--in)" }}>Family</Link> · <Link href="/living/language" style={{ color: "var(--in)" }}>Language</Link> · <Link href="/living/housing" style={{ color: "var(--in)" }}>Housing</Link> · <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
       </div>
     </div>

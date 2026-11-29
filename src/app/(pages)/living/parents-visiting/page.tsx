@@ -188,17 +188,7 @@ export default function ParentsVisitingPage() {
       <FaqSection faqs={PAGE_FAQS} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <section className="glass rounded-2xl p-6" style={{ color: "var(--text-2)" }}>
-          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="space-y-1">
-            <li>• <A href={SRC.eda}>Embassy of Switzerland in India: Visa</A></li>
-            <li>• <A href={SRC.semForm}>SEM: Visa application form</A></li>
-            <li>• <A href={SRC.zhVE}>City of Zurich: Verpflichtungserklärung</A> · <A href={SRC.beVE}>City of Bern</A></li>
-            <li>• <A href={SRC.geExt}>Geneva: Visa extension</A></li>
-          </ul>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026.</p>
-          <p className="mt-3">Related: <Link href="/living/family" style={{ color: "var(--in)" }}>Family</Link> · <Link href="/living/insurance" style={{ color: "var(--in)" }}>Insurance</Link> · <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link></p>
-        </section>
+        <p className="mt-3">Related: <Link href="/living/family" style={{ color: "var(--in)" }}>Family</Link> · <Link href="/living/insurance" style={{ color: "var(--in)" }}>Insurance</Link> · <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link></p>
       </div>
     </div>
   );

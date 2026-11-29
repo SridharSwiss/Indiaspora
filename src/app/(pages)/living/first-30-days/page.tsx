@@ -236,20 +236,6 @@ export default function First30DaysPage() {
       <FaqSection faqs={PAGE_FAQS} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-        <div className="glass rounded-2xl p-6 text-xs" style={{ color: "var(--text-3)" }}>
-          <h2 className="text-sm font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="space-y-1 break-all">
-            <li><a className={linkCls} href="https://www.ch.ch/en/housing/moving/notification-of-departure-and-registration/" target="_blank" rel="noopener noreferrer">ch.ch — Notification of departure and registration</a></li>
-            <li><a className={linkCls} href="https://www.stadt-zuerich.ch/de/lebenslagen/neu-in-zuerich/zuzug-ausland/willkommen.html" target="_blank" rel="noopener noreferrer">Stadt Zürich — Zuzug aus dem Ausland</a></li>
-            <li><a className={linkCls} href="https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" target="_blank" rel="noopener noreferrer">FOPH — Requirement to obtain insurance</a></li>
-            <li><a className={linkCls} href="https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen" target="_blank" rel="noopener noreferrer">FOPH — Prämien und Kosten FAQ</a></li>
-            <li><a className={linkCls} href="https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/" target="_blank" rel="noopener noreferrer">ch.ch — Residence permits</a></li>
-            <li><a className={linkCls} href="https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/" target="_blank" rel="noopener noreferrer">ch.ch — Exchanging your driving licence</a></li>
-            <li><a className={linkCls} href="https://www.sbb.ch/en/offers/half-fare-travelcard" target="_blank" rel="noopener noreferrer">SBB — Half Fare Travelcard</a></li>
-            <li><a className={linkCls} href="https://www.serafe.ch/en/" target="_blank" rel="noopener noreferrer">Serafe</a></li>
-          </ul>
-          <p className="mt-3">Information checked 28 November 2026.</p>
-        </div>
       </div>
     </div>
   );

@@ -213,18 +213,7 @@ export default function RecyclingPage() {
       <FaqSection faqs={PAGE_FAQS} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <section className="glass rounded-2xl p-6" style={{ color: "var(--text-2)" }}>
-          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-          <ul className="space-y-1">
-            <li>• <A href={SRC.zhSack}>City of Zurich: Züri-Sack</A></li>
-            <li>• <A href={SRC.bs}>Basel-Stadt: Waste collection</A> · <A href={SRC.bsRec}>Recycling stations</A></li>
-            <li>• <A href={SRC.be}>City of Bern: Abfall</A></li>
-            <li>• <A href={SRC.geCity}>City of Geneva</A> · <A href={SRC.geCanton}>Canton of Geneva</A></li>
-            <li>• <A href={SRC.ls}>Lausanne: Waste FAQ</A> · <A href={SRC.pet}>PET-Recycling Schweiz</A></li>
-          </ul>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026.</p>
-          <p className="mt-3">Related: <Link href="/living/housing" style={{ color: "var(--in)" }}>Housing</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
-        </section>
+        <p className="mt-3">Related: <Link href="/living/housing" style={{ color: "var(--in)" }}>Housing</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
       </div>
     </div>
   );

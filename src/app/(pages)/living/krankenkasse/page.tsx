@@ -268,16 +268,6 @@ export default function KrankenkassePage() {
         <FaqSection faqs={PAGE_FAQS} />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-          <div className="glass rounded-2xl p-6 text-xs" style={{ color: "var(--text-3)" }}>
-            <h2 className="text-sm font-bold mb-2" style={{ color: "var(--text)" }}>Official sources</h2>
-            <ul className="space-y-1 break-all">
-              <li><a className={linkCls} href="https://www.bag.admin.ch/de/newnsb/BfuGvedj0OOX" target="_blank" rel="noopener noreferrer">FOPH — 2027 premiums</a></li>
-              <li><a className={linkCls} href="https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen" target="_blank" rel="noopener noreferrer">FOPH — Prämien und Kosten: Antworten auf häufige Fragen</a></li>
-              <li><a className={linkCls} href="https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" target="_blank" rel="noopener noreferrer">FOPH — Requirement to obtain insurance</a></li>
-              <li><a className={linkCls} href="https://www.priminfo.admin.ch/en/praemien" target="_blank" rel="noopener noreferrer">priminfo.ch</a></li>
-            </ul>
-            <p className="mt-3">Information checked 28 November 2026.</p>
-          </div>
         </div>
       </div>
     </>
