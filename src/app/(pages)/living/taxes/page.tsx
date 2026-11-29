@@ -1,322 +1,264 @@
+/*
+ * Sources (checked 28 November 2026):
+ * - Canton Zurich, persons subject to tax at source: https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html
+ * - Canton Zurich, subsequent ordinary assessment (NOV): https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/nachtraegliche-ordentliche-veranlagung-oder-quellensteuerkorrekt.html
+ * - Canton Thurgau tax practice StP 113 Nr. 3 (mandatory NOV, CHF 120,000): https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung
+ * - India–Switzerland DTA, SR 0.672.942.31 (Art. 6, 10, 11, 15, 18, 23): https://res.cloudinary.com/adminch/image/private/s--w3vQjBbj--/v1719844893/Bundespublikationen/0-672-942-31d.pdf
+ * - ESTV country page India: https://www.estv.admin.ch/en/india-en
+ * - FSIO pillar 3a 2026: https://www.bsv.admin.ch/de/die-dritte-saeule ; 2027 amounts: https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB
+ * - ch.ch tax return: https://www.ch.ch/en/taxes-and-finances/tax-return/
+ */
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 export const metadata: Metadata = {
-  title: "Swiss Taxes for Indians — Quellensteuer, DTAA, NRE/NRO & Pillar 3a Guide",
-  description:
-    "Complete Swiss tax guide for Indian expats: Quellensteuer (withholding tax) vs. Steuererklärung, India-Switzerland Double Taxation Avoidance Agreement (DTAA), declaring NRE/NRO accounts, FEMA/FATCA obligations, and Pillar 3a deduction optimisation.",
-  keywords: [
-    "Quellensteuer Indians Switzerland",
-    "Swiss tax return Indians",
-    "DTAA India Switzerland",
-    "NRE NRO declare Switzerland taxes",
-    "FEMA FATCA Switzerland Indian expat",
-    "Pillar 3a tax deduction Switzerland Indians",
-    "Steuererklärung Switzerland guide",
-    "ordentliche Veranlagung Switzerland Indian",
-  ],
+  title: "Swiss Taxes for Indians: Quellensteuer, NOV, India–Switzerland DTAA and Pillar 3a",
+  description: "Swiss tax guide for Indians: tax at source on a B permit, when the ordinary assessment (NOV) applies, the 31 March deadline, DTAA rules for Indian income, and pillar 3a.",
+  keywords: ["Quellensteuer Indians Switzerland", "nachträgliche ordentliche Veranlagung", "NOV 31 March", "DTAA India Switzerland", "Indian rental income Swiss tax", "Pillar 3a 2026 7258", "C permit tax return Switzerland"],
+  alternates: { canonical: "https://indiaspora.ch/living/taxes" },
 };
 
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What is Quellensteuer and who pays it?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Quellensteuer (source tax / withholding tax) is automatically deducted from your monthly salary by your employer if you hold a Permit B and your gross income is under CHF 120,000/year. You do not need to file a separate tax return — but you lose the ability to claim deductions (Pillar 3a, transport, home office) unless you file a supplementary return (Nachtragsformular / DA-1).",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do I need to declare my Indian NRE/NRO bank accounts in Switzerland?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Swiss tax law requires declaration of all worldwide assets and income on your Steuererklärung. NRE account interest is tax-free in India under FEMA but is taxable in Switzerland. NRO interest is taxable in both India and Switzerland — claim the Indian TDS as a DTAA credit on your Swiss return. Failure to declare is a criminal offence in Switzerland.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How does the India-Switzerland DTAA work?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The Double Taxation Avoidance Agreement between India and Switzerland allocates taxation rights. Swiss employment income is taxable only in Switzerland. Indian rental income is taxable in India first, then Switzerland allows a credit for Indian taxes paid (Form 10F + Tax Residency Certificate required). Dividends from Indian companies face a maximum 10% withholding in India under the treaty.",
-      },
-    },
-  ],
-};
+const L = "text-orange-400 hover:underline";
+const DTA = "https://res.cloudinary.com/adminch/image/private/s--w3vQjBbj--/v1719844893/Bundespublikationen/0-672-942-31d.pdf";
+const ZH_NOV = "https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/nachtraegliche-ordentliche-veranlagung-oder-quellensteuerkorrekt.html";
+const ZH_QS = "https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html";
 
 const TAX_TRACKS = [
   {
-    title: "Track A: Quellensteuer (Permit B, income < CHF 120k)",
-    color: "border-amber-500/30",
-    accent: "text-amber-400",
+    title: "Track A: Tax at source (B or L permit)",
+    color: "border-amber-500/30", accent: "text-amber-400",
     steps: [
-      "Employer deducts tax automatically each month — no action needed",
-      "File Form DA-1 (Nachtragsformular) by 31 March to claim Pillar 3a, professional expenses, transport, childcare deductions",
-      "If you miss DA-1 but later request it, the canton may allow late filing with penalties",
-      "No Swiss tax return required (but still must declare foreign assets if requested)",
+      "If you do not have a C permit and work for a Swiss employer, your employer deducts tax at source from each salary (unless you are married to a Swiss citizen or C permit holder).",
+      "Flat-rate deductions are built into the tariff. To claim real costs, such as pillar 3a, pension buy-ins, childcare or professional costs, you can apply for a subsequent ordinary assessment (NOV).",
+      "Deadline: 31 March of the following year. It cannot be extended (Canton Zurich).",
+      "Once you have a NOV, it applies to that year and all later years until tax at source ends (Canton Thurgau practice).",
     ],
-    warning:
-      "Most Indians lose CHF 2,000–5,000/year by not filing DA-1 for Pillar 3a. File it every year.",
+    warning: "The application is voluntary, but once granted it continues. Check whether it pays off for you before you apply.",
   },
   {
-    title: "Track B: Ordentliche Veranlagung (Full Tax Return)",
-    color: "border-blue-500/30",
-    accent: "text-blue-400",
+    title: "Track B: Mandatory NOV / ordinary tax return",
+    color: "border-blue-500/30", accent: "text-blue-400",
     steps: [
-      "Mandatory if gross income > CHF 120,000, or if you hold global wealth > CHF 150,000, or if you have Swiss rental income",
-      "File Steuererklärung by 31 March (extensions available until 30 November)",
-      "Declare all worldwide income: Swiss salary, Indian rental income, NRE/NRO interest, dividends",
-      "Claim DTAA credits for Indian taxes paid on Indian-source income",
-      "Use a certified Swiss tax advisor (Treuhänder) for first filing — cost CHF 500–1,500",
+      "Mandatory if your gross salary is at least CHF 120,000 a year. Spouses' salaries are not added together for this test (Canton Zurich).",
+      "In Zurich it is also mandatory if you have other income of at least CHF 3,000 that is not taxed at source, or worldwide wealth of at least CHF 80,000 (CHF 160,000 for married couples). Other cantons set their own triggers.",
+      "C permit holders and Swiss citizens are not taxed at source. They file an ordinary tax return every year.",
+      "Declare worldwide income and assets. Under the DTA, Indian property income is exempt in Switzerland but counts towards your tax rate.",
     ],
-    warning:
-      "C permit holders always file a full tax return regardless of income level.",
+    warning: "Return deadlines and extension rules are set by each canton. Use the cantonal links below.",
   },
 ];
 
 const DTAA_ITEMS = [
-  {
-    income: "Swiss employment income",
-    taxedIn: "Switzerland only",
-    indianObligation:
-      "Report in India if total Indian income > ₹2.5L; Swiss income is exempt via DTAA",
-  },
-  {
-    income: "Indian rental income",
-    taxedIn: "India first, then Switzerland (credit)",
-    indianObligation:
-      "File Indian ITR; pay Indian income tax; claim DTAA credit in Swiss return with Form 10F",
-  },
-  {
-    income: "NRE account interest",
-    taxedIn: "Switzerland (not India — NRE is tax-exempt in India)",
-    indianObligation:
-      "Declare on Swiss Steuererklärung; no Indian tax credit available",
-  },
-  {
-    income: "NRO account interest",
-    taxedIn: "India (TDS) + Switzerland (credit for TDS)",
-    indianObligation:
-      "Indian TDS deducted at 30%; claim as DTAA credit in Swiss return with Form 15CA/15CB",
-  },
-  {
-    income: "Indian mutual funds / stocks capital gains",
-    taxedIn: "India (STCG/LTCG) + Switzerland potentially",
-    indianObligation:
-      "Indian gains taxed in India; disclose in Swiss return for wealth tax purposes on fund value",
-  },
-  {
-    income: "Swiss Pillar 2 (BVG) lump sum withdrawal",
-    taxedIn: "Switzerland (at reduced rate)",
-    indianObligation:
-      "Not Indian-taxable under DTAA Article 18 (pensions)",
-  },
+  { income: "Salary for work done in Switzerland", taxedIn: "Switzerland", note: "Art. 15: salary is taxed where the work is done." },
+  { income: "Rental income from property in India", taxedIn: "India; exempt in Switzerland", note: "Art. 6 and 23(2)(a): Switzerland exempts it but may use it to set your tax rate." },
+  { income: "Interest from India (e.g. NRO deposits)", taxedIn: "Switzerland; India may withhold up to 10%", note: "Art. 11 and 23(2)(b): Switzerland gives relief for the Indian tax on request." },
+  { income: "Dividends from Indian companies", taxedIn: "Switzerland; India may withhold up to 10%", note: "Art. 10 and 23(2)(b): Switzerland gives relief for the Indian tax on request." },
+  { income: "Pensions and annuities", taxedIn: "Only the country where you live", note: "Art. 18 (except government pensions under Art. 19)." },
+];
+
+const CANTON_TAX: [string, string, string][] = [
+  ["Zurich: Kantonales Steueramt", "Tax return, tax at source, NOV forms", "https://www.zh.ch/de/steuern-finanzen/steuern.html"],
+  ["Geneva: Administration fiscale cantonale", "Tax returns and deadlines", "https://www.ge.ch/organisation/administration-fiscale-cantonale"],
+  ["Geneva: impôt à la source", "Tax at source and TOU (taxation ordinaire ultérieure)", "https://www.ge.ch/impot-source"],
+  ["Basel-Stadt: Steuerverwaltung", "Tax return and tax at source", "https://www.steuerverwaltung.bs.ch"],
+  ["Bern: Steuerverwaltung", "Tax return (TaxMe) and tax at source", "https://www.sv.fin.be.ch"],
+  ["Vaud: Administration cantonale des impôts", "Tax return and tax at source", "https://www.vd.ch/impots"],
+];
+
+const RESOURCES: { group: string; items: [string, string, string][] }[] = [
+  { group: "Official information", items: [
+    ["ESTV (Federal Tax Administration)", "Federal tax information and forms", "https://www.estv.admin.ch/en"],
+    ["ESTV: India country page", "The DTA with India and related notices", "https://www.estv.admin.ch/en/india-en"],
+    ["India–Switzerland DTA (SR 0.672.942.31)", "Full treaty text (German)", DTA],
+    ["ch.ch: tax return", "How to fill in your return and declare income", "https://www.ch.ch/en/taxes-and-finances/tax-return/"],
+  ]},
+  { group: "Tax at source & NOV", items: [
+    ["Zurich: who is taxed at source", "Permit rules and the mandatory-NOV triggers", ZH_QS],
+    ["Zurich: apply for a NOV", "Who may apply, 31 March deadline, deductions", ZH_NOV],
+    ["Thurgau tax practice StP 113 Nr. 3", "Mandatory NOV from CHF 120,000 gross", "https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung"],
+  ]},
+  { group: "Pillar 3a (tax deduction)", items: [
+    ["FSIO: pillar 3a", "Annual maximum, withdrawal rules, back-payments from 2026", "https://www.bsv.admin.ch/de/die-dritte-saeule"],
+    ["FSIO: amounts from 1 January 2027", "New pillar 3a and BVG limits", "https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB"],
+  ]},
+  { group: "Contacts by canton", items: CANTON_TAX },
+];
+
+const PAGE_FAQS: Faq[] = [
+  { q: "Who pays tax at source (Quellensteuer)?", a: "In general, people working for a Swiss employer who do not hold a C permit or Swiss citizenship, and who are not married to a Swiss citizen or C permit holder (Canton Zurich). Your employer deducts it from each salary." },
+  { q: "When is an ordinary assessment (NOV/TOU) mandatory?", a: "When your gross salary is at least CHF 120,000 a year. In Zurich, also when you have other income of at least CHF 3,000 that is not taxed at source, or worldwide wealth of at least CHF 80,000 (CHF 160,000 for couples). Other cantons may use different triggers, so check your cantonal tax office." },
+  { q: "Can I claim pillar 3a if I am taxed at source?", a: "Yes. Apply for a subsequent ordinary assessment (NOV) by 31 March of the following year. The deadline cannot be extended, and the NOV then continues in later years (cantons Zurich and Thurgau)." },
+  { q: "How much can I pay into pillar 3a?", a: "2026: CHF 7,258 with a pension fund, or 20% of earned income up to CHF 36,288 without one. 2027: CHF 7,373 and CHF 36,864 (FSIO)." },
+  { q: "Is my rental income from India taxed in Switzerland?", a: "Under the DTA (Art. 6 and 23), India may tax it and Switzerland exempts it. Switzerland may still include it when it sets the tax rate on your other income, so you must declare it." },
+  { q: "Is interest on my Indian bank deposits taxed?", a: "The DTA allows India to withhold up to 10% on interest (Art. 11). Switzerland taxes the interest and gives relief for the Indian tax on request (Art. 23(2)(b)). Declare the account and interest in your Swiss return." },
+  { q: "When do I get my first tax return on a C permit?", a: "Tax at source stops once you hold a C permit. From then on, you file an ordinary tax return. Your cantonal tax office sends you the forms and sets the deadline." },
 ];
 
 export default function TaxesPage() {
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-      />
-      <div>
-        <PageHeader
-          title="Swiss Taxes for Indians"
-          subtitle="Quellensteuer, DTAA India–Switzerland, NRE/NRO declaration, FEMA/FATCA, and Pillar 3a optimisation — the complete dual-country tax guide for Indian professionals."
-          badge="🧾 Taxes"
-          gradient="from-emerald-600 to-teal-600"
+    <div>
+      <PageHeader
+        title="Swiss Taxes for Indians"
+        subtitle="Tax at source on a B permit, when the ordinary assessment (NOV/TOU) applies, the India–Switzerland DTA income by income, and the pillar 3a deduction."
+        badge="🧾 Taxes"
+        gradient="from-emerald-600 to-teal-600"
         heroImage="/images/heroes/living-taxes.webp"
         heroImageAlt="Swiss tax guide for Indian expats"
         heroImagePosition="center 35%"
-          breadcrumbs={[
-            { label: "Living in Switzerland", href: "/living" },
-            { label: "Taxes" },
-          ]}
-        />
+        breadcrumbs={[{ label: "Living in Switzerland", href: "/living" }, { label: "Taxes" }]}
+      />
 
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
 
-          {/* Critical warning */}
-          <div className="rounded-xl border-2 border-red-500/40 bg-red-500/5 p-5">
-            <div className="font-bold text-red-400 mb-2 text-sm"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="⚠️" size={17} /></span>Swiss Tax Law: Foreign Asset Declaration is Criminal, Not Civil
-            </div>
-            <p className="text-sm" style={{ color: "var(--text)" }}>
-              Failure to declare Indian bank accounts, mutual funds, or property on your Swiss tax
-              return is a criminal offence (Steuerbetrug) in Switzerland — not merely a civil
-              penalty. Switzerland and India share banking information under the OECD Automatic
-              Exchange of Information (AEOI) framework. Do not assume Indian accounts are invisible
-              to Swiss authorities.
-            </p>
-          </div>
+        <section className="glass rounded-2xl p-6">
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>In short</h2>
+          <ul className="list-disc pl-5 space-y-1" style={{ color: "var(--text-2)" }}>
+            <li>B or L permit: your employer deducts <strong>tax at source</strong> each month.</li>
+            <li>A gross salary of at least <strong>CHF 120,000</strong> means a mandatory ordinary assessment (NOV). It is also mandatory if you have wealth or other income above your canton&apos;s limits.</li>
+            <li>You may also apply for a NOV voluntarily to claim pillar 3a and other real costs. The deadline is <strong>31 March</strong> of the following year.</li>
+            <li>C permit: no tax at source; you file a normal tax return each year.</li>
+            <li>Declare your Indian income and assets. The DTA decides which country taxes what.</li>
+            <li>Pillar 3a maximum: <strong>CHF 7,258</strong> (2026), <strong>CHF 7,373</strong> (2027), if you have a pension fund.</li>
+          </ul>
+        </section>
 
-          {/* Tax tracks */}
-          <section>
-            <h2 className="text-xl font-bold mb-6" style={{ color: "var(--text)" }}>
-              Which Tax Track Are You On?
-            </h2>
-            <div className="grid gap-5 md:grid-cols-2">
-              {TAX_TRACKS.map((track) => (
-                <div key={track.title} className={`glass rounded-xl p-5 border ${track.color}`}>
-                  <h3 className={`font-bold text-sm mb-3 ${track.accent}`}>{track.title}</h3>
-                  <ol className="space-y-2 mb-3">
-                    {track.steps.map((step, i) => (
-                      <li key={i} className="flex gap-2 text-xs" style={{ color: "var(--text-2)" }}>
-                        <span className={`font-bold ${track.accent} flex-shrink-0`}>{i + 1}.</span>
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ol>
-                  <div className="rounded-lg border border-orange-500/20 bg-orange-500/5 p-2.5 text-xs text-orange-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>{track.warning}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* DTAA table */}
-          <section>
-            <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>
-              India–Switzerland DTAA: Income by Income
-            </h2>
-            <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>
-              Treaty signed 1994, protocol updated 2010. Source:{" "}
-              <a
-                href="https://www.estv.admin.ch/estv/en/home/international-tax-law/double-taxation-conventions/countries/india.html"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-orange-400 hover:underline"
-              >
-                Swiss Federal Tax Administration
-              </a>
-            </p>
-            <div className="overflow-x-auto">
-              <table className="w-full text-xs border-collapse">
-                <thead>
-                  <tr style={{ borderBottom: "2px solid var(--border)" }}>
-                    <th className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>
-                      Income type
-                    </th>
-                    <th className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>
-                      Taxed where
-                    </th>
-                    <th className="text-left py-2 font-bold" style={{ color: "var(--text)" }}>
-                      Your Indian obligation
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {DTAA_ITEMS.map((row, i) => (
-                    <tr key={i} style={{ borderBottom: "1px solid var(--border)" }}>
-                      <td className="py-2.5 pr-3 font-semibold" style={{ color: "var(--text)" }}>
-                        {row.income}
-                      </td>
-                      <td className="py-2.5 pr-3 text-teal-400">{row.taxedIn}</td>
-                      <td className="py-2.5" style={{ color: "var(--text-2)" }}>
-                        {row.indianObligation}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          {/* Pillar 3a */}
-          <section>
-            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>
-              Pillar 3a — The Most Underused Indian Expat Tax Deduction
-            </h2>
-            <div className="glass rounded-xl p-5 border border-teal-500/20">
-              <div className="grid gap-4 md:grid-cols-2 text-sm" style={{ color: "var(--text-2)" }}>
-                <div>
-                  <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>What it is</h3>
-                  <ul className="space-y-1 text-xs">
-                    <li>
-                      • Contribute up to{" "}
-                      <strong style={{ color: "var(--text)" }}>CHF 7,056/year</strong> (2025,
-                      employed)
-                    </li>
-                    <li>
-                      • Full contribution deducted from{" "}
-                      <strong style={{ color: "var(--text)" }}>taxable income</strong>
-                    </li>
-                    <li>
-                      • Tax saving: typically CHF 1,500–2,800/year depending on income and canton
-                    </li>
-                    <li>
-                      • Invest in global equity ETFs via VIAC or Finpension — historically 6–8%
-                      annual return
-                    </li>
-                  </ul>
-                </div>
-                <div>
-                  <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>
-                    For Indians specifically
-                  </h3>
-                  <ul className="space-y-1 text-xs">
-                    <li>
-                      •{" "}
-                      <strong style={{ color: "var(--text)" }}>
-                        On Quellensteuer (B permit):
-                      </strong>{" "}
-                      File DA-1 (Nachtragsformular) to claim the deduction — employer does NOT do
-                      this automatically
-                    </li>
-                    <li>
-                      • Withdraw tax-efficiently when: leaving Switzerland, retiring, buying Swiss
-                      property, or 5 years before AHV retirement age
-                    </li>
-                    <li>
-                      • Withdrawal is taxed at a reduced rate (typically 5–8%) — far below marginal
-                      income tax rates
-                    </li>
-                    <li>
-                      •{" "}
-                      <strong style={{ color: "var(--text)" }}>Not declared in India</strong> as
-                      income — it is a Swiss pension instrument, not a financial account
-                    </li>
-                  </ul>
-                </div>
-              </div>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <a
-                  href="https://viac.ch/en/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs bg-orange-500 text-white rounded-lg px-3 py-1.5 font-bold hover:bg-orange-600"
-                >
-                  VIAC App ↗
-                </a>
-                <a
-                  href="https://finpension.ch/en/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs glass border rounded-lg px-3 py-1.5 font-bold"
-                  style={{ color: "var(--text-2)" }}
-                >
-                  Finpension ↗
-                </a>
-                <a
-                  href="https://www.estv.admin.ch/estv/en/home.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs glass border rounded-lg px-3 py-1.5 font-bold"
-                  style={{ color: "var(--text-2)" }}
-                >
-                  ESTV Official ↗
-                </a>
-              </div>
-            </div>
-          </section>
-
+        <div className="rounded-xl border-2 border-red-500/40 bg-red-500/5 p-5">
+          <div className="font-bold text-red-400 mb-2 text-sm"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="⚠️" size={17} /></span>Declare your Indian assets</div>
+          <p className="text-sm" style={{ color: "var(--text)" }}>
+            In an ordinary assessment you declare your worldwide income and wealth, including Indian bank accounts, funds and property (<a href="https://www.ch.ch/en/taxes-and-finances/tax-return/" target="_blank" rel="noopener noreferrer" className={L}>ch.ch</a>). Even when a DTA exempts Indian income, Switzerland may use it to set your tax rate.
+          </p>
         </div>
+
+        <section>
+          <h2 className="text-xl font-bold mb-6" style={{ color: "var(--text)" }}>Which tax track are you on?</h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            {TAX_TRACKS.map((track) => (
+              <div key={track.title} className={`glass rounded-xl p-5 border ${track.color}`}>
+                <h3 className={`font-bold text-sm mb-3 ${track.accent}`}>{track.title}</h3>
+                <ol className="space-y-2 mb-3">
+                  {track.steps.map((step, i) => (
+                    <li key={i} className="flex gap-2 text-xs" style={{ color: "var(--text-2)" }}>
+                      <span className={`font-bold ${track.accent} flex-shrink-0`}>{i + 1}.</span><span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="rounded-lg border border-orange-500/20 bg-orange-500/5 p-2.5 text-xs text-orange-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>{track.warning}</div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Sources: <a href={ZH_QS} target="_blank" rel="noopener noreferrer" className={L}>Canton Zurich, tax at source</a>, <a href={ZH_NOV} target="_blank" rel="noopener noreferrer" className={L}>Canton Zurich, NOV</a>, <a href="https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung" target="_blank" rel="noopener noreferrer" className={L}>Canton Thurgau StP 113 Nr. 3</a>. In Geneva the NOV is called TOU (taxation ordinaire ultérieure).</p>
+        </section>
+
+        <section>
+          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>India–Switzerland DTA, income by income</h2>
+          <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>
+            Agreement of 2 November 1994, amended by protocols of 2000 and 2010 (<a href={DTA} target="_blank" rel="noopener noreferrer" className={L}>SR 0.672.942.31</a>; <a href="https://www.estv.admin.ch/en/india-en" target="_blank" rel="noopener noreferrer" className={L}>ESTV India page</a>). The table covers someone who is tax resident in Switzerland.
+          </p>
+          <div style={{ overflowX: "auto" }}>
+            <table className="w-full text-xs border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <thead><tr style={{ borderBottom: "2px solid var(--border)" }}>
+                {["Income type", "Taxed where", "Treaty rule"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{h}</th>)}
+              </tr></thead>
+              <tbody>
+                {DTAA_ITEMS.map((row) => (
+                  <tr key={row.income} style={{ borderBottom: "1px solid var(--border)" }}>
+                    <td className="py-2.5 pr-3 font-semibold" style={{ color: "var(--text)" }}>{row.income}</td>
+                    <td className="py-2.5 pr-3 text-teal-400">{row.taxedIn}</td>
+                    <td className="py-2.5" style={{ color: "var(--text-2)" }}>{row.note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>Your Indian filing obligations (ITR, TDS) follow Indian law. Check the Income Tax Department of India or an Indian tax adviser.</p>
+        </section>
+
+        <section className="glass rounded-2xl p-6">
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Pillar 3a: the deduction you have to claim</h2>
+          <div style={{ overflowX: "auto" }}>
+            <table className="w-full text-xs border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
+              <thead><tr style={{ borderBottom: "2px solid var(--border)" }}>
+                {["", "2026", "2027"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{h}</th>)}
+              </tr></thead>
+              <tbody>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3" style={{ color: "var(--text)" }}>With a pension fund (2nd pillar)</td><td className="py-2 pr-3 text-teal-400 font-semibold">CHF 7,258</td><td className="py-2 text-teal-400 font-semibold">CHF 7,373</td></tr>
+                <tr><td className="py-2 pr-3" style={{ color: "var(--text)" }}>Without a pension fund (20% of earned income, max.)</td><td className="py-2 pr-3">CHF 36,288</td><td className="py-2">CHF 36,864</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul className="list-disc pl-5 space-y-1 mt-3 text-xs" style={{ color: "var(--text-2)" }}>
+            <li>Contributions are deductible. If you are taxed at source, you claim the deduction only through a NOV.</li>
+            <li>From the 2026 tax year, you can make up missed contributions for up to ten years back (first for 2025). You need AHV-liable income in Switzerland in both years, and you must have paid the full regular amount for the current year.</li>
+            <li>Early withdrawal is allowed if you leave Switzerland for good. See <a href="/living/pension" className={L}>Pension</a>.</li>
+          </ul>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>Source: <a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" className={L}>FSIO, pillar 3a</a>; <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" className={L}>FSIO, 2 October 2026</a>.</p>
+        </section>
+
+        <section className="glass rounded-2xl p-6">
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <ul className="list-disc pl-5 space-y-1" style={{ color: "var(--text-2)" }}>
+            <li><strong>Just got your C permit?</strong> Tax at source stops and you move to the ordinary return. Expect forms from your commune or canton.</li>
+            <li><strong>Pay rise to CHF 120,000 or more?</strong> The NOV becomes mandatory and continues in later years.</li>
+            <li><strong>Bought property in India or built up savings?</strong> In Zurich, wealth of CHF 80,000 or more (CHF 160,000 for couples) triggers a mandatory NOV.</li>
+            <li><strong>Leaving Switzerland?</strong> In Zurich, you must apply for a NOV no later than your deregistration date.</li>
+          </ul>
+        </section>
+
+        <section className="glass rounded-2xl p-6">
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <ul className="list-disc pl-5 space-y-1" style={{ color: "var(--text-2)" }}>
+            <li>Paying into pillar 3a while taxed at source and never applying for a NOV, so you never get the deduction.</li>
+            <li>Missing 31 March. The NOV deadline cannot be extended.</li>
+            <li>Leaving Indian accounts or property out of the return because the income is &quot;already taxed in India&quot;.</li>
+          </ul>
+        </section>
       </div>
-    </>
+
+      <FaqSection faqs={PAGE_FAQS} />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10 text-sm">
+        <section>
+          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <div className="space-y-6">
+            {RESOURCES.map((g) => (
+              <div key={g.group}>
+                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{g.group}</h3>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {g.items.map(([n, d, u]) => (
+                    <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-4 block hover:border-orange-500/40 transition-colors">
+                      <div className="text-sm font-semibold" style={{ color: "var(--text)" }}>{n} ↗</div>
+                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{d}</div>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="glass rounded-2xl p-6">
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Official sources</h2>
+          <ul className="list-disc pl-5 space-y-1 text-xs" style={{ color: "var(--text-2)" }}>
+            <li><a href={DTA} target="_blank" rel="noopener noreferrer" className={L}>DTA Switzerland–India, SR 0.672.942.31</a> · <a href="https://www.estv.admin.ch/en/india-en" target="_blank" rel="noopener noreferrer" className={L}>ESTV India</a></li>
+            <li><a href={ZH_QS} target="_blank" rel="noopener noreferrer" className={L}>Canton Zurich: persons taxed at source</a> · <a href={ZH_NOV} target="_blank" rel="noopener noreferrer" className={L}>Canton Zurich: NOV</a></li>
+            <li><a href="https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung" target="_blank" rel="noopener noreferrer" className={L}>Canton Thurgau: StP 113 Nr. 3</a></li>
+            <li><a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" className={L}>FSIO: Pillar 3a</a> · <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" className={L}>FSIO: 2027 amounts</a></li>
+            <li><a href="https://www.ch.ch/en/taxes-and-finances/tax-return/" target="_blank" rel="noopener noreferrer" className={L}>ch.ch: Tax return</a></li>
+          </ul>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Information checked 28 November 2026. Thresholds and deadlines vary by canton. This page is general information, not tax advice.</p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>
+          <div className="flex flex-wrap gap-2">
+            {[["Pension", "/living/pension"], ["Banking", "/living/banking"], ["Permits", "/living/permits"], ["First 30 days", "/living/first-30-days"], ["Housing", "/living/housing"]].map(([l, h]) => (
+              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{l}</a>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
   );
 }
