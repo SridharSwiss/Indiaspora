@@ -85,7 +85,6 @@ export default function Navbar() {
   useEffect(() => {
     const stored = getStoredTheme();
     setTheme(stored);
-    applyTheme(stored);
   }, []);
 
   // Close on route change
@@ -173,7 +172,8 @@ export default function Navbar() {
     Events:    <CalendarDays size={16} />,
     News:      <Newspaper size={16} />,
   };
-  const dark = isDarkMode(theme);
+  // Only resolve the theme after mount: the server cannot know it, so rendering it pre-mount causes a hydration mismatch.
+  const dark = mounted && isDarkMode(theme);
 
   // Admin pages have their own chrome — hide the public nav
   if (pathname.startsWith("/admin")) return null;
@@ -220,6 +220,13 @@ export default function Navbar() {
         .mobile-link:hover {
           color: var(--sf) !important;
         }
+        .nav-sub-toggle:focus-visible { outline: 2px solid var(--in); outline-offset: 1px; }
+        @media (max-width: 359px) {
+          .nav-theme-btn { display: none !important; }
+          .nav-actions { gap: 2px !important; }
+          .nav-logo { gap: 4px !important; }
+          .nav-logo img { height: 30px !important; }
+        }
       `}</style>
 
       <nav
@@ -233,14 +240,21 @@ export default function Navbar() {
         }}
         aria-label="Main navigation"
       >
+        {/* Subtle scrim keeps the transparent nav readable over bright hero photos */}
+        {lightNav && (
+          <div aria-hidden style={{
+            position: "absolute", inset: 0, height: 96, pointerEvents: "none",
+            background: "linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0))",
+          }} />
+        )}
         <div
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center gap-0"
-          style={{ height: 64 }}
+          className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center gap-0"
+          style={{ height: 64, position: "relative" }}
         >
           {/* Logo */}
           <Link
             href="/"
-            className="shrink-0 z-10 flex items-center gap-2"
+            className="nav-logo z-10 flex items-center gap-2 min-w-0"
             aria-label="Indiaspora home"
             style={{ textDecoration: "none" }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -283,12 +297,22 @@ export default function Navbar() {
                   className="relative"
                   onMouseEnter={() => item.children && openMenu(item.label)}
                   onMouseLeave={() => item.children && scheduleClose()}
+                  onBlur={(e) => {
+                    if (item.children && open && !e.currentTarget.contains(e.relatedTarget as Node)) setActiveMenu(null);
+                  }}
+                  onKeyDown={(e) => {
+                    if (e.key === "Escape" && open) {
+                      e.stopPropagation();
+                      setActiveMenu(null);
+                      (e.currentTarget.querySelector("[data-menu-toggle]") as HTMLElement | null)?.focus();
+                    }
+                  }}
                 >
                   <Link
                     href={item.href}
                     className="flex items-center gap-1"
                     style={{
-                      position: "relative", padding: "8px 7px",
+                      position: "relative", padding: item.children ? "8px 14px 8px 7px" : "8px 7px",
                       fontSize: 10, fontWeight: active ? 700 : 600,
                       letterSpacing: "0.09em", textTransform: "uppercase",
                       fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
@@ -312,18 +336,35 @@ export default function Navbar() {
                         height: 1, background: "var(--in)",
                       }} />
                     )}
-                    {item.children && (
-                      <ChevronDown style={{
-                        width: 10, height: 10, opacity: 0.4, flexShrink: 0,
+                  </Link>
+                  {item.children && (
+                    <button
+                      type="button"
+                      data-menu-toggle
+                      aria-expanded={open}
+                      aria-controls={`nav-sub-${item.label}`}
+                      aria-label={`${item.label} submenu`}
+                      onClick={() => { cancelClose(); setActiveMenu(open ? null : item.label); }}
+                      className="nav-sub-toggle"
+                      style={{
+                        position: "absolute", right: -2, top: "50%", transform: "translateY(-50%)",
+                        width: 14, height: 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center",
+                        background: "transparent", border: "none", cursor: "pointer",
+                        color: lightNav ? "rgba(245,237,224,0.9)" : "var(--text)",
+                      }}
+                    >
+                      <ChevronDown aria-hidden style={{
+                        width: 10, height: 10, opacity: 0.6, flexShrink: 0,
                         transition: "transform 0.2s",
                         transform: open ? "rotate(180deg)" : "rotate(0deg)",
                       }} />
-                    )}
-                  </Link>
+                    </button>
+                  )}
 
                   {/* Dropdown panel */}
                   {item.children && open && (
                     <div
+                      id={`nav-sub-${item.label}`}
                       className="nav-dropdown"
                       onMouseEnter={cancelClose}
                       onMouseLeave={scheduleClose}
@@ -364,7 +405,7 @@ export default function Navbar() {
           </ul>
 
           {/* Right actions — icon-only Maison style */}
-          <div className="flex items-center gap-2 z-10">
+          <div className="nav-actions flex items-center gap-2 z-10 shrink-0 ml-auto">
             {/* Search icon */}
             <button
               onClick={() => setSearchOpen(true)}
@@ -386,8 +427,8 @@ export default function Navbar() {
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-              className="nav-icon-btn"
+              aria-label={mounted ? (dark ? "Switch to light mode" : "Switch to dark mode") : "Toggle colour theme"}
+              className="nav-icon-btn nav-theme-btn"
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
                 width: 32, height: 32,
@@ -397,7 +438,7 @@ export default function Navbar() {
                 transition: "color 0.3s",
               }}
             >
-              {dark ? <Sun style={{ width: 16, height: 16 }} /> : <Moon style={{ width: 16, height: 16 }} />}
+              {!mounted ? <span style={{ width: 16, height: 16 }} aria-hidden /> : dark ? <Sun style={{ width: 16, height: 16 }} /> : <Moon style={{ width: 16, height: 16 }} />}
             </button>
 
             {/* Seek Advice — icon only to save space */}
@@ -407,7 +448,7 @@ export default function Navbar() {
               title="Seek Advice"
               className="hidden lg:inline-flex nav-icon-btn"
               style={{
-                display: "flex", alignItems: "center", justifyContent: "center",
+                alignItems: "center", justifyContent: "center",
                 width: 32, height: 32,
                 color: lightNav ? "rgba(245,237,224,0.9)" : "var(--text)",
                 background: "transparent", border: "none",
@@ -514,9 +555,9 @@ export default function Navbar() {
                     color: lightNav ? "rgba(245,237,224,0.92)" : "var(--text-2)",
                     background: "transparent",
                     border: lightNav ? "1px solid rgba(245,237,224,0.3)" : "1px solid var(--border-hi)",
-                    textDecoration: "none",
+                    textDecoration: "none", whiteSpace: "nowrap", flexShrink: 0,
                     transition: "color 0.3s, border-color 0.3s",
-                    display: "inline-flex", alignItems: "center",
+                    alignItems: "center",
                   }}
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = lightNav ? "rgba(245,237,224,1)" : "var(--text)"; (e.currentTarget as HTMLElement).style.borderColor = lightNav ? "rgba(245,237,224,0.92)" : "var(--text)"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = lightNav ? "rgba(245,237,224,0.92)" : "var(--text-2)"; (e.currentTarget as HTMLElement).style.borderColor = lightNav ? "rgba(245,237,224,0.3)" : "var(--border-hi)"; }}
@@ -546,9 +587,9 @@ export default function Navbar() {
 
             {/* Mobile hamburger — labeled "Menu" per NNG guidance */}
             <button
-              className="lg:hidden nav-icon-btn"
+              className="flex lg:hidden nav-icon-btn"
               style={{
-                display: "flex", alignItems: "center", gap: 4,
+                alignItems: "center", gap: 4, flexShrink: 0,
                 padding: "0 8px", height: 34, borderRadius: 10,
                 color: lightNav ? "rgba(245,237,224,0.95)" : "var(--text-2)",
                 background: lightNav ? "rgba(255,255,255,0.08)" : "var(--surface-2)",
