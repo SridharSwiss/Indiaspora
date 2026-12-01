@@ -15,7 +15,7 @@ export default async function Events() {
           <AnimateIn from="left">
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
               <span style={{ width: 32, height: 1, background: "var(--mg)", display: "inline-block" }} aria-hidden />
-              <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--mg)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+              <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--mg)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                 What&apos;s On
               </span>
             </div>
@@ -27,7 +27,7 @@ export default async function Events() {
           <Link href="/events" style={{
             display: "inline-flex", alignItems: "center", gap: 8,
             padding: "11px 22px",
-            fontSize: 10, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase",
+            fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase",
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
             color: "var(--text-2)", border: "1px solid var(--border-2)",
             background: "transparent", textDecoration: "none",
@@ -59,7 +59,7 @@ export default async function Events() {
                     <span style={{
                       position: "absolute", top: 12, left: 12,
                       padding: "3px 10px",
-                      fontSize: 9, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
+                      fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
                       fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                       background: "rgba(16,12,8,0.75)",
                       backdropFilter: "blur(8px)",
@@ -81,7 +81,7 @@ export default async function Events() {
                     }}>
                       {event.title}
                     </h3>
-                    {event.url && <ExternalLink style={{ width: 12, height: 12, color: "var(--text-3)", flexShrink: 0, marginTop: 3 }} />}
+                    {event.url && <ExternalLink style={{ width: 12, height: 12, color: "var(--text-2)", flexShrink: 0, marginTop: 3 }} />}
                   </div>
                   <p style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.65, marginBottom: 14, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
                     {event.description}
@@ -89,11 +89,11 @@ export default async function Events() {
                   <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                       <Calendar style={{ width: 11, height: 11, color: "var(--in)", flexShrink: 0 }} />
-                      <span style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{event.date}</span>
+                      <span style={{ fontSize: 11, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{event.date}</span>
                     </div>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
                       <MapPin style={{ width: 11, height: 11, color: "var(--mg)", flexShrink: 0 }} />
-                      <span style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }} className="truncate">{event.location}</span>
+                      <span style={{ fontSize: 11, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }} className="truncate">{event.location}</span>
                     </div>
                   </div>
                 </div>
@@ -136,7 +136,7 @@ export default async function Events() {
               Organising a community event?
             </p>
             <p style={{ fontSize: 12, color: "var(--text-2)" }}>
-              Submit it to reach 24,500+ Indians across Switzerland
+              List it for free on our events calendar, with a link to your own page
             </p>
           </div>
           <Link
@@ -144,7 +144,7 @@ export default async function Events() {
             style={{
               display: "inline-flex", alignItems: "center", gap: 8,
               padding: "12px 24px",
-              fontSize: 10, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase",
+              fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase",
               fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
               background: "var(--in)", color: "#1A1410",
               textDecoration: "none", flexShrink: 0,

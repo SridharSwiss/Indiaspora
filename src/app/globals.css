@@ -46,19 +46,19 @@ html.theme-transitioning *::after {
 
   /* Champagne gold — primary */
   --sf:      #86602A;
-  --sf-hi:   #9A7230;
+  --sf-hi:   #8A6A2C; /* ≥4.5:1 with white and on cream */
   --sf-lo:   #6B4C20;
   --sf-glow: rgba(160,120,64,0.20);
   --sf-bg:   rgba(160,120,64,0.07);
 
   /* Antique brass — accent */
   --in:      #80632B;
-  --in-hi:   #94722F;
+  --in-hi:   #8A6A2C;
   --in-glow: rgba(184,154,98,0.20);
   --in-bg:   rgba(184,154,98,0.08);
 
   /* Copper-rose — tertiary */
-  --mg:      #9B6B5A;
+  --mg:      #8E5F4F;
   --mg-hi:   #B88070;
   --mg-glow: rgba(155,107,90,0.18);
   --mg-bg:   rgba(155,107,90,0.07);
@@ -181,16 +181,28 @@ html.theme-transitioning *::after {
   --glass-bg:   rgba(250,248,244,0.90);
   --glass-border: rgba(44,30,14,0.10);
   --sf:         #86602A;
-  --sf-hi:      #9A7230;
+  --sf-hi:      #8A6A2C;
   --sf-lo:      #6B4C20;
   --sf-glow:    rgba(160,120,64,0.20);
   --sf-bg:      rgba(160,120,64,0.07);
   --in:         #80632B;
-  --in-hi:      #94722F;
+  --in-hi:      #8A6A2C;
   --in-glow:    rgba(184,154,98,0.20);
   --in-bg:      rgba(184,154,98,0.08);
   --bg:         #FAF8F4;
 }
+
+/* ── Contrast: gold-filled buttons in dark mode need dark text (white on #CEB07A is ~2:1) ── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .btn-primary,
+  :root:not([data-theme="light"]) .btn-saffron,
+  :root:not([data-theme="light"]) .btn-gold,
+  :root:not([data-theme="light"]) .tag-new { color: #1A1410; }
+}
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-saffron,
+:root[data-theme="dark"] .btn-gold,
+:root[data-theme="dark"] .tag-new { color: #1A1410; }
 
 /* ── Reset ────────────────────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -861,3 +873,32 @@ html { overflow-x: clip; }
 /* Android app web views (?app=1): hide navbar, footer, bottom nav, popups, banners and cookie banner */
 .app-mode .app-chrome { display: none !important; }
 .app-mode main { padding-top: 0 !important; }
+
+
+/* ── Skip link — first focusable element, visible on focus ─────── */
+.skip-link {
+  position: absolute; left: 12px; top: -100px; z-index: 1000;
+  padding: 10px 16px; border-radius: 8px;
+  background: var(--text); color: var(--base);
+  font-size: 14px; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus, .skip-link:focus-visible { top: 12px; outline: 2px solid var(--in); outline-offset: 2px; }
+#main-content:focus { outline: none; }
+
+/* ── Inline content links — underline links inside running text only ── */
+main p a:not([class]),
+main li a:not([class]),
+main dd a:not([class]),
+main td a:not([class]),
+.prose a:not([class]) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+main p a:not([class]):hover,
+main li a:not([class]):hover,
+.prose a:not([class]):hover { text-decoration-thickness: 2px; }
+/* links styled as blocks/cards/buttons are never underlined */
+main li a:not([class])[style*="display"],
+main p a:not([class])[style*="display"],
+main li a:not([class])[style*="padding"] { text-decoration: none; }

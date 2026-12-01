@@ -31,8 +31,8 @@ export default function ZurichPage() {
         subtitle="Switzerland's largest city and financial hub — where Bahnhofstrasse meets the ETH hilltop, Lake Zurich shimmers at the city's heart, and a thriving Indian community calls Kreis 4, Oerlikon and Seefeld home."
         badge="City Guide"
         gradient="from-amber-500 to-orange-500"
-        heroImage="/hero-zurich.webp"
-        heroImageAlt="Indiaspora Zurich event by the Limmat with Grossmünster backdrop"
+        heroImage="/images/cities/gallery/zurich-4.webp"
+        heroImageAlt="Zurich old town and Grossmünster on the Limmat"
         heroImagePosition="center 35%"
         breadcrumbs={[
           { label: "Cities", href: "/cities" },
@@ -176,7 +176,7 @@ export default function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #10b981", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}>🇮🇳 Indian Community</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", textDecoration: "none" }}>IAGZ (iagz.ch)</a> — Primary Indian association, 100+ member families</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", textDecoration: "none" }}>IAGZ (iagz.ch)</a> — Indian Association of Greater Zurich</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>ISKCON Zurich</strong> — Hare Krishna temple, bhajans, prasad, festivals</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Gujarati, Telugu, Punjabi associations</strong> — Regional cultural groups</li>
               </ul>
@@ -284,7 +284,7 @@ export default function ZurichPage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>Indian & Asian Groceries</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: "Asia House Zurich", note: "Weststrasse 178 — largest Indian/Asian grocery", href: "https://maps.google.com/?q=Asia+House+Weststrasse+178+Zurich" },
+                  { name: "Asia House Zurich", note: "Weststrasse 178 — Indian & Asian grocery", href: "https://maps.google.com/?q=Asia+House+Weststrasse+178+Zurich" },
                   { name: "Bollywood Supermarket", note: "Langstrasse area — spices, dal, frozen goods", href: "https://maps.google.com/?q=Bollywood+Supermarket+Zurich" },
                   { name: "Desi Kirana", note: "Indian spices, lentils, pickles, snacks", href: "https://maps.google.com/?q=Desi+Kirana+Zurich" },
                   { name: "Asia Food Oerlikon", note: "Oerlikon — Indian and SE Asian products", href: "https://maps.google.com/?q=Asia+Food+Oerlikon+Zurich" },

@@ -39,7 +39,7 @@ function NewsCard({ item }: { item: NewsItem }) {
       textDecoration: "none", color: "inherit", alignItems: "flex-start",
     }}>
       {item.imageUrl && (
-        <img src={item.imageUrl} alt="" aria-hidden
+        <img src={item.imageUrl} alt="" aria-hidden width={80} height={60} loading="lazy" decoding="async"
           style={{ width: 80, height: 60, objectFit: "cover", borderRadius: 4, flexShrink: 0, background: "var(--surface)" }}
           onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
         />
@@ -48,7 +48,7 @@ function NewsCard({ item }: { item: NewsItem }) {
         <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4, flexWrap: "wrap" }}>
           <span style={{
             fontSize: 10, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase",
-            color: item.category === "NRI" ? "#B08D57" : "var(--text-3)",
+            color: item.category === "NRI" ? "var(--text)" : "var(--text-2)",
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
           }}>{item.source}</span>
           <span style={{ fontSize: 10, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
@@ -124,7 +124,7 @@ export default function NewsPage() {
     : items.filter(i => i.language === activeTab);
 
   return (
-    <main style={{ minHeight: "100vh", background: "var(--bg)" }}>
+    <div style={{ minHeight: "100vh", background: "var(--bg)" }}>
       <div style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", paddingTop: 96 }}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 16 }}>
@@ -191,6 +191,6 @@ export default function NewsPage() {
           )
         )}
       </div>
-    </main>
+    </div>
   );
 }

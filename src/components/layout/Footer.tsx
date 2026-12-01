@@ -102,7 +102,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs leading-relaxed mb-4" style={{ color: "rgba(200,185,165,0.9)" }}>
-              Connecting 24,500+ Indians across Switzerland — community, culture, business, and daily life.
+              The community hub for Indians living in Switzerland: community, culture, business and daily life.
             </p>
             <div className="space-y-1.5 mb-4">
               <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(200,185,165,0.9)" }}>
@@ -126,7 +126,7 @@ export default function Footer() {
               style={{
                 display: "inline-flex", alignItems: "center", justifyContent: "center",
                 width: 32, height: 32,
-                color: "rgba(200,185,165,0.5)",
+                color: "rgba(200,185,165,0.88)",
                 border: "1px solid rgba(176,141,87,0.2)",
                 borderRadius: 7, transition: "color 0.15s, border-color 0.15s, background 0.15s",
                 textDecoration: "none",
@@ -137,7 +137,7 @@ export default function Footer() {
                 (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.06)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.color = "rgba(200,185,165,0.5)";
+                (e.currentTarget as HTMLElement).style.color = "rgba(200,185,165,0.88)";
                 (e.currentTarget as HTMLElement).style.borderColor = "rgba(176,141,87,0.2)";
                 (e.currentTarget as HTMLElement).style.background = "transparent";
               }}
@@ -153,7 +153,7 @@ export default function Footer() {
               style={{
                 display: "inline-flex", alignItems: "center", justifyContent: "center",
                 width: 32, height: 32,
-                color: "rgba(200,185,165,0.5)",
+                color: "rgba(200,185,165,0.88)",
                 border: "1px solid rgba(176,141,87,0.2)",
                 borderRadius: 7, marginLeft: 8, transition: "color 0.15s, border-color 0.15s, background 0.15s",
                 textDecoration: "none",
@@ -164,7 +164,7 @@ export default function Footer() {
                 (e.currentTarget as HTMLElement).style.background = "rgba(255,255,255,0.06)";
               }}
               onMouseLeave={(e) => {
-                (e.currentTarget as HTMLElement).style.color = "rgba(200,185,165,0.5)";
+                (e.currentTarget as HTMLElement).style.color = "rgba(200,185,165,0.88)";
                 (e.currentTarget as HTMLElement).style.borderColor = "rgba(176,141,87,0.2)";
                 (e.currentTarget as HTMLElement).style.background = "transparent";
               }}
@@ -178,17 +178,17 @@ export default function Footer() {
           {/* Nav columns — each 1 col on lg */}
           {NAV_COLS.map((section) => (
             <nav key={section.heading} aria-label={`${section.heading} links`}>
-              <h3 className="text-xs font-bold mb-3 uppercase"
-                style={{ color: "rgba(245,237,224,0.55)", letterSpacing: "0.10em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+              <h2 className="text-xs font-bold mb-3 uppercase"
+                style={{ color: "rgba(245,237,224,0.85)", letterSpacing: "0.10em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                 {section.heading}
-              </h3>
+              </h2>
               <ul className="space-y-2" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {section.links.map((link) => (
                   <li key={link.label}>
                     <Link href={link.href} className="text-xs transition-colors"
-                      style={{ color: "rgba(200,185,165,0.55)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
+                      style={{ color: "rgba(200,185,165,0.88)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
                       onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(245,237,224,0.9)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(200,185,165,0.55)")}>
+                      onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(200,185,165,0.88)")}>
                       {link.label}
                     </Link>
                   </li>
@@ -205,9 +205,9 @@ export default function Footer() {
             style={{ border: "1px solid rgba(176,141,87,0.22)", background: "linear-gradient(135deg, rgba(176,141,87,0.07) 0%, rgba(176,141,87,0.02) 100%)", borderRadius: 2 }}>
             <div>
               <p className="text-xs font-bold uppercase mb-0.5" style={{ color: "#B08D57", letterSpacing: "0.10em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                Reach 24,500+ Indians
+                Advertise with Indiaspora
               </p>
-              <p className="text-xs" style={{ color: "rgba(200,185,165,0.6)" }}>Banners, newsletter &amp; city guide features</p>
+              <p className="text-xs" style={{ color: "rgba(200,185,165,0.88)" }}>Banners, newsletter &amp; city guide features</p>
             </div>
             <Link href="/advertise"
               style={{
@@ -231,10 +231,11 @@ export default function Footer() {
               <p className="text-xs font-bold uppercase mb-0.5" style={{ color: "rgba(245,237,224,0.7)", letterSpacing: "0.10em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                 Weekly digest
               </p>
-              <p className="text-xs" style={{ color: "rgba(200,185,165,0.55)" }}>Events, news &amp; community updates</p>
+              <p className="text-xs" style={{ color: "rgba(200,185,165,0.88)" }}>Events, news &amp; community updates</p>
             </div>
             <div className="flex gap-2 shrink-0">
-              <input type="email" placeholder="your@email.com" aria-label="Email for newsletter"
+              <label htmlFor="footer-newsletter-email" className="sr-only">Email for newsletter</label>
+              <input id="footer-newsletter-email" type="email" placeholder="your@email.com" aria-label="Email for newsletter"
                 className="px-3 py-2 text-xs w-36 focus:outline-none"
                 style={{
                   background: "rgba(255,255,255,0.05)",
@@ -286,7 +287,7 @@ export default function Footer() {
         {/* ── Bottom bar ────────────────────────────────────────────────── */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5"
           style={{ borderTop: "1px solid rgba(176,141,87,0.1)" }}>
-          <p className="text-xs" style={{ color: "rgba(200,185,165,0.72)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+          <p className="text-xs" style={{ color: "rgba(200,185,165,0.88)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             © 2026 Indiaspora Community Hub. All rights reserved.
 
           </p>
@@ -301,13 +302,13 @@ export default function Footer() {
               { label: "Contact", href: "/contact" },
             ].map((l) => (
               <Link key={l.label} href={l.href} className="text-xs transition-colors"
-                style={{ color: "rgba(200,185,165,0.7)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(200,185,165,0.6)")}
-                onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(200,185,165,0.7)")}>
+                style={{ color: "rgba(200,185,165,0.88)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(245,237,224,1)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(200,185,165,0.88)")}>
                 {l.label}
               </Link>
             ))}
-            <span className="text-xs" style={{ color: "rgba(200,185,165,0.72)" }}>🇮🇳🇨🇭</span>
+            <span className="text-xs" style={{ color: "rgba(200,185,165,0.88)" }}>🇮🇳🇨🇭</span>
           </div>
         </div>
 

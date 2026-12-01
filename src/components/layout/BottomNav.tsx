@@ -41,13 +41,13 @@ export default function BottomNav() {
           {TABS.map(({ label, href, icon: Icon }) => {
             const active = href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/");
             return (
-              <li key={href} style={{ flex: 1 }}>
+              <li key={href} style={{ flex: 1, minWidth: 0 }}>
                 <Link
                   href={href}
                   aria-current={active ? "page" : undefined}
                   style={{
                     display: "flex", flexDirection: "column", alignItems: "center", gap: 3,
-                    padding: "6px 4px",
+                    padding: "6px 2px",
                     borderRadius: 10,
                     textDecoration: "none",
                     color: active ? "var(--in)" : "var(--text-3)",
@@ -66,8 +66,11 @@ export default function BottomNav() {
                   </span>
                   <span
                     style={{
-                      fontSize: 9, fontWeight: active ? 700 : 500,
-                      letterSpacing: "0.04em",
+                      // Scales down on very narrow screens so "Community" never breaks mid-word at 320px
+                      fontSize: "clamp(8.5px, 2.8vw, 10px)", fontWeight: active ? 700 : 500,
+                      letterSpacing: "0.01em",
+                      whiteSpace: "nowrap", wordBreak: "keep-all", overflowWrap: "normal",
+                      maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis",
                       fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                     }}
                   >

@@ -96,10 +96,10 @@ export default function AdvertisePage() {
     <div>
       <PageHeader
         title="Advertise With Us"
-        subtitle="Reach the Indian community across Switzerland — a highly engaged, educated audience of professionals, families, and students."
+        subtitle="Put your business in front of Indians living in Switzerland, next to the guides, events and directories they use."
         badge="Partnerships"
         gradient="from-amber-500 to-yellow-400"
-        heroImage="/hero-business.webp"
+        heroImage="/images/heroes/business-networking.webp"
         heroImageAlt="Advertise to the Indian community in Switzerland"
         heroImagePosition="center 40%"
         breadcrumbs={[{ label: "Advertise With Us" }]}
@@ -115,13 +115,13 @@ export default function AdvertisePage() {
             Why Advertise on <em className="gradient-text" style={{ fontStyle: "italic" }}>Indiaspora</em>?
           </h2>
           <p style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.7, maxWidth: 600, marginBottom: 32, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-            Indiaspora is Switzerland&apos;s leading directory for Indians — covering living guides, events, food, community, and business. Your brand reaches a niche, high-intent audience that trusts our content.
+            Indiaspora is an independent directory for Indians in Switzerland, covering living guides, events, food, community and business. Your brand appears next to practical content that people look up when they need it. Ask us for current visitor and subscriber numbers before you book.
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16 }}>
             {[
-              { icon: <Users size={22} />, title: "~24,500 Indians", desc: "across Switzerland actively seeking community resources." },
+              { icon: <Users size={22} />, title: "Niche audience", desc: "Content written for Indians living in or moving to Switzerland." },
               { icon: <Globe size={22} />, title: "5 City Guides", desc: "Zurich, Geneva, Basel, Bern, Lausanne — high local intent." },
-              { icon: <BarChart2 size={22} />, title: "Engaged Audience", desc: "Professionals, families, students — high purchasing power." },
+              { icon: <BarChart2 size={22} />, title: "Transparent numbers", desc: "We share real monthly visitors and newsletter subscribers on request." },
               { icon: <Megaphone size={22} />, title: "Multiple Formats", desc: "Banners, newsletters, sponsored content, event listings." },
             ].map(({ icon, title, desc }) => (
               <div key={title} className="card" style={{ padding: "22px 24px", border: `1px solid rgba(${GOLD_RGB},0.18)` }}>

@@ -19,8 +19,26 @@ function LoginForm() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; password?: string }>({});
+
+  const validate = () => {
+    const errs: { email?: string; password?: string } = {};
+    if (!email.trim()) errs.email = "Please enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = "Please enter a valid email address, e.g. you@example.com.";
+    if (mode === "login" && !password) errs.password = "Please enter your password.";
+    return errs;
+  };
 
   const supabase = createClient();
+
+  const labelStyle: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: "var(--text)" };
+  const iconStyle: React.CSSProperties = { position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-2)", pointerEvents: "none" };
+  const errStyle: React.CSSProperties = { margin: 0, fontSize: 12, fontWeight: 600, color: "#DC2626" };
+  const inputBase: React.CSSProperties = {
+    width: "100%", borderRadius: 12, border: "1px solid var(--border-2)", background: "var(--surface-2)",
+    color: "var(--text)", fontSize: 14, boxSizing: "border-box",
+  };
+  const errBorder: React.CSSProperties = { border: "1.5px solid #DC2626" };
 
   const signInWithGoogle = async () => {
     setError(""); setLoading(true);
@@ -37,7 +55,14 @@ function LoginForm() {
   };
 
   const handle = async () => {
-    setError(""); setSuccess(""); setLoading(true);
+    setError(""); setSuccess("");
+    const errs = validate();
+    setFieldErrors(errs);
+    if (Object.keys(errs).length) {
+      document.getElementById(errs.email ? "login-email" : "login-password")?.focus();
+      return;
+    }
+    setLoading(true);
     try {
       if (mode === "magic") {
         const { error } = await supabase.auth.signInWithOtp({
@@ -45,7 +70,7 @@ function LoginForm() {
           options: { emailRedirectTo: `${location.origin}/api/auth/callback?next=${redirect}` },
         });
         if (error) throw error;
-        setSuccess("Check your email — we sent a magic link!");
+        setSuccess(`Check your inbox. We sent a sign-in link to ${email}. It may take a minute to arrive.`);
         return;
       }
       const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -68,7 +93,9 @@ function LoginForm() {
   return (
     <div style={{
       minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center",
-      background: "var(--base)", padding: 20,
+      background: "var(--base)",
+      // Clear the sticky header (top) and the mobile bottom nav (bottom)
+      padding: "96px 16px calc(96px + env(safe-area-inset-bottom, 0px))",
     }}>
       <div style={{
         width: "100%", maxWidth: 420,
@@ -81,23 +108,23 @@ function LoginForm() {
           background: "linear-gradient(135deg,var(--sf),var(--in))",
           padding: "36px 36px 28px", textAlign: "center",
         }}>
-          <Link href="/" style={{ fontSize: 32, textDecoration: "none" }}>🪔</Link>
+          <Link href="/" aria-label="Indiaspora home" style={{ fontSize: 32, textDecoration: "none" }}>🪔</Link>
           <h1 style={{ margin: "12px 0 4px", color: "#1A1410", fontSize: 22, fontWeight: 800, fontFamily: "'Playfair Display',Georgia,serif" }}>
             {isGated ? "Members only" : mode === "login" ? "Welcome back" : "Magic link"}
           </h1>
-          <p style={{ margin: "0 0 20px", color: "rgba(255,255,255,0.8)", fontSize: 13 }}>
+          <p style={{ margin: "0 0 20px", color: "rgba(26,20,16,0.85)", fontSize: 13 }}>
             {isGated ? "Sign in to access the full Indiaspora platform" : "Indiaspora · Switzerland's Indian Community Hub"}
           </p>
           {!isGated && (
             <Link href="/join" style={{
               display: "inline-flex", alignItems: "center", gap: 6,
               padding: "9px 22px", borderRadius: 999,
-              background: "rgba(255,255,255,0.15)", backdropFilter: "blur(8px)",
-              border: "1px solid rgba(255,255,255,0.3)",
+              background: "rgba(255,255,255,0.35)", backdropFilter: "blur(8px)",
+              border: "1px solid rgba(26,20,16,0.25)",
               color: "#1A1410", fontSize: 13, fontWeight: 700, textDecoration: "none",
               transition: "background 0.2s",
             }}>
-              New here? Join the community →
+              New here? Join free →
             </Link>
           )}
         </div>
@@ -105,10 +132,10 @@ function LoginForm() {
         {/* Gated prompt */}
         {isGated && (
           <div style={{ margin: "20px 24px 0", padding: "12px 16px", borderRadius: 12, background: "rgba(249,115,22,0.07)", border: "1px solid rgba(249,115,22,0.2)", display: "flex", alignItems: "center", gap: 10 }}>
-            <LockIcon size={14} style={{ color: "#F97316", flexShrink: 0 }} />
+            <LockIcon size={14} aria-hidden style={{ color: "var(--text-2)", flexShrink: 0 }} />
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)", lineHeight: 1.5 }}>
               This page is available to Indiaspora members. Sign in or use a magic link to continue.
-              Don&apos;t have an account? <Link href="/" style={{ color: "#F97316", fontWeight: 600, textDecoration: "none" }}>Join the community →</Link>
+              Don&apos;t have an account? <Link href="/join" style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>Join free →</Link>
             </p>
           </div>
         )}
@@ -138,7 +165,7 @@ function LoginForm() {
           {/* Divider */}
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
             <div style={{ flex: 1, height: 1, background: "var(--border-2)" }} />
-            <span style={{ fontSize: 12, color: "var(--text-3)", whiteSpace: "nowrap" }}>or sign in with email</span>
+            <span style={{ fontSize: 12, color: "var(--text-2)", whiteSpace: "nowrap" }}>or sign in with email</span>
             <div style={{ flex: 1, height: 1, background: "var(--border-2)" }} />
           </div>
 
@@ -147,12 +174,14 @@ function LoginForm() {
             {(["login", "magic"] as const).map(m => (
               <button
                 key={m}
-                onClick={() => { setMode(m); setError(""); setSuccess(""); }}
+                type="button"
+                aria-pressed={mode === m}
+                onClick={() => { setMode(m); setError(""); setSuccess(""); setFieldErrors({}); }}
                 style={{
                   flex: 1, padding: "8px 4px", borderRadius: 9, border: "none", cursor: "pointer",
                   fontSize: 12, fontWeight: 700, transition: "all 0.2s",
                   background: mode === m ? "var(--surface)" : "transparent",
-                  color: mode === m ? "var(--text)" : "var(--text-3)",
+                  color: mode === m ? "var(--text)" : "var(--text-2)",
                   boxShadow: mode === m ? "0 1px 4px rgba(0,0,0,0.08)" : "none",
                 }}
               >
@@ -161,88 +190,83 @@ function LoginForm() {
             ))}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <form noValidate onSubmit={e => { e.preventDefault(); handle(); }} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {/* Email */}
-            <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>Email</span>
+            <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+              <label htmlFor="login-email" style={labelStyle}>Email</label>
               <div style={{ position: "relative" }}>
-                <Mail size={15} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)" }} />
+                <Mail size={15} aria-hidden style={iconStyle} />
                 <input
-                  type="email" value={email} onChange={e => setEmail(e.target.value)}
+                  id="login-email" type="email" autoComplete="email" value={email}
+                  onChange={e => { setEmail(e.target.value); if (fieldErrors.email) setFieldErrors(f => ({ ...f, email: undefined })); }}
+                  aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? "login-email-err" : undefined}
                   placeholder="you@example.com"
-                  onKeyDown={e => e.key === "Enter" && handle()}
-                  style={{
-                    width: "100%", padding: "12px 14px 12px 40px", borderRadius: 12,
-                    border: "1px solid var(--border-2)", background: "var(--surface-2)",
-                    color: "var(--text)", fontSize: 14, outline: "none", boxSizing: "border-box",
-                  }}
+                  style={{ ...inputBase, padding: "12px 14px 12px 40px", ...(fieldErrors.email ? errBorder : {}) }}
                 />
               </div>
-            </label>
+              {fieldErrors.email && <p id="login-email-err" role="alert" style={errStyle}>{fieldErrors.email}</p>}
+            </div>
 
             {/* Password (not for magic link) */}
             {mode !== "magic" && (
-              <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>Password</span>
+              <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                <label htmlFor="login-password" style={labelStyle}>Password</label>
                 <div style={{ position: "relative" }}>
-                  <Lock size={15} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)" }} />
+                  <Lock size={15} aria-hidden style={iconStyle} />
                   <input
-                    type={showPw ? "text" : "password"} value={password}
-                    onChange={e => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    onKeyDown={e => e.key === "Enter" && handle()}
-                    style={{
-                      width: "100%", padding: "12px 40px 12px 40px", borderRadius: 12,
-                      border: "1px solid var(--border-2)", background: "var(--surface-2)",
-                      color: "var(--text)", fontSize: 14, outline: "none", boxSizing: "border-box",
-                    }}
+                    id="login-password" type={showPw ? "text" : "password"} autoComplete="current-password" value={password}
+                    onChange={e => { setPassword(e.target.value); if (fieldErrors.password) setFieldErrors(f => ({ ...f, password: undefined })); }}
+                    aria-invalid={!!fieldErrors.password} aria-describedby={fieldErrors.password ? "login-password-err" : undefined}
+                    placeholder="Your password"
+                    style={{ ...inputBase, padding: "12px 40px 12px 40px", ...(fieldErrors.password ? errBorder : {}) }}
                   />
                   <button
-                    type="button" onClick={() => setShowPw(v => !v)}
-                    style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-3)" }}
+                    type="button" onClick={() => setShowPw(v => !v)} aria-label={showPw ? "Hide password" : "Show password"}
+                    style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-2)" }}
                   >
                     {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
                   </button>
                 </div>
-              </label>
+                {fieldErrors.password && <p id="login-password-err" role="alert" style={errStyle}>{fieldErrors.password}</p>}
+              </div>
             )}
 
             {error && (
-              <div style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.2)", fontSize: 13, color: "#DC2626" }}>
+              <div role="alert" style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)", fontSize: 13, color: "#DC2626" }}>
                 {error}
               </div>
             )}
             {success && (
-              <div style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(5,150,105,0.08)", border: "1px solid rgba(5,150,105,0.2)", fontSize: 13, color: "#059669" }}>
+              <div role="status" aria-live="polite" style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(5,150,105,0.08)", border: "1px solid rgba(5,150,105,0.3)", fontSize: 13, color: "#047857", fontWeight: 600 }}>
                 {success}
               </div>
             )}
 
             <button
-              onClick={handle}
+              type="submit"
               disabled={loading}
               style={{
                 padding: "13px", borderRadius: 12, border: "none", cursor: loading ? "default" : "pointer",
-                background: loading ? "var(--surface-2)" : "linear-gradient(135deg,#F97316,#FB923C)",
-                color: loading ? "var(--text-3)" : "#fff",
+                background: loading ? "var(--surface-2)" : "linear-gradient(135deg,var(--sf),var(--in))",
+                color: loading ? "var(--text-2)" : "#1A1410",
                 fontSize: 15, fontWeight: 700,
                 display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
               }}
             >
               {loading && <Loader2 size={16} style={{ animation: "spin 1s linear infinite" }} />}
-              {loading ? "Please wait…" : mode === "login" ? "Sign In" : "Send Magic Link"}
+              {loading ? "Please wait…" : mode === "login" ? "Sign in" : "Send magic link"}
             </button>
-          </div>
+          </form>
         </div>
 
         <div style={{ padding: "0 32px 28px", textAlign: "center", display: "flex", flexDirection: "column", gap: 10 }}>
-          <p style={{ margin: 0, fontSize: 13, color: "var(--text-3)" }}>
+          <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)" }}>
             Don&apos;t have an account?{" "}
-            <Link href="/join" style={{ color: "#F97316", fontWeight: 700, textDecoration: "none" }}>
-              Join the community
+            <Link href="/join" style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline" }}>
+              Join free
             </Link>
           </p>
-          <Link href="/" style={{ fontSize: 13, color: "var(--text-3)", textDecoration: "none" }}>
+          <Link href="/" style={{ fontSize: 13, color: "var(--text-2)", textDecoration: "underline" }}>
             ← Back to Indiaspora
           </Link>
         </div>

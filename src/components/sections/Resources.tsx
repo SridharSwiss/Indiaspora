@@ -12,7 +12,7 @@ const CATEGORY_STYLE: Record<string, { bg: string; color: string; border: string
   Media:     { bg: "rgba(200,120,128,0.14)", color: "#C87880", border: "rgba(200,120,128,0.28)" },
   Shopping:  { bg: "rgba(212,144,106,0.14)", color: "#D4906A", border: "rgba(212,144,106,0.28)" },
 };
-const DEFAULT_CAT = { bg: "rgba(180,170,160,0.14)", color: "var(--text-3)", border: "rgba(180,170,160,0.28)" };
+const DEFAULT_CAT = { bg: "rgba(180,170,160,0.14)", color: "var(--text-2)", border: "rgba(180,170,160,0.28)" };
 
 export default function Resources() {
   return (
@@ -53,14 +53,14 @@ export default function Resources() {
                   <>
                     <div className="flex items-start justify-between mb-3">
                       <span style={{
-                        fontSize: 10, fontWeight: 700, padding: "3px 8px", borderRadius: 6,
+                        fontSize: 11, fontWeight: 700, padding: "3px 8px", borderRadius: 6,
                         background: s.bg, color: s.color, border: `1px solid ${s.border}`,
                         fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                         letterSpacing: "0.06em", textTransform: "uppercase",
                       }}>
                         {r.category}
                       </span>
-                      <ExternalLink style={{ width: 13, height: 13, color: "var(--text-3)", flexShrink: 0 }} />
+                      <ExternalLink style={{ width: 13, height: 13, color: "var(--text-2)", flexShrink: 0 }} />
                     </div>
                     <h3 style={{
                       fontSize: 13, fontWeight: 700, marginBottom: 6,
@@ -72,7 +72,7 @@ export default function Resources() {
                     >
                       {r.title}
                     </h3>
-                    <p style={{ fontSize: 12, color: "var(--text-3)", lineHeight: 1.6, margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                    <p style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                       {r.description}
                     </p>
                   </>

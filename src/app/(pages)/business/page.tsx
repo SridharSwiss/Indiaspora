@@ -5,17 +5,16 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
 
 const networks = [
-  { name: "Swiss Indian Chamber of Commerce (SICC)", url: "https://sicc.ch", desc: "Premier business network connecting Indian and Swiss businesses. Events, trade missions, member directory.", tag: "Chamber" },
+  { name: "Swiss Indian Chamber of Commerce (SICC)", url: "https://sicc.ch", desc: "Business network connecting Indian and Swiss businesses. Events, trade missions, member directory.", tag: "Chamber" },
   { name: "TiE Zurich – The Indus Entrepreneurs", url: "https://tie.org/chapter/tie-zurich/", desc: "The Indus Entrepreneurs — mentorship, funding connections, startup events. Strong chapter in Zurich.", tag: "Startups" },
   { name: "Swissnex India", url: "https://swissnex.org/india/", desc: "Swiss government innovation hub bridging Switzerland and India — startup programs, research, and talent exchange.", tag: "Innovation" },
   { name: "NASSCOM Switzerland", url: "https://nasscom.in", desc: "IT industry body with Switzerland chapter for tech professionals", tag: "Tech" },
   { name: "SICC Events & Forums", url: "https://sicc.ch/events", desc: "Annual Swiss-India Business Forums connecting Swiss and Indian business leaders across sectors", tag: "Networking" },
-  { name: "LinkedIn: Indian Professionals Switzerland", url: "https://linkedin.com", desc: "10,000+ member LinkedIn group for Indians in Switzerland — jobs, networking, advice", tag: "Online" },
 ];
 
 const jobPortals = [
   { name: "jobs.ch", url: "https://www.jobs.ch/en/", desc: "Switzerland's leading job portal — search by city, sector, language" },
-  { name: "LinkedIn Jobs Switzerland", url: "https://linkedin.com/jobs", desc: "Best for tech, finance, pharma — activate Open to Work" },
+  { name: "LinkedIn Jobs Switzerland", url: "https://www.linkedin.com/jobs/", desc: "Best for tech, finance, pharma — activate Open to Work" },
   { name: "Indeed Switzerland", url: "https://ch.indeed.com", desc: "Wide range from entry-level to senior roles" },
   { name: "EURES – European Job Mobility", url: "https://eures.ec.europa.eu", desc: "EU-wide job portal, includes Switzerland" },
   { name: "RAV – Regional Employment Centres", url: "https://www.arbeit.swiss", desc: "Official Swiss unemployment and job search service" },
@@ -56,9 +55,9 @@ export default function BusinessPage() {
       <PageHeader
         title="Business & Career in Switzerland"
         subtitle="Advance your career in one of the world's most competitive economies. Connect with Indian professionals, explore top employers, and navigate work permits."
-        badge="300+ Opportunities"
+        badge="Networks &amp; job portals"
         gradient="from-teal-500 to-cyan-600"
-        heroImage="/hero-business.webp"
+        heroImage="/images/heroes/business-networking.webp"
         heroImageAlt="Indian business community Switzerland"
         heroImagePosition="center 35%"
         breadcrumbs={[{ label: "Business & Career" }]}

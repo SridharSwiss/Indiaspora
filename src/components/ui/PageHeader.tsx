@@ -78,6 +78,11 @@ export default function PageHeader({
           <img
             src={heroImage}
             alt={heroImageAlt}
+            width={1920}
+            height={1080}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
             style={{
               position: "absolute", inset: 0,
               width: "100%", height: "100%",

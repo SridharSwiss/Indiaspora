@@ -3,10 +3,12 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Share2, Download, X } from "lucide-react";
+import { DIWALI_CAMPAIGN } from "./DiwaliSplash";
 
-// Diwali 2026 falls on Sunday 8 November. The full-screen splash covers up to Sunday night; this small card carries the wishes through the festival days that follow.
-const SHOW_FROM = new Date("2026-11-09T00:00:00+01:00").getTime();
-const SHOW_UNTIL = new Date("2026-11-12T00:00:00+01:00").getTime();
+// The full-screen splash covers the festival itself; this small card carries the wishes through the days that follow.
+// Dates come from DIWALI_CAMPAIGN; outside the window nothing is rendered and the image is never requested.
+const SHOW_FROM = new Date(DIWALI_CAMPAIGN.splashUntil).getTime();
+const SHOW_UNTIL = new Date(DIWALI_CAMPAIGN.end).getTime();
 const KEY = "diwali2026_greeting_closed";
 const HIDDEN_PATHS = ["/login", "/join", "/signup", "/reset-password", "/admin"];
 const SHARE_TEXT = "Shubh Deepavali! Happy Diwali from the Swiss Indian community. 🪔";

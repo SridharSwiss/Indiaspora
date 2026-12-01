@@ -131,8 +131,8 @@ export default function Cities() {
               {/* Highlights */}
               <div style={{ padding: "clamp(16px,3vw,28px) clamp(16px,3.5vw,32px)" }}>
                 <div style={{
-                  fontSize: 10, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase",
-                  color: "var(--text-3)", marginBottom: 18,
+                  fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase",
+                  color: "var(--text-2)", marginBottom: 18,
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 }}>
                   Community Highlights
@@ -224,7 +224,7 @@ export default function Cities() {
                       }}>
                         {c.name}
                       </div>
-                      <div style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                      <div style={{ fontSize: 11, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                         {c.population}
                       </div>
                     </div>

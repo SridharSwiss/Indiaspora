@@ -1,7 +1,24 @@
-// Full-screen Diwali greeting shown FIRST when the site opens, until the end of Sunday 8 November 2026 (Zurich time).
-// The page HTML is cached, so the date check runs in a tiny inline script that executes before first paint.
-// The overlay is hidden by default (crawlers and everyone outside the window see the normal site) and its
-// photo only loads when it is switched on. Pure CSS animation; respects prefers-reduced-motion.
+// Full-screen Diwali greeting shown FIRST when the site opens, during the campaign window below.
+// The page HTML is cached, so the exact date check runs in a tiny inline script that executes before first paint.
+// Outside the campaign window (checked at render time) this component renders NOTHING: no markup, no heading,
+// no CSS background image. Pure CSS animation; respects prefers-reduced-motion.
+
+// ── Campaign configuration (edit for each year) ───────────────────────────────
+// The whole campaign (splash + follow-up greeting card) runs from START to END.
+// The full-screen splash shows from SPLASH_FROM until SPLASH_UNTIL; the small greeting card
+// (DiwaliGreeting) takes over from SPLASH_UNTIL until END.
+export const DIWALI_CAMPAIGN = {
+  label: "Diwali 2026",
+  festivalDate: "8 November 2026",
+  start: "2026-10-25T00:00:00+02:00",
+  splashFrom: "2026-11-05T00:00:00+01:00",
+  splashUntil: "2026-11-09T00:00:00+01:00",
+  end: "2026-11-12T00:00:00+01:00",
+} as const;
+
+export function isDiwaliCampaignActive(now: number = Date.now()): boolean {
+  return now >= new Date(DIWALI_CAMPAIGN.start).getTime() && now < new Date(DIWALI_CAMPAIGN.end).getTime();
+}
 
 const SPARKS: [number, number, number, number][] = [
   // left %, size px, duration s, delay s
@@ -41,7 +58,7 @@ html.dw-on #dw-splash{display:flex}
 #dw-splash .dw-sparks i{position:absolute;bottom:-12px;border-radius:50%;background:#FFD27A;box-shadow:0 0 10px 2px rgba(255,190,90,.7);opacity:0;animation:dw-rise linear infinite}
 #dw-splash .dw-inner{position:relative;z-index:2;padding:0 24px;max-width:760px}
 #dw-splash .dw-eyebrow{font-size:12px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:#CEB07A;opacity:0;animation:dw-up .8s .3s cubic-bezier(.16,1,.3,1) forwards}
-#dw-splash h1{margin:14px 0 6px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(2.6rem,9vw,5.6rem);line-height:1.02;
+#dw-splash .dw-title{margin:14px 0 6px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(2.6rem,9vw,5.6rem);line-height:1.02;
   background:linear-gradient(100deg,#CEB07A 20%,#FFF1C9 45%,#CEB07A 70%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
   opacity:0;animation:dw-up 1s .6s cubic-bezier(.16,1,.3,1) forwards,dw-shine 4.5s 1.6s ease-in-out infinite}
 #dw-splash .dw-langs{position:relative;height:2.2em;margin:4px 0 14px;font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.15rem,3.4vw,1.7rem);font-weight:600;color:#F6EEDD}
@@ -69,7 +86,7 @@ html.dw-on #dw-splash{display:flex}
 @media (max-width:520px){#dw-splash .dw-diyas{height:96px}}
 @media (prefers-reduced-motion:reduce){
   #dw-splash,#dw-splash *{animation:none!important}
-  #dw-splash .dw-eyebrow,#dw-splash h1,#dw-splash .dw-wish,#dw-splash .dw-cta,#dw-splash .dw-diya{opacity:1}
+  #dw-splash .dw-eyebrow,#dw-splash .dw-title,#dw-splash .dw-wish,#dw-splash .dw-cta,#dw-splash .dw-diya{opacity:1}
   #dw-splash .dw-langs span:first-child{opacity:1}
   #dw-splash .dw-sparks,#dw-splash .dw-bar{display:none}
 }
@@ -79,7 +96,7 @@ html.dw-on #dw-splash{display:flex}
 const GATE = `(function(){try{
 var d=document.documentElement,p=location.pathname,q=location.search;
 if(/^\\/(admin|login|join|signup|reset-password|api)/.test(p)||q.indexOf('nodiwali')>-1)return;
-var n=Date.now(),a=new Date('2026-11-05T00:00:00+01:00').getTime(),b=new Date('2026-11-09T00:00:00+01:00').getTime();
+var n=Date.now(),a=new Date('${DIWALI_CAMPAIGN.splashFrom}').getTime(),b=new Date('${DIWALI_CAMPAIGN.splashUntil}').getTime();
 var force=q.indexOf('diwali=1')>-1;
 if(!force&&(n<a||n>=b))return;
 if(!force&&sessionStorage.getItem('dw26_seen'))return;
@@ -98,6 +115,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }catch(e){}})();`;
 
 export default function DiwaliSplash() {
+  // Outside the campaign window render nothing at all (no hidden heading, no image download)
+  if (!isDiwaliCampaignActive()) return null;
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
@@ -112,8 +131,9 @@ export default function DiwaliSplash() {
         </div>
         <button id="dw-skip" className="dw-skip" type="button" aria-label="Skip greeting and enter the site">×</button>
         <div className="dw-inner">
-          <div className="dw-eyebrow">Festival of Lights · 8 November 2026</div>
-          <h1>Shubh Deepavali</h1>
+          <div className="dw-eyebrow">Festival of Lights · {DIWALI_CAMPAIGN.festivalDate}</div>
+          {/* Not an <h1>: the page behind the overlay keeps its own single h1 */}
+          <p className="dw-title">Shubh Deepavali</p>
           <div className="dw-langs" aria-live="off">
             {LANGS.map((t) => <span key={t}>{t}</span>)}
           </div>

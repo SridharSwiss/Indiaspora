@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { FEATURED_CATEGORIES } from "@/lib/data";
+import { FEATURED_CATEGORIES, UPCOMING_EVENTS } from "@/lib/data";
+import { STORES, ONLINE } from "@/lib/grocery";
 import AnimateIn from "@/components/ui/AnimateIn";
 
 const CAT_META: Record<string, {
@@ -11,24 +12,24 @@ const CAT_META: Record<string, {
   accent: string;
   accentRgb: string;
   topBar: string;
-  stat: string;
-  statLabel: string;
+  stat?: string;
+  statLabel?: string;
   orb: string;
 }> = {
   "Community": {
-    img: "/hero-community.webp",
+    img: "/images/cities/gallery/zurich-3.webp",
     emoji: "🤝",
     accent: "#CEB07A", accentRgb: "201,169,110",
     topBar: "linear-gradient(90deg, #CEB07A 0%, #E8C88A 50%, #D4906A 100%)",
-    stat: "150+", statLabel: "associations",
+    
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(201,169,110,0.22) 0%, transparent 65%)",
   },
   "Living in Switzerland": {
-    img: "/hub-community.webp",
+    img: "/images/heroes/living-welcome.webp",
     emoji: "🏠",
     accent: "#70BC92", accentRgb: "80,160,110",
     topBar: "linear-gradient(90deg, #70BC92 0%, #90D0A8 50%, #4E9870 100%)",
-    stat: "50+", statLabel: "guides",
+    
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(80,160,110,0.22) 0%, transparent 65%)",
   },
   "Food & Dining": {
@@ -36,31 +37,31 @@ const CAT_META: Record<string, {
     emoji: "🍛",
     accent: "#D4906A", accentRgb: "212,144,106",
     topBar: "linear-gradient(90deg, #D4906A 0%, #ECA878 50%, #C87040 100%)",
-    stat: "200+", statLabel: "listings",
+    stat: String(STORES.length + ONLINE.length), statLabel: "grocery shops listed",
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(212,144,106,0.22) 0%, transparent 65%)",
   },
   "Spiritual & Wellness": {
-    img: "/hero-culture.webp",
+    img: "/images/heroes/culture-arts.webp",
     emoji: "🪔",
     accent: "#C090D0", accentRgb: "192,144,208",
     topBar: "linear-gradient(90deg, #C090D0 0%, #D8A8E8 50%, #A070B8 100%)",
-    stat: "40+", statLabel: "centres",
+    
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(192,144,208,0.22) 0%, transparent 65%)",
   },
   "Business & Career": {
-    img: "/hero-business.webp",
+    img: "/images/heroes/business-networking.webp",
     emoji: "💼",
     accent: "#80B0D8", accentRgb: "128,176,216",
     topBar: "linear-gradient(90deg, #80B0D8 0%, #A0C8E8 50%, #5A8AB8 100%)",
-    stat: "300+", statLabel: "opportunities",
+    
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(128,176,216,0.22) 0%, transparent 65%)",
   },
   "Culture & Arts": {
-    img: "/hero-events.webp",
+    img: "/images/heroes/culture-festivals.webp",
     emoji: "🎭",
     accent: "#F0A060", accentRgb: "240,160,96",
     topBar: "linear-gradient(90deg, #F0A060 0%, #F8B870 50%, #D07030 100%)",
-    stat: "100+", statLabel: "events/year",
+    
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(240,160,96,0.22) 0%, transparent 65%)",
   },
 };
@@ -68,7 +69,7 @@ const CAT_META: Record<string, {
 const fallback = {
   emoji: "✨", accent: "#CEB07A", accentRgb: "201,169,110",
   topBar: "linear-gradient(90deg, #CEB07A, #DFC090)",
-  stat: "—", statLabel: "listings",
+  
   orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(201,169,110,0.18) 0%, transparent 65%)",
 };
 
@@ -138,10 +139,12 @@ export default function Categories() {
                     ) : (
                       <span className="cat-emoji" aria-hidden>{m.emoji}</span>
                     )}
-                    <div className="cat-stat-wrap">
-                      <span className="cat-stat-num" style={{ color: m.accent }}>{m.stat}</span>
-                      <span className="cat-stat-label">{m.statLabel}</span>
-                    </div>
+                    {m.stat && (
+                      <div className="cat-stat-wrap">
+                        <span className="cat-stat-num" style={{ color: m.accent }}>{m.stat}</span>
+                        <span className="cat-stat-label">{m.statLabel}</span>
+                      </div>
+                    )}
                   </div>
 
                   {/* Title */}
@@ -172,10 +175,11 @@ export default function Categories() {
         <AnimateIn from="up" delay={300} threshold={0.05}>
           <div className="cat-strip">
             {[
-              { v: "~24,500", l: "Indians in Switzerland" },
-              { v: "26", l: "Cantons covered" },
-              { v: "500+", l: "Businesses listed" },
-              { v: "150+", l: "Community groups" },
+              // Real counts from the site's own data (no estimates or audience claims)
+              { v: String(UPCOMING_EVENTS.length), l: "Events listed" },
+              { v: String(STORES.length + ONLINE.length), l: "Grocery shops & online stores" },
+              { v: "5", l: "City guides" },
+              { v: "Free", l: "To browse and join" },
             ].map((s, i) => (
               <div key={s.l} className="cat-strip-stat" style={{ animationDelay: `${i * 0.12}s` }}>
                 <span className="cat-stat-val" style={{
@@ -187,7 +191,7 @@ export default function Categories() {
                   {s.v}
                 </span>
                 <span className="cat-stat-label" style={{
-                  fontSize: 11, color: "var(--text-3)",
+                  fontSize: 12, color: "var(--text-2)",
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   fontWeight: 600,
                 }}>
@@ -363,8 +367,8 @@ export default function Categories() {
         }
         .cat-card:hover .cat-stat-num { transform: scale(1.08); }
         .cat-stat-label {
-          font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
-          text-transform: uppercase; color: var(--text-3);
+          font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+          text-transform: uppercase; color: var(--text-2);
           font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
         }
 
@@ -466,7 +470,7 @@ export default function Categories() {
           .cat-strip-stat:nth-child(2),
           .cat-strip-stat:nth-child(4) { border-right: none !important; }
           .cat-stat-val   { font-size: clamp(1.3rem,5vw,1.6rem) !important; white-space: nowrap !important; }
-          .cat-stat-label { font-size: 10px !important; line-height: 1.3 !important; }
+          .cat-stat-label { font-size: 11px !important; line-height: 1.3 !important; }
         }
         @media (max-width: 420px) {
           .cat-grid { grid-template-columns: 1fr; }

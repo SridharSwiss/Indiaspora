@@ -108,18 +108,18 @@ export default function PassCalculator() {
       {/* Inputs */}
       <div className="grid gap-5 md:grid-cols-3 mb-6">
         <div>
-          <label className="block text-xs font-bold mb-2 uppercase tracking-wider" style={{ color: "var(--text-3)" }}>
+          <label htmlFor="pass-days" className="block text-xs font-bold mb-2 uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
             Number of travel days
           </label>
-          <input type="range" min={1} max={15} value={numDays} onChange={(e) => setNumDays(Number(e.target.value))}
+          <input id="pass-days" type="range" min={1} max={15} value={numDays} onChange={(e) => setNumDays(Number(e.target.value))}
             className="w-full accent-orange-500" />
           <div className="text-center mt-1 font-bold text-orange-400 text-lg">{numDays} days</div>
         </div>
         <div>
-          <label className="block text-xs font-bold mb-2 uppercase tracking-wider" style={{ color: "var(--text-3)" }}>
+          <label htmlFor="pass-canton" className="block text-xs font-bold mb-2 uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
             Departure canton
           </label>
-          <select value={canton} onChange={(e) => setCanton(e.target.value as Canton)}
+          <select id="pass-canton" value={canton} onChange={(e) => setCanton(e.target.value as Canton)}
             className="w-full rounded-lg border px-3 py-2 text-sm"
             style={{ background: "var(--surface)", color: "var(--text)", borderColor: "var(--border)" }}>
             {(["ZH", "BS", "GE", "VD", "BE", "ZG"] as Canton[]).map((c) => (
@@ -128,10 +128,10 @@ export default function PassCalculator() {
           </select>
         </div>
         <div>
-          <label className="block text-xs font-bold mb-2 uppercase tracking-wider" style={{ color: "var(--text-3)" }}>
+          <label className="block text-xs font-bold mb-2 uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
             Resident has Halbtax?
           </label>
-          <button onClick={() => setHasHalbtax(!hasHalbtax)}
+          <button type="button" aria-pressed={hasHalbtax} aria-label="Resident has Halbtax" onClick={() => setHasHalbtax(!hasHalbtax)}
             className={`w-full rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
               hasHalbtax ? "bg-green-500 text-white" : "glass border"
             }`}
@@ -143,16 +143,16 @@ export default function PassCalculator() {
 
       {/* Peak Selector */}
       <div className="mb-6">
-        <label className="block text-xs font-bold mb-3 uppercase tracking-wider" style={{ color: "var(--text-3)" }}>
+        <label className="block text-xs font-bold mb-3 uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
           Select Mountains & Attractions to Visit
         </label>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {PEAKS.map((peak) => (
-            <button key={peak.name} onClick={() => togglePeak(peak.name)}
+            <button key={peak.name} type="button" aria-pressed={selectedPeaks.includes(peak.name)} onClick={() => togglePeak(peak.name)}
               className={`rounded-lg px-3 py-2 text-xs text-left transition-all border ${
-                selectedPeaks.includes(peak.name) ? "border-orange-500 bg-orange-500/10 text-orange-400" : "glass"
+                selectedPeaks.includes(peak.name) ? "border-orange-500 bg-orange-500/10" : "glass"
               }`}
-              style={selectedPeaks.includes(peak.name) ? {} : { color: "var(--text-2)" }}>
+              style={{ color: selectedPeaks.includes(peak.name) ? "var(--text)" : "var(--text-2)" }}>
               <div className="font-semibold">{peak.name}</div>
               <div className="mt-0.5 opacity-75">Full: CHF {peak.fullPrice} · 50% off: CHF {peak.halfFarePrice}</div>
             </button>
@@ -181,8 +181,8 @@ export default function PassCalculator() {
       </div>
       <p className="mt-4 text-xs" style={{ color: "var(--text-3)" }}>
         * Approximate costs based on 2025/26 prices. Verify exact fares at{" "}
-        <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">sbb.ch</a> and{" "}
-        <a href="https://www.swisstravelsystem.com/en/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">swisstravelsystem.com</a>.
+        <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--text)" }}>sbb.ch</a> and{" "}
+        <a href="https://www.swisstravelsystem.com/en/" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--text)" }}>swisstravelsystem.com</a>.
       </p>
     </div>
   );

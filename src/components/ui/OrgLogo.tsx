@@ -20,7 +20,9 @@ export default function OrgLogo({ name, size = 40 }: { name: string; size?: numb
     <img
       src={src}
       alt={`${name} logo`}
+      height={size}
       loading="lazy"
+      decoding="async"
       style={{ height: size, width: "auto", maxWidth: size * 2.6, objectFit: "contain", background: "#fff", borderRadius: 8, padding: 4, flexShrink: 0, display: "block", marginBottom: 8 }}
     />
   );

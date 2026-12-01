@@ -6,26 +6,26 @@ import PageHeader from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Indian Community in Switzerland — Associations, Temples & Networks",
-  description: "Find Indian community associations, temples, student groups, and women's networks across Switzerland. 50+ organisations — IAGZ, SICC, IAG Geneva, Indian Association Bern, TeluguSwiss, SwissPuja and more.",
+  description: "Find Indian community associations, temples, student groups, and women's networks across Switzerland: IAGZ, SICC, IAG Geneva, Indian Association Bern, TeluguSwiss, SwissPuja and more.",
   keywords: ["Indian community Switzerland", "Indians in Switzerland", "Indian associations Switzerland", "Indian organisations Zurich", "IAGZ", "SICC Switzerland", "Indian expat community Switzerland"],
   openGraph: {
     title: "Indian Community in Switzerland",
-    description: "50+ Indian associations, temples, student groups, and women's networks across Switzerland.",
+    description: "Indian associations, temples, student groups, and women's networks across Switzerland.",
   },
 };
 
 const sections = [
-  { label: "Associations & Clubs", href: "/community/associations", img: "/hero-events.webp", desc: "50+ regional, cultural & professional associations", color: "from-orange-500 to-red-500" },
+  { label: "Associations & Clubs", href: "/community/associations", img: "/images/heroes/culture-festivals.webp", desc: "Regional, cultural & professional associations", color: "from-orange-500 to-red-500" },
   { label: "Temples & Spiritual", href: "/community/spiritual", img: "/images/heroes/community-spiritual.webp", desc: "Temples, yoga centres, satsang & meditation groups", color: "from-purple-500 to-violet-600" },
   { label: "Women's Network", href: "/community/women", img: "/images/heroes/community-women.webp", desc: "Support networks, WhatsApp groups & events for Indian women", color: "from-rose-500 to-pink-600" },
   { label: "Students", href: "/community/students", img: "/images/heroes/community-students.webp", desc: "ETH, EPFL, UZH, UNIGE student associations & resources", color: "from-blue-500 to-indigo-600" },
 ];
 
 const orgs = [
-  { name: "IAGZ – Indian Association of Greater Zurich", url: "https://iagz.ch", city: "Zurich", desc: "Premier Indian community organisation in the Greater Zurich area. Formed 2010, 100+ member families. Rang Barse (Holi), Raas Garba, Summer Picnic and annual Gala." },
-  { name: "SICC – Swiss-Indian Chamber of Commerce", url: "https://sicc.ch", city: "Zurich", desc: "Bilateral trade and business networking between India and Switzerland. 400+ members, 50+ events/year." },
-  { name: "Indian Association Berne (IAB)", url: "https://iabern.org/", city: "Bern", desc: "Founded 1972, 120+ members. One of Switzerland's oldest Indian associations. Cultural events and support for Indians in the Swiss capital." },
-  { name: "Indian Association Geneva (IAG)", url: "https://indianassociationgeneva.com", city: "Geneva", desc: "Founded 1947. Over 500 members and participants. Community platform for Indians in the Lake Geneva region and UN/diplomatic circles." },
+  { name: "IAGZ – Indian Association of Greater Zurich", url: "https://iagz.ch", city: "Zurich", desc: "Indian community organisation in the Greater Zurich area. Rang Barse (Holi), Raas Garba, Summer Picnic and annual Gala." },
+  { name: "SICC – Swiss-Indian Chamber of Commerce", url: "https://sicc.ch", city: "Zurich", desc: "Bilateral trade and business networking between India and Switzerland." },
+  { name: "Indian Association Berne (IAB)", url: "https://iabern.org/", city: "Bern", desc: "Cultural events and support for Indians in the Swiss capital." },
+  { name: "Indian Association Geneva (IAG)", url: "https://indianassociationgeneva.com", city: "Geneva", desc: "Community platform for Indians in the Lake Geneva region and UN/diplomatic circles." },
   { name: "Indian Association Lausanne (IAL)", url: "https://www.ialausanne.com/", city: "Lausanne", desc: "Founded 1995. Non-profit for Indians in Lausanne and French-speaking Switzerland." },
   { name: "Telugu Association of Switzerland (TAS)", url: "https://teluguswiss.org", city: "Nationwide", desc: "Telugu-speaking community — Ugadi and other Telugu cultural events." },
   { name: "Swiss Telugu NRI Forum (STNRI)", url: "https://swisstelugunri.com/", city: "Nationwide", desc: "Telugu NRI community platform across Switzerland with cultural events." },
@@ -57,8 +57,8 @@ export default function CommunityPage() {
       <PageHeader
         title="Indian Community in Switzerland"
         subtitle="Connect with the Indian community across Switzerland. Find your tribe — by region, language, profession, or interest."
-        badge="🤝 50+ Groups"
-        heroImage="/hero-events.webp"
+        badge={`🤝 ${orgs.length} groups listed`}
+        heroImage="/images/heroes/culture-festivals.webp"
         heroImageAlt="Indian community Switzerland"
         heroImagePosition="center 30%"
         breadcrumbs={[{ label: "Community" }]}
@@ -96,7 +96,7 @@ export default function CommunityPage() {
 
         {/* Stats */}
         <div className="grid grid-cols-2 gap-4 mt-16">
-          {[{v:"50+",l:"Associations Listed"},{v:"1947",l:"Oldest Association Founded (IAG Geneva)"}].map((s)=>(
+          {[{v:String(orgs.length),l:"Associations Listed"},{v:String(orgs.filter((o)=>o.city==="Nationwide").length),l:"Nationwide groups"}].map((s)=>(
             <div key={s.l} className="glass rounded-xl p-4 sm:p-6 text-center">
               <div className="text-2xl sm:text-3xl font-black gradient-text mb-1">{s.v}</div>
               <div className="text-xs sm:text-sm" style={{ color: "var(--text-2)" }}>{s.l}</div>

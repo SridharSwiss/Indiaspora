@@ -43,22 +43,36 @@ export default function AnimateIn({
     : "none"
     : TRANSLATE[from];
 
+  // Content is always visible at rest: we never set opacity:0 and wait for an
+  // observer (that left blank blocks for crawlers, screenshots and fast scrollers).
+  // When an element scrolls into view we play a short, one-off entrance from a
+  // partially visible state. Reduced-motion users and elements already on screen
+  // at mount get no animation at all.
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || typeof window === "undefined") return;
+    if (!("IntersectionObserver" in window) || typeof el.animate !== "function") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    // Start hidden
-    el.style.opacity = "0";
-    el.style.transform = translate;
-    el.style.transition = `opacity ${duration}ms cubic-bezier(0.16,1,0.3,1) ${delay}ms, transform ${duration}ms cubic-bezier(0.16,1,0.3,1) ${delay}ms`;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) return; // already visible / above the fold
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          el.style.opacity = "1";
-          el.style.transform = "none";
-          observer.disconnect();
-        }
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        el.animate(
+          [
+            { opacity: 0.35, transform: translate },
+            { opacity: 1, transform: "none" },
+          ],
+          {
+            duration: Math.min(duration, 700),
+            delay: Math.min(delay, 300),
+            easing: "cubic-bezier(0.16,1,0.3,1)",
+            fill: "backwards",
+          }
+        );
       },
       { threshold, rootMargin: "0px 0px -40px 0px" }
     );

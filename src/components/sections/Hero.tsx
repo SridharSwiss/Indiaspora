@@ -1,165 +1,94 @@
 "use client";
-import EmojiIcon from "@/components/ui/EmojiIcon";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown } from "lucide-react";
-import { STATS } from "@/lib/data";
+import { ArrowRight, ChevronDown, CalendarDays, ShoppingBasket, Compass, BookOpen } from "lucide-react";
 import JoinModal from "@/components/JoinModal";
-import StatNumber from "@/components/ui/StatNumber";
 
-const BG_IMAGES = ["/hero-community.webp", "/hero-events.webp", "/hero-zurich.webp"];
+// Neutral, unbranded royalty-free photos (no staged "Indiaspora" events or signage)
+const BG_IMAGE = "/images/cities/gallery/zurich-3.webp";
+const SIDE_IMAGE = "/images/cities/gallery/zurich-1.webp";
 
-const FEATURED_WORDS = ["Community", "Culture", "Cuisine", "Connections", "Commerce"];
+// Small rotating accent under the stable headline
+const ACCENT_WORDS = ["events", "grocery stores", "temples", "associations", "practical guides"];
 
-const AVATARS = ["🇮🇳", "🙂", "👨‍💼", "👩‍🎓", "🧑‍🍳"];
-
-const INLINE_STATS = [
-  { emoji: "📍", label: "5 Cities", sub: "across Switzerland" },
-  { emoji: "🤝", label: "150+ Groups", sub: "community associations" },
+const SHORTCUTS = [
+  { href: "/events", label: "Events", icon: CalendarDays },
+  { href: "/food/grocery", label: "Indian grocery", icon: ShoppingBasket },
+  { href: "/living/first-30-days", label: "Moving guide", icon: Compass },
+  { href: "/living/indian-passport-renewal-switzerland", label: "Passport renewal", icon: BookOpen },
 ];
+
+const SANS = "'Plus Jakarta Sans', system-ui, sans-serif";
 
 export default function Hero() {
   const [wordIndex, setWordIndex] = useState(0);
-  const [bgIndex, setBgIndex] = useState(0);
-  const [bgFade, setBgFade] = useState(true);
   const [joinOpen, setJoinOpen] = useState(false);
+  // The 4 MB intro video only loads on wide screens, without reduced motion, after first paint.
+  const [showVideo, setShowVideo] = useState(false);
 
   useEffect(() => {
-    const t = setInterval(() => setWordIndex((p) => (p + 1) % FEATURED_WORDS.length), 3200);
-    return () => clearInterval(t);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const desktop = window.matchMedia("(min-width: 1024px)").matches;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (!reduce && desktop && !conn?.saveData) {
+      const id = window.setTimeout(() => setShowVideo(true), 2500);
+      return () => window.clearTimeout(id);
+    }
   }, []);
 
   useEffect(() => {
-    const t = setInterval(() => {
-      setBgFade(false);
-      setTimeout(() => {
-        setBgIndex((p) => (p + 1) % BG_IMAGES.length);
-        setBgFade(true);
-      }, 700);
-    }, 5500);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setWordIndex((p) => (p + 1) % ACCENT_WORDS.length), 3200);
     return () => clearInterval(t);
   }, []);
 
   return (
-    <section
-      className="relative overflow-hidden"
-      style={{ minHeight: "100svh", background: "#0E0C09" }}
-    >
-      {/* Intro video — autoplay, muted, loop, behind everything */}
-      <video
-        aria-hidden
-        autoPlay
-        muted
-        loop
-        playsInline
-        style={{
-          position: "absolute", inset: 0, width: "100%", height: "100%",
-          objectFit: "cover", objectPosition: "center 30%",
-          opacity: 0.22,
-          filter: "saturate(0.6) brightness(0.9)",
-        }}
-      >
-        <source src="/intro.mp4" type="video/mp4" />
-      </video>
-
-      {/* Crossfading photo fallback / accent layer */}
+    <section className="relative overflow-hidden" style={{ minHeight: "100svh", background: "#0E0C09" }}>
+      {/* Static neutral background photo */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         aria-hidden
-        src={BG_IMAGES[bgIndex]}
+        src={BG_IMAGE}
         alt=""
+        fetchPriority="high"
         style={{
           position: "absolute", inset: 0, width: "100%", height: "100%",
-          objectFit: "cover", objectPosition: "center 30%",
-          opacity: bgFade ? 0.10 : 0,
-          transition: "opacity 0.7s ease-in-out",
-          filter: "saturate(0.5)",
-          mixBlendMode: "screen",
+          objectFit: "cover", objectPosition: "center 40%",
+          opacity: 0.22, filter: "saturate(0.6)",
         }}
       />
-      {/* Deep obsidian overlay */}
+
+      {showVideo && (
+        <video
+          aria-hidden
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="none"
+          poster={BG_IMAGE}
+          style={{
+            position: "absolute", inset: 0, width: "100%", height: "100%",
+            objectFit: "cover", objectPosition: "center 30%",
+            opacity: 0.22, filter: "saturate(0.6) brightness(0.9)",
+          }}
+        >
+          <source src="/intro.mp4" type="video/mp4" />
+        </video>
+      )}
+
+      {/* Dark overlay for legibility */}
       <div
         aria-hidden
         style={{
           position: "absolute", inset: 0,
-          background: `
-            linear-gradient(160deg,
-              rgba(22,16,8,0.94) 0%,
-              rgba(14,12,9,0.86) 30%,
-              rgba(18,14,8,0.80) 55%,
-              rgba(24,18,16,0.88) 75%,
-              rgba(14,12,9,0.94) 100%
-            )
-          `,
+          background: "linear-gradient(160deg, rgba(22,16,8,0.94) 0%, rgba(14,12,9,0.86) 35%, rgba(18,14,8,0.82) 60%, rgba(14,12,9,0.94) 100%)",
         }}
       />
 
-      {/* Subtle woven texture */}
       <div
-        aria-hidden
-        style={{
-          position: "absolute", inset: 0,
-          backgroundImage: `
-            repeating-linear-gradient(45deg, rgba(201,169,110,0.03) 0, rgba(201,169,110,0.03) 1px, transparent 0, transparent 50%),
-            repeating-linear-gradient(-45deg, rgba(201,169,110,0.03) 0, rgba(201,169,110,0.03) 1px, transparent 0, transparent 50%)
-          `,
-          backgroundSize: "28px 28px",
-        }}
-      />
-
-      {/* Organic blob — Bloom-style, upper right */}
-      <svg
-        aria-hidden
-        viewBox="0 0 900 700"
-        style={{
-          position: "absolute", top: "-5%", right: "-8%",
-          width: "clamp(480px, 58vw, 820px)",
-          height: "auto",
-          pointerEvents: "none",
-          opacity: 1,
-        }}
-      >
-        <defs>
-          <radialGradient id="blob-g" cx="55%" cy="45%" r="55%">
-            <stop offset="0%"   stopColor="rgba(201,169,110,0.13)" />
-            <stop offset="50%"  stopColor="rgba(176,128,112,0.07)" />
-            <stop offset="100%" stopColor="rgba(14,12,9,0)" />
-          </radialGradient>
-          <filter id="blob-blur">
-            <feGaussianBlur stdDeviation="28" />
-          </filter>
-        </defs>
-        <path
-          d="M480,60 C620,30 820,120 800,300 C780,480 620,580 440,560
-             C260,540 80,440 70,270 C60,100 200,40 340,50 C380,52 430,65 480,60Z"
-          fill="url(#blob-g)"
-          filter="url(#blob-blur)"
-        />
-        {/* Second, subtler blob */}
-        <path
-          d="M500,90 C630,65 790,160 770,330 C750,500 590,590 410,565
-             C230,540 90,425 100,260 C110,95 230,50 370,60 C420,63 460,100 500,90Z"
-          fill="rgba(201,169,110,0.05)"
-          filter="url(#blob-blur)"
-        />
-      </svg>
-
-      {/* Copper-rose glow — lower left */}
-      <div
-        aria-hidden
-        style={{
-          position: "absolute", bottom: "0", left: "0",
-          width: "45%", height: "55%",
-          background: "radial-gradient(ellipse, rgba(176,128,112,0.12) 0%, rgba(155,107,90,0.03) 50%, transparent 70%)",
-          pointerEvents: "none",
-          filter: "blur(50px)",
-        }}
-      />
-
-      {/* ── Content — two-column on large screens ── */}
-      <div
-        className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 hero-grid"
         style={{
           minHeight: "100svh",
           display: "grid",
@@ -170,332 +99,121 @@ export default function Hero() {
           paddingBottom: "clamp(80px, 10vw, 120px)",
         }}
       >
-        {/* Left: text content */}
-        <div style={{ maxWidth: 680, animation: "fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.1s both" }}>
-
-          {/* Eyebrow — live pill */}
-          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 28, flexWrap: "wrap" }}>
-            <span style={{
-              display: "inline-flex", alignItems: "center", gap: 7,
-              padding: "6px 16px", borderRadius: 999,
-              background: "rgba(201,169,110,0.10)",
-              border: "1px solid rgba(201,169,110,0.28)",
-              fontSize: 11, fontWeight: 700, color: "#CEB07A",
-              fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-              letterSpacing: "0.08em", whiteSpace: "nowrap",
-            }}>
-              <span style={{
-                width: 7, height: 7, borderRadius: "50%",
-                background: "#70BC92",
-                boxShadow: "0 0 0 3px rgba(90,158,120,0.25)",
-                animation: "pulse-dot 2s ease-in-out infinite",
-                flexShrink: 0,
-              }} aria-hidden />
-              24,500+ Indians across Switzerland
-            </span>
-          </div>
-
-          {/* Headline — larger, Bloom editorial scale */}
-          <h1
-            style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: "clamp(2.3rem, 6.6vw, 6.2rem)",
-              overflowWrap: "normal", wordBreak: "keep-all", hyphens: "none",
-              fontWeight: 700,
-              lineHeight: 0.97,
-              letterSpacing: "-0.02em",
-              color: "rgba(240,235,224,0.95)",
-              marginBottom: 0,
-            }}
-          >
-            Your Swiss Indian
-          </h1>
-          <h1
-            style={{
-              fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: "clamp(2.3rem, 6.6vw, 6.2rem)",
-              overflowWrap: "normal", wordBreak: "keep-all", hyphens: "none",
-              fontWeight: 700,
-              lineHeight: 0.97,
-              letterSpacing: "-0.02em",
-              fontStyle: "italic",
-              marginBottom: 32,
-              color: "rgba(240,235,224,0.95)",
-            }}
-          >
-            <span
-              key={wordIndex}
-              style={{
-                display: "inline-block",
-                color: "var(--in-hi)",
-                animation: "word-in 0.45s cubic-bezier(0.16,1,0.3,1) both",
-              }}
-            >
-              {FEATURED_WORDS[wordIndex]}
-            </span>
-            {" "}Hub
-          </h1>
-
-          {/* Body */}
-          <p
-            style={{
-              fontSize: "clamp(0.95rem, 1.6vw, 1.1rem)",
-              color: "rgba(154,142,124,0.9)",
-              lineHeight: 1.8,
-              maxWidth: 500,
-              marginBottom: 40,
-              fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-              fontWeight: 400,
-            }}
-          >
-            The definitive platform for Indians living in Switzerland — restaurants,
-            associations, events, business networks, temples, and everything you need to thrive.
+        <div style={{ maxWidth: 680 }}>
+          <p style={{
+            display: "inline-block", marginBottom: 24,
+            padding: "6px 16px", borderRadius: 999,
+            background: "rgba(201,169,110,0.10)", border: "1px solid rgba(201,169,110,0.30)",
+            fontSize: 12, fontWeight: 700, color: "#E0C48E", fontFamily: SANS, letterSpacing: "0.06em",
+          }}>
+            Free, independent community guide
           </p>
 
-          {/* CTAs — pill-shaped */}
-          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 36 }}>
-            <button
-              onClick={() => setJoinOpen(true)}
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 9,
-                padding: "13px clamp(18px,4vw,32px)", borderRadius: 999,
-                background: "var(--in)",
-                color: "#1A1410",
-                fontSize: 11, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase",
-                fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-                border: "none", cursor: "pointer",
-                transition: "background 0.2s, transform 0.2s, box-shadow 0.2s",
-                boxShadow: "0 4px 28px rgba(201,169,110,0.30)",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.background = "var(--in-hi)";
-                el.style.transform = "translateY(-2px)";
-                el.style.boxShadow = "0 8px 36px rgba(201,169,110,0.45)";
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.background = "var(--in)";
-                el.style.transform = "none";
-                el.style.boxShadow = "0 4px 28px rgba(201,169,110,0.30)";
-              }}
-            >
-              Join the Community
-              <ArrowRight style={{ width: 14, height: 14 }} />
-            </button>
-            <Link
-              href="/events"
-              style={{
-                display: "inline-flex", alignItems: "center", gap: 8,
-                padding: "12px clamp(16px,3.5vw,30px)", borderRadius: 999,
-                background: "rgba(201,169,110,0.07)",
-                color: "rgba(206,176,122,0.90)",
-                fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
-                fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-                border: "1px solid rgba(201,169,110,0.28)",
-                textDecoration: "none",
-                transition: "border-color 0.2s, color 0.2s, background 0.2s, transform 0.2s",
-              }}
-              onMouseEnter={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.borderColor = "rgba(206,176,122,0.60)";
-                el.style.color = "rgba(240,235,224,1)";
-                el.style.background = "rgba(201,169,110,0.14)";
-                el.style.transform = "translateY(-2px)";
-              }}
-              onMouseLeave={(e) => {
-                const el = e.currentTarget as HTMLElement;
-                el.style.borderColor = "rgba(201,169,110,0.28)";
-                el.style.color = "rgba(206,176,122,0.90)";
-                el.style.background = "rgba(201,169,110,0.07)";
-                el.style.transform = "none";
-              }}
-            >
-              Upcoming Events
-            </Link>
-          </div>
-
-          {/* Social proof row — avatar stack + inline stat chips */}
-          <div style={{
-            display: "flex", alignItems: "center", gap: 16, marginBottom: 48,
-            flexWrap: "wrap",
-            animation: "fadeUp 0.9s cubic-bezier(0.16,1,0.3,1) 0.5s both",
-          }}>
-            {/* Avatar stack */}
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ display: "flex", alignItems: "center" }}>
-                {AVATARS.map((av, i) => (
-                  <div key={i} style={{
-                    width: 32, height: 32, borderRadius: "50%",
-                    background: "rgba(201,169,110,0.12)",
-                    border: "2px solid rgba(14,12,9,0.85)",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 15, marginLeft: i === 0 ? 0 : -9,
-                    boxShadow: "0 0 0 1px rgba(201,169,110,0.15)",
-                    zIndex: AVATARS.length - i, position: "relative",
-                  }}>
-                    {av}
-                  </div>
-                ))}
-              </div>
-              <div>
-                <div style={{
-                  fontSize: 12, fontWeight: 700, color: "rgba(240,235,224,0.88)",
-                  fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", lineHeight: 1.3,
-                  whiteSpace: "nowrap",
-                }}>
-                  ~24,500 Indians
-                </div>
-                <div style={{
-                  fontSize: 10, color: "rgba(154,142,124,0.70)",
-                  fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-                }}>
-                  across 26 cantons
-                </div>
-              </div>
-            </div>
-
-            {/* Divider */}
-            <div style={{
-              width: 1, height: 32, background: "rgba(201,169,110,0.18)", flexShrink: 0,
-            }} />
-
-            {/* Inline stat chips */}
-            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-              {INLINE_STATS.map((s) => (
-                <div key={s.label} style={{
-                  display: "inline-flex", alignItems: "center", gap: 7,
-                  padding: "7px 13px", borderRadius: 999,
-                  background: "rgba(201,169,110,0.08)",
-                  border: "1px solid rgba(201,169,110,0.20)",
-                  backdropFilter: "blur(8px)",
-                }}>
-                  <EmojiIcon e={s.emoji} size={14} />
-                  <div>
-                    <div style={{
-                      fontSize: 11, fontWeight: 800, color: "rgba(240,235,224,0.90)",
-                      fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-                      lineHeight: 1.2,
-                    }}>
-                      {s.label}
-                    </div>
-                    <div style={{
-                      fontSize: 10, color: "rgba(201,169,110,0.65)",
-                      fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-                      fontWeight: 600, letterSpacing: "0.04em",
-                    }}>
-                      {s.sub}
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Stats row */}
-          <div
-            className="hero-stats"
+          <h1
             style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(4, auto)",
-              gap: "0",
-              paddingTop: 28,
-              borderTop: "1px solid rgba(201,169,110,0.14)",
-              width: "fit-content",
+              fontFamily: "'Playfair Display', Georgia, serif",
+              fontSize: "clamp(2.2rem, 5.2vw, 4.6rem)",
+              fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.02em",
+              color: "rgba(245,240,230,0.97)", marginBottom: 20,
             }}
           >
-            {STATS.map((s, i) => (
-              <div key={s.label} style={{ paddingRight: 36, paddingLeft: i === 0 ? 0 : 0 }}>
-                <StatNumber
-                  value={s.value}
-                  style={{
-                    display: "block",
-                    fontFamily: "'Playfair Display', Georgia, serif",
-                    fontSize: "clamp(1.5rem, 2.8vw, 2rem)",
-                    fontWeight: 700,
-                    color: "rgba(245,237,224,0.9)",
-                    lineHeight: 1,
-                    marginBottom: 5,
-                  }}
-                />
-                <div
-                  style={{
-                    fontSize: 10, fontWeight: 700, letterSpacing: "0.14em",
-                    textTransform: "uppercase", color: "rgba(201,169,110,0.65)",
-                    fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-                  }}
-                >
-                  {s.label}
-                </div>
-              </div>
-            ))}
+            Everything Indians in Switzerland need, <em style={{ color: "var(--in-hi)" }}>in one place</em>
+          </h1>
+
+          <p style={{ fontSize: "clamp(0.95rem, 1.6vw, 1.1rem)", color: "rgba(225,215,198,0.92)", lineHeight: 1.7, maxWidth: 520, marginBottom: 10, fontFamily: SANS }}>
+            Upcoming events, Indian grocery stores and restaurants, temples and associations,
+            and step-by-step guides for permits, insurance and passports.
+          </p>
+          <p aria-live="off" style={{ fontSize: 14, color: "rgba(225,215,198,0.80)", marginBottom: 36, fontFamily: SANS }}>
+            Find{" "}
+            <span key={wordIndex} style={{ display: "inline-block", color: "var(--in-hi)", fontWeight: 700, animation: "word-in 0.45s cubic-bezier(0.16,1,0.3,1) both" }}>
+              {ACCENT_WORDS[wordIndex]}
+            </span>{" "}
+            near you.
+          </p>
+
+          <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 36 }}>
+            <Link
+              href="/events"
+              className="hero-cta-primary"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 9,
+                padding: "14px clamp(20px,4vw,32px)", borderRadius: 999,
+                background: "var(--in)", color: "#1A1410",
+                fontSize: 13, fontWeight: 800, letterSpacing: "0.06em",
+                fontFamily: SANS, textDecoration: "none",
+                boxShadow: "0 4px 28px rgba(201,169,110,0.30)",
+              }}
+            >
+              Explore upcoming events
+              <ArrowRight style={{ width: 15, height: 15 }} />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setJoinOpen(true)}
+              className="hero-cta-secondary"
+              style={{
+                display: "inline-flex", alignItems: "center", gap: 8,
+                padding: "13px clamp(18px,3.5vw,28px)", borderRadius: 999,
+                background: "rgba(201,169,110,0.08)", color: "rgba(240,228,205,0.95)",
+                fontSize: 13, fontWeight: 700, letterSpacing: "0.06em", fontFamily: SANS,
+                border: "1px solid rgba(201,169,110,0.40)", cursor: "pointer",
+              }}
+            >
+              Join free
+            </button>
           </div>
+
+          {/* Task shortcuts */}
+          <nav aria-label="Popular pages" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+            {SHORTCUTS.map(({ href, label, icon: Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                style={{
+                  display: "inline-flex", alignItems: "center", gap: 7,
+                  padding: "8px 14px", borderRadius: 999,
+                  background: "rgba(255,255,255,0.05)", border: "1px solid rgba(201,169,110,0.22)",
+                  color: "rgba(240,235,224,0.92)", fontSize: 13, fontWeight: 600,
+                  fontFamily: SANS, textDecoration: "none",
+                }}
+              >
+                <Icon style={{ width: 14, height: 14, color: "var(--in-hi)" }} aria-hidden />
+                {label}
+              </Link>
+            ))}
+          </nav>
         </div>
 
-        {/* Right: community photo with floating stat cards */}
-        <div
-          className="hero-img-wrap"
-          style={{
-            animation: "slideInRight 1.1s cubic-bezier(0.16,1,0.3,1) 0.35s both",
-            alignSelf: "center",
-            flexShrink: 0,
-            position: "relative",
-          }}
-        >
-          {/* Outer glow ring */}
+        {/* Right: neutral Zurich photo */}
+        <div className="hero-img-wrap" style={{ alignSelf: "center", flexShrink: 0, position: "relative" }}>
           <div style={{
-            width: "clamp(320px, 32vw, 540px)",
-            aspectRatio: "1",
-            borderRadius: "50%",
-            padding: "5px",
+            width: "clamp(320px, 32vw, 520px)", aspectRatio: "1", borderRadius: "50%", padding: 5,
             background: "linear-gradient(135deg, rgba(201,169,110,0.65) 0%, rgba(206,176,122,0.20) 50%, rgba(176,128,112,0.50) 100%)",
-            boxShadow: "0 0 80px rgba(201,169,110,0.18), 0 0 200px rgba(201,169,110,0.07)",
-            position: "relative",
+            boxShadow: "0 0 80px rgba(201,169,110,0.18)",
           }}>
-            {/* Inner circle clipping frame */}
-            <div style={{
-              width: "100%",
-              height: "100%",
-              borderRadius: "50%",
-              overflow: "hidden",
-              border: "2px solid rgba(201,169,110,0.22)",
-            }}>
+            <div style={{ width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/hero-community.webp"
-                alt="Indian community on a Swiss street with Alps backdrop"
-                style={{
-                  width: "100%",
-                  height: "100%",
-                  objectFit: "cover",
-                  objectPosition: "center 40%",
-                }}
+                src={SIDE_IMAGE}
+                alt="Zurich old town and the Grossmünster across the Limmat"
+                loading="lazy"
+                decoding="async"
+                style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
               />
             </div>
-            {/* Subtle inner vignette to blend edges */}
-            <div style={{
-              position: "absolute",
-              inset: 5,
-              borderRadius: "50%",
-              boxShadow: "inset 0 0 60px rgba(6,9,15,0.55)",
-              pointerEvents: "none",
-            }} />
           </div>
         </div>
       </div>
 
-      {/* Scroll cue */}
       <a
         href="#categories"
         aria-label="Scroll to explore"
         style={{
-          position: "absolute", bottom: 32, left: "50%", transform: "translateX(-50%)",
+          position: "absolute", bottom: 28, left: "50%", transform: "translateX(-50%)",
           display: "flex", flexDirection: "column", alignItems: "center", gap: 6,
-          color: "rgba(201,169,110,0.55)",
-          fontSize: 10, fontWeight: 700, letterSpacing: "0.3em", textTransform: "uppercase",
-          fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-          animation: "fadeUp 1.2s 1.6s both",
-          textDecoration: "none",
+          color: "rgba(224,196,142,0.75)", fontSize: 11, fontWeight: 700,
+          letterSpacing: "0.3em", textTransform: "uppercase", fontFamily: SANS, textDecoration: "none",
         }}
       >
         <span>Explore</span>
@@ -503,16 +221,15 @@ export default function Hero() {
       </a>
 
       <style>{`
-        @keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:none; } }
-        @keyframes word-in { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:none; } }
-        @keyframes slideInRight { from { opacity:0; transform:translateX(80px) scale(0.92); } to { opacity:1; transform:translateX(0) scale(1); } }
-        @keyframes pulse-dot { 0%,100% { box-shadow: 0 0 0 3px rgba(52,211,153,0.25); } 50% { box-shadow: 0 0 0 6px rgba(52,211,153,0.10); } }
+        @keyframes word-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+        .hero-cta-primary:hover { background: var(--in-hi) !important; }
+        .hero-cta-secondary:hover { border-color: rgba(206,176,122,0.75) !important; }
         @media (max-width: 900px) {
           .hero-img-wrap { display: none !important; }
-          .relative.max-w-7xl { grid-template-columns: 1fr !important; }
+          .hero-grid { grid-template-columns: 1fr !important; }
         }
-        @media (max-width: 640px) {
-          .hero-stats { grid-template-columns: repeat(2, auto) !important; gap: 24px !important; }
+        @media (prefers-reduced-motion: reduce) {
+          .animate-bob { animation: none !important; }
         }
       `}</style>
 

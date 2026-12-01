@@ -50,7 +50,7 @@ export default function Testimonials() {
               maxWidth: 480, margin: "0 auto",
               fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
             }}>
-              Real stories from community members who&apos;ve built their lives in Switzerland
+              What community members say who&apos;ve built their lives in Switzerland
             </p>
           </AnimateIn>
         </div>

@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const CARDS = [
   {
-    img: "/hero-community.webp",
+    img: "/images/cities/gallery/zurich-3.webp",
     label: "Community",
     title: "Your People, Your Roots",
     sub: "Associations, spiritual centres, student groups and women's networks across Switzerland.",
@@ -22,7 +22,7 @@ const CARDS = [
     accent: "#E07040",
   },
   {
-    img: "/hero-business.webp",
+    img: "/images/heroes/business-networking.webp",
     label: "Business",
     title: "Build & Connect",
     sub: "Networking chambers, Indian-founded startups and professional services in Switzerland.",
@@ -30,7 +30,7 @@ const CARDS = [
     accent: "#5ABFAB",
   },
   {
-    img: "/hero-culture.webp",
+    img: "/images/heroes/culture-arts.webp",
     label: "Culture & Arts",
     title: "Bridging Two Worlds",
     sub: "Bharatanatyam, Bollywood dance, Carnatic music, festivals and cinema.",
@@ -38,7 +38,7 @@ const CARDS = [
     accent: "#D4608A",
   },
   {
-    img: "/hero-zurich.webp",
+    img: "/images/cities/gallery/zurich-4.webp",
     label: "Zürich",
     title: "Switzerland's Largest City",
     sub: "IAGZ community, Indian restaurants near Bahnhofstrasse, Diwali events.",
@@ -46,7 +46,7 @@ const CARDS = [
     accent: "#F0A030",
   },
   {
-    img: "/hero-geneva.webp",
+    img: "/images/cities/gallery/geneva-1.webp",
     label: "Geneva",
     title: "The International Hub",
     sub: "UN, WHO diplomats and a thriving Indian expat community by Lac Léman.",
@@ -54,7 +54,7 @@ const CARDS = [
     accent: "#4090D0",
   },
   {
-    img: "/hero-travel.webp",
+    img: "/images/cities/gallery/lausanne-1.webp",
     label: "Travel",
     title: "Switzerland to India",
     sub: "Swiss Travel Pass, Pilatus for parents, flight deals and India journeys.",
@@ -62,7 +62,7 @@ const CARDS = [
     accent: "#8B6FD4",
   },
   {
-    img: "/hero-events.webp",
+    img: "/images/heroes/culture-festivals.webp",
     label: "Events",
     title: "Never Miss a Beat",
     sub: "Garba nights, Diwali galas, business summits and cultural festivals.",
@@ -108,7 +108,7 @@ export default function ImageCards() {
             padding: "4px 14px", borderRadius: 999,
             background: "var(--sf-bg)",
             border: "1px solid rgba(184,154,98,0.25)",
-            fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
+            fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
             color: "var(--sf-hi)",
           }}>
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: card.accent, flexShrink: 0, transition: "background 0.5s" }} aria-hidden />
@@ -182,7 +182,7 @@ export default function ImageCards() {
               <span style={{
                 display: "inline-block", padding: "3px 12px", borderRadius: 999,
                 background: card.accent, color: "#111",
-                fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase",
+                fontSize: 11, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase",
                 marginBottom: 10,
               }}>{card.label}</span>
               <h3 style={{
@@ -309,7 +309,7 @@ export default function ImageCards() {
                 }} />
                 <span style={{
                   position: "absolute", bottom: 6, left: 8,
-                  fontSize: 9, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase",
+                  fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase",
                   color: i === active ? c.accent : "rgba(255,255,255,0.75)",
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   transition: "color 0.3s",

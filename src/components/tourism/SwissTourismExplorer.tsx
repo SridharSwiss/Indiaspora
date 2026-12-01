@@ -381,7 +381,7 @@ export default function SwissTourismExplorer() {
 
       {/* Step 1: Hub City */}
       <div className="mb-6">
-        <label className="mb-2 block text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-3)" }}>
+        <label className="mb-2 block text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
           1. Choose Your Departure Hub City
         </label>
         <div className="hub-tiles">
@@ -392,7 +392,7 @@ export default function SwissTourismExplorer() {
               <button key={city} onClick={() => setSelectedHub(city)} aria-pressed={active}
                 className={`hub-tile${active ? " is-active" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/cities/${slug}.webp`} alt="" loading="lazy" />
+                <img src={`/images/cities/${slug}.webp`} alt="" width={320} height={192} loading="lazy" decoding="async" />
                 <span>{city}</span>
               </button>
             );
@@ -412,12 +412,12 @@ export default function SwissTourismExplorer() {
       {/* Steps 2 & 3: Filters */}
       <div className="mb-8 grid gap-4 md:grid-cols-2">
         <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-3)" }}>
+          <label className="mb-2 block text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
             2. Trip Duration
           </label>
           <div className="flex flex-wrap gap-2">
             {(["ALL", "Half-Day", "1 Day", "Weekend (2D)", "Multi-Day (3–5D)"] as DurationFilter[]).map((dur) => (
-              <button key={dur} onClick={() => setSelectedDuration(dur)}
+              <button key={dur} type="button" aria-pressed={selectedDuration === dur} onClick={() => setSelectedDuration(dur)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   selectedDuration === dur ? "bg-orange-500 text-white" : "glass border"
                 }`}
@@ -428,12 +428,12 @@ export default function SwissTourismExplorer() {
           </div>
         </div>
         <div>
-          <label className="mb-2 block text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-3)" }}>
+          <label className="mb-2 block text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
             3. Travel Style & Mobility
           </label>
           <div className="flex flex-wrap gap-2">
             {(["ALL", "Senior & Parents Friendly", "Iconic Alps", "Family & Kids", "Scenic Rail & Boat"] as TravelStyle[]).map((style) => (
-              <button key={style} onClick={() => setSelectedStyle(style)}
+              <button key={style} type="button" aria-pressed={selectedStyle === style} onClick={() => setSelectedStyle(style)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   selectedStyle === style ? "bg-teal-600 text-white" : "glass border"
                 }`}
@@ -462,7 +462,7 @@ export default function SwissTourismExplorer() {
         {filteredPlans.map((plan) => (
           <div key={plan.id} className="glass rounded-2xl p-6 card-hover" style={{ minWidth: 0, maxWidth: "100%" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/images/trips/${plan.id}.webp`} alt={plan.title} loading="lazy" className="-mx-6 -mt-6 mb-5 block object-cover rounded-t-2xl" style={{ width: "calc(100% + 48px)", maxWidth: "none", height: 190 }} />
+            <img src={`/images/trips/${plan.id}.webp`} alt={plan.title} width={640} height={190} loading="lazy" decoding="async" className="-mx-6 -mt-6 mb-5 block object-cover rounded-t-2xl" style={{ width: "calc(100% + 48px)", maxWidth: "none", height: 190 }} />
             {/* Card Header */}
             <div className="flex flex-wrap items-start justify-between gap-3 border-b pb-4 mb-4" style={{ borderColor: "var(--border)" }}>
               <div>
@@ -490,7 +490,7 @@ export default function SwissTourismExplorer() {
             {/* Steps + Callouts */}
             <div className="grid gap-5 md:grid-cols-12 mb-4">
               <div className="md:col-span-7">
-                <h4 className="mb-2 text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-3)" }}>
+                <h4 className="mb-2 text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
                   Step-by-Step Timetable
                 </h4>
                 <ol className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>

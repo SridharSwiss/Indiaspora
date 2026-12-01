@@ -42,6 +42,24 @@ export default function SeekAdviceForm({ defaultTopic, accent = GOLD, accentRgb 
   }, []);
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [errors, setErrors] = useState<Partial<Record<"name" | "email" | "query" | "consent", string>>>({});
+
+  const validate = () => {
+    const e: Partial<Record<"name" | "email" | "query" | "consent", string>> = {};
+    if (!form.name.trim()) e.name = "Please enter your name.";
+    if (!form.email.trim()) e.email = "Please enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) e.email = "Please enter a valid email address, e.g. you@example.com.";
+    if (!form.query.trim()) e.query = "Please describe your question.";
+    if (!consent) e.consent = "Please agree to the Privacy Policy so we can reply to you.";
+    return e;
+  };
+  const clearErr = (k: "name" | "email" | "query" | "consent") => setErrors((x) => (x[k] ? { ...x, [k]: undefined } : x));
+  const errProps = (k: "name" | "email" | "query", id: string) => ({
+    "aria-invalid": !!errors[k],
+    "aria-describedby": errors[k] ? `${id}-err` : undefined,
+  });
+  const ErrMsg = ({ k, id }: { k: "name" | "email" | "query" | "consent"; id: string }) =>
+    errors[k] ? <p id={`${id}-err`} role="alert" style={{ margin: "6px 0 0", fontSize: 12, fontWeight: 600, color: "#DC2626", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{errors[k]}</p> : null;
 
   const field = (id: string) => ({
     style: {
@@ -64,7 +82,13 @@ export default function SeekAdviceForm({ defaultTopic, accent = GOLD, accentRgb 
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!consent) return;
+    const errs = validate();
+    setErrors(errs);
+    const first = (["name", "email", "query", "consent"] as const).find((k) => errs[k]);
+    if (first) {
+      document.getElementById({ name: "adv-name", email: "adv-email", query: "adv-query", consent: "adv-consent" }[first])?.focus();
+      return;
+    }
     setStatus("sending");
     try {
       const res = await fetch("/api/inquiries/advice", {
@@ -78,51 +102,55 @@ export default function SeekAdviceForm({ defaultTopic, accent = GOLD, accentRgb 
     }
   }
 
+  const labelStyle: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: "var(--text)", display: "block", marginBottom: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" };
+
   if (status === "done") {
     return (
-      <div style={{
+      <div role="status" aria-live="polite" style={{
         textAlign: "center", padding: "40px 24px",
         background: `rgba(${accentRgb},0.06)`, borderRadius: 20,
         border: `1px solid rgba(${accentRgb},0.20)`,
       }}>
-        <CheckCircle size={40} style={{ color: accent, marginBottom: 12 }} />
+        <CheckCircle size={40} aria-hidden style={{ color: "#059669", marginBottom: 12 }} />
         <div style={{ fontSize: 16, fontWeight: 700, color: "var(--text)", marginBottom: 8, fontFamily: "'Playfair Display', Georgia, serif" }}>
-          Enquiry Received!
+          Thank you, your question was sent
         </div>
-        <p style={{ fontSize: 13, color: "var(--text-2)", margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-          Thank you — a member of our community or one of our trusted advisors will get back to you shortly.
+        <p style={{ fontSize: 14, color: "var(--text-2)", margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+          We will reply to <strong style={{ color: "var(--text)" }}>{form.email}</strong>, usually within 48 hours.
         </p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+    <form noValidate onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
       <div style={{ display: "grid", gridTemplateColumns: compact ? "1fr" : "1fr 1fr", gap: 14 }} className="advice-form-grid">
         <div>
-          <label htmlFor="adv-name" style={{ fontSize: 11, fontWeight: 700, color: "var(--text-3)", letterSpacing: "0.06em", textTransform: "uppercase", display: "block", marginBottom: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>Full Name *</label>
-          <input {...field("adv-name")} type="text" placeholder="Your name" required
-            value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+          <label htmlFor="adv-name" style={labelStyle}>Full name *</label>
+          <input {...field("adv-name")} type="text" placeholder="Your name" autoComplete="name" required {...errProps("name", "adv-name")}
+            value={form.name} onChange={(e) => { setForm((f) => ({ ...f, name: e.target.value })); clearErr("name"); }} />
+          <ErrMsg k="name" id="adv-name" />
         </div>
         <div>
-          <label htmlFor="adv-email" style={{ fontSize: 11, fontWeight: 700, color: "var(--text-3)", letterSpacing: "0.06em", textTransform: "uppercase", display: "block", marginBottom: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>Email Address *</label>
-          <input {...field("adv-email")} type="email" placeholder="you@example.com" required
-            value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
+          <label htmlFor="adv-email" style={labelStyle}>Email address *</label>
+          <input {...field("adv-email")} type="email" placeholder="you@example.com" autoComplete="email" required {...errProps("email", "adv-email")}
+            value={form.email} onChange={(e) => { setForm((f) => ({ ...f, email: e.target.value })); clearErr("email"); }} />
+          <ErrMsg k="email" id="adv-email" />
         </div>
         <div>
-          <label htmlFor="adv-phone" style={{ fontSize: 11, fontWeight: 700, color: "var(--text-3)", letterSpacing: "0.06em", textTransform: "uppercase", display: "block", marginBottom: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>Phone (optional)</label>
-          <input {...field("adv-phone")} type="tel" placeholder="+41 79 …"
+          <label htmlFor="adv-phone" style={labelStyle}>Phone (optional)</label>
+          <input {...field("adv-phone")} type="tel" placeholder="+41 79 …" autoComplete="tel"
             value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} />
         </div>
         <div>
-          <label htmlFor="adv-location" style={{ fontSize: 11, fontWeight: 700, color: "var(--text-3)", letterSpacing: "0.06em", textTransform: "uppercase", display: "block", marginBottom: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>City / Canton</label>
+          <label htmlFor="adv-location" style={labelStyle}>City / Canton</label>
           <input {...field("adv-location")} type="text" placeholder="e.g. Zurich, Basel…"
             value={form.location} onChange={(e) => setForm((f) => ({ ...f, location: e.target.value }))} />
         </div>
       </div>
 
       <div>
-        <label htmlFor="adv-topic" style={{ fontSize: 11, fontWeight: 700, color: "var(--text-3)", letterSpacing: "0.06em", textTransform: "uppercase", display: "block", marginBottom: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>Topic</label>
+        <label htmlFor="adv-topic" style={labelStyle}>Topic</label>
         <select {...field("adv-topic")} value={form.topic}
           onChange={(e) => setForm((f) => ({ ...f, topic: e.target.value }))}>
           {TOPICS.map((t) => <option key={t} value={t}>{t}</option>)}
@@ -130,13 +158,15 @@ export default function SeekAdviceForm({ defaultTopic, accent = GOLD, accentRgb 
       </div>
 
       <div>
-        <label htmlFor="adv-query" style={{ fontSize: 11, fontWeight: 700, color: "var(--text-3)", letterSpacing: "0.06em", textTransform: "uppercase", display: "block", marginBottom: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>Your Question *</label>
+        <label htmlFor="adv-query" style={labelStyle}>Your question *</label>
         <textarea
           {...field("adv-query") as React.TextareaHTMLAttributes<HTMLTextAreaElement>}
           rows={compact ? 3 : 5} placeholder="Describe your question or situation in as much detail as you're comfortable sharing…" required
-          value={form.query} onChange={(e) => setForm((f) => ({ ...f, query: e.target.value }))}
+          {...errProps("query", "adv-query")}
+          value={form.query} onChange={(e) => { setForm((f) => ({ ...f, query: e.target.value })); clearErr("query"); }}
           style={{ ...field("adv-query").style, resize: "vertical", minHeight: compact ? 80 : 110 }}
         />
+        <ErrMsg k="query" id="adv-query" />
       </div>
 
       {/* Consent & disclaimer */}
@@ -144,41 +174,52 @@ export default function SeekAdviceForm({ defaultTopic, accent = GOLD, accentRgb 
         padding: "14px 16px", borderRadius: 12,
         background: "rgba(201,169,110,0.04)", border: "1px solid rgba(201,169,110,0.15)",
       }}>
-        <label style={{ display: "flex", gap: 12, alignItems: "flex-start", cursor: "pointer" }}>
+        <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
           <input
+            id="adv-consent"
             type="checkbox"
             required
             checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
-            style={{ marginTop: 2, accentColor: accent, width: 16, height: 16, flexShrink: 0, cursor: "pointer" }}
+            onChange={(e) => { setConsent(e.target.checked); clearErr("consent"); }}
+            aria-invalid={!!errors.consent}
+            aria-describedby={errors.consent ? "adv-consent-err adv-consent-details" : "adv-consent-details"}
+            style={{ marginTop: 2, accentColor: accent, width: 18, height: 18, flexShrink: 0, cursor: "pointer" }}
           />
-          <span style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-            I agree to the{" "}
-            <Link href="/privacy" style={{ color: accent, textDecoration: "underline" }}>Privacy Policy</Link>
-            {" "}and{" "}
-            <Link href="/terms" style={{ color: accent, textDecoration: "underline" }}>Terms of Use</Link>.
-            I consent to Indiaspora processing my personal data (name, email, phone, location) to respond to my enquiry.
-            My data will not be sold to third parties and I may request deletion at any time by emailing{" "}
-            <a href="mailto:hello@indiaspora.ch" style={{ color: accent }}>hello@indiaspora.ch</a>.
-            {" "}This service is operated from Switzerland and data is stored securely in the EU/EEA.
-          </span>
-        </label>
+          <div style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+            <label htmlFor="adv-consent" style={{ cursor: "pointer", color: "var(--text)" }}>
+              I agree to the{" "}
+              <Link href="/privacy" style={{ color: "var(--text)", textDecoration: "underline" }}>Privacy Policy</Link>
+              {" "}and{" "}
+              <Link href="/terms" style={{ color: "var(--text)", textDecoration: "underline" }}>Terms of Use</Link>. *
+            </label>
+            <details id="adv-consent-details" style={{ marginTop: 4 }}>
+              <summary style={{ cursor: "pointer", fontSize: 12, color: "var(--text-2)", textDecoration: "underline" }}>Details</summary>
+              <p style={{ margin: "6px 0 0", fontSize: 12 }}>
+                Indiaspora processes your name, email, phone and location only to respond to your enquiry.
+                Your data is not sold to third parties, and you can ask for deletion at any time by emailing{" "}
+                <a href="mailto:hello@indiaspora.ch" style={{ color: "var(--text)", textDecoration: "underline" }}>hello@indiaspora.ch</a>.
+                This service is operated from Switzerland and data is stored securely in the EU/EEA.
+              </p>
+            </details>
+            <ErrMsg k="consent" id="adv-consent" />
+          </div>
+        </div>
       </div>
 
       <div style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(100,100,120,0.06)", border: "1px solid var(--border)", display: "flex", gap: 10, alignItems: "flex-start" }}>
-        <Shield size={14} style={{ color: "var(--text-3)", marginTop: 1, flexShrink: 0 }} />
-        <p style={{ fontSize: 11, color: "var(--text-3)", margin: 0, lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-          <strong style={{ color: "var(--text-2)" }}>Disclaimer:</strong> Indiaspora provides community guidance only — not professional legal, financial, medical, or immigration advice. Always consult a licensed professional for important decisions.
+        <Shield size={14} aria-hidden style={{ color: "var(--text-2)", marginTop: 1, flexShrink: 0 }} />
+        <p style={{ fontSize: 12, color: "var(--text-2)", margin: 0, lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+          <strong style={{ color: "var(--text)" }}>Disclaimer:</strong> Indiaspora provides community guidance only — not professional legal, financial, medical, or immigration advice. Always consult a licensed professional for important decisions.
         </p>
       </div>
 
       {status === "error" && (
-        <div style={{ fontSize: 12, color: "#C87880", padding: "10px 14px", borderRadius: 10, background: "rgba(200,120,128,0.08)", border: "1px solid rgba(200,120,128,0.24)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-          Something went wrong — please try again or email us directly.
+        <div role="alert" style={{ fontSize: 13, color: "#DC2626", fontWeight: 600, padding: "10px 14px", borderRadius: 10, background: "rgba(200,120,128,0.08)", border: "1px solid rgba(200,120,128,0.24)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+          Something went wrong and your question was not sent. Please try again, or email us at hello@indiaspora.ch.
         </div>
       )}
 
-      <button type="submit" disabled={status === "sending" || !consent} className="btn btn-primary" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 8, opacity: (status === "sending" || !consent) ? 0.6 : 1 }}>
+      <button type="submit" disabled={status === "sending"} className="btn btn-primary" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: 8, opacity: status === "sending" ? 0.6 : 1 }}>
         {status === "sending" ? "Sending…" : <><Send size={14} /> Send Enquiry</>}
       </button>
 

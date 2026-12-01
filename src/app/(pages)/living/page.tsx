@@ -23,23 +23,23 @@ type Guide = { icon: LucideIcon; label: string; href: string; desc: string; isNe
 // Card photos (royalty-free images already used on the guide pages)
 const IMG: Record<string, string> = {
   "/living/permits": "/images/cities/gallery/bern-6.webp",
-  "/living/legal": "/images/heroes/living-legal.webp",
-  "/living/welcome": "/images/heroes/living-welcome.webp",
-  "/living/first-30-days": "/images/heroes/living-first-30-days.webp",
-  "/living/housing": "/images/heroes/living-housing.webp",
-  "/living/krankenkasse": "/images/heroes/living-krankenkasse.webp",
-  "/living/insurance": "/images/heroes/living-insurance.webp",
-  "/living/banking": "/images/heroes/living-banking.webp",
-  "/living/transport": "/images/heroes/living-transport.webp",
-  "/living/language": "/images/heroes/living-language.webp",
-  "/living/healthcare": "/images/heroes/living-healthcare.webp",
-  "/living/driving-license": "/images/heroes/living-driving-license.webp",
-  "/living/recycling": "/images/heroes/living-recycling.webp",
-  "/living/family": "/images/heroes/living-family.webp",
-  "/living/education": "/images/heroes/living-education-zurich.webp",
-  "/living/parents-visiting": "/images/heroes/living-parents-visiting.webp",
-  "/living/taxes": "/images/heroes/living-taxes.webp",
-  "/living/pension": "/images/heroes/living-pension.webp",
+  "/living/legal": "/images/thumbs/living-legal.webp",
+  "/living/welcome": "/images/thumbs/living-welcome.webp",
+  "/living/first-30-days": "/images/thumbs/living-first-30-days.webp",
+  "/living/housing": "/images/thumbs/living-housing.webp",
+  "/living/krankenkasse": "/images/thumbs/living-krankenkasse.webp",
+  "/living/insurance": "/images/thumbs/living-insurance.webp",
+  "/living/banking": "/images/thumbs/living-banking.webp",
+  "/living/transport": "/images/thumbs/living-transport.webp",
+  "/living/language": "/images/thumbs/living-language.webp",
+  "/living/healthcare": "/images/thumbs/living-healthcare.webp",
+  "/living/driving-license": "/images/thumbs/living-driving-license.webp",
+  "/living/recycling": "/images/thumbs/living-recycling.webp",
+  "/living/family": "/images/thumbs/living-family.webp",
+  "/living/education": "/images/thumbs/living-education-zurich.webp",
+  "/living/parents-visiting": "/images/thumbs/living-parents-visiting.webp",
+  "/living/taxes": "/images/thumbs/living-taxes.webp",
+  "/living/pension": "/images/thumbs/living-pension.webp",
   "/living/indian-passport-renewal-switzerland": "/images/cities/gallery/bern-2.webp",
 };
 type Stage = { step: string; title: string; when: string; guides: Guide[] };
@@ -141,7 +141,7 @@ export default function LivingPage() {
                   <Link key={g.href} href={g.href} className="glass rounded-2xl p-5 card-hover group block" style={{ textDecoration: "none" }}>
                     {IMG[g.href] && (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={IMG[g.href]} alt="" loading="lazy" className="w-full object-cover rounded-xl mb-4" style={{ height: 140 }} />
+                      <img src={IMG[g.href]} alt="" width={640} height={420} loading="lazy" decoding="async" className="w-full object-cover rounded-xl mb-4" style={{ height: 140 }} />
                     )}
                     <div className="flex items-center justify-between mb-3">
                       <g.icon size={22} style={{ color: "var(--in)" }} aria-hidden />

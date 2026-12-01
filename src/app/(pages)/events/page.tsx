@@ -216,9 +216,9 @@ export default async function EventsPage() {
         title="Indian Events in Switzerland 2026"
         subtitle="From Diwali melas and Garba nights to business summits and food festivals — never miss an event in the Swiss-Indian calendar."
         gradient="from-violet-500 to-purple-600"
-        heroImage="/hero-events.webp"
-        heroImageAlt="Indiaspora Switzerland large outdoor events with Zurich skyline backdrop"
-        heroImagePosition="center 25%"
+        heroImage="/images/events/garba.webp"
+        heroImageAlt="Indian classical dancers performing on stage"
+        heroImagePosition="center 30%"
         breadcrumbs={[{ label: "Events" }]}
       />
 
@@ -229,7 +229,7 @@ export default async function EventsPage() {
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-2">
               <h2 className="text-2xl font-bold" style={{ color: "var(--text)" }}>Community Events</h2>
-              <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "rgba(124,58,237,0.12)", color: "#a855f7", border: "1px solid rgba(124,58,237,0.25)" }}>
+              <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "rgba(124,58,237,0.12)", color: "var(--text)", border: "1px solid rgba(124,58,237,0.35)" }}>
                 ✓ Submitted &amp; Approved
               </span>
             </div>

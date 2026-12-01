@@ -23,6 +23,16 @@ function JoinForm() {
   const [newsletter, setNewsletter] = useState(true);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; password?: string }>({});
+
+  const validate = () => {
+    const errs: { name?: string; email?: string; password?: string } = {};
+    if (!fullName.trim()) errs.name = "Please enter your name.";
+    if (!email.trim()) errs.email = "Please enter your email.";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = "Please enter a valid email address, e.g. you@example.com.";
+    if (password.length < 8) errs.password = "Password must be at least 8 characters.";
+    return errs;
+  };
 
   const supabase = createClient();
 
@@ -41,9 +51,13 @@ function JoinForm() {
   };
 
   const handleAccountStep = async () => {
-    if (!fullName.trim()) { setError("Please enter your name."); return; }
-    if (!email.trim()) { setError("Please enter your email."); return; }
-    if (password.length < 8) { setError("Password must be at least 8 characters."); return; }
+    const errs = validate();
+    setFieldErrors(errs);
+    if (Object.keys(errs).length) {
+      const firstId = errs.name ? "join-name" : errs.email ? "join-email" : "join-password";
+      document.getElementById(firstId)?.focus();
+      return;
+    }
     setError(""); setLoading(true);
     try {
       const { error } = await supabase.auth.signUp({
@@ -85,13 +99,20 @@ function JoinForm() {
   const inputStyle: React.CSSProperties = {
     width: "100%", padding: "12px 14px 12px 40px", borderRadius: 12,
     border: "1px solid var(--border-2)", background: "var(--surface-2)",
-    color: "var(--text)", fontSize: 14, outline: "none", boxSizing: "border-box",
+    color: "var(--text)", fontSize: 14, boxSizing: "border-box",
   };
+  const labelStyle: React.CSSProperties = { fontSize: 13, fontWeight: 600, color: "var(--text)" };
+  const iconStyle: React.CSSProperties = { position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-2)", pointerEvents: "none" };
+  const errStyle: React.CSSProperties = { margin: 0, fontSize: 12, fontWeight: 600, color: "#DC2626" };
+  const withError = (st: React.CSSProperties, bad: boolean): React.CSSProperties =>
+    bad ? { ...st, border: "1.5px solid #DC2626" } : st;
 
   return (
     <div style={{
       minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center",
-      background: "var(--base)", padding: 20,
+      background: "var(--base)",
+      // Clear the sticky header (top) and the mobile bottom nav (bottom)
+      padding: "96px 16px calc(96px + env(safe-area-inset-bottom, 0px))",
     }}>
       <div style={{
         width: "100%", maxWidth: 440,
@@ -104,12 +125,12 @@ function JoinForm() {
           background: "linear-gradient(135deg,var(--sf),var(--in))",
           padding: "36px 36px 28px", textAlign: "center",
         }}>
-          <Link href="/" style={{ fontSize: 32, textDecoration: "none" }}>🪔</Link>
+          <Link href="/" aria-label="Indiaspora home" style={{ fontSize: 32, textDecoration: "none" }}>🪔</Link>
           <h1 style={{ margin: "12px 0 4px", color: "#1A1410", fontSize: 22, fontWeight: 800, fontFamily: "'Playfair Display',Georgia,serif" }}>
             Join Indiaspora
           </h1>
-          <p style={{ margin: 0, color: "rgba(26,20,16,0.7)", fontSize: 13 }}>
-            Switzerland&apos;s Swiss-Indian community hub · 24,500+ members
+          <p style={{ margin: 0, color: "rgba(26,20,16,0.85)", fontSize: 13 }}>
+            Free to join · events, guides and community news for Indians in Switzerland
           </p>
         </div>
 
@@ -139,53 +160,68 @@ function JoinForm() {
 
               <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
                 <div style={{ flex: 1, height: 1, background: "var(--border-2)" }} />
-                <span style={{ fontSize: 12, color: "var(--text-3)" }}>or sign up with email</span>
+                <span style={{ fontSize: 12, color: "var(--text-2)" }}>or sign up with email</span>
                 <div style={{ flex: 1, height: 1, background: "var(--border-2)" }} />
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+              <form noValidate onSubmit={e => { e.preventDefault(); handleAccountStep(); }} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 {/* Full name */}
-                <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>Full Name</span>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <label htmlFor="join-name" style={labelStyle}>Full name</label>
                   <div style={{ position: "relative" }}>
-                    <User size={15} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)" }} />
-                    <input type="text" value={fullName} onChange={e => setFullName(e.target.value)}
-                      placeholder="Your full name" style={inputStyle} />
+                    <User size={15} aria-hidden style={iconStyle} />
+                    <input id="join-name" type="text" autoComplete="name" value={fullName}
+                      onChange={e => { setFullName(e.target.value); if (fieldErrors.name) setFieldErrors(f => ({ ...f, name: undefined })); }}
+                      onBlur={() => fullName && setFieldErrors(f => ({ ...f, name: validate().name }))}
+                      aria-invalid={!!fieldErrors.name} aria-describedby={fieldErrors.name ? "join-name-err" : undefined}
+                      placeholder="Your full name" style={withError(inputStyle, !!fieldErrors.name)} />
                   </div>
-                </label>
+                  {fieldErrors.name && <p id="join-name-err" role="alert" style={errStyle}>{fieldErrors.name}</p>}
+                </div>
 
                 {/* Email */}
-                <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>Email</span>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <label htmlFor="join-email" style={labelStyle}>Email</label>
                   <div style={{ position: "relative" }}>
-                    <Mail size={15} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)" }} />
-                    <input type="email" value={email} onChange={e => setEmail(e.target.value)}
-                      placeholder="you@example.com" style={inputStyle} />
+                    <Mail size={15} aria-hidden style={iconStyle} />
+                    <input id="join-email" type="email" autoComplete="email" value={email}
+                      onChange={e => { setEmail(e.target.value); if (fieldErrors.email) setFieldErrors(f => ({ ...f, email: undefined })); }}
+                      onBlur={() => email && setFieldErrors(f => ({ ...f, email: validate().email }))}
+                      aria-invalid={!!fieldErrors.email} aria-describedby={fieldErrors.email ? "join-email-err" : undefined}
+                      placeholder="you@example.com" style={withError(inputStyle, !!fieldErrors.email)} />
                   </div>
-                </label>
+                  {fieldErrors.email && <p id="join-email-err" role="alert" style={errStyle}>{fieldErrors.email}</p>}
+                </div>
 
                 {/* Password */}
-                <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>Password</span>
+                <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <label htmlFor="join-password" style={labelStyle}>Password</label>
                   <div style={{ position: "relative" }}>
-                    <Lock size={15} style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)" }} />
-                    <input type={showPw ? "text" : "password"} value={password}
-                      onChange={e => setPassword(e.target.value)} placeholder="Min. 8 characters"
-                      style={{ ...inputStyle, paddingRight: 40 }} />
-                    <button type="button" onClick={() => setShowPw(v => !v)}
-                      style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-3)" }}>
+                    <Lock size={15} aria-hidden style={iconStyle} />
+                    <input id="join-password" type={showPw ? "text" : "password"} autoComplete="new-password" value={password}
+                      onChange={e => { setPassword(e.target.value); if (fieldErrors.password) setFieldErrors(f => ({ ...f, password: undefined })); }}
+                      onBlur={() => password && setFieldErrors(f => ({ ...f, password: validate().password }))}
+                      aria-invalid={!!fieldErrors.password}
+                      aria-describedby={fieldErrors.password ? "join-password-err" : "join-password-hint"}
+                      placeholder="Min. 8 characters"
+                      style={{ ...withError(inputStyle, !!fieldErrors.password), paddingRight: 40 }} />
+                    <button type="button" onClick={() => setShowPw(v => !v)} aria-label={showPw ? "Hide password" : "Show password"}
+                      style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-2)" }}>
                       {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
                     </button>
                   </div>
-                </label>
+                  {fieldErrors.password
+                    ? <p id="join-password-err" role="alert" style={errStyle}>{fieldErrors.password}</p>
+                    : <p id="join-password-hint" style={{ margin: 0, fontSize: 12, color: "var(--text-2)" }}>At least 8 characters.</p>}
+                </div>
 
                 {error && (
-                  <div style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.2)", fontSize: 13, color: "#DC2626" }}>
+                  <div role="alert" style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)", fontSize: 13, color: "#DC2626" }}>
                     {error}
                   </div>
                 )}
 
-                <button onClick={handleAccountStep} disabled={loading} style={{
+                <button type="submit" disabled={loading} style={{
                   padding: "13px", borderRadius: 12, border: "none", cursor: loading ? "default" : "pointer",
                   background: loading ? "var(--surface-2)" : "linear-gradient(135deg,var(--sf),var(--in))",
                   color: loading ? "var(--text-3)" : "#1A1410",
@@ -193,25 +229,25 @@ function JoinForm() {
                   display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
                 }}>
                   {loading && <Loader2 size={16} style={{ animation: "spin 1s linear infinite" }} />}
-                  {loading ? "Creating account…" : "Create Account"}
+                  {loading ? "Creating account…" : "Join free"}
                 </button>
-              </div>
+              </form>
             </>
           )}
 
           {step === "profile" && (
             <>
               <p style={{ margin: "0 0 20px", fontSize: 13, color: "var(--text-2)", textAlign: "center" }}>
-                Almost there! Tell us a bit about yourself. <span style={{ color: "var(--text-3)" }}>(optional)</span>
+                Almost there! Tell us a bit about yourself. <span style={{ color: "var(--text-2)" }}>(optional)</span>
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
                 {/* City */}
-                <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>City in Switzerland</span>
-                  <select value={city} onChange={e => setCity(e.target.value)} style={{
+                <label htmlFor="join-city" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <span style={labelStyle}>City in Switzerland</span>
+                  <select id="join-city" autoComplete="address-level2" value={city} onChange={e => setCity(e.target.value)} style={{
                     padding: "12px 14px", borderRadius: 12, fontSize: 13,
                     border: "1px solid var(--border-2)", background: "var(--surface-2)",
-                    color: city ? "var(--text)" : "var(--text-3)", outline: "none",
+                    color: city ? "var(--text)" : "var(--text-2)",
                   }}>
                     <option value="">Select your city…</option>
                     {SWISS_CITIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -219,9 +255,9 @@ function JoinForm() {
                 </label>
 
                 {/* Profession */}
-                <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>Profession</span>
-                  <input type="text" value={profession} onChange={e => setProfession(e.target.value)}
+                <label htmlFor="join-profession" style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+                  <span style={labelStyle}>Profession</span>
+                  <input id="join-profession" type="text" autoComplete="organization-title" value={profession} onChange={e => setProfession(e.target.value)}
                     placeholder="e.g. Software Engineer, Doctor, Student…"
                     style={{ ...inputStyle, paddingLeft: 14 }} />
                 </label>
@@ -236,7 +272,7 @@ function JoinForm() {
                 </label>
 
                 {error && (
-                  <div style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.2)", fontSize: 13, color: "#DC2626" }}>
+                  <div role="alert" style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(220,38,38,0.08)", border: "1px solid rgba(220,38,38,0.25)", fontSize: 13, color: "#DC2626" }}>
                     {error}
                   </div>
                 )}
@@ -253,7 +289,7 @@ function JoinForm() {
                 </button>
                 <button onClick={() => setStep("done")} style={{
                   padding: "10px", borderRadius: 12, border: "none", cursor: "pointer",
-                  background: "none", color: "var(--text-3)", fontSize: 13,
+                  background: "none", color: "var(--text-2)", fontSize: 13, textDecoration: "underline",
                 }}>
                   Skip for now
                 </button>
@@ -262,15 +298,15 @@ function JoinForm() {
           )}
 
           {step === "done" && (
-            <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "16px 0", textAlign: "center" }}>
-              <CheckCircle2 size={48} style={{ color: "var(--sf)" }} />
+            <div role="status" aria-live="polite" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 16, padding: "16px 0", textAlign: "center" }}>
+              <CheckCircle2 size={48} aria-hidden style={{ color: "#059669" }} />
               <div>
-                <p style={{ margin: "0 0 6px", fontWeight: 800, fontSize: 18, color: "var(--text)", fontFamily: "'Playfair Display',Georgia,serif" }}>
-                  Welcome to Indiaspora!
-                </p>
-                <p style={{ margin: 0, fontSize: 13, color: "var(--text-3)", lineHeight: 1.6 }}>
-                  Check your inbox — we&apos;ve sent a confirmation link to <strong>{email}</strong>.
-                  Click it to activate your account.
+                <h2 style={{ margin: "0 0 6px", fontWeight: 800, fontSize: 18, color: "var(--text)", fontFamily: "'Playfair Display',Georgia,serif" }}>
+                  Account created. One step left.
+                </h2>
+                <p style={{ margin: 0, fontSize: 14, color: "var(--text-2)", lineHeight: 1.6 }}>
+                  We&apos;ve sent a confirmation link to <strong style={{ color: "var(--text)" }}>{email}</strong>.
+                  Click it to activate your account. If you don&apos;t see it within a few minutes, check your spam folder.
                 </p>
               </div>
               <Link href="/" style={{
@@ -288,14 +324,19 @@ function JoinForm() {
 
         {step === "account" && (
           <div style={{ padding: "0 32px 28px", textAlign: "center" }}>
-            <p style={{ margin: 0, fontSize: 13, color: "var(--text-3)" }}>
+            <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)" }}>
               Already have an account?{" "}
-              <Link href="/login" style={{ color: "var(--sf)", fontWeight: 700, textDecoration: "none" }}>
+              <Link href="/login" style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline" }}>
                 Sign in
               </Link>
             </p>
           </div>
         )}
+        <div style={{ padding: "0 32px 24px", textAlign: "center" }}>
+          <Link href="/" style={{ fontSize: 13, color: "var(--text-2)", textDecoration: "underline" }}>
+            ← Back to Indiaspora
+          </Link>
+        </div>
       </div>
     </div>
   );

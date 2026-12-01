@@ -120,10 +120,10 @@ export default function SubmitEventPage() {
     <div>
       <PageHeader
         title="Submit an Event"
-        subtitle="Organising an Indian community event in Switzerland? List it here to reach 24,500+ Indians across the country."
+        subtitle="Organising an Indian community event in Switzerland? List it here for free on the Indiaspora events calendar."
         badge="Free Listing"
         gradient="from-violet-500 to-purple-600"
-        heroImage="/hero-events.webp"
+        heroImage="/images/heroes/culture-festivals.webp"
         heroImageAlt="Submit your Indian community event in Switzerland"
         heroImagePosition="center 30%"
         breadcrumbs={[{ label: "Events", href: "/events" }, { label: "Submit" }]}

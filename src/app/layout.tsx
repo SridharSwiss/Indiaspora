@@ -57,9 +57,6 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true },
   },
-  alternates: {
-    canonical: "https://indiaspora.ch",
-  },
 };
 
 const organizationSchema = {
@@ -69,7 +66,7 @@ const organizationSchema = {
   "alternateName": ["IndiaSwiss", "Swiss Indian Community Hub"],
   "url": "https://indiaspora.ch",
   "logo": "https://indiaspora.ch/logo.png",
-  "description": "The definitive platform for 24,500+ Indians living in Switzerland. Indian community hub covering restaurants, events, temples, associations, business networking, and living guides.",
+  "description": "The community hub for Indians living in Switzerland. Indian community hub covering restaurants, events, temples, associations, business networking, and living guides.",
   "foundingLocation": { "@type": "Place", "name": "Switzerland" },
   "areaServed": { "@type": "Country", "name": "Switzerland" },
   "sameAs": ["https://www.linkedin.com/company/swiss-indiaspora/", "https://www.instagram.com/indiaspora.ch"],
@@ -80,7 +77,7 @@ const websiteSchema = {
   "@type": "WebSite",
   "name": "Indiaspora",
   "url": "https://indiaspora.ch",
-  "description": "The Swiss Indian community hub for 24,500+ Indians in Switzerland — restaurants, events, temples, associations, living guides.",
+  "description": "The community hub for Indians in Switzerland: restaurants, events, temples, associations, living guides.",
   "inLanguage": "en",
   "potentialAction": {
     "@type": "SearchAction",
@@ -102,15 +99,18 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         {/* In-app mode for the Android app's web views: ?app=1 (kept for the session) or an "IndiasporaApp" user agent hides site chrome */}
         <script dangerouslySetInnerHTML={{ __html: `try{var q=new URLSearchParams(location.search);if(q.get('app')==='1')sessionStorage.setItem('appMode','1');if(q.get('app')==='0')sessionStorage.removeItem('appMode');if(sessionStorage.getItem('appMode')==='1'||/IndiasporaApp/.test(navigator.userAgent))document.documentElement.classList.add('app-mode')}catch(e){}` }} />
+        {/* Apply the saved theme before first paint (same key/attribute the Navbar uses) to avoid a flash of the wrong theme */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem('is-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}` }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
       </head>
       <body className="min-h-full flex flex-col" style={{ background: "var(--bg)", color: "var(--text)" }}>
+        <a href="#main-content" className="skip-link">Skip to main content</a>
         <div className="app-chrome"><DiwaliSplash /></div>
         <div className="app-chrome"><CookieBanner /></div>
         <AnalyticsTracker />
         <div className="app-chrome"><Navbar /></div>
-        <main className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1">
           {children}
         </main>
         <div className="app-chrome"><Footer /></div>

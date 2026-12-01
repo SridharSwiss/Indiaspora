@@ -18,8 +18,8 @@ export default function TravelBanner() {
       {/* Background photo with slow Ken-Burns zoom */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/hero-travel.webp"
-        alt="Indiaspora Express — Indians enjoying a panoramic Swiss Alps train journey"
+        src="/images/cities/gallery/lausanne-1.webp"
+        alt="Lausanne Cathedral at sunset"
         style={{
           position: "absolute", inset: 0, width: "100%", height: "100%",
           objectFit: "cover", objectPosition: "center 40%",
@@ -51,7 +51,7 @@ export default function TravelBanner() {
             padding: "5px 14px", borderRadius: 999,
             background: "rgba(201,169,110,0.12)",
             border: "1px solid rgba(201,169,110,0.30)",
-            fontSize: 10, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
+            fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
             color: "#CEB07A",
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
           }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚂" size={17} /></span>Travel & Journeys

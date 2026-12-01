@@ -8,7 +8,8 @@ const Events = dynamic(() => import("@/components/sections/Events"));
 const Cities = dynamic(() => import("@/components/sections/Cities"));
 const LivingGuide = dynamic(() => import("@/components/sections/LivingGuide"));
 const TravelBanner = dynamic(() => import("@/components/sections/TravelBanner"));
-const Testimonials = dynamic(() => import("@/components/sections/Testimonials"));
+// Testimonials hidden until we have real, named, consented quotes.
+const JoinPrompt = dynamic(() => import("@/components/sections/JoinPrompt"));
 const Resources = dynamic(() => import("@/components/sections/Resources"));
 
 // Refresh the "Upcoming Events" cards at least every 30 minutes
@@ -33,7 +34,7 @@ export default function Home() {
       <Cities />
       <LivingGuide />
       <TravelBanner />
-      <Testimonials />
+      <JoinPrompt />
       <Resources />
       <FaqSection faqs={PAGE_FAQS} />
     </>

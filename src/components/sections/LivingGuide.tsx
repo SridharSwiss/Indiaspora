@@ -101,8 +101,8 @@ export default function LivingGuide() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={link.img} alt="" loading="lazy" width={56} height={56} style={{ width: 56, height: 56, borderRadius: 14, objectFit: "cover" }} />
                 <span style={{
-                  fontSize: 10, textAlign: "center", lineHeight: 1.3, fontWeight: 600,
-                  color: "var(--text-3)",
+                  fontSize: 11, textAlign: "center", lineHeight: 1.3, fontWeight: 600,
+                  color: "var(--text-2)",
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   letterSpacing: "0.02em",
                 }}>
@@ -140,7 +140,7 @@ export default function LivingGuide() {
                       width: 42, height: 42, borderRadius: 12, flexShrink: 0,
                       display: "flex", alignItems: "center", justifyContent: "center",
                       background: isActive ? a.light : "var(--surface-2)",
-                      color: isActive ? "#fff" : "var(--text-3)",
+                      color: isActive ? "#fff" : "var(--text-2)",
                       transition: "background 0.22s, color 0.22s",
                     }}>
                       {ICON_MAP[guide.icon]}
@@ -155,7 +155,7 @@ export default function LivingGuide() {
                       }}>
                         {guide.title}
                       </div>
-                      <div style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                      <div style={{ fontSize: 11, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                         {guide.steps.length} key steps
                       </div>
                     </div>
@@ -224,7 +224,7 @@ export default function LivingGuide() {
                 }}>
                   {LIVING_GUIDE[activeTab].title}
                 </h3>
-                <p style={{ fontSize: 12, color: "var(--text-3)", margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                <p style={{ fontSize: 12, color: "var(--text-2)", margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                   Step-by-step guide
                 </p>
               </div>
@@ -236,7 +236,7 @@ export default function LivingGuide() {
                   <div style={{
                     width: 26, height: 26, borderRadius: "50%", flexShrink: 0,
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 10, fontWeight: 800,
+                    fontSize: 11, fontWeight: 800,
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                     color: acc.light,
                     background: `${acc.light}18`,

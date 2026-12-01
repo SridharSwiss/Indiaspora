@@ -4,7 +4,7 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CITIES, storesIn, type CityKey } from "@/lib/grocery";
+import { CITIES, STORES, storesIn, type CityKey } from "@/lib/grocery";
 
 export const metadata: Metadata = {
   title: "Indian Food and Indian Grocery in Switzerland",
@@ -28,7 +28,7 @@ const restaurants = [
 
 
 const subCategories = [
-  { label: "Restaurants", href: "/food/restaurants", icon: <UtensilsCrossed style={{ width: 28, height: 28, color: "var(--sf)" }} />, desc: "200+ Indian restaurants across Switzerland" },
+  { label: "Restaurants", href: "/food/restaurants", icon: <UtensilsCrossed style={{ width: 28, height: 28, color: "var(--sf)" }} />, desc: "Indian restaurants in Zurich, Geneva, Basel, Bern and Lausanne" },
   { label: "Grocery & Spices", href: "/food/grocery", icon: <ShoppingCart style={{ width: 28, height: 28, color: "var(--sf)" }} />, desc: "Indian grocery stores and online delivery" },
   { label: "Catering & Home Chefs", href: "/food/catering", icon: <ChefHat style={{ width: 28, height: 28, color: "var(--sf)" }} />, desc: "Home chefs, tiffin services, and event catering" },
   { label: "Cooking Classes", href: "/food/cooking", icon: <Flame style={{ width: 28, height: 28, color: "var(--sf)" }} />, desc: "Learn to cook regional Indian cuisines" },
@@ -47,7 +47,7 @@ export default function FoodPage() {
       <PageHeader
         title="Indian Food & Dining in Switzerland"
         subtitle="From authentic South Indian dosas to Punjabi dhabas — find the best Indian food, grocery stores, home chefs, and tiffin services across Switzerland."
-        badge="200+ Listings"
+        badge={`${STORES.length} grocery shops listed`}
         gradient="from-amber-500 to-orange-500"
         heroImage="/hero-food.webp"
         heroImageAlt="Indian food scene in Switzerland"

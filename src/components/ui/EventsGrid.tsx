@@ -36,6 +36,10 @@ function EventCard({
           <img
             src={event.image}
             alt={event.title}
+            width={600}
+            height={352}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
           <div className="absolute top-3 left-3">
@@ -204,7 +208,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
             {/* Image */}
             {event.image && (
               <div className="lb-img-pane">
-                <img src={event.image} alt={event.title} />
+                <img src={event.image} alt={event.title} width={1200} height={800} loading="lazy" decoding="async" />
                 <span style={{
                   position: "absolute", top: 14, left: 14,
                   fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
@@ -225,7 +229,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
                 {event.date && (
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{ fontSize: 16 }}>📅</span>
-                    <span style={{ fontSize: 14, fontWeight: 600, color: "var(--accent, #a855f7)" }}>{event.date}</span>
+                    <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>{event.date}</span>
                   </div>
                 )}
                 {event.location && (
@@ -347,7 +351,7 @@ function FeaturedEventBanner({ event, onClose }: { event: EventItem; onClose: ()
           <div className="feat-body">
             {event.image && (
               <div className="feat-img">
-                <img src={event.image} alt={event.title} />
+                <img src={event.image} alt={event.title} width={1200} height={800} loading="lazy" decoding="async" />
                 <span style={{
                   position: "absolute", top: 14, left: 14,
                   fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
@@ -361,7 +365,7 @@ function FeaturedEventBanner({ event, onClose }: { event: EventItem; onClose: ()
                 {event.title}
               </h2>
               <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
-                {event.date && <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15 }}>📅</span><span style={{ fontSize: 14, fontWeight: 600, color: "var(--accent, #a855f7)" }}>{event.date}</span></div>}
+                {event.date && <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15 }}>📅</span><span style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>{event.date}</span></div>}
                 {event.location && <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15 }}>📍</span><span style={{ fontSize: 13, color: "var(--text-2)" }}>{event.location}</span></div>}
                 {event.organiser && <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15 }}>🏛️</span><span style={{ fontSize: 12, color: "var(--text-2)" }}>by {event.organiser.replace(/^by[:\s]+/i, "").trim()}</span></div>}
               </div>
