@@ -61,11 +61,14 @@ export default function SeekAdviceForm({ defaultTopic, accent = GOLD, accentRgb 
   const ErrMsg = ({ k, id }: { k: "name" | "email" | "query" | "consent"; id: string }) =>
     errors[k] ? <p id={`${id}-err`} role="alert" style={{ margin: "6px 0 0", fontSize: 12, fontWeight: 600, color: "#DC2626", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{errors[k]}</p> : null;
 
-  const field = (id: string) => ({
+  const field = (id: string) => {
+    const bad = !!errors[({ "adv-name": "name", "adv-email": "email", "adv-query": "query" } as Record<string, "name" | "email" | "query">)[id]];
+    const restBorder = bad ? "#DC2626" : "var(--border)";
+    return {
     style: {
       width: "100%", padding: "11px 14px", borderRadius: 10,
-      background: "var(--surface-2)", border: "1px solid var(--border)",
-      color: "var(--text)", fontSize: 13,
+      background: "var(--surface-2)", border: `1px solid ${restBorder}`,
+      color: "var(--text)", fontSize: 14,
       fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
       outline: "none", boxSizing: "border-box" as const,
     },
@@ -74,11 +77,12 @@ export default function SeekAdviceForm({ defaultTopic, accent = GOLD, accentRgb 
       e.currentTarget.style.boxShadow = `0 0 0 3px rgba(${accentRgb},0.10)`;
     },
     onBlur: (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-      e.currentTarget.style.borderColor = "var(--border)";
+      e.currentTarget.style.borderColor = restBorder;
       e.currentTarget.style.boxShadow = "none";
     },
     id,
-  });
+  };
+  };
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

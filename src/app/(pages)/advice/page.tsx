@@ -5,7 +5,6 @@ import PageHeader from "@/components/ui/PageHeader";
 import SeekAdviceForm from "@/components/ui/SeekAdviceForm";
 import { MessageCircle, Shield, Users, Clock } from "lucide-react";
 
-const GOLD = "#CEB07A";
 const GOLD_RGB = "201,169,110";
 
 const TOPIC_CARDS = [
@@ -35,7 +34,7 @@ export default function AdvicePage() {
         breadcrumbs={[{ label: "Seek Advice" }]}
       />
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-16" style={{ paddingBottom: "calc(96px + env(safe-area-inset-bottom, 0px))" }}>
 
         {/* How it works */}
         <section>
@@ -47,7 +46,7 @@ export default function AdvicePage() {
               { icon: <Shield size={22} />, title: "Private & Safe", desc: "Your data is never shared publicly or sold to third parties." },
             ].map(({ icon, title, desc }) => (
               <div key={title} className="card" style={{ padding: "22px 24px", border: `1px solid rgba(${GOLD_RGB},0.18)` }}>
-                <div style={{ color: GOLD, marginBottom: 12 }}>{icon}</div>
+                <div aria-hidden style={{ color: "var(--in)", marginBottom: 12 }}>{icon}</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", marginBottom: 6, fontFamily: "'Playfair Display', Georgia, serif" }}>{title}</div>
                 <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{desc}</div>
               </div>
@@ -68,7 +67,7 @@ export default function AdvicePage() {
               <div key={label} className="card" style={{ padding: "16px 18px", border: "1px solid var(--border)", cursor: "default" }}>
                 <div style={{ marginBottom: 8 }}><EmojiIcon e={icon} size={26} /></div>
                 <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text)", marginBottom: 4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{label}</div>
-                <div style={{ fontSize: 11, color: "var(--text-3)", lineHeight: 1.5, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{desc}</div>
+                <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.5, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{desc}</div>
               </div>
             ))}
           </div>
@@ -76,7 +75,7 @@ export default function AdvicePage() {
 
         {/* Form */}
         <section>
-          <div className="card" style={{ padding: "36px 40px", borderRadius: 24, border: `1px solid rgba(${GOLD_RGB},0.18)` }}>
+          <div id="ask-card" className="card" style={{ padding: "clamp(20px, 5vw, 40px)", borderRadius: 24, scrollMarginTop: 96, border: `1px solid rgba(${GOLD_RGB},0.18)` }}>
             <div style={{ marginBottom: 28 }}>
               <span className="tag" style={{ marginBottom: 12, display: "inline-flex" }}>Submit Your Query</span>
               <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.5rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
@@ -86,7 +85,7 @@ export default function AdvicePage() {
                 Fill in your details below. All fields marked * are required.
               </p>
             </div>
-            <div id="ask"><SeekAdviceForm /></div>
+            <div id="ask" style={{ scrollMarginTop: 96 }}><SeekAdviceForm /></div>
           </div>
         </section>
 
