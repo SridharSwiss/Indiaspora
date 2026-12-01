@@ -138,7 +138,7 @@ export default function TravelPage() {
           badge="🏔️ Travel Guide"
           gradient="from-teal-500 to-blue-600"
         heroImage="/images/cities/gallery/lausanne-3.webp"
-        heroImageAlt="Indiaspora Express — Indians travel Switzerland"
+        heroImageAlt="Paddle steamer on Lake Geneva"
         heroImagePosition="center 40%"
           breadcrumbs={[{ label: "Travel & Excursions" }]}
         />

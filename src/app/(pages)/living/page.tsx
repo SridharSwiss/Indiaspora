@@ -110,7 +110,7 @@ export default function LivingPage() {
         badge="Living guide"
         gradient="from-blue-500 to-indigo-600"
         heroImage="/images/cities/gallery/bern-4.webp"
-        heroImageAlt="Living in Switzerland guide for Indians"
+        heroImageAlt="Rooftops of Bern old town"
         heroImagePosition="center 45%"
         breadcrumbs={[{ label: "Living in Switzerland" }]}
       />
