@@ -14,7 +14,7 @@ export default function CityTop10({ slug, name }: { slug: string; name: string }
       <ol style={{ display: "grid", gap: 10, padding: 0, margin: 0, listStyle: "none" }}>
         {items.map((it) => (
           <li key={it.rank} style={{ display: "flex", gap: 14, alignItems: "flex-start", background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 14, padding: "14px 16px" }}>
-            <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 22, fontWeight: 700, color: "var(--accent, #CEB07A)", minWidth: 28 }}>{it.rank}</span>
+            <span style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: 22, fontWeight: 700, color: "var(--in)", minWidth: 28 }}>{it.rank}</span>
             <span style={{ flex: 1, minWidth: 0 }}>
               <a href={it.url} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700, color: "var(--text)", textDecoration: "none" }}>
                 {it.name} ↗

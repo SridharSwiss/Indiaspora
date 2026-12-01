@@ -47,9 +47,9 @@ export default function MembershipTiers() {
       <div className="grid gap-5 md:grid-cols-3">
         {TIERS.map((t) => (
           <div key={t.id} className="glass rounded-2xl p-6 flex flex-col" style={{ border: t.popular ? `2px solid ${t.color}` : undefined, minWidth: 0 }}>
-            {t.popular && <span className="text-xs font-bold mb-2" style={{ color: t.color }}>MOST POPULAR</span>}
+            {t.popular && <span className="text-xs font-bold mb-2" style={{ color: t.text }}>MOST POPULAR</span>}
             <h3 className="text-lg font-bold" style={{ color: "var(--text)" }}>{t.label}</h3>
-            <div className="text-2xl font-bold my-2" style={{ color: t.color }}>{t.price}</div>
+            <div className="text-2xl font-bold my-2" style={{ color: t.text }}>{t.price}</div>
             <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>{t.desc}</p>
             <ul className="text-sm space-y-1 mb-5" style={{ color: "var(--text-2)", paddingLeft: 18, listStyle: "disc" }}>
               {t.features.map((f) => <li key={f}>{f}</li>)}

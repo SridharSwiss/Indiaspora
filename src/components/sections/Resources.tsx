@@ -54,7 +54,7 @@ export default function Resources() {
                     <div className="flex items-start justify-between mb-3">
                       <span style={{
                         fontSize: 11, fontWeight: 700, padding: "3px 8px", borderRadius: 6,
-                        background: s.bg, color: s.color, border: `1px solid ${s.border}`,
+                        background: s.bg, color: "var(--text)", border: `1px solid ${s.border}`,
                         fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                         letterSpacing: "0.06em", textTransform: "uppercase",
                       }}>

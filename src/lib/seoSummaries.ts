@@ -52,7 +52,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "heading": "Indians in Basel",
     "description": "Guide for Indians in Basel — pharma jobs Basel (Novartis, Roche), Indian community, InBa festival, registration, transport, and emergency contacts.",
     "subtitle": "Switzerland's pharmaceutical capital — home to Novartis, Roche, Art Basel, and a growing Indian professional community at the tri-national CH/DE/FR border.",
-    "heroImage": "/hero-community.webp",
+    "heroImage": "/images/cities/gallery/basel-1.webp",
     "sections": [
       "Address Registration",
       "Indian Community",
@@ -66,7 +66,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "heading": "Indians in Bern",
     "description": "Complete guide for Indians in Bern — registration, utilities, transport, Indian Embassy, federal employment, hospitals, UNESCO Old Town, and emergency contacts.",
     "subtitle": "Switzerland's federal capital — home to the Embassy of India, the Aare river loop, and a tight-knit Indian community in the heart of the Bernese Mittelland.",
-    "heroImage": "/hero-zurich.webp",
+    "heroImage": "/images/cities/gallery/bern-2.webp",
     "sections": [
       "Quick Actions",
       "Newcomer Track",
@@ -81,7 +81,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "heading": "Indians in Geneva",
     "description": "Guide for Indians in Geneva — Indian association Geneva, UN jobs, professional networking groups, consulate, registration, and Indian community events.",
     "subtitle": "Switzerland's international city — home to the UN, WHO, and a thriving Indian professional community along the shores of Lac Léman.",
-    "heroImage": "/hero-geneva.webp",
+    "heroImage": "/images/cities/gallery/geneva-1.webp",
     "sections": [
       "Quick Actions",
       "Settling In",
@@ -96,7 +96,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "heading": "Indians in Lausanne",
     "description": "Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources.",
     "subtitle": "Olympic capital on Lake Geneva — home to EPFL, YUVA, and a growing Indian student and professional community on the shores of Lac Léman.",
-    "heroImage": "/hero-geneva.webp",
+    "heroImage": "/images/cities/gallery/lausanne-1.webp",
     "sections": [
       "Quick Links",
       "Getting Started in Lausanne",
@@ -111,7 +111,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "heading": "Indians in Zurich",
     "description": "Guide for Indians in Zurich — IAGZ community, Indian restaurants Zurich, Indian grocery near Zurich HB, Diwali Zurich 2026, registration, and transport.",
     "subtitle": "Switzerland's largest city and financial hub — where Bahnhofstrasse meets the ETH hilltop, Lake Zurich shimmers at the city's heart, and a thriving Indian community calls Kreis 4, Oerlikon and Seefeld home.",
-    "heroImage": "/hero-zurich.webp",
+    "heroImage": "/images/cities/gallery/zurich-4.webp",
     "sections": [
       "Quick Actions",
       "Getting Settled",
@@ -126,7 +126,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "heading": "Indian Associations & Clubs in Switzerland",
     "description": "Complete directory of Indian associations in Switzerland — city associations, regional language groups, professional networks, student bodies, cultural organisations and civil society.",
     "subtitle": "The most complete directory of Indian associations in Switzerland — from city-level pan-Indian organisations to language communities, professional networks, student bodies, arts groups and civil society.",
-    "heroImage": "/hero-events.webp",
+    "heroImage": "/images/events/garba.webp",
     "sections": [
       "City & Pan-Swiss Associations",
       "Regional & Language Communities",
@@ -143,7 +143,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     "heading": "Swiss-Indian Daily Life Hub",
     "description": "Your interactive daily life navigator for Indians in Switzerland. From Gemeinde registration (Day 1) to Pillar 3a, Indian driving license Kontrollfahrt, Zürisack guide, parents visiting visa, and Swiss supermarket decoder.",
     "subtitle": "From Day 1 at Zurich Airport to long-term wealth building — interactive guides, errands, and insider tips for every stage of your Swiss journey.",
-    "heroImage": "/hero-community.webp",
+    "heroImage": "/images/cities/gallery/zurich-2.webp",
     "sections": []
   },
   "/community/spiritual": {
@@ -240,9 +240,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
   "/events/submit": {
     "title": "Submit an Event",
     "heading": "Submit an Event",
-    "description": "Organising an Indian community event in Switzerland? List it here to reach 24,500+ Indians across the country.",
-    "subtitle": "Organising an Indian community event in Switzerland? List it here to reach 24,500+ Indians across the country.",
-    "heroImage": "/hero-events.webp",
+    "description": "Organising an Indian community event in Switzerland? List it here for free on the Indiaspora events calendar.",
+    "subtitle": "Organising an Indian community event in Switzerland? List it here for free on the Indiaspora events calendar.",
+    "heroImage": "/images/heroes/culture-festivals.webp",
     "sections": [
       "Event Submitted!",
       "Event Details",

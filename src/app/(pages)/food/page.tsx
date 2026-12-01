@@ -62,7 +62,7 @@ export default function FoodPage() {
             <Link key={cat.label} href={cat.href} className="glass rounded-2xl p-5 card-hover group">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/images/topics/${cat.href.split("/").pop()}.webp`} alt="" loading="lazy" className="w-full object-cover rounded-xl mb-3" style={{ height: 110 }} />
-              <h3 className="font-semibold mb-1 group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{cat.label}</h3>
+              <h2 className="text-base font-semibold mb-1 group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{cat.label}</h2>
               <p className="text-xs" style={{ color: "var(--text-2)" }}>{cat.desc}</p>
             </Link>
           ))}

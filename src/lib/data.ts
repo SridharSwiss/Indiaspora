@@ -109,7 +109,7 @@ export const FEATURED_CATEGORIES = [
     id: "community",
     href: "/community",
     title: "Community",
-    description: "Connect with ~24,500 Indians across Switzerland through associations, cultural groups, and social networks",
+    description: "Connect with Indians across Switzerland through associations, cultural groups, temples and social networks",
     icon: "Users",
     color: "from-orange-500 to-red-500",
     count: "150+ groups",
@@ -227,7 +227,7 @@ export const UPCOMING_EVENTS = [
     organiser: "Indian Association Baden",
     color: "bg-emerald-500",
     url: "https://iabaden.ch/event/kids-fun-day/",
-    image: "/images/events/exchange.webp",
+    image: "/images/events/kalamela.webp",
   },
   {
     title: "Gita Jayanti",

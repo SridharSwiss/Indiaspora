@@ -19,7 +19,7 @@ const CAT_META: Record<string, {
   "Community": {
     img: "/images/cities/gallery/zurich-3.webp",
     emoji: "🤝",
-    accent: "#CEB07A", accentRgb: "201,169,110",
+    accent: "var(--in)", accentRgb: "201,169,110",
     topBar: "linear-gradient(90deg, #CEB07A 0%, #E8C88A 50%, #D4906A 100%)",
     
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(201,169,110,0.22) 0%, transparent 65%)",
@@ -67,7 +67,7 @@ const CAT_META: Record<string, {
 };
 
 const fallback = {
-  emoji: "✨", accent: "#CEB07A", accentRgb: "201,169,110",
+  emoji: "✨", accent: "var(--in)", accentRgb: "201,169,110",
   topBar: "linear-gradient(90deg, #CEB07A, #DFC090)",
   
   orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(201,169,110,0.18) 0%, transparent 65%)",

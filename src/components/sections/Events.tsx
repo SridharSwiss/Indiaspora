@@ -51,7 +51,7 @@ export default async function Events() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={event.image ?? ""}
-                      alt={event.title}
+                      alt=""
                       style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.4s cubic-bezier(0.16,1,0.3,1)" }}
                       className="event-img"
                     />
@@ -146,7 +146,7 @@ export default async function Events() {
               padding: "12px 24px",
               fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase",
               fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-              background: "var(--in)", color: "#1A1410",
+              background: "var(--in)", color: "var(--on-in)",
               textDecoration: "none", flexShrink: 0,
               transition: "background 0.2s",
             }}

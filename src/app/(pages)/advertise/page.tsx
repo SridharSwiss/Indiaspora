@@ -34,9 +34,9 @@ const BUDGETS = [
   "Open to proposal",
 ];
 
-function FieldLabel({ children }: { children: React.ReactNode }) {
+function FieldLabel({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
   return (
-    <label style={{
+    <label htmlFor={htmlFor} style={{
       fontSize: 11, fontWeight: 700, color: "var(--text-3)",
       letterSpacing: "0.06em", textTransform: "uppercase", display: "block", marginBottom: 6,
       fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
@@ -125,7 +125,7 @@ export default function AdvertisePage() {
               { icon: <Megaphone size={22} />, title: "Multiple Formats", desc: "Banners, newsletters, sponsored content, event listings." },
             ].map(({ icon, title, desc }) => (
               <div key={title} className="card" style={{ padding: "22px 24px", border: `1px solid rgba(${GOLD_RGB},0.18)` }}>
-                <div style={{ color: GOLD, marginBottom: 12 }}>{icon}</div>
+                <div style={{ color: "var(--in)", marginBottom: 12 }}>{icon}</div>
                 <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", marginBottom: 6, fontFamily: "'Playfair Display', Georgia, serif" }}>{title}</div>
                 <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{desc}</div>
               </div>
@@ -149,7 +149,7 @@ export default function AdvertisePage() {
                 background: `rgba(${GOLD_RGB},0.06)`, borderRadius: 20,
                 border: `1px solid rgba(${GOLD_RGB},0.20)`,
               }}>
-                <CheckCircle size={44} style={{ color: GOLD, marginBottom: 16 }} />
+                <CheckCircle size={44} style={{ color: "var(--in)", marginBottom: 16 }} />
                 <div style={{ fontSize: 18, fontWeight: 700, color: "var(--text)", marginBottom: 8, fontFamily: "'Playfair Display', Georgia, serif" }}>
                   Thank you for your enquiry!
                 </div>
@@ -162,7 +162,7 @@ export default function AdvertisePage() {
 
                 {/* Contact info */}
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: GOLD, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 14, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "var(--in)", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 14, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                     Your Contact Details
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }} className="adv-grid">
@@ -191,25 +191,25 @@ export default function AdvertisePage() {
 
                 {/* Campaign details */}
                 <div>
-                  <div style={{ fontSize: 12, fontWeight: 700, color: GOLD, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 14, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: "var(--in)", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 14, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                     Campaign Details
                   </div>
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }} className="adv-grid">
                     <div style={{ gridColumn: "1 / -1" }}>
-                      <FieldLabel>What would you like to advertise? *</FieldLabel>
-                      <select style={inputStyle} {...fp} required value={form.ad_type} onChange={set("ad_type")}>
+                      <FieldLabel htmlFor="adv-ad-type">What would you like to advertise? *</FieldLabel>
+                      <select id="adv-ad-type" style={inputStyle} {...fp} required value={form.ad_type} onChange={set("ad_type")}>
                         {AD_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
                       </select>
                     </div>
                     <div>
-                      <FieldLabel>Preferred Duration</FieldLabel>
-                      <select style={inputStyle} {...fp} value={form.duration} onChange={set("duration")}>
+                      <FieldLabel htmlFor="adv-duration">Preferred Duration</FieldLabel>
+                      <select id="adv-duration" style={inputStyle} {...fp} value={form.duration} onChange={set("duration")}>
                         {DURATIONS.map((d) => <option key={d} value={d}>{d}</option>)}
                       </select>
                     </div>
                     <div>
-                      <FieldLabel>Approximate Budget (CHF)</FieldLabel>
-                      <select style={inputStyle} {...fp} value={form.budget} onChange={set("budget")}>
+                      <FieldLabel htmlFor="adv-budget">Approximate Budget (CHF)</FieldLabel>
+                      <select id="adv-budget" style={inputStyle} {...fp} value={form.budget} onChange={set("budget")}>
                         {BUDGETS.map((b) => <option key={b} value={b}>{b}</option>)}
                       </select>
                     </div>
@@ -246,12 +246,12 @@ export default function AdvertisePage() {
                     />
                     <span style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                       I agree to the{" "}
-                      <Link href="/privacy" style={{ color: GOLD, textDecoration: "underline" }}>Privacy Policy</Link>
+                      <Link href="/privacy" style={{ color: "var(--in)", textDecoration: "underline" }}>Privacy Policy</Link>
                       {" "}and{" "}
-                      <Link href="/terms" style={{ color: GOLD, textDecoration: "underline" }}>Terms of Use</Link>.
+                      <Link href="/terms" style={{ color: "var(--in)", textDecoration: "underline" }}>Terms of Use</Link>.
                       I consent to Indiaspora storing and processing my contact details and campaign information to prepare a proposal.
                       My data will not be sold to third parties. I may request deletion at any time by contacting{" "}
-                      <a href="mailto:hello@indiaspora.ch" style={{ color: GOLD }}>hello@indiaspora.ch</a>.
+                      <a href="mailto:hello@indiaspora.ch" style={{ color: "var(--in)", textDecoration: "underline" }}>hello@indiaspora.ch</a>.
                     </span>
                   </label>
                 </div>

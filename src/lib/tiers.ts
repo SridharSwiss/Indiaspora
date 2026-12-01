@@ -1,5 +1,5 @@
 // Membership tiers. Prices are in CHF; `amountChf` is 0 for the free tier. Fees may change — see Terms 5B.
-export type Tier = { id: string; label: string; price: string; amountChf: number; desc: string; features: readonly string[]; color: string; popular?: boolean };
+export type Tier = { id: string; label: string; price: string; amountChf: number; desc: string; features: readonly string[]; color: string; text: string; popular?: boolean };
 export const TIERS: readonly Tier[] = [
   {
     id: "Community",
@@ -8,7 +8,8 @@ export const TIERS: readonly Tier[] = [
     amountChf: 0,
     desc: "Access to directory, events and community news",
     features: ["Full directory access", "Event notifications", "Community newsletter"],
-    color: "#059669",
+    color: "#047857",
+    text: "var(--acc-emerald)",
   },
   {
     id: "Member",
@@ -17,7 +18,8 @@ export const TIERS: readonly Tier[] = [
     amountChf: 50,
     desc: "Everything in Community plus priority features",
     features: ["All Community benefits", "Business listing", "Early event access", "Member badge"],
-    color: "#F97316",
+    color: "#C2410C",
+    text: "var(--acc-orange)",
     popular: true,
   },
   {
@@ -28,5 +30,6 @@ export const TIERS: readonly Tier[] = [
     desc: "Support the community and get premium access",
     features: ["All Member benefits", "Featured profile", "Sponsor badge", "Annual report"],
     color: "#4F46E5",
+    text: "var(--acc-indigo)",
   },
 ];

@@ -94,7 +94,7 @@ export default function ZurichPage() {
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
               Getting Settled
             </h2>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(249,115,22,0.12)", color: "#f97316", border: "1px solid rgba(249,115,22,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
+            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(249,115,22,0.12)", color: "var(--acc-orange)", border: "1px solid rgba(249,115,22,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
               For Newcomers
             </span>
           </div>
@@ -108,7 +108,7 @@ export default function ZurichPage() {
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Office:</strong> Kreisbüro — 12 district offices across Zurich</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Deadline:</strong> Within 14 days of moving in</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Documents:</strong> Valid passport/ID, signed rental contract, residence permit (L/B/C/G), birth/marriage certificates for families, Abmeldung from previous Swiss municipality</li>
-                <li><a href="https://www.stadt-zuerich.ch/pd/de/index/stadtpolizei_zuerich/einwohnerkon.html" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "#f97316", textDecoration: "none" }}>→ Official registration page</a></li>
+                <li><a href="https://www.stadt-zuerich.ch/pd/de/index/stadtpolizei_zuerich/einwohnerkon.html" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--acc-orange)", textDecoration: "underline" }}>→ Official registration page</a></li>
               </ul>
             </div>
 
@@ -116,10 +116,10 @@ export default function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #f97316", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="⚡" size={18} /></span>Utilities</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.ewz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>EWZ (ewz.ch)</a> — Electricity, district heating, solar</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.energie360.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>Energie 360° (energie360.ch)</a> — Gas, renewable energy</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.ewz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>EWZ (ewz.ch)</a> — Electricity, district heating, solar</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.energie360.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>Energie 360° (energie360.ch)</a> — Gas, renewable energy</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Water:</strong> Provided by city (Wasserversorgung Zürich, included via municipal services)</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Internet:</strong> <a href="https://www.swisscom.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>Swisscom</a>, <a href="https://www.sunrise.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>Sunrise</a>, <a href="https://www.salt.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>Salt</a> — compare at <a href="https://www.comparis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>comparis.ch</a></li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Internet:</strong> <a href="https://www.swisscom.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>Swisscom</a>, <a href="https://www.sunrise.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>Sunrise</a>, <a href="https://www.salt.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>Salt</a> — compare at <a href="https://www.comparis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>comparis.ch</a></li>
               </ul>
             </div>
 
@@ -127,7 +127,7 @@ export default function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #f97316", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🚊" size={18} /></span>Public Transport</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.zvv.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>ZVV (zvv.ch)</a> — Covers all trams, buses, S-Bahn in Zurich canton. Zone 110 = city centre</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.zvv.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>ZVV (zvv.ch)</a> — Covers all trams, buses, S-Bahn in Zurich canton. Zone 110 = city centre</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>ZVV App:</strong> Tickets, journey planner, real-time departures</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>SBB App:</strong> National rail tickets</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Züricard:</strong> 24/48/72hr tourist pass — public transport + museum entry</li>
@@ -138,10 +138,10 @@ export default function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #f97316", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🎓" size={18} /></span>Education & Universities</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://ethz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>ETH Zurich (ethz.ch)</a> — World-top engineering & science; large Indian student community</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.uzh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>University of Zurich UZH (uzh.ch)</a> — Medicine, humanities, law, ~27,000 students</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.zis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>Zurich International School ZIS (zis.ch)</a> — English-medium private school for expat families</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>City schools:</strong> Enrollment via <a href="https://www.vsz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>Volksschulamt (vsz.ch)</a></li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://ethz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>ETH Zurich (ethz.ch)</a> — World-top engineering & science; large Indian student community</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.uzh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>University of Zurich UZH (uzh.ch)</a> — Medicine, humanities, law, ~27,000 students</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.zis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>Zurich International School ZIS (zis.ch)</a> — English-medium private school for expat families</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>City schools:</strong> Enrollment via <a href="https://www.vsz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>Volksschulamt (vsz.ch)</a></li>
               </ul>
             </div>
 
@@ -149,7 +149,7 @@ export default function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #f97316", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🤝" size={18} /></span>Making Friends & Expat Groups</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", textDecoration: "none" }}>IAGZ (iagz.ch)</a> — Indian Association of Greater Zurich; Diwali, Holi, family events</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>IAGZ (iagz.ch)</a> — Indian Association of Greater Zurich; Diwali, Holi, family events</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>InSAZ</strong> — Indian Students Association Zurich (ETH/UZH)</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>InterNations Zurich</strong> — Large expat community meetups</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Meetup.com Zurich</strong> — Various interest-based groups</li>
@@ -165,7 +165,7 @@ export default function ZurichPage() {
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
               Community &amp; Daily Life
             </h2>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(16,185,129,0.1)", color: "#10b981", border: "1px solid rgba(16,185,129,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
+            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(16,185,129,0.1)", color: "var(--acc-emerald)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
               Community &amp; Daily Life
             </span>
           </div>
@@ -176,7 +176,7 @@ export default function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #10b981", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}>🇮🇳 Indian Community</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", textDecoration: "none" }}>IAGZ (iagz.ch)</a> — Indian Association of Greater Zurich</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>IAGZ (iagz.ch)</a> — Indian Association of Greater Zurich</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>ISKCON Zurich</strong> — Hare Krishna temple, bhajans, prasad, festivals</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Gujarati, Telugu, Punjabi associations</strong> — Regional cultural groups</li>
               </ul>
@@ -186,9 +186,9 @@ export default function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #10b981", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🌐" size={18} /></span>City Resources</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", textDecoration: "none" }}>stadt-zuerich.ch</a> — City portal, all services</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.zh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", textDecoration: "none" }}>zh.ch</a> — Canton Zurich portal</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>City council decisions:</strong> <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", textDecoration: "none" }}>stadt-zuerich.ch</a></li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>stadt-zuerich.ch</a> — City portal, all services</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.zh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>zh.ch</a> — Canton Zurich portal</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>City council decisions:</strong> <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>stadt-zuerich.ch</a></li>
               </ul>
             </div>
 
@@ -197,8 +197,8 @@ export default function ZurichPage() {
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🗳️" size={18} /></span>Civic Engagement</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Neighbourhood associations (Quartiervereins)</strong> — Join via local notice boards</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>Volunteer: <a href="https://www.caritas-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", textDecoration: "none" }}>Caritas Zürich</a>, <a href="https://www.benevol-zh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", textDecoration: "none" }}>Benevol</a></li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>City council meetings:</strong> Public — schedule at <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", textDecoration: "none" }}>stadt-zuerich.ch</a></li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}>Volunteer: <a href="https://www.caritas-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>Caritas Zürich</a>, <a href="https://www.benevol-zh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>Benevol</a></li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>City council meetings:</strong> Public — schedule at <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>stadt-zuerich.ch</a></li>
               </ul>
             </div>
 
@@ -229,8 +229,8 @@ export default function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🏥" size={18} /></span>Health &amp; Safety</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.usz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "none" }}>Universitätsspital Zürich USZ</a> — Main university hospital, 24/7 ER, Rämistrasse 100</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.triemli.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "none" }}>Stadtspital Triemli</a> — City hospital, 24/7 ER, Birmensdorferstrasse 497</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.usz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>Universitätsspital Zürich USZ</a> — Main university hospital, 24/7 ER, Rämistrasse 100</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.triemli.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>Stadtspital Triemli</a> — City hospital, 24/7 ER, Birmensdorferstrasse 497</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Stadtspital Waid</strong> — Community hospital, north Zurich</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Late-night pharmacy:</strong> Apotheke HB (Zurich main station, open 24h)</li>
               </ul>
@@ -240,11 +240,11 @@ export default function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🎨" size={18} /></span>Cultural &amp; Sports</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.kunsthaus.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "none" }}>Kunsthaus Zürich (kunsthaus.ch)</a> — Major art museum</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.nationalmuseum.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "none" }}>Landesmuseum (nationalmuseum.ch)</a> — Swiss national history museum</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.opernhaus.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "none" }}>Zurich Opera House (opernhaus.ch)</a></li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.kunsthaus.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>Kunsthaus Zürich (kunsthaus.ch)</a> — Major art museum</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.nationalmuseum.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>Landesmuseum (nationalmuseum.ch)</a> — Swiss national history museum</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.opernhaus.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>Zurich Opera House (opernhaus.ch)</a></li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>Hallenbäder (indoor pools):</strong> Hallenbad City, Hallenbad Oerlikon</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.stabi.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "none" }}>Stadtbibliothek Zürich (stabi.ch)</a> — Public library network</li>
+                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.stabi.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>Stadtbibliothek Zürich (stabi.ch)</a> — Public library network</li>
               </ul>
             </div>
 
@@ -333,8 +333,8 @@ export default function ZurichPage() {
             <div>
               <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#60a5fa", marginBottom: 14 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🏙️" size={18} /></span>Zurich Contacts</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
-                <li style={{ fontSize: 13, color: "#9ca3af" }}><a href="https://www.stadtpolizei.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", textDecoration: "none" }}>Stadtpolizei Zürich</a></li>
-                <li style={{ fontSize: 13, color: "#9ca3af" }}><strong style={{ color: "#d1d5db" }}>City Hall:</strong> Stadthaus, Stadthausquai 17, 8001 Zürich — <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", textDecoration: "none" }}>stadt-zuerich.ch</a></li>
+                <li style={{ fontSize: 13, color: "#9ca3af" }}><a href="https://www.stadtpolizei.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", textDecoration: "underline" }}>Stadtpolizei Zürich</a></li>
+                <li style={{ fontSize: 13, color: "#9ca3af" }}><strong style={{ color: "#d1d5db" }}>City Hall:</strong> Stadthaus, Stadthausquai 17, 8001 Zürich — <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", textDecoration: "underline" }}>stadt-zuerich.ch</a></li>
               </ul>
             </div>
 
@@ -344,12 +344,12 @@ export default function ZurichPage() {
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
                 <li style={{ fontSize: 13, color: "#9ca3af" }}>
                   <strong style={{ color: "#d1d5db" }}>Embassy of India, Berne</strong><br />
-                  <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "none" }}>indembassybern.gov.in</a>
+                  <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "underline" }}>indembassybern.gov.in</a>
                   <span style={{ display: "block", marginTop: 2 }}>Kirchenfeldstrasse 28, 3005 Bern</span>
                 </li>
                 <li style={{ fontSize: 13, color: "#9ca3af" }}>
                   <strong style={{ color: "#d1d5db" }}>Indian Consulate General, Geneva</strong><br />
-                  <a href="https://www.cgigeneva.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "none" }}>cgigeneva.gov.in</a>
+                  <a href="https://www.cgigeneva.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "underline" }}>cgigeneva.gov.in</a>
                 </li>
               </ul>
             </div>

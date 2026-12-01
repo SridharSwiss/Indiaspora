@@ -40,7 +40,7 @@ export default function GatedPreview({ path }: { path: string }) {
           <p className="text-lg font-bold" style={{ color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>Read the full guide free with an Indiaspora account</p>
           <p className="text-sm mt-2" style={{ color: "var(--text-2)" }}>Joining is free. Members get every guide, the events calendar and the weekly digest.</p>
           <div className="flex flex-wrap justify-center gap-3 mt-5">
-            <Link href={login} className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest" style={{ background: "var(--in)", color: "#1A1410", textDecoration: "none" }}>Log in to continue</Link>
+            <Link href={login} className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest" style={{ background: "var(--in)", color: "var(--on-in)", textDecoration: "none" }}>Log in to continue</Link>
             <Link href="/join" className="px-6 py-3 rounded-full text-xs font-bold uppercase tracking-widest" style={{ border: "1px solid var(--border-2)", color: "var(--text)", textDecoration: "none" }}>Join free</Link>
           </div>
         </section>

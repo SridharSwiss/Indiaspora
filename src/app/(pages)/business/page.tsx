@@ -164,21 +164,21 @@ export default function BusinessPage() {
               <div>
                 <h3 className="font-semibold text-teal-400 mb-3">Startup Hubs</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• <a href="https://www.innosuisse.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300">Innosuisse</a> — Swiss Innovation Agency, funding for R&D</li>
-                  <li>• ETH Zurich's <a href="https://entrepreneurclub.ethz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300">Entrepreneur Club</a></li>
+                  <li>• <a href="https://www.innosuisse.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Innosuisse</a> — Swiss Innovation Agency, funding for R&D</li>
+                  <li>• ETH Zurich's <a href="https://entrepreneurclub.ethz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Entrepreneur Club</a></li>
                   <li>• EPFL Innovation Park — deep-tech startup campus, Lausanne</li>
                   <li>• Zug Crypto Valley — blockchain & Web3 startups</li>
-                  <li>• <a href="https://venturelab.swiss" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300">Venturelab</a> — startup education and acceleration</li>
+                  <li>• <a href="https://venturelab.swiss" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Venturelab</a> — startup education and acceleration</li>
                 </ul>
               </div>
               <div>
                 <h3 className="font-semibold text-teal-400 mb-3">Resources for Indian Entrepreneurs</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• TiE Zurich — angel network, mentorship (<a href="https://tie.org/chapter/tie-zurich/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300">tie.org</a>)</li>
+                  <li>• TiE Zurich — angel network, mentorship (<a href="https://tie.org/chapter/tie-zurich/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">tie.org</a>)</li>
                   <li>• SICC — India-Switzerland trade connections</li>
-                  <li>• <a href="https://swissnex.org/india/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300">Swissnex India</a> — Swiss-India innovation bridge</li>
-                  <li>• <a href="https://startupindia.gov.in/content/sih/en/international/india-swiss_startup_bridge.html" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300">India-Swiss Startup Bridge</a> — bilateral programme</li>
-                  <li>• <a href="https://www.uid.admin.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300">uid.admin.ch</a> — Swiss company UID register</li>
+                  <li>• <a href="https://swissnex.org/india/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Swissnex India</a> — Swiss-India innovation bridge</li>
+                  <li>• <a href="https://startupindia.gov.in/content/sih/en/international/india-swiss_startup_bridge.html" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">India-Swiss Startup Bridge</a> — bilateral programme</li>
+                  <li>• <a href="https://www.uid.admin.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">uid.admin.ch</a> — Swiss company UID register</li>
                 </ul>
               </div>
             </div>

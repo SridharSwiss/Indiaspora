@@ -150,7 +150,7 @@ export default function ImageCards() {
             <img
               key={active}
               src={card.img}
-              alt={card.label}
+              alt=""
               style={{
                 width: "100%",
                 aspectRatio: "16/9",
@@ -292,7 +292,7 @@ export default function ImageCards() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={c.img}
-                  alt={c.label}
+                  alt=""
                   style={{
                     width: "100%",
                     aspectRatio: "16/9",

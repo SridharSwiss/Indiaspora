@@ -9,7 +9,7 @@ const TABS = [
   { label: "Events",    href: "/events",     icon: CalendarDays },
   { label: "News",      href: "/news",       icon: Newspaper },
   { label: "Food",      href: "/food",       icon: UtensilsCrossed },
-  { label: "Community", href: "/community",  icon: Users },
+  { label: "Groups", href: "/community",  icon: Users },
   { label: "Explore",   href: "/cities",     icon: Globe },
 ];
 
@@ -66,7 +66,7 @@ export default function BottomNav() {
                   </span>
                   <span
                     style={{
-                      // Scales down on very narrow screens so "Community" never breaks mid-word at 320px
+                      // Scales down on very narrow screens so long labels never break mid-word at 320px
                       fontSize: "clamp(8.5px, 2.8vw, 10px)", fontWeight: active ? 700 : 500,
                       letterSpacing: "0.01em",
                       whiteSpace: "nowrap", wordBreak: "keep-all", overflowWrap: "normal",

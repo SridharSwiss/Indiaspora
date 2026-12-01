@@ -140,7 +140,7 @@ export default function LivingGuide() {
                       width: 42, height: 42, borderRadius: 12, flexShrink: 0,
                       display: "flex", alignItems: "center", justifyContent: "center",
                       background: isActive ? a.light : "var(--surface-2)",
-                      color: isActive ? "#fff" : "var(--text-2)",
+                      color: isActive ? "#1A1410" : "var(--text-2)",
                       transition: "background 0.22s, color 0.22s",
                     }}>
                       {ICON_MAP[guide.icon]}
@@ -211,7 +211,7 @@ export default function LivingGuide() {
               <div style={{
                 width: 48, height: 48, borderRadius: 14,
                 display: "flex", alignItems: "center", justifyContent: "center",
-                background: acc.light, color: "#fff", flexShrink: 0,
+                background: acc.light, color: "#1A1410", flexShrink: 0,
                 transition: "background 0.3s",
               }}>
                 {ICON_MAP[LIVING_GUIDE[activeTab].icon]}
@@ -238,7 +238,7 @@ export default function LivingGuide() {
                     display: "flex", alignItems: "center", justifyContent: "center",
                     fontSize: 11, fontWeight: 800,
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-                    color: acc.light,
+                    color: "var(--text)",
                     background: `${acc.light}18`,
                     border: `1px solid ${acc.light}33`,
                     marginTop: 1,
@@ -259,7 +259,7 @@ export default function LivingGuide() {
             <button
               style={{
                 marginTop: 28, display: "inline-flex", alignItems: "center", gap: 8,
-                fontSize: 11, fontWeight: 700, color: acc.light,
+                fontSize: 11, fontWeight: 700, color: "var(--in)",
                 background: "transparent", border: "none", cursor: "pointer",
                 padding: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 letterSpacing: "0.08em", textTransform: "uppercase",

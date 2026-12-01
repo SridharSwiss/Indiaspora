@@ -96,7 +96,7 @@ export default function Cities() {
                     display: "flex", alignItems: "center", gap: 6, marginBottom: 12,
                     fontSize: 11, fontWeight: 600, letterSpacing: "0.1em",
                     textTransform: "uppercase",
-                    color: pal.accent, opacity: 0.8,
+                    color: "var(--text-2)",
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   }}>
                     <MapPin style={{ width: 12, height: 12 }} />
@@ -119,7 +119,7 @@ export default function Cities() {
                     display: "inline-flex", alignItems: "center", gap: 6,
                     padding: "5px 12px", borderRadius: 999,
                     background: `${pal.accent}18`, border: `1px solid ${pal.accent}33`,
-                    fontSize: 11, fontWeight: 700, color: pal.accent,
+                    fontSize: 11, fontWeight: 700, color: "var(--text)",
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   }}>
                     <Users style={{ width: 11, height: 11 }} />
@@ -161,7 +161,7 @@ export default function Cities() {
                   <Link href={`/cities/${city.slug}`} style={{
                     display: "inline-flex", alignItems: "center", gap: 8,
                     padding: "11px 22px", borderRadius: 999,
-                    background: pal.accent, color: "#fff",
+                    background: pal.accent, color: "#1A1410",
                     fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                     textDecoration: "none",

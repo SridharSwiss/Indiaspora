@@ -292,7 +292,7 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
               <Link
                 href="/food/grocery"
                 className="shrink-0 text-xs font-bold px-4 py-2 rounded-lg"
-                style={{ background: "var(--sf)", color: "#fff", textDecoration: "none" }}
+                style={{ background: "var(--sf)", color: "var(--on-sf)", textDecoration: "none" }}
               >
                 Indian Grocery Stores →
               </Link>

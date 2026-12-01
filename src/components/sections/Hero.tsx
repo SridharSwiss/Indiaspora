@@ -139,7 +139,7 @@ export default function Hero() {
               style={{
                 display: "inline-flex", alignItems: "center", gap: 9,
                 padding: "14px clamp(20px,4vw,32px)", borderRadius: 999,
-                background: "var(--in)", color: "#1A1410",
+                background: "var(--in)", color: "var(--on-in)",
                 fontSize: 13, fontWeight: 800, letterSpacing: "0.06em",
                 fontFamily: SANS, textDecoration: "none",
                 boxShadow: "0 4px 28px rgba(201,169,110,0.30)",

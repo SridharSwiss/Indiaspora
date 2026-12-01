@@ -102,7 +102,7 @@ export default function ContactForm() {
       </p>
 
       {err && <p role="alert" style={{ color: "var(--acc-red)", fontSize: 14, margin: "0 0 14px" }}>{err}</p>}
-      <button type="submit" disabled={state === "sending"} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "13px 28px", borderRadius: 999, border: "none", background: "var(--sf)", color: "#fff", fontWeight: 700, fontSize: 15, cursor: "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
+      <button type="submit" disabled={state === "sending"} style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "13px 28px", borderRadius: 999, border: "none", background: "var(--sf)", color: "var(--on-sf)", fontWeight: 700, fontSize: 15, cursor: "pointer", opacity: state === "sending" ? 0.7 : 1 }}>
         {state === "sending" ? <><Loader2 size={16} className="animate-spin" /> Sending…</> : <><Send size={16} /> Send message</>}
       </button>
     </form>

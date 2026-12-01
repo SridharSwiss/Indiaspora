@@ -145,7 +145,7 @@ export default function LivingPage() {
                     )}
                     <div className="flex items-center justify-between mb-3">
                       <g.icon size={22} style={{ color: "var(--in)" }} aria-hidden />
-                      {g.isNew && <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: "var(--in)", color: "#1A1410" }}>New</span>}
+                      {g.isNew && <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: "var(--in)", color: "var(--on-in)" }}>New</span>}
                     </div>
                     <h3 className="font-bold text-base mb-1 group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{g.label}</h3>
                     <p className="text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>{g.desc}</p>

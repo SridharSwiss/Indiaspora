@@ -28,19 +28,20 @@ function EventCard({
   return (
     <button
       onClick={() => onOpen(event)}
-      className={`glass rounded-2xl overflow-hidden card-hover block group text-left w-full${muted ? " opacity-55" : ""}`}
+      className={`glass rounded-2xl overflow-hidden card-hover block group text-left w-full${muted ? " event-past" : ""}`}
       style={{ textDecoration: "none", border: "none", padding: 0, cursor: "pointer" }}
     >
       {event.image && (
         <div className="relative h-44 overflow-hidden">
           <img
             src={event.image}
-            alt={event.title}
+            alt=""
             width={600}
             height={352}
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            style={muted ? { filter: "grayscale(0.6)", opacity: 0.7 } : undefined}
           />
           <div className="absolute top-3 left-3">
             <span
@@ -61,7 +62,7 @@ function EventCard({
           const urgent  = d !== undefined && d <= 3;
           const soon    = d !== undefined && d <= 7  && !urgent;
           const near    = d !== undefined && d <= 14 && !urgent && !soon;
-          const color   = urgent ? "#ef4444" : soon ? "#f97316" : near ? "#eab308" : "var(--accent, #a855f7)";
+          const color   = urgent ? "#ef4444" : soon ? "#f97316" : near ? "#eab308" : muted ? "var(--text-3)" : "var(--acc-purple)";
           const bg      = urgent ? "rgba(239,68,68,0.10)" : soon ? "rgba(249,115,22,0.10)" : near ? "rgba(234,179,8,0.10)" : "transparent";
           const label   = urgent ? ` · in ${d}d` : soon ? ` · in ${d}d` : near ? ` · in ${d}d` : "";
           return (
@@ -208,7 +209,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
             {/* Image */}
             {event.image && (
               <div className="lb-img-pane">
-                <img src={event.image} alt={event.title} width={1200} height={800} loading="lazy" decoding="async" />
+                <img src={event.image} alt="" width={1200} height={800} loading="lazy" decoding="async" />
                 <span style={{
                   position: "absolute", top: 14, left: 14,
                   fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
@@ -289,118 +290,33 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
   );
 }
 
-const BANNER_DURATION = 15000;
-
-function FeaturedEventBanner({ event, onClose }: { event: EventItem; onClose: () => void }) {
-  const [progress, setProgress] = useState(100);
-
-  useEffect(() => {
-    const start = Date.now();
-    const tick = setInterval(() => {
-      const elapsed = Date.now() - start;
-      const pct = Math.max(0, 100 - (elapsed / BANNER_DURATION) * 100);
-      setProgress(pct);
-      if (pct === 0) clearInterval(tick);
-    }, 50);
-    const timer = setTimeout(onClose, BANNER_DURATION);
-    return () => { clearInterval(tick); clearTimeout(timer); };
-  }, [onClose]);
-
+function FeaturedEventCard({ event, onOpen }: { event: EventItem; onOpen: (e: EventItem) => void }) {
   return (
-    <div className="feat-wrap" style={{ position: "fixed", inset: 0, zIndex: 500 }}>
-      <style>{`
-        @keyframes featIn { from { opacity:0; transform:scale(0.94) translateY(12px); } to { opacity:1; transform:none; } }
-        @media (max-width: 768px) { .feat-wrap { display: none !important; } }
-        .feat-outer { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; padding:24px; pointer-events:none; }
-        .feat-panel {
-          position:relative; pointer-events:auto; display:flex; flex-direction:column;
-          width:100%; max-width:860px; max-height:88vh; overflow:hidden;
-          background:var(--surface); border:1px solid var(--border-2); border-radius:20px;
-          box-shadow:0 32px 80px rgba(0,0,0,0.5);
-          animation: featIn 0.3s cubic-bezier(0.16,1,0.3,1) both;
-        }
-        .feat-body { display:flex; flex-direction:row; flex:1; min-height:0; overflow:hidden; }
-        .feat-img { flex:0 0 45%; max-width:45%; position:relative; overflow:hidden; }
-        .feat-img img { width:100%; height:100%; min-height:320px; object-fit:cover; display:block; }
-        .feat-text { flex:1; min-width:0; padding:36px 28px 28px; overflow-y:auto; display:flex; flex-direction:column; gap:16px; }
-      `}</style>
-      <div onClick={onClose} style={{ position: "absolute", inset: 0, background: "rgba(0,0,0,0.72)", backdropFilter: "blur(8px)", WebkitBackdropFilter: "blur(8px)" }} />
-
-      <div className="feat-outer">
-        <div className="feat-panel" >
-          {/* Featured badge */}
-          <div className="feat-badge" style={{
-            position: "absolute", top: 14, left: 14, zIndex: 10,
-            display: "flex", alignItems: "center", gap: 6,
-            padding: "4px 10px", borderRadius: 999,
-            background: "linear-gradient(135deg,#7c3aed,#a855f7)",
-            color: "#fff", fontSize: 10, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase",
-          }}>✦ Featured Event</div>
-
-          {/* Close */}
-          <button onClick={onClose} aria-label="Close" style={{
-            position: "absolute", top: 14, right: 14, zIndex: 10,
-            width: 36, height: 36, borderRadius: "50%",
-            background: "rgba(0,0,0,0.55)", backdropFilter: "blur(6px)",
-            border: "1px solid rgba(255,255,255,0.15)",
-            color: "#fff", fontSize: 18, lineHeight: 1,
-            display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer",
-          }}>×</button>
-
-          {/* Body */}
-          <div className="feat-body">
-            {event.image && (
-              <div className="feat-img">
-                <img src={event.image} alt={event.title} width={1200} height={800} loading="lazy" decoding="async" />
-                <span style={{
-                  position: "absolute", top: 14, left: 14,
-                  fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
-                  padding: "4px 10px", borderRadius: 999,
-                  background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)", color: "#fff",
-                }}>{event.category}</span>
-              </div>
-            )}
-            <div className="feat-text">
-              <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800, lineHeight: 1.2, fontFamily: "'Playfair Display', Georgia, serif", color: "var(--text)" }}>
-                {event.title}
-              </h2>
-              <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
-                {event.date && <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15 }}>📅</span><span style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>{event.date}</span></div>}
-                {event.location && <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15 }}>📍</span><span style={{ fontSize: 13, color: "var(--text-2)" }}>{event.location}</span></div>}
-                {event.organiser && <div style={{ display: "flex", alignItems: "center", gap: 8 }}><span style={{ fontSize: 15 }}>🏛️</span><span style={{ fontSize: 12, color: "var(--text-2)" }}>by {event.organiser.replace(/^by[:\s]+/i, "").trim()}</span></div>}
-              </div>
-              {event.description && <p style={{ margin: 0, fontSize: 13, lineHeight: 1.7, color: "var(--text-2)" }}>{event.description}</p>}
-              {event.url && (
-                <div style={{ marginTop: "auto", paddingTop: 8, borderTop: "1px solid var(--border-2)" }}>
-                  <a href={event.url} target="_blank" rel="noopener noreferrer" style={{
-                    display: "flex", alignItems: "center", gap: 8,
-                    padding: "11px 18px", borderRadius: 10,
-                    background: "linear-gradient(135deg,#7c3aed,#a855f7)",
-                    color: "#fff", fontSize: 13, fontWeight: 700,
-                    textDecoration: "none", boxShadow: "0 4px 18px rgba(124,58,237,0.35)",
-                  }}>
-                    <span>🔗</span>
-                    <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{event.url.replace(/^https?:\/\//, "")}</span>
-                    <span>↗</span>
-                  </a>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Progress bar */}
-          <div style={{ height: 3, background: "var(--border-2, rgba(255,255,255,0.08))", flexShrink: 0 }}>
-            <div style={{ height: "100%", width: `${progress}%`, background: "linear-gradient(90deg,#7c3aed,#a855f7)", transition: "width 0.05s linear" }} />
-          </div>
+    <button
+      onClick={() => onOpen(event)}
+      className="glass rounded-2xl overflow-hidden card-hover group text-left w-full mb-6 flex flex-col md:flex-row"
+      style={{ border: "2px solid var(--acc-purple)", padding: 0, cursor: "pointer" }}
+    >
+      {event.image && (
+        <div className="relative md:w-2/5 h-52 md:h-auto overflow-hidden shrink-0">
+          <img src={event.image} alt="" width={1200} height={800} loading="lazy" decoding="async" className="w-full h-full object-cover" />
         </div>
+      )}
+      <div className="p-6 flex flex-col gap-3 flex-1 min-w-0">
+        <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--acc-purple)" }}>✦ Featured event · {event.category}</span>
+        <h3 className="font-bold text-xl leading-snug" style={{ color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>{event.title}</h3>
+        {event.date && <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>📅 {event.date}</p>}
+        {event.location && <p className="text-sm" style={{ color: "var(--text-2)" }}>📍 {event.location}</p>}
+        {event.organiser && <p className="text-xs" style={{ color: "var(--text-2)" }}>by {event.organiser.replace(/^by[:\s]+/i, "").trim()}</p>}
+        {event.description && <p className="text-sm leading-relaxed line-clamp-3" style={{ color: "var(--text-2)" }}>{event.description}</p>}
+        <span className="text-sm font-semibold mt-auto" style={{ color: "var(--acc-purple)" }}>View details ↗</span>
       </div>
-    </div>
+    </button>
   );
 }
 
 export function EventsGrid({ events, muted, featured }: { events: EventItem[]; muted?: boolean; featured?: EventItem }) {
   const [selected, setSelected] = useState<EventItem | null>(null);
-  const [showFeatured, setShowFeatured] = useState(!!featured);
 
   const openEvent = useCallback((event: EventItem) => {
     setSelected(event);
@@ -409,10 +325,6 @@ export function EventsGrid({ events, muted, featured }: { events: EventItem[]; m
 
   const closeEvent = useCallback(() => {
     setSelected(null);
-  }, []);
-
-  const closeFeatured = useCallback(() => {
-    setShowFeatured(false);
   }, []);
 
   // Handle browser back button
@@ -424,6 +336,7 @@ export function EventsGrid({ events, muted, featured }: { events: EventItem[]; m
 
   return (
     <>
+      {featured && <FeaturedEventCard event={featured} onOpen={openEvent} />}
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
         {events.map((event) => (
           <EventCard key={event.title + event.date} event={event} muted={muted} onOpen={openEvent} />
@@ -435,7 +348,6 @@ export function EventsGrid({ events, muted, featured }: { events: EventItem[]; m
         )}
       </div>
       {selected && <EventLightbox event={selected} onClose={closeEvent} />}
-      {showFeatured && featured && !selected && <FeaturedEventBanner event={featured} onClose={closeFeatured} />}
     </>
   );
 }

@@ -46,14 +46,14 @@ html.theme-transitioning *::after {
 
   /* Champagne gold — primary */
   --sf:      #86602A;
-  --sf-hi:   #8A6A2C; /* ≥4.5:1 with white and on cream */
+  --sf-hi:   #765A25; /* ≥4.5:1 with white and on cream */
   --sf-lo:   #6B4C20;
   --sf-glow: rgba(160,120,64,0.20);
   --sf-bg:   rgba(160,120,64,0.07);
 
   /* Antique brass — accent */
   --in:      #80632B;
-  --in-hi:   #8A6A2C;
+  --in-hi:   #765A25;
   --in-glow: rgba(184,154,98,0.20);
   --in-bg:   rgba(184,154,98,0.08);
 
@@ -181,12 +181,12 @@ html.theme-transitioning *::after {
   --glass-bg:   rgba(250,248,244,0.90);
   --glass-border: rgba(44,30,14,0.10);
   --sf:         #86602A;
-  --sf-hi:      #8A6A2C;
+  --sf-hi:      #765A25;
   --sf-lo:      #6B4C20;
   --sf-glow:    rgba(160,120,64,0.20);
   --sf-bg:      rgba(160,120,64,0.07);
   --in:         #80632B;
-  --in-hi:      #8A6A2C;
+  --in-hi:      #765A25;
   --in-glow:    rgba(184,154,98,0.20);
   --in-bg:      rgba(184,154,98,0.08);
   --bg:         #FAF8F4;
@@ -902,3 +902,12 @@ main li a:not([class]):hover,
 main li a:not([class])[style*="display"],
 main p a:not([class])[style*="display"],
 main li a:not([class])[style*="padding"] { text-decoration: none; }
+
+/* ── Text on gold/accent fills: white on deep gold (light), near-black on bright gold (dark) ── */
+:root, :root[data-theme="light"] { --on-in: #ffffff; --on-sf: #ffffff; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --on-in: #1A1410; --on-sf: #1A1410; }
+}
+:root[data-theme="dark"] { --on-in: #1A1410; --on-sf: #1A1410; }
+.btn-primary, .btn-saffron { color: var(--on-sf); }
+.btn-gold { color: var(--on-in); }

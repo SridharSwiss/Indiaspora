@@ -435,7 +435,7 @@ export default function SwissTourismExplorer() {
             {(["ALL", "Senior & Parents Friendly", "Iconic Alps", "Family & Kids", "Scenic Rail & Boat"] as TravelStyle[]).map((style) => (
               <button key={style} type="button" aria-pressed={selectedStyle === style} onClick={() => setSelectedStyle(style)}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
-                  selectedStyle === style ? "bg-teal-600 text-white" : "glass border"
+                  selectedStyle === style ? "bg-teal-700 text-white" : "glass border"
                 }`}
                 style={selectedStyle === style ? {} : { color: "var(--text-2)" }}>
                 {style === "ALL" ? "All Styles" : style}
@@ -462,7 +462,7 @@ export default function SwissTourismExplorer() {
         {filteredPlans.map((plan) => (
           <div key={plan.id} className="glass rounded-2xl p-6 card-hover" style={{ minWidth: 0, maxWidth: "100%" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/images/trips/${plan.id}.webp`} alt={plan.title} width={640} height={190} loading="lazy" decoding="async" className="-mx-6 -mt-6 mb-5 block object-cover rounded-t-2xl" style={{ width: "calc(100% + 48px)", maxWidth: "none", height: 190 }} />
+            <img src={`/images/trips/${plan.id}.webp`} alt="" width={640} height={190} loading="lazy" decoding="async" className="-mx-6 -mt-6 mb-5 block object-cover rounded-t-2xl" style={{ width: "calc(100% + 48px)", maxWidth: "none", height: 190 }} />
             {/* Card Header */}
             <div className="flex flex-wrap items-start justify-between gap-3 border-b pb-4 mb-4" style={{ borderColor: "var(--border)" }}>
               <div>
