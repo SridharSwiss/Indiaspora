@@ -26,7 +26,7 @@ export async function sendWelcomeEmail(email: string, name: string) {
       <p style="font-size:16px;color:#09090D;margin:0 0 16px">Namaste ${name},</p>
       <p style="font-size:15px;color:#52525C;line-height:1.7;margin:0 0 24px">
         We're thrilled to welcome you to Indiaspora — your definitive guide to Indian life in Switzerland.
-        You're now part of a vibrant community of over 24,500 Indians across all 26 cantons.
+        You're now part of the Indiaspora community for Indians living in Switzerland.
       </p>
       <!-- What you can do -->
       <div style="background:#F7F6F2;border-radius:14px;padding:24px;margin-bottom:24px">
@@ -125,7 +125,7 @@ export async function sendApprovalEmail(email: string, name: string, tier: strin
       <p style="font-size:16px;color:#09090D;margin:0 0 16px">Namaste ${name},</p>
       <p style="font-size:15px;color:#52525C;line-height:1.7;margin:0 0 24px">
         Great news! Your <strong>${tier}</strong> membership has been approved.
-        Welcome to Switzerland's Indian community hub — you're now part of a vibrant network of over 24,500 Indians across all 26 cantons.
+        Welcome to Switzerland's Indian community hub — you're now part of our community of Indians living across Switzerland.
       </p>
       <a href="https://indiaspora.ch" style="display:block;text-align:center;background:linear-gradient(135deg,#059669,#10B981);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px">
         Explore the Community →
