@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import GatedPreview from "@/components/ui/GatedPreview";
 import { SEO_SUMMARIES } from "@/lib/seoSummaries";
+import { getTr } from "@/lib/i18n/server";
 
 // Signed-out requests for members-only pages are rewritten here by the middleware (URL unchanged),
 // so the full page is never rendered or sent. Search engines index this open summary.
@@ -11,8 +12,9 @@ const clean = (p?: string) => (p && /^\/[a-z0-9\-/]+$/.test(p) ? p : "/");
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const path = clean((await searchParams).path);
   const s = SEO_SUMMARIES[path];
+  const tr = await getTr();
   return {
-    title: s ? { absolute: s.title.includes("Indiaspora") ? s.title : `${s.title} | Indiaspora` } : "Members-only guide",
+    title: s ? { absolute: s.title.includes("Indiaspora") ? s.title : `${s.title} | Indiaspora` } : tr("Members-only guide"),
     description: s?.description,
     alternates: { canonical: `https://indiaspora.ch${path}` },
     robots: s ? undefined : { index: false },

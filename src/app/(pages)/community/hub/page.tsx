@@ -1,16 +1,20 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import CommunityLifeHub from "@/components/community/CommunityLifeHub";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Swiss-Indian Daily Life Hub — Permits, Groceries, Driving License & More",
-  description: "Your interactive daily life navigator for Indians in Switzerland. From Gemeinde registration (Day 1) to Pillar 3a, Indian driving license Kontrollfahrt, Zürisack guide, parents visiting visa, and Swiss supermarket decoder.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Swiss-Indian Daily Life Hub — Permits, Groceries, Driving License & More"),
+  description: tr("Your interactive daily life navigator for Indians in Switzerland. From Gemeinde registration (Day 1) to Pillar 3a, Indian driving license Kontrollfahrt, Zürisack guide, parents visiting visa, and Swiss supermarket decoder."),
   keywords: ["Indians in Switzerland daily life", "register Gemeinde Switzerland Indian", "Kontrollfahrt Indian driving license", "Zürisack guide Indians", "Indian grocery Switzerland decoder", "parents visiting Switzerland Schengen visa", "Indian expat Switzerland guide", "Swiss B permit C permit guide", "Pillar 3a Indians Switzerland", "OCI renewal VFS Zurich"],
   openGraph: {
-    title: "Swiss-Indian Daily Life Hub",
-    description: "Interactive guide for Indians in Switzerland: permits, groceries, driving license, parents visiting, taxes, and daily life errands by canton.",
+    title: tr("Swiss-Indian Daily Life Hub"),
+    description: tr("Interactive guide for Indians in Switzerland: permits, groceries, driving license, parents visiting, taxes, and daily life errands by canton."),
   },
-};
+  };
+}
 
 const hubSchema = {
   "@context": "https://schema.org",
@@ -51,22 +55,23 @@ const hubSchema = {
   ]
 };
 
-export default function CommunityHubPage() {
+export default async function CommunityHubPage() {
+  const tr = await getTr();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(hubSchema) }} />
       <div>
         <PageHeader
-          title="Swiss-Indian Daily Life Hub"
-          subtitle="From Day 1 at Zurich Airport to long-term wealth building — interactive guides, errands, and insider tips for every stage of your Swiss journey."
-          badge="Life in Switzerland"
+          title={tr("Swiss-Indian Daily Life Hub")}
+          subtitle={tr("From Day 1 at Zurich Airport to long-term wealth building — interactive guides, errands, and insider tips for every stage of your Swiss journey.")}
+          badge={tr("Life in Switzerland")}
           gradient="from-orange-500 to-amber-600"
         heroImage="/images/cities/gallery/zurich-2.webp"
-        heroImageAlt="Zurich old town"
+        heroImageAlt={tr("Zurich old town")}
         heroImagePosition="center 40%"
           breadcrumbs={[
-            { label: "Community", href: "/community" },
-            { label: "Daily Life Hub" },
+            { label: tr("Community"), href: tr.href("/community") },
+            { label: tr("Daily Life Hub") },
           ]}
         />
         <CommunityLifeHub />

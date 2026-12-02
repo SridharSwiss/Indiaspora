@@ -911,3 +911,7 @@ main li a:not([class])[style*="padding"] { text-decoration: none; }
 :root[data-theme="dark"] { --on-in: #1A1410; --on-sf: #1A1410; }
 .btn-primary, .btn-saffron { color: var(--on-sf); }
 .btn-gold { color: var(--on-in); }
+
+/* Indian scripts: put the matching Noto font first so Latin text still uses the site fonts' look */
+.i18n-script, .i18n-script * { font-family: var(--script-font), "Plus Jakarta Sans", system-ui, sans-serif !important; }
+.i18n-script h1, .i18n-script h2, .i18n-script h3 { font-family: var(--script-font), "Playfair Display", Georgia, serif !important; }

@@ -2,6 +2,9 @@
 
 import { useEffect, useState, useCallback } from "react";
 import type { NewsItem } from "@/app/api/news/route";
+import { useTr } from "@/lib/i18n/client";
+
+type Tr = (en: string, vars?: Record<string, string | number>) => string;
 
 const TABS = [
   { key: "All",      label: "All News" },
@@ -19,19 +22,20 @@ const TABS = [
 
 const LANG_ORDER = ["Hindi","Tamil","Telugu","Bengali","Marathi","Malayalam","Gujarati","Kannada"];
 
-function timeAgo(dateStr: string): string {
+function timeAgo(dateStr: string, tr: Tr): string {
   if (!dateStr) return "";
   const d = new Date(dateStr);
   if (isNaN(d.getTime())) return "";
   const diff = Math.floor((Date.now() - d.getTime()) / 60000);
-  if (diff < 2) return "just now";
-  if (diff < 60) return `${diff}m ago`;
+  if (diff < 2) return tr("just now");
+  if (diff < 60) return tr("{n}m ago", { n: diff });
   const h = Math.floor(diff / 60);
-  if (h < 24) return `${h}h ago`;
-  return `${Math.floor(h / 24)}d ago`;
+  if (h < 24) return tr("{n}h ago", { n: h });
+  return tr("{n}d ago", { n: Math.floor(h / 24) });
 }
 
 function NewsCard({ item }: { item: NewsItem }) {
+  const { tr } = useTr();
   return (
     <a href={item.url} target="_blank" rel="noopener noreferrer" style={{
       display: "flex", gap: 12, padding: "14px 0",
@@ -52,7 +56,7 @@ function NewsCard({ item }: { item: NewsItem }) {
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
           }}>{item.source}</span>
           <span style={{ fontSize: 10, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-            · {timeAgo(item.pubDate)}
+            · {timeAgo(item.pubDate, tr)}
           </span>
         </div>
         <p style={{
@@ -73,6 +77,7 @@ function NewsCard({ item }: { item: NewsItem }) {
 }
 
 function Section({ title, items }: { title: string; items: NewsItem[] }) {
+  const { tr } = useTr();
   if (!items.length) return null;
   return (
     <div style={{ marginBottom: 40 }}>
@@ -82,7 +87,7 @@ function Section({ title, items }: { title: string; items: NewsItem[] }) {
           color: "var(--text)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
         }}>{title}</h2>
         <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-          {items.length} stories
+          {tr("{n} stories", { n: items.length })}
         </span>
       </div>
       {items.map(item => <NewsCard key={item.id} item={item} />)}
@@ -91,6 +96,7 @@ function Section({ title, items }: { title: string; items: NewsItem[] }) {
 }
 
 export default function NewsPage() {
+  const { tr } = useTr();
   const [items, setItems] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [fetchedAt, setFetchedAt] = useState("");
@@ -129,11 +135,11 @@ export default function NewsPage() {
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 16 }}>
             <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>
-              India News
+              {tr("India News")}
             </h1>
             {fetchedAt && (
               <span style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                Updated {timeAgo(fetchedAt)}
+                {tr("Updated {time}", { time: timeAgo(fetchedAt, tr) })}
               </span>
             )}
           </div>
@@ -150,7 +156,7 @@ export default function NewsPage() {
                   background: "transparent", border: "none",
                   borderBottom: active ? "2px solid var(--in)" : "2px solid transparent",
                   cursor: "pointer", whiteSpace: "nowrap", transition: "color 0.15s", marginBottom: -1,
-                }}>{label}</button>
+                }}>{tr(label)}</button>
               );
             })}
           </div>
@@ -160,25 +166,25 @@ export default function NewsPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {loading && (
           <div style={{ textAlign: "center", padding: "60px 0", color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-            Loading news…
+            {tr("Loading news…")}
           </div>
         )}
         {error && !loading && (
           <div style={{ textAlign: "center", padding: "60px 0", color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-            Could not load news. Please try again later.
+            {tr("Could not load news. Please try again later.")}
           </div>
         )}
         {!loading && !error && (
           activeTab === "All" ? (
             <>
-              <Section title="National" items={nationalItems} />
+              <Section title={tr("National")} items={nationalItems} />
               {LANG_ORDER.map(lang =>
-                byLang(lang).length ? <Section key={lang} title={lang} items={byLang(lang)} /> : null
+                byLang(lang).length ? <Section key={lang} title={tr(lang)} items={byLang(lang)} /> : null
               )}
-              <Section title="NRI & Diaspora" items={nriItems} />
+              <Section title={tr("NRI & Diaspora")} items={nriItems} />
               {items.length === 0 && (
                 <div style={{ textAlign: "center", padding: "60px 0", color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                  No stories loaded yet.
+                  {tr("No stories loaded yet.")}
                 </div>
               )}
             </>
@@ -186,7 +192,7 @@ export default function NewsPage() {
             filtered.length > 0
               ? <div>{filtered.map(item => <NewsCard key={item.id} item={item} />)}</div>
               : <div style={{ textAlign: "center", padding: "60px 0", color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                  No stories for this language yet.
+                  {tr("No stories for this language yet.")}
                 </div>
           )
         )}

@@ -3,11 +3,14 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import SwissTourismExplorer from "@/components/tourism/SwissTourismExplorer";
 import PassCalculator from "@/components/tourism/PassCalculator";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Swiss Travel Guide for Indians — Day Trips, Alpine Excursions & Pass Advice",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Swiss Travel Guide for Indians — Day Trips, Alpine Excursions & Pass Advice"),
   description:
-    "Curated Switzerland travel itineraries for Indians and visiting parents: Jungfraujoch, Mt. Titlis, Rhine Falls, Glacier 3000, Rigi, Stoos — with senior mobility notes, Indian vegetarian food stops, and Swiss Travel Pass vs Halbtax guidance. Departing from Zurich, Basel, Geneva, Lausanne, Bern, and Zug.",
+    tr("Curated Switzerland travel itineraries for Indians and visiting parents: Jungfraujoch, Mt. Titlis, Rhine Falls, Glacier 3000, Rigi, Stoos — with senior mobility notes, Indian vegetarian food stops, and Swiss Travel Pass vs Halbtax guidance. Departing from Zurich, Basel, Geneva, Lausanne, Bern, and Zug."),
   keywords: [
     "Switzerland day trips for Indians",
     "Jungfraujoch from Zurich Indian guide",
@@ -27,11 +30,12 @@ export const metadata: Metadata = {
     "Lindt Home of Chocolate tour",
   ],
   openGraph: {
-    title: "Switzerland Travel Guide for Indians | Indiaspora",
+    title: tr("Switzerland Travel Guide for Indians | Indiaspora"),
     description:
-      "Curated day trips and Alpine excursions from all Swiss hub cities — with senior mobility notes, Indian food stops, and official pass advice.",
+      tr("Curated day trips and Alpine excursions from all Swiss hub cities — with senior mobility notes, Indian food stops, and official pass advice."),
   },
-};
+  };
+}
 
 const travelSchema = {
   "@context": "https://schema.org",
@@ -124,7 +128,8 @@ const PAGE_FAQS: Faq[] = [
   { q: "How do I check the weather on a mountain before going?", a: "Check the summit webcam and the operator's website on the morning of your trip before buying tickets; cloud often sits on peaks even when the valley is clear." },
 ];
 
-export default function TravelPage() {
+export default async function TravelPage() {
+  const tr = await getTr();
   return (
     <>
       <script
@@ -133,14 +138,14 @@ export default function TravelPage() {
       />
       <div>
         <PageHeader
-          title="Explore Switzerland"
-          subtitle="Curated day trips and Alpine excursions from every Swiss hub city — with senior/parents mobility notes, Indian vegetarian food stops, and official pass guidance."
-          badge="🏔️ Travel Guide"
+          title={tr("Explore Switzerland")}
+          subtitle={tr("Curated day trips and Alpine excursions from every Swiss hub city — with senior/parents mobility notes, Indian vegetarian food stops, and official pass guidance.")}
+          badge={`🏔️ ${tr("Travel Guide")}`}
           gradient="from-teal-500 to-blue-600"
         heroImage="/images/cities/gallery/lausanne-3.webp"
-        heroImageAlt="Paddle steamer on Lake Geneva"
+        heroImageAlt={tr("Paddle steamer on Lake Geneva")}
         heroImagePosition="center 40%"
-          breadcrumbs={[{ label: "Travel & Excursions" }]}
+          breadcrumbs={[{ label: tr("Travel & Excursions") }]}
         />
 
         <SwissTourismExplorer />
@@ -149,20 +154,20 @@ export default function TravelPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           <div className="border-t pt-12" style={{ borderColor: "var(--border)" }}>
             <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>
-              5 Golden Rules — Save Hundreds of Francs & Ruined Days
+              {tr("5 Golden Rules — Save Hundreds of Francs & Ruined Days")}
             </h2>
             <p className="text-sm mb-8" style={{ color: "var(--text-2)" }}>
-              Lessons learned by the Swiss-Indian community over years of hosting visiting family.
+              {tr("Lessons learned by the Swiss-Indian community over years of hosting visiting family.")}
             </p>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3 mb-12">
               {GOLDEN_RULES.map((rule) => (
                 <div key={rule.number} className="glass rounded-xl p-5">
                   <div className="text-3xl font-black text-orange-400 mb-2">{rule.number}</div>
                   <h3 className="font-semibold mb-2 text-sm" style={{ color: "var(--text)" }}>
-                    {rule.title}
+                    {tr(rule.title)}
                   </h3>
                   <p className="text-xs mb-3" style={{ color: "var(--text-2)" }}>
-                    {rule.body}
+                    {tr(rule.body)}
                   </p>
                   {rule.link && (
                     <a
@@ -171,7 +176,7 @@ export default function TravelPage() {
                       rel="noopener noreferrer"
                       className="text-xs text-orange-400 hover:text-orange-300 underline"
                     >
-                      {rule.link.label} ↗
+                      {tr(rule.link.label)} ↗
                     </a>
                   )}
                 </div>
@@ -182,7 +187,7 @@ export default function TravelPage() {
           </div>
         </div>
       </div>
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
     </>
   );
 }

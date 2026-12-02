@@ -1,10 +1,11 @@
 import { MetadataRoute } from "next";
+import { LOCALES, LOCALE_INFO, localizeHref, NATIVE_LOCALIZED_PATHS } from "@/lib/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = "https://indiaspora.ch";
   const now = new Date();
 
-  return [
+  const entries: MetadataRoute.Sitemap = [
     { url: base, lastModified: now, changeFrequency: "weekly", priority: 1 },
     // Community
     { url: `${base}/community`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
@@ -77,4 +78,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
   ];
+
+  // Every page also exists in 13 other languages under /<locale>/… (hreflang alternates)
+  return entries.map(e => {
+    const path = e.url.replace(base, "") || "/";
+    if (NATIVE_LOCALIZED_PATHS.some(p => path.startsWith(p))) return e;
+    const languages = Object.fromEntries(LOCALES.map(l => [LOCALE_INFO[l].hreflang, `${base}${localizeHref(path, l)}`]));
+    return { ...e, alternates: { languages: { ...languages, "x-default": e.url } } };
+  });
 }

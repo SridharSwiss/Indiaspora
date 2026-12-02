@@ -1,3 +1,5 @@
+import { getTr } from "@/lib/i18n/server";
+
 const ITEMS = [
   "🪔 Diwali Mela Zurich · Oct 2026",
   "🎨 Holi Festival Basel · Mar 2026",
@@ -13,7 +15,8 @@ const ITEMS = [
   "🎬 Indian Film Festival Switzerland",
 ];
 
-export default function Marquee() {
+export default async function Marquee() {
+  const tr = await getTr();
   const doubled = [...ITEMS, ...ITEMS];
   return (
     <div
@@ -44,7 +47,7 @@ export default function Marquee() {
               letterSpacing: "0.04em",
             }}
           >
-            {item}
+            {tr(item)}
             <span
               aria-hidden
               style={{

@@ -3,16 +3,20 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Indian Community in Switzerland — Associations, Temples & Networks",
-  description: "Find Indian community associations, temples, student groups, and women's networks across Switzerland: IAGZ, SICC, IAG Geneva, Indian Association Bern, TeluguSwiss, SwissPuja and more.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Community in Switzerland — Associations, Temples & Networks"),
+  description: tr("Find Indian community associations, temples, student groups, and women's networks across Switzerland: IAGZ, SICC, IAG Geneva, Indian Association Bern, TeluguSwiss, SwissPuja and more."),
   keywords: ["Indian community Switzerland", "Indians in Switzerland", "Indian associations Switzerland", "Indian organisations Zurich", "IAGZ", "SICC Switzerland", "Indian expat community Switzerland"],
   openGraph: {
-    title: "Indian Community in Switzerland",
-    description: "Indian associations, temples, student groups, and women's networks across Switzerland.",
+    title: tr("Indian Community in Switzerland"),
+    description: tr("Indian associations, temples, student groups, and women's networks across Switzerland."),
   },
-};
+  };
+}
 
 const sections = [
   { label: "Associations & Clubs", href: "/community/associations", img: "/images/heroes/culture-festivals.webp", desc: "Regional, cultural & professional associations", color: "from-orange-500 to-red-500" },
@@ -51,35 +55,36 @@ const PAGE_FAQS: Faq[] = [
   { q: "Where can I ask the community a question?", a: "Use Seek Advice to ask about moving, paperwork, schools or work in Switzerland; members who have been through it reply.", links: [{ label: "Seek advice", href: "/advice" }] },
 ];
 
-export default function CommunityPage() {
+export default async function CommunityPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Indian Community in Switzerland"
-        subtitle="Connect with the Indian community across Switzerland. Find your tribe — by region, language, profession, or interest."
-        badge={`🤝 ${orgs.length} groups listed`}
+        title={tr("Indian Community in Switzerland")}
+        subtitle={tr("Connect with the Indian community across Switzerland. Find your tribe — by region, language, profession, or interest.")}
+        badge={`🤝 ${tr("{n} groups listed", { n: orgs.length })}`}
         heroImage="/images/heroes/culture-festivals.webp"
-        heroImageAlt="Indian community Switzerland"
+        heroImageAlt={tr("Indian community Switzerland")}
         heroImagePosition="center 30%"
-        breadcrumbs={[{ label: "Community" }]}
+        breadcrumbs={[{ label: tr("Community") }]}
       />
 
       {/* Sub-sections */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
           {sections.map((s) => (
-            <Link key={s.label} href={s.href} className="glass rounded-2xl p-6 card-hover group block">
+            <Link key={s.label} href={tr.href(s.href)} className="glass rounded-2xl p-6 card-hover group block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={s.img} alt="" loading="lazy" className="w-full object-cover rounded-xl mb-4" style={{ height: 130 }} />
-              <h2 className="font-bold text-lg mb-2 group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{s.label}</h2>
-              <p className="text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>{s.desc}</p>
+              <h2 className="font-bold text-lg mb-2 group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{tr(s.label)}</h2>
+              <p className="text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(s.desc)}</p>
             </Link>
           ))}
         </div>
 
         {/* Directory */}
-        <h2 className="text-2xl sm:text-3xl font-black mb-2" style={{ color: "var(--text)" }}>Community Directory</h2>
-        <p className="mb-8" style={{ color: "var(--text-2)" }}>Major Indian associations and organisations active in Switzerland</p>
+        <h2 className="text-2xl sm:text-3xl font-black mb-2" style={{ color: "var(--text)" }}>{tr("Community Directory")}</h2>
+        <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Major Indian associations and organisations active in Switzerland")}</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {orgs.map((org) => (
             <a key={org.name} href={org.url} target="_blank" rel="noopener noreferrer"
@@ -87,9 +92,9 @@ export default function CommunityPage() {
               <div className="flex items-start justify-between gap-2 mb-2">
                 <OrgLogo name={org.name} />
                 <h3 className="font-semibold text-sm group-hover:text-orange-400 transition-colors leading-tight" style={{ color: "var(--text)" }}>{org.name}</h3>
-                <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/20">{org.city}</span>
+                <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/20">{tr(org.city)}</span>
               </div>
-              <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{org.desc}</p>
+              <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(org.desc)}</p>
             </a>
           ))}
         </div>
@@ -99,12 +104,12 @@ export default function CommunityPage() {
           {[{v:String(orgs.length),l:"Associations Listed"},{v:String(orgs.filter((o)=>o.city==="Nationwide").length),l:"Nationwide groups"}].map((s)=>(
             <div key={s.l} className="glass rounded-xl p-4 sm:p-6 text-center">
               <div className="text-2xl sm:text-3xl font-black gradient-text mb-1">{s.v}</div>
-              <div className="text-xs sm:text-sm" style={{ color: "var(--text-2)" }}>{s.l}</div>
+              <div className="text-xs sm:text-sm" style={{ color: "var(--text-2)" }}>{tr(s.l)}</div>
             </div>
           ))}
         </div>
       </section>
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
     </div>
   );
 }

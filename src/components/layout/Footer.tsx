@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Mail, MapPin } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useTr } from "@/lib/i18n/client";
 
 const NAV_COLS = [
   {
@@ -50,6 +51,7 @@ const NAV_COLS = [
 ];
 
 export default function Footer() {
+  const { tr, href } = useTr();
   const [views, setViews] = useState<number | null>(null);
   const [shown, setShown] = useState(0);
   const shownRef = useRef(0);
@@ -102,12 +104,12 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs leading-relaxed mb-4" style={{ color: "rgba(200,185,165,0.9)" }}>
-              The community hub for Indians living in Switzerland: community, culture, business and daily life.
+              {tr("The community hub for Indians living in Switzerland: community, culture, business and daily life.")}
             </p>
             <div className="space-y-1.5 mb-4">
               <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(200,185,165,0.9)" }}>
                 <MapPin className="w-3.5 h-3.5 shrink-0" style={{ color: "#B08D57" }} />
-                <span>Zurich, Switzerland</span>
+                <span>{tr("Zurich, Switzerland")}</span>
               </div>
               <div className="flex items-center gap-2 text-xs" style={{ color: "rgba(200,185,165,0.9)" }}>
                 <Mail className="w-3.5 h-3.5 shrink-0" style={{ color: "#B08D57" }} />
@@ -177,19 +179,19 @@ export default function Footer() {
 
           {/* Nav columns — each 1 col on lg */}
           {NAV_COLS.map((section) => (
-            <nav key={section.heading} aria-label={`${section.heading} links`}>
+            <nav key={section.heading} aria-label={tr("{section} links", { section: tr(section.heading) })}>
               <h2 className="text-xs font-bold mb-3 uppercase"
                 style={{ color: "rgba(245,237,224,0.85)", letterSpacing: "0.10em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                {section.heading}
+                {tr(section.heading)}
               </h2>
               <ul className="space-y-2" style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {section.links.map((link) => (
                   <li key={link.label}>
-                    <Link href={link.href} className="text-xs transition-colors"
+                    <Link href={href(link.href)} className="text-xs transition-colors"
                       style={{ color: "rgba(200,185,165,0.88)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
                       onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(245,237,224,0.9)")}
                       onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(200,185,165,0.88)")}>
-                      {link.label}
+                      {tr(link.label)}
                     </Link>
                   </li>
                 ))}
@@ -205,11 +207,11 @@ export default function Footer() {
             style={{ border: "1px solid rgba(176,141,87,0.22)", background: "linear-gradient(135deg, rgba(176,141,87,0.07) 0%, rgba(176,141,87,0.02) 100%)", borderRadius: 2 }}>
             <div>
               <p className="text-xs font-bold uppercase mb-0.5" style={{ color: "#B08D57", letterSpacing: "0.10em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                Advertise with Indiaspora
+                {tr("Advertise with Indiaspora")}
               </p>
-              <p className="text-xs" style={{ color: "rgba(200,185,165,0.88)" }}>Banners, newsletter &amp; city guide features</p>
+              <p className="text-xs" style={{ color: "rgba(200,185,165,0.88)" }}>{tr("Banners, newsletter & city guide features")}</p>
             </div>
-            <Link href="/advertise"
+            <Link href={href("/advertise")}
               style={{
                 display: "inline-flex", alignItems: "center",
                 padding: "7px 16px", background: "#B08D57", color: "#1A1410",
@@ -220,7 +222,7 @@ export default function Footer() {
               }}
               onMouseEnter={(e) => (e.currentTarget.style.background = "#CEB07A")}
               onMouseLeave={(e) => (e.currentTarget.style.background = "#B08D57")}>
-              Advertise →
+              {tr("Advertise →")}
             </Link>
           </div>
 
@@ -229,13 +231,13 @@ export default function Footer() {
             style={{ border: "1px solid rgba(176,141,87,0.15)", background: "rgba(255,255,255,0.02)", borderRadius: 2 }}>
             <div className="flex-1 min-w-0">
               <p className="text-xs font-bold uppercase mb-0.5" style={{ color: "rgba(245,237,224,0.7)", letterSpacing: "0.10em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                Weekly digest
+                {tr("Weekly digest")}
               </p>
-              <p className="text-xs" style={{ color: "rgba(200,185,165,0.88)" }}>Events, news &amp; community updates</p>
+              <p className="text-xs" style={{ color: "rgba(200,185,165,0.88)" }}>{tr("Events, news & community updates")}</p>
             </div>
             <div className="flex gap-2 shrink-0">
-              <label htmlFor="footer-newsletter-email" className="sr-only">Email for newsletter</label>
-              <input id="footer-newsletter-email" type="email" placeholder="your@email.com" aria-label="Email for newsletter"
+              <label htmlFor="footer-newsletter-email" className="sr-only">{tr("Email for newsletter")}</label>
+              <input id="footer-newsletter-email" type="email" placeholder="your@email.com" aria-label={tr("Email for newsletter")}
                 className="px-3 py-2 text-xs w-36 focus:outline-none"
                 style={{
                   background: "rgba(255,255,255,0.05)",
@@ -248,7 +250,7 @@ export default function Footer() {
                 fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 border: "none", cursor: "pointer", whiteSpace: "nowrap",
               }}>
-                Go
+                {tr("Go")}
               </button>
             </div>
           </div>
@@ -259,9 +261,9 @@ export default function Footer() {
           <div className="flex justify-center mb-6">
             <div className="visit-counter">
               <span className="visit-dot" aria-hidden />
-              <span className="visit-label">Live</span>
+              <span className="visit-label">{tr("Live")}</span>
               <span className="visit-num" aria-live="polite">{shown.toLocaleString("en-US")}</span>
-              <span className="visit-label">page views in 2026</span>
+              <span className="visit-label">{tr("page views in 2026")}</span>
             </div>
             <style>{`
               .visit-counter{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;
@@ -288,7 +290,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-5"
           style={{ borderTop: "1px solid rgba(176,141,87,0.1)" }}>
           <p className="text-xs" style={{ color: "rgba(200,185,165,0.88)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-            © 2026 Indiaspora Community Hub. All rights reserved.
+            {tr("© 2026 Indiaspora Community Hub. All rights reserved.")}
 
           </p>
           <div className="flex items-center gap-4 flex-wrap justify-center">
@@ -301,11 +303,11 @@ export default function Footer() {
               { label: "Seek Advice", href: "/advice" },
               { label: "Contact", href: "/contact" },
             ].map((l) => (
-              <Link key={l.label} href={l.href} className="text-xs transition-colors"
+              <Link key={l.label} href={href(l.href)} className="text-xs transition-colors"
                 style={{ color: "rgba(200,185,165,0.88)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}
                 onMouseEnter={(e) => (e.currentTarget.style.color = "rgba(245,237,224,1)")}
                 onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(200,185,165,0.88)")}>
-                {l.label}
+                {tr(l.label)}
               </Link>
             ))}
             <span className="text-xs" style={{ color: "rgba(200,185,165,0.88)" }}>🇮🇳🇨🇭</span>

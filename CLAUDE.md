@@ -127,3 +127,20 @@ After each routine run, output a report to the user in this format:
 | SMA Basel | smabasel.ch |
 | YUVA EPFL | — |
 | STNRI (Swiss Telugu NRI Forum) | swisstelugunri.com |
+
+---
+
+## Multilingual (14 languages) — applies to EVERY change
+
+The site is published in English (default, authoritative) plus Swiss languages (de, fr, it, rm) and Indian languages (hi, ta, te, ml, bn, gu, mr, kn, pa). URLs: `/<locale>/<path>` (English has no prefix). Config: `src/lib/i18n/config.ts`.
+
+Rules for any change that adds or edits user-visible text:
+1. **Wrap every visible string in `tr()`** — keys are the English text itself.
+   - Server components: `const tr = await getTr();` (`@/lib/i18n/server`)
+   - Client components: `const { tr, href } = useTr();` (`@/lib/i18n/client`)
+   - Translate whole sentences; use variables: `tr("{n} events", { n })`. Don't wrap URLs, emails, phone numbers, addresses or proper names.
+   - Internal links: `href("/events")` / `tr.href("/events")` so visitors stay in their language.
+   - Metadata: `generateMetadata()` with `tr()` for title/description.
+2. **Before every production push**: `npx next build && npm run i18n:extract && npm run i18n:check`. Then translate every missing phrase into all 13 locale files (`src/lib/i18n/messages/<locale>.json`, `{ "English": "translation" }`) and re-run `npm run i18n:check` until every locale is 100%.
+3. Translations must keep names, numbers, CHF amounts, dates, URLs and legal terms (e.g. "B permit", "AHV") accurate; for Indian scripts use natural, simple language. Legal/official guides show a note that English is authoritative.
+4. New pages are automatically available in all languages (sitemap adds hreflang alternates); no per-language page copies.

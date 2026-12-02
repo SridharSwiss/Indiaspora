@@ -1,6 +1,12 @@
+import { getTr } from "@/lib/i18n/server";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { headers } from "next/headers";
+import { LOCALES, LOCALE_INFO, localizeHref } from "@/lib/i18n/config";
+import { getLocale } from "@/lib/i18n/server";
+import { getMessages } from "@/lib/i18n/messages";
+import { LocaleProvider } from "@/lib/i18n/client";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BottomNav from "@/components/layout/BottomNav";
@@ -86,17 +92,29 @@ const websiteSchema = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+  const messages = await getMessages(locale);
+  const tr = await getTr();
+  const rawPath = (await headers()).get("x-pathname") ?? "/";
+  const basePath = locale === "en" ? rawPath : rawPath.replace(new RegExp(`^/${locale}(?=/|$)`), "") || "/";
+  const font = LOCALE_INFO[locale].font;
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang={LOCALE_INFO[locale].hreflang} className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+        {font && <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${font}:wght@400;600;700&display=swap`} />}
+        {/* Alternate language versions of this page (each language has its own /<locale> URL) */}
+        {LOCALES.map(l => (
+          <link key={l} rel="alternate" hrefLang={LOCALE_INFO[l].hreflang} href={`https://indiaspora.ch${localizeHref(basePath, l)}`} />
+        ))}
+        <link rel="alternate" hrefLang="x-default" href={`https://indiaspora.ch${basePath}`} />
         {/* In-app mode for the Android app's web views: ?app=1 (kept for the session) or an "IndiasporaApp" user agent hides site chrome */}
         <script dangerouslySetInnerHTML={{ __html: `try{var q=new URLSearchParams(location.search);if(q.get('app')==='1')sessionStorage.setItem('appMode','1');if(q.get('app')==='0')sessionStorage.removeItem('appMode');if(sessionStorage.getItem('appMode')==='1'||/IndiasporaApp/.test(navigator.userAgent))document.documentElement.classList.add('app-mode')}catch(e){}` }} />
         {/* Apply the saved theme before first paint (same key/attribute the Navbar uses) to avoid a flash of the wrong theme */}
@@ -104,8 +122,9 @@ export default function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
       </head>
-      <body className="min-h-full flex flex-col" style={{ background: "var(--bg)", color: "var(--text)" }}>
-        <a href="#main-content" className="skip-link">Skip to main content</a>
+      <body className={`min-h-full flex flex-col${font ? " i18n-script" : ""}`} style={{ background: "var(--bg)", color: "var(--text)", ...(font ? { ["--script-font" as string]: `'${font.replace(/\+/g, " ")}'` } : {}) }}>
+        <LocaleProvider locale={locale} messages={messages}>
+        <a href="#main-content" className="skip-link">{tr("Skip to main content")}</a>
         <div className="app-chrome"><DiwaliSplash /></div>
         <div className="app-chrome"><CookieBanner /></div>
         <AnalyticsTracker />
@@ -117,6 +136,7 @@ export default function RootLayout({
         <div className="app-chrome"><BottomNav /></div>
         <div className="app-chrome"><BannerManager /></div>
         <div className="app-chrome"><DiwaliGreeting /></div>
+        </LocaleProvider>
       </body>
     </html>
   );

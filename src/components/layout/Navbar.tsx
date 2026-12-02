@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { Menu, X, ChevronDown, Sun, Moon, User, LogOut, Settings, UserPlus, Search, HelpCircle, Users, Home, UtensilsCrossed, Briefcase, Palette, MapPin, Plane, CalendarDays, Newspaper } from "lucide-react";
 import SearchOverlay from "@/components/ui/SearchOverlay";
 import { NAV_ITEMS } from "@/lib/data";
@@ -406,6 +407,8 @@ export default function Navbar() {
 
           {/* Right actions — icon-only Maison style */}
           <div className="nav-actions flex items-center gap-2 z-10 shrink-0 ml-auto">
+            <LanguageSwitcher light={lightNav} compact />
+
             {/* Search icon */}
             <button
               onClick={() => setSearchOpen(true)}

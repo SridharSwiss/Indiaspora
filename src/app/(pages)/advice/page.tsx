@@ -3,6 +3,7 @@
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import PageHeader from "@/components/ui/PageHeader";
 import SeekAdviceForm from "@/components/ui/SeekAdviceForm";
+import { useTr } from "@/lib/i18n/client";
 import { MessageCircle, Shield, Users, Clock } from "lucide-react";
 
 const GOLD_RGB = "201,169,110";
@@ -21,17 +22,18 @@ const TOPIC_CARDS = [
 ];
 
 export default function AdvicePage() {
+  const { tr } = useTr();
   return (
     <div>
       <PageHeader
-        title="Seek Advice"
-        subtitle="Ask the community — get guidance from Indians who've navigated life in Switzerland before you."
-        badge="Community Help"
+        title={tr("Seek Advice")}
+        subtitle={tr("Ask the community — get guidance from Indians who've navigated life in Switzerland before you.")}
+        badge={tr("Community Help")}
         gradient="from-amber-500 to-yellow-400"
         heroImage="/images/heroes/advice.webp"
-        heroImageAlt="Community advice for Indians in Switzerland"
+        heroImageAlt={tr("Community advice for Indians in Switzerland")}
         heroImagePosition="center 50%"
-        breadcrumbs={[{ label: "Seek Advice" }]}
+        breadcrumbs={[{ label: tr("Seek Advice") }]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 space-y-16" style={{ paddingBottom: "calc(96px + env(safe-area-inset-bottom, 0px))" }}>
@@ -47,8 +49,8 @@ export default function AdvicePage() {
             ].map(({ icon, title, desc }) => (
               <div key={title} className="card" style={{ padding: "22px 24px", border: `1px solid rgba(${GOLD_RGB},0.18)` }}>
                 <div aria-hidden style={{ color: "var(--in)", marginBottom: 12 }}>{icon}</div>
-                <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", marginBottom: 6, fontFamily: "'Playfair Display', Georgia, serif" }}>{title}</div>
-                <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{desc}</div>
+                <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)", marginBottom: 6, fontFamily: "'Playfair Display', Georgia, serif" }}>{tr(title)}</div>
+                <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(desc)}</div>
               </div>
             ))}
           </div>
@@ -57,17 +59,17 @@ export default function AdvicePage() {
         {/* Topics */}
         <section>
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(1.4rem, 3vw, 1.9rem)", fontWeight: 700, color: "var(--text)", marginBottom: 8, marginTop: 0 }}>
-            What Can We Help With?
+            {tr("What Can We Help With?")}
           </h2>
           <p style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.7, marginBottom: 24, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-            We cover a wide range of topics relevant to Indians living in or relocating to Switzerland.
+            {tr("We cover a wide range of topics relevant to Indians living in or relocating to Switzerland.")}
           </p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(160px, 1fr))", gap: 12 }}>
             {TOPIC_CARDS.map(({ icon, label, desc }) => (
               <div key={label} className="card" style={{ padding: "16px 18px", border: "1px solid var(--border)", cursor: "default" }}>
                 <div style={{ marginBottom: 8 }}><EmojiIcon e={icon} size={26} /></div>
-                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text)", marginBottom: 4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{label}</div>
-                <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.5, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{desc}</div>
+                <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text)", marginBottom: 4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(label)}</div>
+                <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.5, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(desc)}</div>
               </div>
             ))}
           </div>
@@ -77,12 +79,12 @@ export default function AdvicePage() {
         <section>
           <div id="ask-card" className="card" style={{ padding: "clamp(20px, 5vw, 40px)", borderRadius: 24, scrollMarginTop: 96, border: `1px solid rgba(${GOLD_RGB},0.18)` }}>
             <div style={{ marginBottom: 28 }}>
-              <span className="tag" style={{ marginBottom: 12, display: "inline-flex" }}>Submit Your Query</span>
+              <span className="tag" style={{ marginBottom: 12, display: "inline-flex" }}>{tr("Submit Your Query")}</span>
               <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.5rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
-                Ask the Expert
+                {tr("Ask the Expert")}
               </h2>
               <p style={{ fontSize: 13, color: "var(--text-2)", marginTop: 8, marginBottom: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                Fill in your details below. All fields marked * are required.
+                {tr("Fill in your details below. All fields marked * are required.")}
               </p>
             </div>
             <div id="ask" style={{ scrollMarginTop: 96 }}><SeekAdviceForm /></div>

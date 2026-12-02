@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTr } from "@/lib/i18n/client";
 import { Home, CalendarDays, UtensilsCrossed, Users, Globe, Newspaper } from "lucide-react";
 
 const TABS = [
@@ -15,6 +16,7 @@ const TABS = [
 
 export default function BottomNav() {
   const pathname = usePathname();
+  const { tr, href: lh } = useTr();
   if (pathname.startsWith("/admin")) return null;
   return (
     <>
@@ -23,7 +25,7 @@ export default function BottomNav() {
 
       <nav
         className="lg:hidden fixed bottom-0 left-0 right-0 z-50"
-        aria-label="Main mobile navigation"
+        aria-label={tr("Main mobile navigation")}
         style={{
           background: "var(--glass-bg)",
           borderTop: "1px solid var(--glass-border)",
@@ -43,7 +45,7 @@ export default function BottomNav() {
             return (
               <li key={href} style={{ flex: 1, minWidth: 0 }}>
                 <Link
-                  href={href}
+                  href={lh(href)}
                   aria-current={active ? "page" : undefined}
                   style={{
                     display: "flex", flexDirection: "column", alignItems: "center", gap: 3,
@@ -74,7 +76,7 @@ export default function BottomNav() {
                       fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                     }}
                   >
-                    {label}
+                    {tr(label)}
                   </span>
                 </Link>
               </li>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useTr } from "@/lib/i18n/client";
 import { Shield, ChevronDown, ChevronUp } from "lucide-react";
 
 const CONSENT_KEY = "indiaspora_cookie_consent";
@@ -18,6 +19,7 @@ export function getConsentState(): ConsentState {
 }
 
 export default function CookieBanner() {
+  const { tr, href } = useTr();
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -52,7 +54,7 @@ export default function CookieBanner() {
     <>
       <div
         role="region"
-        aria-label="Cookie consent"
+        aria-label={tr("Cookie consent")}
         className="cookie-banner"
         style={{
           position: "fixed", left: "50%", zIndex: 9999,
@@ -69,10 +71,10 @@ export default function CookieBanner() {
           <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 10 }}>
             <Shield className="cookie-banner-icon" size={18} aria-hidden style={{ color: "var(--sf)", flexShrink: 0, marginTop: 2 }} />
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)", lineHeight: 1.5 }}>
-              <strong style={{ color: "var(--text)" }}>We use cookies</strong> for essential site functions and, with your consent, anonymous analytics. See our{" "}
-              <Link href="/privacy" style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>Privacy Policy</Link>
-              {" "}and{" "}
-              <Link href="/privacy#cookies" style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>Cookie Policy</Link>.
+              <strong style={{ color: "var(--text)" }}>{tr("We use cookies")}</strong> {tr("for essential site functions and, with your consent, anonymous analytics. See our")}{" "}
+              <Link href={href("/privacy")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{tr("Privacy Policy")}</Link>
+              {" "}{tr("and")}{" "}
+              <Link href={href("/privacy#cookies")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{tr("Cookie Policy")}</Link>.
             </p>
           </div>
 
@@ -82,7 +84,7 @@ export default function CookieBanner() {
             fontSize: 13, color: "var(--text-2)", fontWeight: 600, padding: 0, marginBottom: 6,
           }}>
             {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-            {expanded ? "Hide details" : "What cookies do we use?"}
+            {expanded ? tr("Hide details") : tr("What cookies do we use?")}
           </button>
 
           {expanded && (
@@ -93,10 +95,10 @@ export default function CookieBanner() {
               ].map(({ name, desc, required }) => (
                 <div key={name} style={{ padding: "10px 12px", borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--border-2)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>
-                    <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text)" }}>{name}</span>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: "var(--text-2)" }}>{required ? "Always on" : "Optional"}</span>
+                    <span style={{ fontSize: 13, fontWeight: 700, color: "var(--text)" }}>{tr(name)}</span>
+                    <span style={{ fontSize: 11, fontWeight: 700, color: "var(--text-2)" }}>{required ? tr("Always on") : tr("Optional")}</span>
                   </div>
-                  <p style={{ margin: 0, fontSize: 12, color: "var(--text-2)", lineHeight: 1.5 }}>{desc}</p>
+                  <p style={{ margin: 0, fontSize: 12, color: "var(--text-2)", lineHeight: 1.5 }}>{tr(desc)}</p>
                 </div>
               ))}
             </div>
@@ -104,8 +106,8 @@ export default function CookieBanner() {
 
           {/* Equal visual weight for both choices */}
           <div style={{ display: "flex", gap: 8 }}>
-            <button onClick={() => accept("necessary")} style={btn}>Necessary only</button>
-            <button onClick={() => accept("all")} style={btn}>Accept all</button>
+            <button onClick={() => accept("necessary")} style={btn}>{tr("Necessary only")}</button>
+            <button onClick={() => accept("all")} style={btn}>{tr("Accept all")}</button>
           </div>
         </div>
       </div>
