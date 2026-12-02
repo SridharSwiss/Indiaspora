@@ -113,7 +113,7 @@ export default async function FamilyPage() {
             <li>{rich(tr("• Claim <b>family allowances</b> via your employer: at least <b>CHF 215</b>/month per child, <b>CHF 268</b>/month in post-compulsory education."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
             <li>{rich(tr("• Maternity leave: <b>14 weeks</b> at 80% (max CHF 220/day). Other parent: <b>2 weeks</b>."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
             <li>{tr("• Childcare (Kita / crèche) is not free; costs and subsidies depend on your canton and commune.")}</li>
-            <li>{rich(tr("• School starts at about age <b/> with two years of Kindergarten in most cantons."), { b: () => <strong>4</strong> })}</li>
+            <li>{rich(tr("• School starts at about age <b>4</b> with two years of Kindergarten in most cantons."), { b: (c) => <strong>{c}</strong> })}</li>
           </ul>
         </div>
 

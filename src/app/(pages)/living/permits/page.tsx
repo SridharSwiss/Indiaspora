@@ -138,7 +138,7 @@ export default async function PermitsPage() {
         <Box title={tr("In short")}>
           <ul className="list-disc pl-5 space-y-1">
             <li>{tr("Indians are third-country nationals: your employer must show no suitable Swiss/EU/EFTA candidate was found before you get a work permit (SEM).")}</li>
-            <li>{rich(tr("<b/> = up to 1 year; <b2/> = more than 1 year, renewable; <b3/> = settlement, unlimited."), { b: () => <strong>L</strong>, b2: () => <strong>B</strong>, b3: () => <strong>C</strong> })}</li>
+            <li>{rich(tr("<b>L</b> = up to 1 year; <b2>B</b2> = more than 1 year, renewable; <b3>C</b3> = settlement, unlimited."), { b: (c) => <strong>{c}</strong>, b2: (c) => <strong>{c}</strong>, b3: (c) => <strong>{c}</strong> })}</li>
             <li>{rich(tr("C permit: after <b>10 years</b> (A2 oral / A1 written), or after <b>5 years</b> on B with good language skills (B1 oral / A1 written)."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
             <li>{tr("On a B permit you can change employer without extra authorisation. To change canton, you must get a permit from the new canton first.")}</li>
             <li>{rich(tr("Leaving for more than <b>6 months</b> without deregistering ends a B or C permit."), { b: (chunk) => <strong>{chunk}</strong> })}</li>

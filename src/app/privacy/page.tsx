@@ -44,7 +44,7 @@ export default async function PrivacyPage() {
       </div>
 
       <Section title={tr("1. Who We Are")}>
-        <p>{rich(tr("Indiaspora Community Hub (“Indiaspora”, “we”, “us”) operates <b/>, a community platform for Indians living in or relocating to Switzerland. Contact: <link/>"), { b: () => <strong>indiaspora.ch</strong>, link: () => <a href="mailto:hello@indiaspora.ch" style={{ color: GOLD }}>hello@indiaspora.ch</a> })}</p>
+        <p>{rich(tr("Indiaspora Community Hub (“Indiaspora”, “we”, “us”) operates <b>indiaspora.ch</b>, a community platform for Indians living in or relocating to Switzerland. Contact: <link/>"), { b: (c) => <strong>{c}</strong>, link: () => <a href="mailto:hello@indiaspora.ch" style={{ color: GOLD }}>hello@indiaspora.ch</a> })}</p>
       </Section>
 
       <Section title={tr("2. Data We Collect")}>
@@ -104,9 +104,9 @@ export default async function PrivacyPage() {
 
       <Section title={tr("9. Third-Party Services")}>
         <ul style={{ paddingLeft: 20, margin: 0 }}>
-          <li style={{ marginBottom: 5 }}>{rich(tr("<b/> — database (EU-hosted). <link>Privacy policy</link>"), { b: () => <strong>Supabase</strong>, link: (chunk) => <a href="https://supabase.com/privacy" style={{ color: GOLD }}>{chunk}</a> })}</li>
-          <li style={{ marginBottom: 5 }}>{rich(tr("<b/> — website hosting (edge network, EU/US). <link>Privacy policy</link>"), { b: () => <strong>Vercel</strong>, link: (chunk) => <a href="https://vercel.com/legal/privacy-policy" style={{ color: GOLD }}>{chunk}</a> })}</li>
-          <li>{rich(tr("<b/> — typeface delivery (may log IP). <link>Privacy policy</link>"), { b: () => <strong>Google Fonts</strong>, link: (chunk) => <a href="https://policies.google.com/privacy" style={{ color: GOLD }}>{chunk}</a> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Supabase</b> — database (EU-hosted). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://supabase.com/privacy" style={{ color: GOLD }}>{chunk}</a> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Vercel</b> — website hosting (edge network, EU/US). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://vercel.com/legal/privacy-policy" style={{ color: GOLD }}>{chunk}</a> })}</li>
+          <li>{rich(tr("<b>Google Fonts</b> — typeface delivery (may log IP). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://policies.google.com/privacy" style={{ color: GOLD }}>{chunk}</a> })}</li>
         </ul>
       </Section>
 
@@ -125,7 +125,7 @@ export default async function PrivacyPage() {
 
       <Section title={tr("11. Contact & Complaints")}>
         <p>{tr("Privacy questions or to exercise your rights:")} <a href="mailto:hello@indiaspora.ch" style={{ color: GOLD }}>hello@indiaspora.ch</a></p>
-        <p style={{ marginTop: 8 }}>{rich(tr("If you believe your rights have not been respected, you may lodge a complaint with the Swiss Federal Data Protection and Information Commissioner (FDPIC) at <b/>."), { b: () => <strong>edoeb.admin.ch</strong> })}</p>
+        <p style={{ marginTop: 8 }}>{rich(tr("If you believe your rights have not been respected, you may lodge a complaint with the Swiss Federal Data Protection and Information Commissioner (FDPIC) at <b>edoeb.admin.ch</b>."), { b: (c) => <strong>{c}</strong> })}</p>
       </Section>
     </main>
   );
