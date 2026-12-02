@@ -11,7 +11,7 @@ const BG_IMAGE = "/images/cities/gallery/zurich-3.webp";
 const SIDE_IMAGE = "/hero-community.webp";
 
 // Small rotating accent under the stable headline
-const ACCENT_WORDS = ["events", "grocery stores", "temples", "associations", "practical guides"];
+const ACCENT_WORDS = ["Community", "Culture", "Cuisine", "Connections", "Commerce"];
 
 const SHORTCUTS = [
   { href: "/events", label: "Events", icon: CalendarDays },
@@ -83,24 +83,27 @@ export default function Hero() {
           <h1
             style={{
               fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: "clamp(2.2rem, 5.2vw, 4.6rem)",
-              fontWeight: 700, lineHeight: 1.05, letterSpacing: "-0.02em",
-              color: "rgba(245,240,230,0.97)", marginBottom: 20,
+              fontSize: "clamp(2.3rem, 6.6vw, 6.2rem)",
+              overflowWrap: "normal", wordBreak: "keep-all", hyphens: "none",
+              fontWeight: 700, lineHeight: 0.97, letterSpacing: "-0.02em",
+              color: "rgba(245,240,230,0.97)", marginBottom: 28,
             }}
           >
-            Everything Indians in Switzerland need, <em style={{ color: "var(--in-hi)" }}>in one place</em>
+            Your Swiss Indian
+            <br />
+            <span style={{ fontStyle: "italic" }}>
+              <span
+                key={wordIndex}
+                style={{ display: "inline-block", color: "#D4B47A", animation: "word-in 0.45s cubic-bezier(0.16,1,0.3,1) both" }}
+              >
+                {ACCENT_WORDS[wordIndex]}
+              </span>{" "}Hub
+            </span>
           </h1>
 
-          <p style={{ fontSize: "clamp(0.95rem, 1.6vw, 1.1rem)", color: "rgba(225,215,198,0.92)", lineHeight: 1.7, maxWidth: 520, marginBottom: 10, fontFamily: SANS }}>
+          <p style={{ fontSize: "clamp(0.95rem, 1.6vw, 1.1rem)", color: "rgba(225,215,198,0.92)", lineHeight: 1.7, maxWidth: 520, marginBottom: 36, fontFamily: SANS }}>
             Upcoming events, Indian grocery stores and restaurants, temples and associations,
             and step-by-step guides for permits, insurance and passports.
-          </p>
-          <p aria-live="off" style={{ fontSize: 14, color: "rgba(225,215,198,0.80)", marginBottom: 36, fontFamily: SANS }}>
-            Find{" "}
-            <span key={wordIndex} style={{ display: "inline-block", color: "var(--in-hi)", fontWeight: 700, animation: "word-in 0.45s cubic-bezier(0.16,1,0.3,1) both" }}>
-              {ACCENT_WORDS[wordIndex]}
-            </span>{" "}
-            near you.
           </p>
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 36 }}>
