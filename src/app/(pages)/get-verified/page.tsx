@@ -31,7 +31,7 @@ export default async function GetVerifiedPage() {
         <section>
           <h2 className="text-2xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("How verification works")}</h2>
           <ol className="list-decimal pl-5 space-y-2">
-            <li>{rich(tr("Send us your business name, address, website, phone, opening hours and what you sell, through the <link>contact form</link> (choose “Listing” or mention it in your message)."), { link: (chunk) => <Link href={tr.href("/contact")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link> })}</li>
+            <li>{rich(tr("Send us your business name, address, website, phone, opening hours and what you sell, through the <link>contact form</link> (choose “Add or correct a listing” or mention it in your message)."), { link: (chunk) => <Link href={tr.href("/contact")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link> })}</li>
             <li>{tr("We check the details against your own website or Google Maps listing. We only publish what we can confirm.")}</li>
             <li>{tr("Your listing goes live, marked with the date it was last checked. We re-check listings every quarter.")}</li>
             <li>{tr("Add the free badge below to your website so customers can find you, and other Indian shops near them, on Indiaspora.")}</li>
