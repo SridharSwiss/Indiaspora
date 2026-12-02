@@ -44,7 +44,7 @@ export default function CookieBanner() {
   if (!visible) return null;
 
   const btn: React.CSSProperties = {
-    flex: 1, minHeight: 44, padding: "10px 12px", borderRadius: 12,
+    flex: "1 1 140px", minHeight: 44, padding: "10px 12px", borderRadius: 12,
     border: "1px solid var(--text)", background: "var(--surface)",
     color: "var(--text)", cursor: "pointer", fontSize: 13, fontWeight: 700,
     whiteSpace: "nowrap",
@@ -102,7 +102,7 @@ export default function CookieBanner() {
           )}
 
           {/* Equal visual weight for both choices */}
-          <div style={{ display: "flex", gap: 8 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             <button onClick={() => accept("necessary")} style={btn}>{tr("Necessary only")}</button>
             <button onClick={() => accept("all")} style={btn}>{tr("Accept all")}</button>
           </div>
