@@ -103,7 +103,7 @@ export default function Hero() {
                       key={wordIndex}
                       style={{ display: "inline-block", color: "#D4B47A", animation: "word-in 0.45s cubic-bezier(0.16,1,0.3,1) both" }}
                     >
-                      {tr(ACCENT_WORDS[wordIndex])}
+                      {[tr("Community"), tr("Culture"), tr("Cuisine"), tr("Connections"), tr("Commerce")][wordIndex]}
                     </span>{after.trim() ? " " + after.trim() : ""}
                   </span>
                 </>
