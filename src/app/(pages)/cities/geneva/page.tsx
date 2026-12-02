@@ -106,7 +106,7 @@ export default async function GenevaPage() {
             ].map((item) => (
               <a
                 key={item.label}
-                href={item.href}
+                href={tr.href(item.href)}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{

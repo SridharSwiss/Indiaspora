@@ -113,7 +113,7 @@ export default async function BernPage() {
               action.external ? (
                 <a
                   key={action.label}
-                  href={action.href}
+                  href={tr.href(action.href)}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ ...cardStyle, display: "flex", alignItems: "center", gap: 16, textDecoration: "none" }}
@@ -127,7 +127,7 @@ export default async function BernPage() {
               ) : (
                 <Link
                   key={action.label}
-                  href={action.href}
+                  href={tr.href(action.href)}
                   style={{ ...cardStyle, display: "flex", alignItems: "center", gap: 16, textDecoration: "none" }}
                 >
                   <EmojiIcon e={action.emoji} size={28} />

@@ -68,7 +68,7 @@ export default async function ZurichPage() {
             {quickActions.map((a) => (
               <Link
                 key={a.label}
-                href={a.href}
+                href={tr.href(a.href)}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{

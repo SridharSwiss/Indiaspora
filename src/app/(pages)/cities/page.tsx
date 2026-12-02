@@ -80,7 +80,7 @@ export default async function CitiesPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {cities.map((city) => (
-            <Link key={city.slug} href={`/cities/${city.slug}`} className="group glass rounded-2xl overflow-hidden card-hover">
+            <Link key={city.slug} href={tr.href(`/cities/${city.slug}`)} className="group glass rounded-2xl overflow-hidden card-hover">
               <div className="overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/images/cities/${city.slug}.webp`} alt={`${city.name}, Switzerland`} loading="lazy" className="w-full object-cover transition-transform duration-500 group-hover:scale-105" style={{ height: 170 }} />

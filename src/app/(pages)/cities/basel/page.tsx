@@ -182,7 +182,7 @@ export default async function BaselPage() {
             {quickActions.map((action) => (
               <a
                 key={action.label}
-                href={action.href}
+                href={tr.href(action.href)}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{

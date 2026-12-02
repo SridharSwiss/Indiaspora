@@ -321,7 +321,7 @@ export default async function LausannePage() {
             {quickActions.map((qa) => (
               <a
                 key={qa.label}
-                href={qa.href}
+                href={tr.href(qa.href)}
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
