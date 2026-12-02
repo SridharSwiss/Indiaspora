@@ -1,4 +1,7 @@
+"use client";
+
 import { ORG_LOGOS, normOrg } from "@/lib/org-logos";
+import { useTr } from "@/lib/i18n/client";
 
 const KEYS = Object.keys(ORG_LOGOS).filter((k) => k.length >= 3).sort((a, b) => b.length - a.length);
 
@@ -13,13 +16,14 @@ function findLogo(name: string): string | undefined {
 
 /** Shows the organisation's official logo when we hold one; renders nothing otherwise. */
 export default function OrgLogo({ name, size = 40 }: { name: string; size?: number }) {
+  const { tr } = useTr();
   const src = findLogo(name);
   if (!src) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       src={src}
-      alt={`${name} logo`}
+      alt={tr("{name} logo", { name })}
       height={size}
       loading="lazy"
       decoding="async"

@@ -1,4 +1,5 @@
 "use client";
+import { useTr } from "@/lib/i18n/client";
 
 import { useEffect, useRef, useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
@@ -54,6 +55,7 @@ export default function SearchOverlay({ open, onClose }: Props) {
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
+  const { tr, href: lh } = useTr();
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -82,17 +84,17 @@ export default function SearchOverlay({ open, onClose }: Props) {
       if (e.key === "ArrowDown") { e.preventDefault(); setActiveIdx((i) => Math.min(i + 1, results.length - 1)); }
       if (e.key === "ArrowUp") { e.preventDefault(); setActiveIdx((i) => Math.max(i - 1, 0)); }
       if (e.key === "Enter" && results[activeIdx]) {
-        router.push(results[activeIdx].href);
+        router.push(lh(results[activeIdx].href));
         onClose();
       }
     };
     document.addEventListener("keydown", handler);
     return () => document.removeEventListener("keydown", handler);
-  }, [open, results, activeIdx, router, onClose]);
+  }, [open, results, activeIdx, router, onClose, lh]);
 
   if (!open) return null;
 
-  const navigate = (href: string) => { router.push(href); onClose(); };
+  const navigate = (href: string) => { router.push(lh(href)); onClose(); };
 
   return (
     <div
@@ -117,7 +119,7 @@ export default function SearchOverlay({ open, onClose }: Props) {
       {/* Panel */}
       <div
         role="dialog"
-        aria-label="Search"
+        aria-label={tr("Search")}
         aria-modal
         onClick={(e) => e.stopPropagation()}
         style={{
@@ -151,8 +153,8 @@ export default function SearchOverlay({ open, onClose }: Props) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search pages, guides, restaurants…"
-            aria-label="Search"
+            placeholder={tr("Search pages, guides, restaurants…")}
+            aria-label={tr("Search")}
             style={{
               flex: 1, background: "none", border: "none", outline: "none",
               fontSize: 15, fontWeight: 500, color: "var(--text)",
@@ -161,7 +163,7 @@ export default function SearchOverlay({ open, onClose }: Props) {
           />
           <button
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={tr("Close search")}
             style={{
               width: 28, height: 28, borderRadius: 8, flexShrink: 0,
               display: "flex", alignItems: "center", justifyContent: "center",
@@ -174,10 +176,10 @@ export default function SearchOverlay({ open, onClose }: Props) {
         </div>
 
         {/* Results */}
-        <ul role="listbox" aria-label="Search results" style={{ margin: 0, padding: "6px", listStyle: "none", maxHeight: 380, overflowY: "auto" }}>
+        <ul role="listbox" aria-label={tr("Search results")} style={{ margin: 0, padding: "6px", listStyle: "none", maxHeight: 380, overflowY: "auto" }}>
           {results.length === 0 ? (
             <li style={{ padding: "20px 14px", textAlign: "center", fontSize: 13, color: "var(--text-3)" }}>
-              No pages found for &ldquo;{query}&rdquo;
+              {tr("No pages found for “{query}”", { query })}
             </li>
           ) : results.map((r, i) => (
             <li key={r.href}>
@@ -195,8 +197,8 @@ export default function SearchOverlay({ open, onClose }: Props) {
                 }}
               >
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text)", marginBottom: 1 }}>{r.label}</div>
-                  <div style={{ fontSize: 11, color: "var(--text-3)" }}>{r.group}</div>
+                  <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text)", marginBottom: 1 }}>{tr(r.label)}</div>
+                  <div style={{ fontSize: 11, color: "var(--text-3)" }}>{tr(r.group)}</div>
                 </div>
                 <ArrowRight
                   className="sr-arrow"
@@ -216,7 +218,7 @@ export default function SearchOverlay({ open, onClose }: Props) {
           {[["↑↓", "navigate"], ["↵", "go"], ["esc", "close"]].map(([key, action]) => (
             <span key={key} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11, color: "var(--text-3)" }}>
               <kbd style={{ padding: "2px 6px", borderRadius: 5, background: "var(--surface-2)", border: "1px solid var(--border-2)", fontSize: 10, fontFamily: "monospace", color: "var(--text-2)" }}>{key}</kbd>
-              {action}
+              {tr(action)}
             </span>
           ))}
         </div>

@@ -2,15 +2,21 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionTabs from "@/components/ui/SectionTabs";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Women's Network in Switzerland",
-  description: "Professional networks, expat communities, government equality offices, NGO support, entrepreneurship, mentorship, and women in tech — verified organisations across Switzerland.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Women's Network in Switzerland"),
+  description: tr("Professional networks, expat communities, government equality offices, NGO support, entrepreneurship, mentorship, and women in tech — verified organisations across Switzerland."),
   openGraph: {
-    title: "Women's Network in Switzerland",
-    description: "Professional networks, expat communities, government equality offices, NGO support, entrepreneurship, mentorship, and women in tech — verified organisations across Switzerland.",
+    title: tr("Women's Network in Switzerland"),
+    description: tr("Professional networks, expat communities, government equality offices, NGO support, entrepreneurship, mentorship, and women in tech — verified organisations across Switzerland."),
   },
-};
+  };
+}
+
+type Tr = Awaited<ReturnType<typeof getTr>>;
 
 type Org = { name: string; url: string; city: string; desc: string };
 
@@ -74,7 +80,7 @@ const ngo: Org[] = [
   { name: "HEKS — Aid for Refugees and the Poor", url: "https://www.heks.ch/en", city: "Nationwide", desc: "Swiss relief organisation providing counselling and integration support for migrants and refugees, including women navigating the Swiss system for the first time." },
 ];
 
-function OrgCard({ org, accent }: { org: Org; accent: string }) {
+function OrgCard({ org, accent, tr }: { org: Org; accent: string; tr: Tr }) {
   return (
     <a
       href={org.url}
@@ -86,74 +92,75 @@ function OrgCard({ org, accent }: { org: Org; accent: string }) {
       <div className="flex items-start justify-between gap-2 mb-2">
         <OrgLogo name={org.name} />
         <h3 className="org-card-title font-semibold text-sm leading-tight" style={{ color: "var(--text)" }}>{org.name}</h3>
-        <span className="shrink-0 text-xs px-2 py-0.5 rounded-full whitespace-nowrap" style={{ background: `${accent}18`, color: accent, border: `1px solid ${accent}30` }}>{org.city}</span>
+        <span className="shrink-0 text-xs px-2 py-0.5 rounded-full whitespace-nowrap" style={{ background: `${accent}18`, color: accent, border: `1px solid ${accent}30` }}>{tr(org.city)}</span>
       </div>
-      <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{org.desc}</p>
+      <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(org.desc)}</p>
       <style>{`.card-hover:hover .org-card-title { color: var(--card-accent) !important; }`}</style>
     </a>
   );
 }
 
-function Section({ id, title, desc, items, accent, cols = 2 }: {
-  id: string; title: string; desc: string; items: Org[]; accent: string; cols?: number;
+function Section({ id, title, desc, items, accent, cols = 2, tr }: {
+  tr: Tr; id: string; title: string; desc: string; items: Org[]; accent: string; cols?: number;
 }) {
   return (
     <section id={id} className="mb-12">
       <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{title}</h2>
       <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{desc}</p>
       <div className={`grid grid-cols-1 ${cols === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : "sm:grid-cols-2"} gap-4`}>
-        {items.map((o) => <OrgCard key={o.name} org={o} accent={accent} />)}
+        {items.map((o) => <OrgCard key={o.name} org={o} accent={accent} tr={tr} />)}
       </div>
     </section>
   );
 }
 
-export default function WomenPage() {
+export default async function WomenPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Women's Network in Switzerland"
-        subtitle="Professional networks, expat communities, mentorship, entrepreneurship, tech, and official support — verified organisations across Switzerland."
-        badge="👩‍💼 Women's Network"
+        title={tr("Women's Network in Switzerland")}
+        subtitle={tr("Professional networks, expat communities, mentorship, entrepreneurship, tech, and official support — verified organisations across Switzerland.")}
+        badge={tr("👩‍💼 Women's Network")}
         heroImage="/images/heroes/community-women.webp"
-        heroImageAlt="Indian women community in Zurich Switzerland"
+        heroImageAlt={tr("Indian women community in Zurich Switzerland")}
         heroImagePosition="center 35%"
-        breadcrumbs={[{ label: "Community", href: "/community" }, { label: "Women's Network" }]}
+        breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Women's Network") }]}
       />
 
       <SectionTabs tabs={[
-        { id: "professional", label: "Professional" },
-        { id: "expat", label: "Expat & International" },
-        { id: "entrepreneurship", label: "Entrepreneurship" },
-        { id: "mentorship", label: "Mentorship" },
-        { id: "tech", label: "Women in Tech" },
-        { id: "government", label: "Government" },
-        { id: "ngo", label: "NGO Support" },
+        { id: "professional", label: tr("Professional") },
+        { id: "expat", label: tr("Expat & International") },
+        { id: "entrepreneurship", label: tr("Entrepreneurship") },
+        { id: "mentorship", label: tr("Mentorship") },
+        { id: "tech", label: tr("Women in Tech") },
+        { id: "government", label: tr("Government") },
+        { id: "ngo", label: tr("NGO Support") },
       ]} accentColor="#e11d48" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <Section id="professional" title="Professional & Career Networks" desc="National and city-level career networks for women across sectors" items={professional} accent="#e11d48" cols={2} />
-        <Section id="expat" title="Expat & International Women's Networks" desc="Communities for internationally mobile women and accompanying partners" items={expat} accent="#db2777" cols={2} />
-        <Section id="entrepreneurship" title="Entrepreneurship & Business" desc="Networks and resources for women building and scaling businesses in Switzerland" items={entrepreneurship} accent="#9333ea" cols={2} />
-        <Section id="mentorship" title="Mentorship & Leadership" desc="Structured mentoring programmes and leadership development for women" items={mentorship} accent="#7c3aed" cols={3} />
-        <Section id="tech" title="Women in Tech & STEM" desc="Communities and programmes for women working in technology, data, and digital roles" items={tech} accent="#0891b2" cols={2} />
-        <Section id="government" title="Government & Equality Offices" desc="Official federal and cantonal bodies responsible for gender equality in Switzerland" items={government} accent="#059669" cols={2} />
-        <Section id="ngo" title="NGO & Support Organisations" desc="Counselling, legal aid, and integration support for women — especially migrants and newcomers" items={ngo} accent="#ea580c" cols={3} />
+        <Section id="professional" title={tr("Professional & Career Networks")} desc={tr("National and city-level career networks for women across sectors")} items={professional} accent="#e11d48" cols={2} tr={tr} />
+        <Section id="expat" title={tr("Expat & International Women's Networks")} desc={tr("Communities for internationally mobile women and accompanying partners")} items={expat} accent="#db2777" cols={2} tr={tr} />
+        <Section id="entrepreneurship" title={tr("Entrepreneurship & Business")} desc={tr("Networks and resources for women building and scaling businesses in Switzerland")} items={entrepreneurship} accent="#9333ea" cols={2} tr={tr} />
+        <Section id="mentorship" title={tr("Mentorship & Leadership")} desc={tr("Structured mentoring programmes and leadership development for women")} items={mentorship} accent="#7c3aed" cols={3} tr={tr} />
+        <Section id="tech" title={tr("Women in Tech & STEM")} desc={tr("Communities and programmes for women working in technology, data, and digital roles")} items={tech} accent="#0891b2" cols={2} tr={tr} />
+        <Section id="government" title={tr("Government & Equality Offices")} desc={tr("Official federal and cantonal bodies responsible for gender equality in Switzerland")} items={government} accent="#059669" cols={2} tr={tr} />
+        <Section id="ngo" title={tr("NGO & Support Organisations")} desc={tr("Counselling, legal aid, and integration support for women — especially migrants and newcomers")} items={ngo} accent="#ea580c" cols={3} tr={tr} />
 
         <div className="glass rounded-2xl p-6 border border-rose-500/20 mt-4">
-          <h2 className="text-lg font-bold mb-4" style={{ color: "var(--text)" }}>Emergency & Helpline Numbers</h2>
+          <h2 className="text-lg font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Emergency & Helpline Numbers")}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm" style={{ color: "var(--text-2)" }}>
             <div className="space-y-2">
-              <p>Police (all cantons): <strong style={{ color: "var(--text)" }}>117</strong></p>
-              <p>Ambulance: <strong style={{ color: "var(--text)" }}>144</strong></p>
-              <p>Domestic violence helpline: <strong style={{ color: "var(--text)" }}>0800 060 060</strong></p>
-              <p>Dargebotene Hand (emotional support): <strong style={{ color: "var(--text)" }}>143</strong></p>
-              <p>Victim support (Opferhilfe): <strong style={{ color: "var(--text)" }}>0800 040 040</strong></p>
+              <p>{tr("Police (all cantons):")} <strong style={{ color: "var(--text)" }}>117</strong></p>
+              <p>{tr("Ambulance:")} <strong style={{ color: "var(--text)" }}>144</strong></p>
+              <p>{tr("Domestic violence helpline:")} <strong style={{ color: "var(--text)" }}>0800 060 060</strong></p>
+              <p>{tr("Dargebotene Hand (emotional support):")} <strong style={{ color: "var(--text)" }}>143</strong></p>
+              <p>{tr("Victim support (Opferhilfe):")} <strong style={{ color: "var(--text)" }}>0800 040 040</strong></p>
             </div>
             <div>
-              <p className="mb-1">Embassy of India, Bern:</p>
+              <p className="mb-1">{tr("Embassy of India, Bern:")}</p>
               <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">indembassybern.gov.in</a>
-              <p className="mt-3 mb-1">Consulate General of India, Geneva:</p>
+              <p className="mt-3 mb-1">{tr("Consulate General of India, Geneva:")}</p>
               <a href="https://www.cgigeneva.gov.in" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">cgigeneva.gov.in</a>
             </div>
           </div>

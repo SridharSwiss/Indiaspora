@@ -1,15 +1,19 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
+import { getTr } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
-export const metadata: Metadata = {
-  title: "Indian Cooking Classes in Switzerland",
-  description: "Learn regional Indian cooking — classes, workshops, community events, and YouTube resources.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Cooking Classes in Switzerland"),
+  description: tr("Learn regional Indian cooking — classes, workshops, community events, and YouTube resources."),
   openGraph: {
-    title: "Indian Cooking Classes in Switzerland",
-    description: "Learn regional Indian cooking — classes, workshops, community events, and YouTube resources.",
+    title: tr("Indian Cooking Classes in Switzerland"),
+    description: tr("Learn regional Indian cooking — classes, workshops, community events, and YouTube resources."),
   },
 };
+}
 
 const classProviders = [
   {
@@ -79,60 +83,61 @@ const youtubeChannels = [
   { name: "VahChef / Sanjay Thumma", focus: "Telugu and Hyderabadi recipes; strong biryani content", url: "https://www.youtube.com/@vahchef" },
 ];
 
-export default function CookingPage() {
+export default async function CookingPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Indian Cooking Classes in Switzerland"
-        subtitle="Learn to cook authentic regional Indian cuisines — from Kerala fish curry to Rajasthani dal baati — with expert instructors."
-        badge="Classes & Workshops"
+        title={tr("Indian Cooking Classes in Switzerland")}
+        subtitle={tr("Learn to cook authentic regional Indian cuisines — from Kerala fish curry to Rajasthani dal baati — with expert instructors.")}
+        badge={tr("Classes & Workshops")}
         gradient="from-amber-500 to-orange-500"
         heroImage="/images/heroes/food-cooking.webp"
-        heroImageAlt="Indian home cooking in Switzerland"
+        heroImageAlt={tr("Indian home cooking in Switzerland")}
         heroImagePosition="center 50%"
         breadcrumbs={[
-          { label: "Food & Dining", href: "/food" },
-          { label: "Cooking Classes" },
+          { label: tr("Food & Dining"), href: tr.href("/food") },
+          { label: tr("Cooking Classes") },
         ]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Classes & Instructors in Switzerland</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Classes & Instructors in Switzerland")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {classProviders.map((p) => (
               <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 block group">
                 <OrgLogo name={p.name} />
                 <h3 className="text-base font-semibold mb-0.5 group-hover:text-amber-400 transition-colors" style={{ color: "var(--text)" }}>{p.name}</h3>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="text-xs/40" style={{ color: "var(--text)" }}>{p.location}</span>
+                  <span className="text-xs/40" style={{ color: "var(--text)" }}>{tr(p.location)}</span>
                   <span className="text-[color:var(--text-3)]">·</span>
-                  <span className="text-xs text-amber-400">{p.format}</span>
+                  <span className="text-xs text-amber-400">{tr(p.format)}</span>
                 </div>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{p.note}</p>
+                <p className="text-sm/60" style={{ color: "var(--text)" }}>{tr(p.note)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Regional Cuisines You Can Learn</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Regional Cuisines You Can Learn")}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
             {cuisines.map((c) => (
               <div key={c.name} className="glass rounded-2xl p-5">
                 <OrgLogo name={c.name} />
-                <h3 className="text-base font-semibold text-amber-400 mb-1">{c.name}</h3>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{c.dishes}</p>
+                <h3 className="text-base font-semibold text-amber-400 mb-1">{tr(c.name)}</h3>
+                <p className="text-sm/60" style={{ color: "var(--text)" }}>{tr(c.dishes)}</p>
               </div>
             ))}
           </div>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Popular Workshop Topics</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Popular Workshop Topics")}</h2>
           <div className="glass rounded-2xl p-6">
             <ul className="space-y-2">
               {learnTopics.map((topic) => (
                 <li key={topic} className="flex items-start gap-2/70 text-sm" style={{ color: "var(--text)" }}>
                   <span className="text-amber-400 mt-0.5">•</span>
-                  {topic}
+                  {tr(topic)}
                 </li>
               ))}
             </ul>
@@ -140,25 +145,25 @@ export default function CookingPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Online Resources: YouTube Channels</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Online Resources: YouTube Channels")}</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {youtubeChannels.map((ch) => (
               <a key={ch.name} href={ch.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 block group">
                 <OrgLogo name={ch.name} />
                 <h3 className="text-base font-semibold mb-1 group-hover:text-amber-400 transition-colors" style={{ color: "var(--text)" }}>{ch.name}</h3>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{ch.focus}</p>
+                <p className="text-sm/60" style={{ color: "var(--text)" }}>{tr(ch.focus)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Cooking Indian Food in Switzerland</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Cooking Indian Food in Switzerland")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {swissTips.map((t) => (
               <div key={t.heading} className="glass rounded-2xl p-5">
-                <h3 className="text-base font-semibold text-amber-400 mb-2">{t.heading}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{t.body}</p>
+                <h3 className="text-base font-semibold text-amber-400 mb-2">{tr(t.heading)}</h3>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(t.body)}</p>
               </div>
             ))}
           </div>
@@ -166,7 +171,7 @@ export default function CookingPage() {
 
         <div className="glass rounded-2xl p-6 border border-amber-500/20">
           <p className="text-sm" style={{ color: "var(--text-2)" }}>
-            <span className="font-semibold text-amber-400">Community events:</span> Many regional Indian associations in Switzerland organise cooking workshops tied to festivals — Diwali, Navratri, Onam, Pongal. Check IAGZ (iagz.ch), TASC (tasc.ch), and Bengali Association Zurich for upcoming events. These are excellent low-cost ways to learn authentic technique and meet community members.
+            <span className="font-semibold text-amber-400">{tr("Community events:")}</span> {tr("Many regional Indian associations in Switzerland organise cooking workshops tied to festivals — Diwali, Navratri, Onam, Pongal. Check IAGZ (iagz.ch), TASC (tasc.ch), and Bengali Association Zurich for upcoming events. These are excellent low-cost ways to learn authentic technique and meet community members.")}
           </p>
         </div>
       </div>

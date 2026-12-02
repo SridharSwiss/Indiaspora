@@ -1,17 +1,21 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
+import { getTr } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionTabs from "@/components/ui/SectionTabs";
 
-export const metadata: Metadata = {
-  title: "Indian Restaurants in Switzerland — South Indian, Buffet & Vegetarian",
-  description: "Find the best Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne, Winterthur and beyond. South Indian restaurants Zurich, Indian lunch buffet Basel, vegetarian Indian restaurants Lucerne Interlaken, Indian food near Zurich HB — 60+ verified listings.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Restaurants in Switzerland — South Indian, Buffet & Vegetarian"),
+  description: tr("Find the best Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne, Winterthur and beyond. South Indian restaurants Zurich, Indian lunch buffet Basel, vegetarian Indian restaurants Lucerne Interlaken, Indian food near Zurich HB — 60+ verified listings."),
   keywords: ["South Indian restaurant Zurich", "Indian lunch buffet Basel", "vegetarian Indian restaurant Switzerland", "Indian restaurant near Zurich HB", "best Indian restaurant Zurich"],
   openGraph: {
-    title: "Indian Restaurants in Switzerland | Indiaspora",
-    description: "South Indian dosas to Punjabi dhabas — find Indian restaurants near Zurich HB, Indian lunch buffets in Basel, and vegetarian Indian dining in Lucerne and Interlaken.",
+    title: tr("Indian Restaurants in Switzerland | Indiaspora"),
+    description: tr("South Indian dosas to Punjabi dhabas — find Indian restaurants near Zurich HB, Indian lunch buffets in Basel, and vegetarian Indian dining in Lucerne and Interlaken."),
   },
 };
+}
 
 type Restaurant = { name: string; area: string; type: string; note: string; url: string | null };
 type City = { city: string; id: string; restaurants: Restaurant[] };
@@ -567,7 +571,8 @@ const cities: City[] = [
   },
 ];
 
-export default function RestaurantsPage() {
+export default async function RestaurantsPage() {
+  const tr = await getTr();
   const restaurantSchemas = [
     {
       "@context": "https://schema.org",
@@ -628,29 +633,29 @@ export default function RestaurantsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantSchemas) }} />
       <div>
       <PageHeader
-        title="Indian Restaurants"
-        subtitle="From crispy dosas to rich Mughlai curries — find the best Indian dining across Switzerland. 60+ verified restaurants."
-        badge="60+ Restaurants"
+        title={tr("Indian Restaurants")}
+        subtitle={tr("From crispy dosas to rich Mughlai curries — find the best Indian dining across Switzerland. 60+ verified restaurants.")}
+        badge={tr("60+ Restaurants")}
         gradient="from-red-500 to-orange-500"
         heroImage="/hero-food.webp"
-        heroImageAlt="Indian food spread — curries, naan and biryani in a Swiss alpine setting"
+        heroImageAlt={tr("Indian food spread — curries, naan and biryani in a Swiss alpine setting")}
         heroImagePosition="center 45%"
         breadcrumbs={[
-          { label: "Food & Dining", href: "/food" },
-          { label: "Restaurants" },
+          { label: tr("Food & Dining"), href: tr.href("/food") },
+          { label: tr("Restaurants") },
         ]}
       />
 
       <SectionTabs
-        tabs={cities.map((c) => ({ id: c.id, label: c.city }))}
+        tabs={cities.map((c) => ({ id: c.id, label: tr(c.city) }))}
         accentColor="var(--mg)"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         {cities.map((c) => (
           <section key={c.id} id={c.id}>
-            <h2 className="text-2xl font-bold mb-1" style={{ color: "var(--text)" }}>{c.city}</h2>
-            <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{c.restaurants.length} restaurant{c.restaurants.length !== 1 ? "s" : ""} listed</p>
+            <h2 className="text-2xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr(c.city)}</h2>
+            <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{c.restaurants.length !== 1 ? tr("{n} restaurants listed", { n: c.restaurants.length }) : tr("{n} restaurant listed", { n: c.restaurants.length })}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {c.restaurants.map((r) => {
                 const isMap = r.url?.includes("google.com/maps");
@@ -663,16 +668,16 @@ export default function RestaurantsPage() {
                       <h3 className="text-base font-semibold group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{r.name}</h3>
                       {r.url && (
                         <span className="text-xs text-orange-400 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
-                          {isMap ? "Map →" : "Visit →"}
+                          {isMap ? tr("Map →") : tr("Visit →")}
                         </span>
                       )}
                     </div>
                     <div className="flex items-center gap-2 mb-2 flex-wrap">
                       <span className="text-xs" style={{ color: "var(--text-3)" }}>{r.area}</span>
                       <span style={{ color: "var(--text-3)" }}>·</span>
-                      <span className="text-xs text-orange-400">{r.type}</span>
+                      <span className="text-xs text-orange-400">{tr(r.type)}</span>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>{r.note}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(r.note)}</p>
                   </Wrapper>
                 );
               })}
@@ -681,7 +686,7 @@ export default function RestaurantsPage() {
         ))}
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Tips for Dining Out</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Tips for Dining Out")}</h2>
           <div className="glass rounded-2xl p-6">
             <ul className="space-y-3">
               {[
@@ -695,7 +700,7 @@ export default function RestaurantsPage() {
               ].map(tip => (
                 <li key={tip} className="flex items-start gap-3 text-sm" style={{ color: "var(--text)" }}>
                   <span className="text-orange-400 mt-0.5 flex-shrink-0">✓</span>
-                  {tip}
+                  {tr(tip)}
                 </li>
               ))}
             </ul>
@@ -704,7 +709,7 @@ export default function RestaurantsPage() {
 
         <div className="glass rounded-2xl p-6 border border-orange-500/20">
           <p className="text-sm" style={{ color: "var(--text-2)" }}>
-            <span className="text-orange-400 font-semibold">Note:</span> Restaurant listings change frequently. Cards without a website link are verified as existing but have no official site — click 'Map →' or search by name on Google Maps for current hours and contact details. Know of a great Indian restaurant not listed here? Let us know via the community.
+            <span className="text-orange-400 font-semibold">{tr("Note:")}</span> {tr("Restaurant listings change frequently. Cards without a website link are verified as existing but have no official site — click 'Map →' or search by name on Google Maps for current hours and contact details. Know of a great Indian restaurant not listed here? Let us know via the community.")}
           </p>
         </div>
       </div>

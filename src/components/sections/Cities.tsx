@@ -1,4 +1,5 @@
 "use client";
+import { useTr } from "@/lib/i18n/client";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -16,6 +17,7 @@ const CITY_PALETTE = [
 ];
 
 export default function Cities() {
+  const { tr, href } = useTr();
   const [activeCity, setActiveCity] = useState(0);
   const city = CITIES[activeCity];
   const pal = CITY_PALETTE[activeCity % CITY_PALETTE.length];
@@ -39,15 +41,15 @@ export default function Cities() {
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 56 }}>
           <AnimateIn from="up">
-            <span className="tag" style={{ marginBottom: 20, display: "inline-flex" }}>City Guides</span>
+            <span className="tag" style={{ marginBottom: 20, display: "inline-flex" }}>{tr("City Guides")}</span>
             <h2 style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: "clamp(2rem, 4vw, 3rem)",
               fontWeight: 700, lineHeight: 1.1,
               color: "var(--text)", margin: "0 0 16px",
             }}>
-              Indians Across{" "}
-              <em className="gradient-text" style={{ fontStyle: "italic" }}>Switzerland</em>
+              {tr("Indians Across")}{" "}
+              <em className="gradient-text" style={{ fontStyle: "italic" }}>{tr("Switzerland")}</em>
             </h2>
           </AnimateIn>
           <AnimateIn from="up" delay={80}>
@@ -56,7 +58,7 @@ export default function Cities() {
               maxWidth: 480, margin: "0 auto",
               fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
             }}>
-              Tailored guides for each Swiss city where the Indian community thrives
+              {tr("Tailored guides for each Swiss city where the Indian community thrives")}
             </p>
           </AnimateIn>
         </div>
@@ -75,7 +77,7 @@ export default function Cities() {
               {/* Signature photo */}
               <div style={{ position: "relative", height: "clamp(150px,22vw,230px)", background: "var(--surface-2)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img key={city.slug} src={`/images/cities/winter/${city.slug}.webp`} alt={`${city.name} in winter, Switzerland`} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                <img key={city.slug} src={`/images/cities/winter/${city.slug}.webp`} alt={tr("{city} in winter, Switzerland", { city: city.name })} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                 <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.45) 100%)" }} />
               </div>
               {/* Hero header */}
@@ -100,7 +102,7 @@ export default function Cities() {
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   }}>
                     <MapPin style={{ width: 12, height: 12 }} />
-                    Switzerland
+                    {tr("Switzerland")}
                   </div>
                   <h3 style={{
                     fontFamily: "'Playfair Display', Georgia, serif",
@@ -113,7 +115,7 @@ export default function Cities() {
                     fontSize: 14, color: "var(--text-2)", lineHeight: 1.65, maxWidth: 420,
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", marginBottom: 16,
                   }}>
-                    {city.description}
+                    {tr(city.description)}
                   </p>
                   <div style={{
                     display: "inline-flex", alignItems: "center", gap: 6,
@@ -123,7 +125,7 @@ export default function Cities() {
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   }}>
                     <Users style={{ width: 11, height: 11 }} />
-                    {city.population}
+                    {tr(city.population)}
                   </div>
                 </div>
               </div>
@@ -135,7 +137,7 @@ export default function Cities() {
                   color: "var(--text-2)", marginBottom: 18,
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 }}>
-                  Community Highlights
+                  {tr("Community Highlights")}
                 </div>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 28 }} className="city-highlights-grid">
                   {city.highlights.map((h) => (
@@ -151,14 +153,14 @@ export default function Cities() {
                         }} />
                       </span>
                       <span style={{ color: "var(--text-2)", lineHeight: 1.55, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                        {h}
+                        {tr(h)}
                       </span>
                     </div>
                   ))}
                 </div>
 
                 <div style={{ display: "flex", gap: 10 }}>
-                  <Link href={`/cities/${city.slug}`} style={{
+                  <Link href={href(`/cities/${city.slug}`)} style={{
                     display: "inline-flex", alignItems: "center", gap: 8,
                     padding: "11px 22px", borderRadius: 999,
                     background: pal.accent, color: "#1A1410",
@@ -170,9 +172,9 @@ export default function Cities() {
                     onMouseEnter={e => (e.currentTarget.style.opacity = "0.88")}
                     onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
                   >
-                    {city.name} Guide <ArrowRight style={{ width: 12, height: 12 }} />
+                    {tr("{city} Guide", { city: city.name })} <ArrowRight style={{ width: 12, height: 12 }} />
                   </Link>
-                  <Link href={`/events?city=${city.slug}`} style={{
+                  <Link href={href(`/events?city=${city.slug}`)} style={{
                     display: "inline-flex", alignItems: "center", gap: 8,
                     padding: "11px 22px", borderRadius: 999,
                     background: "var(--surface-2)",
@@ -182,7 +184,7 @@ export default function Cities() {
                     border: "1px solid var(--border-2)", textDecoration: "none",
                     transition: "border-color 0.2s, color 0.2s",
                   }}>
-                    Events in {city.name}
+                    {tr("Events in {city}", { city: city.name })}
                   </Link>
                 </div>
               </div>
@@ -225,7 +227,7 @@ export default function Cities() {
                         {c.name}
                       </div>
                       <div style={{ fontSize: 11, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                        {c.population}
+                        {tr(c.population)}
                       </div>
                     </div>
                     {isActive && (

@@ -2,6 +2,7 @@
 
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import React, { useState, useMemo } from "react";
+import { useTr } from "@/lib/i18n/client";
 
 type CityHub = "Zürich" | "Basel" | "Geneva" | "Lausanne" | "Bern" | "Zug";
 type DurationFilter = "ALL" | "Half-Day" | "1 Day" | "Weekend (2D)" | "Multi-Day (3–5D)";
@@ -335,6 +336,7 @@ const durationColors: Record<string, string> = {
 };
 
 export default function SwissTourismExplorer() {
+  const { tr } = useTr();
   const [selectedHub, setSelectedHub] = useState<CityHub>("Zürich");
   const [selectedDuration, setSelectedDuration] = useState<DurationFilter>("ALL");
   const [selectedStyle, setSelectedStyle] = useState<TravelStyle>("ALL");
@@ -353,27 +355,27 @@ export default function SwissTourismExplorer() {
       {/* Header */}
       <div className="mb-8 glass rounded-2xl p-6 md:p-8 border border-orange-500/20">
         <span className="inline-block rounded-full bg-orange-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-400">
-          Swiss-Indian Travel & Hosting Planner
+          {tr("Swiss-Indian Travel & Hosting Planner")}
         </span>
         <h2 className="mt-3 text-3xl font-extrabold tracking-tight md:text-4xl" style={{ color: "var(--text)" }}>
-          Explore Switzerland from Your Hub City
+          {tr("Explore Switzerland from Your Hub City")}
         </h2>
         <p className="mt-2 max-w-3xl text-sm md:text-base" style={{ color: "var(--text-2)" }}>
-          Curated half-day, full-day, and weekend itineraries — with senior/parents mobility notes, Indian vegetarian food stops, pass recommendations, and direct official ticket links.
+          {tr("Curated half-day, full-day, and weekend itineraries — with senior/parents mobility notes, Indian vegetarian food stops, pass recommendations, and direct official ticket links.")}
         </p>
 
         {/* Quick Official Portals Bar */}
         <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">
           {[
-            { label: "🚆 SBB Official Tickets", url: "https://www.sbb.ch/en" },
-            { label: "🇨🇭 MySwitzerland Official", url: "https://www.myswitzerland.com/en-ch/" },
-            { label: "🎫 Swiss Travel Pass", url: "https://www.swisstravelsystem.com/en/" },
-            { label: "☀️ MeteoSwiss Webcams", url: "https://www.meteoswiss.admin.ch/" },
+            { icon: "🚆", label: "SBB Official Tickets", url: "https://www.sbb.ch/en" },
+            { icon: "🇨🇭", label: "MySwitzerland Official", url: "https://www.myswitzerland.com/en-ch/" },
+            { icon: "🎫", label: "Swiss Travel Pass", url: "https://www.swisstravelsystem.com/en/" },
+            { icon: "☀️", label: "MeteoSwiss Webcams", url: "https://www.meteoswiss.admin.ch/" },
           ].map((link) => (
             <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"
               className="glass rounded-lg border px-3 py-1.5 transition hover:border-orange-500/50"
               style={{ color: "var(--text-2)", borderColor: "var(--border)" }}>
-              {link.label} ↗
+              {link.icon} {tr(link.label)} ↗
             </a>
           ))}
         </div>
@@ -382,7 +384,7 @@ export default function SwissTourismExplorer() {
       {/* Step 1: Hub City */}
       <div className="mb-6">
         <label className="mb-2 block text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
-          1. Choose Your Departure Hub City
+          {tr("1. Choose Your Departure Hub City")}
         </label>
         <div className="hub-tiles">
           {(["Zürich", "Basel", "Geneva", "Lausanne", "Bern", "Zug"] as CityHub[]).map((city) => {
@@ -413,7 +415,7 @@ export default function SwissTourismExplorer() {
       <div className="mb-8 grid gap-4 md:grid-cols-2">
         <div>
           <label className="mb-2 block text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
-            2. Trip Duration
+            {tr("2. Trip Duration")}
           </label>
           <div className="flex flex-wrap gap-2">
             {(["ALL", "Half-Day", "1 Day", "Weekend (2D)", "Multi-Day (3–5D)"] as DurationFilter[]).map((dur) => (
@@ -422,14 +424,14 @@ export default function SwissTourismExplorer() {
                   selectedDuration === dur ? "bg-orange-500 text-white" : "glass border"
                 }`}
                 style={selectedDuration === dur ? {} : { color: "var(--text-2)" }}>
-                {dur === "ALL" ? "All Durations" : dur}
+                {dur === "ALL" ? tr("All Durations") : tr(dur)}
               </button>
             ))}
           </div>
         </div>
         <div>
           <label className="mb-2 block text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
-            3. Travel Style & Mobility
+            {tr("3. Travel Style & Mobility")}
           </label>
           <div className="flex flex-wrap gap-2">
             {(["ALL", "Senior & Parents Friendly", "Iconic Alps", "Family & Kids", "Scenic Rail & Boat"] as TravelStyle[]).map((style) => (
@@ -438,7 +440,7 @@ export default function SwissTourismExplorer() {
                   selectedStyle === style ? "bg-teal-700 text-white" : "glass border"
                 }`}
                 style={selectedStyle === style ? {} : { color: "var(--text-2)" }}>
-                {style === "ALL" ? "All Styles" : style}
+                {style === "ALL" ? tr("All Styles") : tr(style)}
               </button>
             ))}
           </div>
@@ -447,16 +449,16 @@ export default function SwissTourismExplorer() {
 
       {/* Results count */}
       <p className="mb-4 text-sm" style={{ color: "var(--text-3)" }}>
-        {filteredPlans.length} itinerar{filteredPlans.length === 1 ? "y" : "ies"} from <strong style={{ color: "var(--text)" }}>{selectedHub}</strong>
-        {selectedDuration !== "ALL" ? ` · ${selectedDuration}` : ""}
-        {selectedStyle !== "ALL" ? ` · ${selectedStyle}` : ""}
+        {filteredPlans.length === 1 ? tr("1 itinerary from") : tr("{n} itineraries from", { n: filteredPlans.length })} <strong style={{ color: "var(--text)" }}>{selectedHub}</strong>
+        {selectedDuration !== "ALL" ? ` · ${tr(selectedDuration)}` : ""}
+        {selectedStyle !== "ALL" ? ` · ${tr(selectedStyle)}` : ""}
       </p>
 
       {/* Itinerary Cards */}
       <div className="grid gap-6">
         {filteredPlans.length === 0 && (
           <div className="glass rounded-xl p-8 text-center" style={{ color: "var(--text-2)" }}>
-            No itineraries match your filters. Try selecting "All Durations" or "All Styles".
+            {tr("No itineraries match your filters. Try selecting \"All Durations\" or \"All Styles\".")}
           </div>
         )}
         {filteredPlans.map((plan) => (
@@ -468,22 +470,22 @@ export default function SwissTourismExplorer() {
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="rounded-md bg-orange-500/15 px-2.5 py-1 text-xs font-bold text-orange-400">
-                    From {plan.hub} · {plan.travelTimeFromHub}
+                    {tr("From {hub}", { hub: plan.hub })} · {tr(plan.travelTimeFromHub)}
                   </span>
                   <span className={`rounded-md px-2.5 py-1 text-xs font-bold ${durationColors[plan.duration] ?? ""}`}>
-                    ⏱️ {plan.duration}
+                    ⏱️ {tr(plan.duration)}
                   </span>
                   {plan.styles.map((s) => (
                     <span key={s} className="rounded-md bg-teal-500/10 px-2.5 py-1 text-xs font-semibold text-teal-400">
-                      {s}
+                      {tr(s)}
                     </span>
                   ))}
                 </div>
-                <h3 className="text-xl font-bold" style={{ color: "var(--text)" }}>{plan.title}</h3>
+                <h3 className="text-xl font-bold" style={{ color: "var(--text)" }}>{tr(plan.title)}</h3>
               </div>
               <div className="glass rounded-xl border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs max-w-full">
-                <div className="font-bold text-amber-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🎟️" size={17} /></span>Best Pass:</div>
-                <div style={{ color: "var(--text-2)" }}>{plan.recommendedPass}</div>
+                <div className="font-bold text-amber-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🎟️" size={17} /></span>{tr("Best Pass:")}</div>
+                <div style={{ color: "var(--text-2)" }}>{tr(plan.recommendedPass)}</div>
               </div>
             </div>
 
@@ -491,32 +493,32 @@ export default function SwissTourismExplorer() {
             <div className="grid gap-5 md:grid-cols-12 mb-4">
               <div className="md:col-span-7">
                 <h4 className="mb-2 text-xs font-bold uppercase tracking-wider" style={{ color: "var(--text-2)" }}>
-                  Step-by-Step Timetable
+                  {tr("Step-by-Step Timetable")}
                 </h4>
                 <ol className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
                   {plan.steps.map((step, idx) => (
                     <li key={idx} className="flex gap-2">
                       <span className="font-bold text-orange-400 shrink-0">{idx + 1}.</span>
-                      <span>{step}</span>
+                      <span>{tr(step)}</span>
                     </li>
                   ))}
                 </ol>
               </div>
               <div className="space-y-3 md:col-span-5">
                 <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-3.5 text-xs">
-                  <div className="font-bold text-emerald-400 mb-1"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="👵" size={17} /></span>Mobility & Parents Note:</div>
-                  <p style={{ color: "var(--text-2)" }}>{plan.seniorMobilityNote}</p>
+                  <div className="font-bold text-emerald-400 mb-1"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="👵" size={17} /></span>{tr("Mobility & Parents Note:")}</div>
+                  <p style={{ color: "var(--text-2)" }}>{tr(plan.seniorMobilityNote)}</p>
                 </div>
                 <div className="rounded-xl border border-orange-500/20 bg-orange-500/5 p-3.5 text-xs">
-                  <div className="font-bold text-orange-400 mb-1"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🍛" size={17} /></span>Indian Veg / Chai:</div>
-                  <p style={{ color: "var(--text-2)" }}>{plan.indianFoodNote}</p>
+                  <div className="font-bold text-orange-400 mb-1"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🍛" size={17} /></span>{tr("Indian Veg / Chai:")}</div>
+                  <p style={{ color: "var(--text-2)" }}>{tr(plan.indianFoodNote)}</p>
                 </div>
               </div>
             </div>
 
             {/* Footer: transport + links */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4" style={{ borderColor: "var(--border)" }}>
-              <span className="text-xs" style={{ color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚆" size={17} /></span><strong>{plan.transportMode}</strong>
+              <span className="text-xs" style={{ color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚆" size={17} /></span><strong>{tr(plan.transportMode)}</strong>
               </span>
               <div className="flex flex-wrap gap-2">
                 {plan.officialLinks.map((link) => (
@@ -527,7 +529,7 @@ export default function SwissTourismExplorer() {
                         : "glass border"
                     }`}
                     style={link.type === "ticket" ? {} : { color: "var(--text-2)" }}>
-                    {link.type === "ticket" ? "🎟️ " : "ℹ️ "}{link.label} ↗
+                    {link.type === "ticket" ? "🎟️ " : "ℹ️ "}{tr(link.label)} ↗
                   </a>
                 ))}
               </div>

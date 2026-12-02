@@ -2,6 +2,7 @@
 
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import React, { useState, useMemo } from "react";
+import { useTr } from "@/lib/i18n/client";
 
 type Canton =
   | "ALL" | "ZH" | "BS" | "GE" | "VD" | "ZG" | "BE" | "AG" | "LU"
@@ -241,6 +242,7 @@ const STAGE_COLORS: Record<string, string> = {
 };
 
 export default function CommunityLifeHub() {
+  const { tr, href } = useTr();
   const [selectedCanton, setSelectedCanton] = useState<Canton>("ZH");
   const [selectedLanguage, setSelectedLanguage] = useState<LanguagePillar>("ALL");
   const [selectedStage, setSelectedStage] = useState<LifeStage>("ALL");
@@ -275,13 +277,13 @@ export default function CommunityLifeHub() {
       {/* ── Header ── */}
       <div className="mb-8 glass rounded-2xl p-6 md:p-8 border border-orange-500/20">
         <span className="inline-block rounded-full bg-orange-500/15 px-3 py-1 text-xs font-bold uppercase tracking-wider text-orange-400 mb-3">
-          Swiss-Indian Daily Life Engine
+          {tr("Swiss-Indian Daily Life Engine")}
         </span>
         <h2 className="text-3xl font-extrabold tracking-tight md:text-4xl mb-2" style={{ color: "var(--text)" }}>
-          Your Interactive Life Planner
+          {tr("Your Interactive Life Planner")}
         </h2>
         <p className="text-sm max-w-3xl mb-5" style={{ color: "var(--text-2)" }}>
-          Every errand, deadline, and community resource — filtered to your canton, life stage, and language community. From Day 1 Gemeinde registration to Pillar 3a optimisation.
+          {tr("Every errand, deadline, and community resource — filtered to your canton, life stage, and language community. From Day 1 Gemeinde registration to Pillar 3a optimisation.")}
         </p>
         {/* Search */}
         <div className="relative max-w-md">
@@ -290,7 +292,7 @@ export default function CommunityLifeHub() {
           </svg>
           <input
             type="text"
-            placeholder="Search: Krankenkasse, permit, Gymi, taxes…"
+            placeholder={tr("Search: Krankenkasse, permit, Gymi, taxes…")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full rounded-xl border pl-9 pr-4 py-2.5 text-sm"
@@ -305,7 +307,7 @@ export default function CommunityLifeHub() {
         {/* Canton */}
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: "var(--text-3)" }}>
-            1. Your Canton
+            {tr("1. Your Canton")}
           </label>
           <div className="flex flex-wrap gap-1.5 mb-1">
             {displayedCantons.map((c) => (
@@ -316,7 +318,7 @@ export default function CommunityLifeHub() {
                   selectedCanton === c.code ? "bg-orange-500 text-white" : "glass border"
                 }`}
                 style={selectedCanton === c.code ? {} : { color: "var(--text-2)" }}
-                title={c.name}
+                title={tr(c.name)}
               >
                 {c.code}
               </button>
@@ -326,12 +328,12 @@ export default function CommunityLifeHub() {
             onClick={() => setShowAllCantons(!showAllCantons)}
             className="text-xs text-orange-400 hover:underline mt-1"
           >
-            {showAllCantons ? "Show fewer cantons" : `+ Show all 26 cantons`}
+            {showAllCantons ? tr("Show fewer cantons") : tr("+ Show all 26 cantons")}
           </button>
           {activeCantonInfo && (
             <div className="mt-2 glass rounded-lg p-2.5 text-xs" style={{ color: "var(--text-2)" }}>
-              <span className="font-semibold" style={{ color: "var(--text)" }}>{activeCantonInfo.name}</span>
-              {" · "}{activeCantonInfo.region === "FR" ? "French-speaking" : activeCantonInfo.region === "IT" ? "Italian-speaking" : "German-speaking"}
+              <span className="font-semibold" style={{ color: "var(--text)" }}>{tr(activeCantonInfo.name)}</span>
+              {" · "}{activeCantonInfo.region === "FR" ? tr("French-speaking") : activeCantonInfo.region === "IT" ? tr("Italian-speaking") : tr("German-speaking")}
               {activeCantonInfo.strassenverkehrsamt && (
                 <div className="mt-1">
                   <a href={`https://${activeCantonInfo.strassenverkehrsamt}`} target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">
@@ -346,7 +348,7 @@ export default function CommunityLifeHub() {
         {/* Life Stage */}
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: "var(--text-3)" }}>
-            2. Your Life Stage
+            {tr("2. Your Life Stage")}
           </label>
           <div className="flex flex-col gap-1.5">
             {(["ALL", "New Arrival (0–12m)", "Settled (1–8y)", "Parents Visiting", "Student"] as LifeStage[]).map((s) => (
@@ -358,7 +360,7 @@ export default function CommunityLifeHub() {
                 }`}
                 style={selectedStage === s ? {} : { color: "var(--text-2)" }}
               >
-                {s === "ALL" ? "All Life Stages" : s}
+                {s === "ALL" ? tr("All Life Stages") : tr(s)}
               </button>
             ))}
           </div>
@@ -367,7 +369,7 @@ export default function CommunityLifeHub() {
         {/* Language Pillar */}
         <div>
           <label className="block text-xs font-bold uppercase tracking-wider mb-2" style={{ color: "var(--text-3)" }}>
-            3. Language Community
+            {tr("3. Language Community")}
           </label>
           <div className="flex flex-wrap gap-1.5">
             {(["ALL", "Hindi", "Tamil", "Telugu", "Gujarati", "Marathi", "Bengali", "Kannada", "Malayalam", "Punjabi"] as LanguagePillar[]).map((l) => (
@@ -379,16 +381,16 @@ export default function CommunityLifeHub() {
                 }`}
                 style={selectedLanguage === l ? {} : { color: "var(--text-2)" }}
               >
-                {l === "ALL" ? "All" : l}
+                {l === "ALL" ? tr("All") : tr(l)}
               </button>
             ))}
           </div>
           {languageCommunity && (
             <div className="mt-2 glass rounded-lg p-2.5 text-xs" style={{ color: "var(--text-2)" }}>
               <div className="font-semibold mb-0.5" style={{ color: "var(--text)" }}>{languageCommunity.association}</div>
-              <div className="mb-1">{languageCommunity.cities}</div>
+              <div className="mb-1">{tr(languageCommunity.cities)}</div>
               <a href={languageCommunity.url} target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:underline">
-                Visit website ↗
+                {tr("Visit website")} ↗
               </a>
             </div>
           )}
@@ -397,17 +399,17 @@ export default function CommunityLifeHub() {
 
       {/* ── Results count ── */}
       <p className="text-sm mb-5" style={{ color: "var(--text-3)" }}>
-        Showing <strong style={{ color: "var(--text)" }}>{filteredErrands.length}</strong> guide{filteredErrands.length !== 1 ? "s" : ""}
-        {selectedCanton !== "ALL" && <span> · Canton <strong style={{ color: "var(--text)" }}>{selectedCanton}</strong></span>}
-        {selectedStage !== "ALL" && <span> · <strong style={{ color: "var(--text)" }}>{selectedStage}</strong></span>}
-        {selectedLanguage !== "ALL" && <span> · <strong style={{ color: "var(--text)" }}>{selectedLanguage}</strong></span>}
+        {filteredErrands.length === 1 ? tr("Showing 1 guide") : tr("Showing {n} guides", { n: filteredErrands.length })}
+        {selectedCanton !== "ALL" && <span> · {tr("Canton")} <strong style={{ color: "var(--text)" }}>{selectedCanton}</strong></span>}
+        {selectedStage !== "ALL" && <span> · <strong style={{ color: "var(--text)" }}>{tr(selectedStage)}</strong></span>}
+        {selectedLanguage !== "ALL" && <span> · <strong style={{ color: "var(--text)" }}>{tr(selectedLanguage)}</strong></span>}
       </p>
 
       {/* ── Errand cards ── */}
       <div className="grid gap-4 md:grid-cols-2 mb-10">
         {filteredErrands.length === 0 && (
           <div className="col-span-2 glass rounded-xl p-8 text-center" style={{ color: "var(--text-2)" }}>
-            No guides match these filters. Try &quot;All Life Stages&quot; or a different canton.
+            {tr("No guides match these filters. Try \"All Life Stages\" or a different canton.")}
           </div>
         )}
         {filteredErrands.map((item) => (
@@ -416,37 +418,37 @@ export default function CommunityLifeHub() {
               <EmojiIcon e={item.emoji} size={26} />
               <div className="flex-1 min-w-0">
                 <h3 className="font-bold text-sm leading-tight mb-1.5" style={{ color: "var(--text)" }}>
-                  {item.title}
+                  {tr(item.title)}
                 </h3>
                 <div className="flex flex-wrap gap-1 mb-2">
                   {item.lifeStages.map((s) => (
                     <span key={s} className={`text-xs rounded-full px-2 py-0.5 font-semibold ${STAGE_COLORS[s] ?? ""}`}>
-                      {s}
+                      {tr(s)}
                     </span>
                   ))}
                   {item.deadline && (
                     <span className="text-xs rounded-full px-2 py-0.5 font-semibold bg-red-500/15 text-red-400">
-                      ⏰ {item.deadline}
+                      ⏰ {tr(item.deadline)}
                     </span>
                   )}
                 </div>
               </div>
             </div>
-            <p className="text-xs mb-3 leading-relaxed" style={{ color: "var(--text-2)" }}>{item.summary}</p>
+            <p className="text-xs mb-3 leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(item.summary)}</p>
             {item.microTip && (
               <div className="rounded-lg border border-orange-500/20 bg-orange-500/5 p-2.5 text-xs mb-3">
-                <span className="font-bold text-orange-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>Community tip: </span>
-                <span style={{ color: "var(--text-2)" }}>{item.microTip}</span>
+                <span className="font-bold text-orange-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>{tr("Community tip:")} </span>
+                <span style={{ color: "var(--text-2)" }}>{tr(item.microTip)}</span>
               </div>
             )}
             {item.officialLink && (
               <a
-                href={item.officialLink.url}
+                href={item.officialLink.url.startsWith("/") ? href(item.officialLink.url) : item.officialLink.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-xs text-orange-400 hover:text-orange-300 font-semibold"
               >
-                🔗 {item.officialLink.label} ↗
+                🔗 {tr(item.officialLink.label)} ↗
               </a>
             )}
           </div>
@@ -455,18 +457,18 @@ export default function CommunityLifeHub() {
 
       {/* ── Supermarket Decoder link ── */}
       <a
-        href="/food/supermarket"
+        href={href("/food/supermarket")}
         className="glass rounded-2xl border border-teal-500/20 flex items-center justify-between p-5 card-hover group"
         style={{ textDecoration: "none" }}
       >
         <div>
-          <h3 className="font-bold" style={{ color: "var(--text)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🛒" size={17} /></span>Swiss Supermarket Decoder</h3>
+          <h3 className="font-bold" style={{ color: "var(--text)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🛒" size={17} /></span>{tr("Swiss Supermarket Decoder")}</h3>
           <p className="text-xs mt-0.5" style={{ color: "var(--text-2)" }}>
-            Full guide — dairy, flour, spices, vegetables, label decoder, loyalty cards & shopping hacks
+            {tr("Full guide — dairy, flour, spices, vegetables, label decoder, loyalty cards & shopping hacks")}
           </p>
         </div>
         <span className="text-sm font-semibold text-teal-400 opacity-70 group-hover:opacity-100 transition-opacity shrink-0 ml-4">
-          Open guide →
+          {tr("Open guide")} →
         </span>
       </a>
     </section>

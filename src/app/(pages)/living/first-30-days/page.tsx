@@ -12,17 +12,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "First 30 Days in Switzerland — Indian Expat Checklist",
-  description: "Checklist for Indians arriving in Switzerland: register at the commune within 14 days, health insurance within 3 months, bank, SIM, Serafe fee and transport.",
-  keywords: ["first 30 days Switzerland Indian", "Gemeinde registration Switzerland", "Swiss SIM card new arrival", "health insurance Switzerland new expat", "Swiss bank account Indian passport", "register Switzerland new arrival", "Serafe fee newcomer", "Day 1 Switzerland checklist Indian"],
-  alternates: { canonical: "https://indiaspora.ch/living/first-30-days" },
-  openGraph: {
-    title: "First 30 Days in Switzerland — Indian Expat Checklist",
-    description: "Step-by-step checklist for your first month in Switzerland as an Indian expat.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("First 30 Days in Switzerland — Indian Expat Checklist"),
+    description: tr("Checklist for Indians arriving in Switzerland: register at the commune within 14 days, health insurance within 3 months, bank, SIM, Serafe fee and transport."),
+    keywords: ["first 30 days Switzerland Indian", "Gemeinde registration Switzerland", "Swiss SIM card new arrival", "health insurance Switzerland new expat", "Swiss bank account Indian passport", "register Switzerland new arrival", "Serafe fee newcomer", "Day 1 Switzerland checklist Indian"],
+    alternates: { canonical: "https://indiaspora.ch/living/first-30-days" },
+    openGraph: {
+      title: tr("First 30 Days in Switzerland — Indian Expat Checklist"),
+      description: tr("Step-by-step checklist for your first month in Switzerland as an Indian expat."),
+    },
+  };
+}
 
 const IN_SHORT = [
   "Within 14 days: register at your commune's residents' office (Zurich city: by appointment).",
@@ -130,27 +134,29 @@ const PAGE_FAQS: Faq[] = [
 
 const linkCls = "text-orange-400 hover:underline";
 
-export default function First30DaysPage() {
+export default async function First30DaysPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="First 30 Days in Switzerland"
-        subtitle="Your step-by-step settling-in checklist — from landing to your first month living like a local."
-        badge="🛬 New Arrival Guide"
+        title={tr("First 30 Days in Switzerland")}
+        subtitle={tr("Your step-by-step settling-in checklist — from landing to your first month living like a local.")}
+        badge={tr("🛬 New Arrival Guide")}
         gradient="from-orange-500 to-red-500"
         heroImage="/images/heroes/living-first-30-days.webp"
-        heroImageAlt="First 30 days guide for Indians arriving in Switzerland"
+        heroImageAlt={tr("First 30 days guide for Indians arriving in Switzerland")}
         heroImagePosition="center 40%"
         breadcrumbs={[
-          { label: "Living in Switzerland", href: "/living" },
-          { label: "First 30 Days" },
+          { label: tr("Living in Switzerland"), href: tr.href("/living") },
+          { label: tr("First 30 Days") },
         ]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="glass rounded-2xl p-5 mb-10 border border-orange-500/20">
-          <h2 className="font-bold mb-3 text-orange-400">In short</h2>
+          <h2 className="font-bold mb-3 text-orange-400">{tr("In short")}</h2>
           <ul className="space-y-2 text-sm" style={{ color: "var(--text)" }}>
-            {IN_SHORT.map((b) => (<li key={b} className="flex gap-2"><span className="text-orange-400">•</span>{b}</li>))}
+            {IN_SHORT.map((b) => (<li key={b} className="flex gap-2"><span className="text-orange-400">•</span>{tr(b)}</li>))}
           </ul>
         </div>
 
@@ -158,20 +164,20 @@ export default function First30DaysPage() {
           {checklist.map((week) => (
             <section key={week.week}>
               <h2 className="text-xl font-bold mb-4 flex items-center gap-3" style={{ color: "var(--text)" }}>
-                <span className={`text-xs font-bold px-3 py-1 rounded-full border ${week.color}`}>{week.week}</span>
+                <span className={`text-xs font-bold px-3 py-1 rounded-full border ${week.color}`}>{tr(week.week)}</span>
               </h2>
               <div className="space-y-4">
                 {week.tasks.map((t, i) => (
                   <div key={i} className="glass rounded-xl p-5">
                     <div className="flex items-start justify-between gap-3 mb-2">
-                      <h3 className="font-semibold" style={{ color: "var(--text)" }}>{t.task}</h3>
-                      <span className="shrink-0 text-xs font-mono px-2 py-0.5 rounded bg-white/5" style={{ color: "var(--text-3)" }}>🇨🇭 {t.swissTerm}</span>
+                      <h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr(t.task)}</h3>
+                      <span className="shrink-0 text-xs font-mono px-2 py-0.5 rounded bg-white/5" style={{ color: "var(--text-3)" }}>🇨🇭 {tr(t.swissTerm)}</span>
                     </div>
                     <p className="text-sm" style={{ color: "var(--text-2)" }}>
-                      {t.detail}{" "}
+                      {tr(t.detail)}{" "}
                       {t.href && (t.href.startsWith("http")
-                        ? <a href={t.href} target="_blank" rel="noopener noreferrer" className={linkCls}>More ↗</a>
-                        : <Link href={t.href} className={linkCls}>Read guide →</Link>)}
+                        ? <a href={t.href} target="_blank" rel="noopener noreferrer" className={linkCls}>{tr("More ↗")}</a>
+                        : <Link href={tr.href(t.href)} className={linkCls}>{tr("Read guide →")}</Link>)}
                     </p>
                   </div>
                 ))}
@@ -181,19 +187,19 @@ export default function First30DaysPage() {
         </div>
 
         <section className="mt-12">
-          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <div className="space-y-3">
             {ALREADY_HERE.map((a) => (
               <a key={a.title} href={a.href} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-5 block card-hover">
-                <h3 className="font-semibold text-orange-400 mb-1">{a.title}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{a.text}</p>
+                <h3 className="font-semibold text-orange-400 mb-1">{tr(a.title)}</h3>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(a.text)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <div className="mt-12 glass rounded-2xl p-6 border border-blue-500/20">
-          <h3 className="font-semibold mb-2" style={{ color: "var(--text)" }}>Quick Reference: Key Terms</h3>
+          <h3 className="font-semibold mb-2" style={{ color: "var(--text)" }}>{tr("Quick Reference: Key Terms")}</h3>
           <div className="grid sm:grid-cols-2 gap-2 text-sm mt-4">
             {[
               ["Anmeldung", "Registration at the commune"],
@@ -206,24 +212,24 @@ export default function First30DaysPage() {
               ["Hausrat / Haftpflicht", "Contents / liability insurance"],
             ].map(([de, en]) => (
               <div key={de} className="flex gap-2">
-                <span className="font-semibold text-orange-400 shrink-0">{de}:</span>
-                <span style={{ color: "var(--text-2)" }}>{en}</span>
+                <span className="font-semibold text-orange-400 shrink-0">{tr(de)}:</span>
+                <span style={{ color: "var(--text-2)" }}>{tr(en)}</span>
               </div>
             ))}
           </div>
         </div>
 
         <section className="mt-12">
-          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="space-y-6">
             {RESOURCES.map((g) => (
               <div key={g.group}>
-                <h3 className="text-xs font-bold uppercase tracking-wide mb-2 text-orange-400">{g.group}</h3>
+                <h3 className="text-xs font-bold uppercase tracking-wide mb-2 text-orange-400">{tr(g.group)}</h3>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {g.items.map((r) => (
                     <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-xl p-4 block">
-                      <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{r.name} ↗</p>
-                      <p className="text-xs" style={{ color: "var(--text-3)" }}>{r.what}</p>
+                      <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{tr(r.name)} ↗</p>
+                      <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr(r.what)}</p>
                     </a>
                   ))}
                 </div>
@@ -233,7 +239,7 @@ export default function First30DaysPage() {
         </section>
       </div>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       </div>

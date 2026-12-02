@@ -1,15 +1,19 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Indian Cinema & Entertainment in Switzerland",
-  description: "Watch Bollywood and Indian regional films in Switzerland — screenings, film festivals, streaming platforms, and community events.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Cinema & Entertainment in Switzerland"),
+  description: tr("Watch Bollywood and Indian regional films in Switzerland — screenings, film festivals, streaming platforms, and community events."),
   openGraph: {
-    title: "Indian Cinema & Entertainment in Switzerland",
-    description: "Watch Bollywood and Indian regional films in Switzerland — screenings, film festivals, streaming platforms, and community events.",
+    title: tr("Indian Cinema & Entertainment in Switzerland"),
+    description: tr("Watch Bollywood and Indian regional films in Switzerland — screenings, film festivals, streaming platforms, and community events."),
   },
-};
+  };
+}
 
 const screenings = [
   {
@@ -61,27 +65,28 @@ const radio = [
   { name: "Spotify — Indian Music", url: "https://open.spotify.com/genre/bollywood-page", desc: "Bollywood playlists, Carnatic classical, Punjabi, Tamil, and all regional Indian music genres." },
 ];
 
-export default function CinemaPage() {
+export default async function CinemaPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Cinema & Entertainment"
-        subtitle="From Bollywood blockbusters to regional art cinema — how the Indian community in Switzerland stays connected to Indian screen culture."
-        badge="Film & Media"
+        title={tr("Cinema & Entertainment")}
+        subtitle={tr("From Bollywood blockbusters to regional art cinema — how the Indian community in Switzerland stays connected to Indian screen culture.")}
+        badge={tr("Film & Media")}
         gradient="from-rose-500 to-pink-600"
         heroImage="/images/heroes/culture-cinema.webp"
-        heroImageAlt="Indian cinema and arts event Switzerland"
+        heroImageAlt={tr("Indian cinema and arts event Switzerland")}
         heroImagePosition="center 35%"
         breadcrumbs={[
-          { label: "Culture & Arts", href: "/culture" },
-          { label: "Cinema & Entertainment" },
+          { label: tr("Culture & Arts"), href: tr.href("/culture") },
+          { label: tr("Cinema & Entertainment") },
         ]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Film Screenings & Festivals</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Watch Indian films with the community in Switzerland</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Film Screenings & Festivals")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Watch Indian films with the community in Switzerland")}</p>
           <div className="grid md:grid-cols-2 gap-5">
             {screenings.map((s) => (
               <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-6 card-hover block group">
@@ -89,43 +94,43 @@ export default function CinemaPage() {
                   <div>
                     <OrgLogo name={s.name} />
                     <h3 className="font-semibold group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{s.name}</h3>
-                    <p className="text-xs text-rose-400 mt-0.5">{s.timing} &middot; {s.location}</p>
+                    <p className="text-xs text-rose-400 mt-0.5">{tr(s.timing)} &middot; {tr(s.location)}</p>
                   </div>
                   <span className="text-xs px-2 py-1 rounded-full ml-2 shrink-0" style={{ background: "var(--surface)", color: "var(--text-2)" }}>{s.org}</span>
                 </div>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{s.desc}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(s.desc)}</p>
               </a>
             ))}
           </div>
           <p className="text-xs mt-4" style={{ color: "var(--text-3)" }}>
-            Note: Switzerland has a long cinematic connection with India — an estimated 200+ Indian films have been partially shot on Swiss locations. See{" "}
-            <a href="https://en.wikipedia.org/wiki/Indian_cinema_and_Switzerland" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">Wikipedia: Indian cinema and Switzerland</a> for background.
+            {tr("Note: Switzerland has a long cinematic connection with India — an estimated 200+ Indian films have been partially shot on Swiss locations. See")}{" "}
+            <a href="https://en.wikipedia.org/wiki/Indian_cinema_and_Switzerland" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Wikipedia: Indian cinema and Switzerland")}</a> {tr("for background.")}
           </p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Streaming Platforms</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Watch Indian content from Switzerland</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Streaming Platforms")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Watch Indian content from Switzerland")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {streaming.map((s) => (
               <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 card-hover block group">
                 <OrgLogo name={s.name} />
                 <h3 className="font-semibold text-sm mb-2 group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{s.name}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{s.note}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(s.note)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Indian Radio & Music Streaming</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Stay connected to Indian sounds</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Indian Radio & Music Streaming")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Stay connected to Indian sounds")}</p>
           <div className="grid md:grid-cols-3 gap-4">
             {radio.map((r) => (
               <a key={r.name} href={r.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 card-hover block group">
                 <OrgLogo name={r.name} />
                 <h3 className="font-semibold text-sm mb-2 group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{r.name}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{r.desc}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(r.desc)}</p>
               </a>
             ))}
           </div>

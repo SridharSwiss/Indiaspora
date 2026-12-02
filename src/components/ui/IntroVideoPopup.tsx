@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
+import { useTr } from "@/lib/i18n/client";
 
 // Shows the Indiaspora intro video in a popup once per day per visitor (stored in localStorage).
 // The video file only downloads when the popup opens.
 const KEY = "intro-video-last-shown";
 
 export default function IntroVideoPopup() {
+  const { tr } = useTr();
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -44,20 +46,20 @@ export default function IntroVideoPopup() {
   const reduce = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   return (
-    <div role="dialog" aria-modal="true" aria-label="Welcome to Indiaspora video"
+    <div role="dialog" aria-modal="true" aria-label={tr("Welcome to Indiaspora video")}
       onClick={() => setOpen(false)}
       style={{ position: "fixed", inset: 0, zIndex: 80, background: "rgba(10,8,5,0.72)", display: "flex", alignItems: "center", justifyContent: "center", padding: 16 }}>
       <div onClick={e => e.stopPropagation()}
         style={{ position: "relative", width: "min(920px, 100%)", borderRadius: 18, overflow: "hidden", background: "#0E0C09", border: "1px solid rgba(201,169,110,0.4)", boxShadow: "0 24px 80px rgba(0,0,0,0.5)" }}>
-        <button ref={closeRef} onClick={() => setOpen(false)} aria-label="Close video"
+        <button ref={closeRef} onClick={() => setOpen(false)} aria-label={tr("Close video")}
           style={{ position: "absolute", top: 10, right: 10, zIndex: 2, width: 40, height: 40, borderRadius: 999, border: "1px solid rgba(245,237,224,0.4)", background: "rgba(14,12,9,0.7)", color: "#F5EDE0", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
           <X size={18} />
         </button>
         <video src="/intro.mp4" autoPlay={!reduce} muted playsInline controls preload="auto"
           style={{ display: "block", width: "100%", height: "auto", maxHeight: "80vh", background: "#000" }} />
         <div style={{ padding: "12px 16px", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap", color: "#E3D8C8", fontSize: 13, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-          <span>Welcome to Indiaspora, the community hub for Indians in Switzerland.</span>
-          <button onClick={() => setOpen(false)} style={{ padding: "8px 16px", borderRadius: 999, border: "none", background: "#C9A96E", color: "#1A1410", fontWeight: 700, cursor: "pointer" }}>Explore the site</button>
+          <span>{tr("Welcome to Indiaspora, the community hub for Indians in Switzerland.")}</span>
+          <button onClick={() => setOpen(false)} style={{ padding: "8px 16px", borderRadius: 999, border: "none", background: "#C9A96E", color: "#1A1410", fontWeight: 700, cursor: "pointer" }}>{tr("Explore the site")}</button>
         </div>
       </div>
     </div>

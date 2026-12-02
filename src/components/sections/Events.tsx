@@ -2,9 +2,11 @@ import Link from "next/link";
 import { Calendar, MapPin, ArrowRight, ExternalLink } from "lucide-react";
 import { getHomeEvents } from "@/lib/homeEvents";
 import AnimateIn from "@/components/ui/AnimateIn";
+import { getTr } from "@/lib/i18n/server";
 
 export default async function Events() {
   const shown = await getHomeEvents(3);
+  const tr = await getTr();
 
   return (
     <section id="events" style={{ background: "var(--surface-2)", padding: "clamp(48px,8vw,96px) 0" }}>
@@ -16,15 +18,15 @@ export default async function Events() {
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12 }}>
               <span style={{ width: 32, height: 1, background: "var(--mg)", display: "inline-block" }} aria-hidden />
               <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: "var(--mg)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                What&apos;s On
+                {tr("What's On")}
               </span>
             </div>
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.1, color: "var(--text)", margin: 0 }}>
-              Upcoming <em style={{ fontStyle: "italic" }}>Events</em>
+              {tr("Upcoming")} <em style={{ fontStyle: "italic" }}>{tr("Events")}</em>
             </h2>
           </AnimateIn>
           <AnimateIn from="right">
-          <Link href="/events" style={{
+          <Link href={tr.href("/events")} style={{
             display: "inline-flex", alignItems: "center", gap: 8,
             padding: "11px 22px",
             fontSize: 11, fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase",
@@ -33,7 +35,7 @@ export default async function Events() {
             background: "transparent", textDecoration: "none",
             whiteSpace: "nowrap",
           }}>
-            Full Calendar <ArrowRight style={{ width: 12, height: 12 }} />
+            {tr("Full Calendar")} <ArrowRight style={{ width: 12, height: 12 }} />
           </Link>
           </AnimateIn>
         </div>
@@ -41,7 +43,7 @@ export default async function Events() {
         {/* Event cards */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}
           className="events-grid">
-          {shown.length === 0 && <p style={{ gridColumn: "1 / -1", fontSize: 14, color: "var(--text-2)" }}>No upcoming events are listed right now. Check the full calendar or submit one.</p>}
+          {shown.length === 0 && <p style={{ gridColumn: "1 / -1", fontSize: 14, color: "var(--text-2)" }}>{tr("No upcoming events are listed right now. Check the full calendar or submit one.")}</p>}
           {shown.map((event, i) => {
             const Inner = (
               <>
@@ -66,7 +68,7 @@ export default async function Events() {
                       color: "var(--in-hi)",
                       border: "1px solid rgba(176,141,87,0.35)",
                     }}>
-                      {event.category}
+                      {tr(event.category)}
                     </span>
                   </div>
                 )}
@@ -84,7 +86,7 @@ export default async function Events() {
                     {event.url && <ExternalLink style={{ width: 12, height: 12, color: "var(--text-2)", flexShrink: 0, marginTop: 3 }} />}
                   </div>
                   <p style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.65, marginBottom: 14, display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-                    {event.description}
+                    {event.description ? tr(event.description) : event.description}
                   </p>
                   <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
@@ -133,14 +135,14 @@ export default async function Events() {
         <div style={{ marginTop: 24, padding: "clamp(16px,3vw,28px) clamp(16px,3.5vw,32px)", display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, background: "var(--surface)", border: "1px solid var(--border)", flexWrap: "wrap" }}>
           <div>
             <p style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.1rem", fontWeight: 700, color: "var(--text)", marginBottom: 4 }}>
-              Organising a community event?
+              {tr("Organising a community event?")}
             </p>
             <p style={{ fontSize: 12, color: "var(--text-2)" }}>
-              List it for free on our events calendar, with a link to your own page
+              {tr("List it for free on our events calendar, with a link to your own page")}
             </p>
           </div>
           <Link
-            href="/events/submit"
+            href={tr.href("/events/submit")}
             style={{
               display: "inline-flex", alignItems: "center", gap: 8,
               padding: "12px 24px",
@@ -151,7 +153,7 @@ export default async function Events() {
               transition: "background 0.2s",
             }}
           >
-            Submit an Event <ArrowRight style={{ width: 12, height: 12 }} />
+            {tr("Submit an Event")} <ArrowRight style={{ width: 12, height: 12 }} />
           </Link>
         </div>
       </div>

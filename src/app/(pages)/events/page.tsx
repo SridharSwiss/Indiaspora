@@ -2,17 +2,21 @@ export const revalidate = 0;
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 
 import type { Metadata } from "next";
+import { getTr } from "@/lib/i18n/server";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Indian Community Events in Switzerland 2026 — Diwali, Navratri, Puja & More",
-  description: "Upcoming Indian cultural events in Switzerland 2026 — Diwali Zurich, Navratri Garba, Durga Puja, SICC networking evenings, and festivals across Zurich, Geneva, Basel and Bern.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Community Events in Switzerland 2026 — Diwali, Navratri, Puja & More"),
+  description: tr("Upcoming Indian cultural events in Switzerland 2026 — Diwali Zurich, Navratri Garba, Durga Puja, SICC networking evenings, and festivals across Zurich, Geneva, Basel and Bern."),
   keywords: ["Indian events Switzerland 2026", "Diwali events Zurich 2026", "Navratri Switzerland", "Indian cultural events Zurich", "Durga Puja Switzerland", "Indian festival events Switzerland", "SICC events", "IAGZ events Zurich"],
   openGraph: {
-    title: "Indian Community Events Switzerland 2026",
-    description: "Diwali, Navratri Garba, Durga Puja, and Indian cultural events across Zurich, Geneva, Basel and Bern.",
+    title: tr("Indian Community Events Switzerland 2026"),
+    description: tr("Diwali, Navratri Garba, Durga Puja, and Indian cultural events across Zurich, Geneva, Basel and Bern."),
   },
 };
+}
 import PageHeader from "@/components/ui/PageHeader";
 import { UPCOMING_EVENTS } from "@/lib/data";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -122,6 +126,7 @@ const PAGE_FAQS: Faq[] = [
 ];
 
 export default async function EventsPage() {
+  const tr = await getTr();
   const dbEvents = await getDbEvents();
   const today = new Date();
   today.setHours(0, 0, 0, 0);
@@ -188,14 +193,15 @@ export default async function EventsPage() {
   const curatedUpcoming   = curatedItems.filter(e => e._parsed >= today).sort(monthFirstSort);
   const curatedPast       = curatedItems.filter(e => e._parsed < today).sort((a, b) => b._parsed.getTime() - a._parsed.getTime());
 
-  const strip = (items: EventItem[]) => items.map(({ _parsed: _, ...e }) => e);
+  const localise = <T extends { category: string; description: string }>(e: T): T => ({ ...e, category: e.category ? tr(e.category) : e.category, description: e.description ? tr(e.description) : e.description });
+  const strip = (items: EventItem[]) => items.map(({ _parsed: _, ...e }) => localise(e));
 
   // Banner: approved event within 14 days, else the next upcoming curated event
   const twoWeeksOut = new Date(today);
   twoWeeksOut.setDate(twoWeeksOut.getDate() + 14);
   const featuredRaw = submittedUpcoming.find(e => e._parsed >= today && e._parsed <= twoWeeksOut)
     ?? curatedUpcoming.find(e => e.image) ?? curatedUpcoming[0] ?? null;
-  const featured = featuredRaw ? (({ _parsed: _, ...e }) => e)(featuredRaw) : undefined;
+  const featured = featuredRaw ? (({ _parsed: _, ...e }) => localise(e))(featuredRaw) : undefined;
 
   // Event structured data for Google and AI answer engines (upcoming events with a known date)
   const eventsLd = [...submittedUpcoming, ...curatedUpcoming].slice(0, 30).map(e => ({
@@ -213,13 +219,13 @@ export default async function EventsPage() {
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsLd) }} />
       <PageHeader
-        title="Indian Events in Switzerland 2026"
-        subtitle="From Diwali melas and Garba nights to business summits and food festivals — never miss an event in the Swiss-Indian calendar."
+        title={tr("Indian Events in Switzerland 2026")}
+        subtitle={tr("From Diwali melas and Garba nights to business summits and food festivals — never miss an event in the Swiss-Indian calendar.")}
         gradient="from-violet-500 to-purple-600"
         heroImage="/images/events/garba.webp"
-        heroImageAlt="Indian classical dancers performing on stage"
+        heroImageAlt={tr("Indian classical dancers performing on stage")}
         heroImagePosition="center 30%"
-        breadcrumbs={[{ label: "Events" }]}
+        breadcrumbs={[{ label: tr("Events") }]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -228,12 +234,12 @@ export default async function EventsPage() {
         {submittedUpcoming.length > 0 && (
           <section className="mb-16">
             <div className="flex items-center gap-3 mb-2">
-              <h2 className="text-2xl font-bold" style={{ color: "var(--text)" }}>Community Events</h2>
+              <h2 className="text-2xl font-bold" style={{ color: "var(--text)" }}>{tr("Community Events")}</h2>
               <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "rgba(124,58,237,0.12)", color: "var(--text)", border: "1px solid rgba(124,58,237,0.35)" }}>
-                ✓ Submitted &amp; Approved
+                ✓ {tr("Submitted & Approved")}
               </span>
             </div>
-            <p className="mb-8" style={{ color: "var(--text-2)" }}>Events submitted directly by the Swiss-Indian community and verified by Indiaspora</p>
+            <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Events submitted directly by the Swiss-Indian community and verified by Indiaspora")}</p>
             <EventsGrid events={strip(submittedUpcoming)} featured={featured} />
           </section>
         )}
@@ -242,18 +248,18 @@ export default async function EventsPage() {
         <section className="mb-16">
           <div className="flex items-center gap-3 mb-2">
             <h2 className="text-2xl font-bold" style={{ color: "var(--text)" }}>
-              {submittedUpcoming.length > 0 ? "Curated Calendar" : "Upcoming Events"}
+              {submittedUpcoming.length > 0 ? tr("Curated Calendar") : tr("Upcoming Events")}
             </h2>
             {submittedUpcoming.length > 0 && (
               <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "rgba(184,154,98,0.12)", color: "var(--sf)", border: "1px solid rgba(184,154,98,0.25)" }}>
-                Indiaspora Picks
+                {tr("Indiaspora Picks")}
               </span>
             )}
           </div>
           <p className="mb-8" style={{ color: "var(--text-2)" }}>
             {submittedUpcoming.length > 0
-              ? "Regular community events and festivals curated by Indiaspora"
-              : "Next events in the Swiss-Indian community calendar"}
+              ? tr("Regular community events and festivals curated by Indiaspora")
+              : tr("Next events in the Swiss-Indian community calendar")}
           </p>
           <EventsGrid events={strip(curatedUpcoming)} featured={submittedUpcoming.length === 0 ? featured : undefined} />
         </section>
@@ -261,8 +267,8 @@ export default async function EventsPage() {
         {/* ── Past submitted events ── */}
         {submittedPast.length > 0 && (
           <section className="mb-16">
-            <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Past Community Events</h2>
-            <p className="mb-8" style={{ color: "var(--text-2)" }}>Community-submitted events that have already taken place</p>
+            <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Past Community Events")}</h2>
+            <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Community-submitted events that have already taken place")}</p>
             <EventsGrid events={strip(submittedPast)} muted />
           </section>
         )}
@@ -270,25 +276,25 @@ export default async function EventsPage() {
         {/* ── Past curated events ── */}
         {curatedPast.length > 0 && (
           <section className="mb-16">
-            <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Past Events</h2>
-            <p className="mb-8" style={{ color: "var(--text-2)" }}>Events that have already taken place</p>
+            <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Past Events")}</h2>
+            <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Events that have already taken place")}</p>
             <EventsGrid events={strip(curatedPast)} muted />
           </section>
         )}
 
         {/* Calendar */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Annual Festival Calendar</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Key celebrations through the year for the Swiss-Indian community</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Annual Festival Calendar")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Key celebrations through the year for the Swiss-Indian community")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {monthlyCalendar.map((m) => (
               <div key={m.month} className="glass rounded-2xl p-4">
-                <h3 className="font-semibold text-violet-400 mb-2 text-sm">{m.month}</h3>
+                <h3 className="font-semibold text-violet-400 mb-2 text-sm">{tr(m.month)}</h3>
                 <ul className="space-y-1">
                   {m.events.map((e) => (
                     <li key={e} className="text-xs flex items-center gap-2" style={{ color: "var(--text-2)" }}>
                       <span className="w-1 h-1 rounded-full bg-violet-400 shrink-0" />
-                      {e}
+                      {tr(e)}
                     </li>
                   ))}
                 </ul>
@@ -299,8 +305,8 @@ export default async function EventsPage() {
 
         {/* Stay Informed */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>How to Stay Informed</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Never miss an event — the Swiss-Indian community is active but spread across channels</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("How to Stay Informed")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Never miss an event — the Swiss-Indian community is active but spread across channels")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[
               { title: "IAGZ Events Calendar", body: "The Indian Association of Greater Zurich publishes its events calendar at iagz.ch. Contact: info@iagz.ch" },
@@ -314,8 +320,8 @@ export default async function EventsPage() {
               { title: "Swiss Telugu NRI Forum (STNRI)", body: "STNRI (swisstelugunri.com) is Switzerland's Telugu NRI community platform — connecting Telugu professionals, families and students across Swiss cities with cultural events, networking, and community support." },
             ].map((item) => (
               <div key={item.title} className="glass rounded-2xl p-5">
-                <h3 className="text-sm font-semibold text-violet-400 mb-2">{item.title}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{item.body}</p>
+                <h3 className="text-sm font-semibold text-violet-400 mb-2">{tr(item.title)}</h3>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(item.body)}</p>
               </div>
             ))}
           </div>
@@ -324,20 +330,19 @@ export default async function EventsPage() {
         {/* Submit CTA */}
         <div className="glass rounded-2xl p-8 text-center">
           <div className="text-4xl mb-4">📅</div>
-          <h3 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>Submit Your Event</h3>
+          <h3 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Submit Your Event")}</h3>
           <p className="mb-6" style={{ color: "var(--text-2)" }}>
-            Organising an Indian community event in Switzerland? List it here to reach the Indian community across the country.
-            Submissions are reviewed by our team before they go live.
+            {tr("Organising an Indian community event in Switzerland? List it here to reach the Indian community across the country. Submissions are reviewed by our team before they go live.")}
           </p>
           <Link
-            href="/events/submit"
+            href={tr.href("/events/submit")}
             className="inline-block px-8 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 font-semibold text-white hover:from-violet-600 hover:to-purple-700 transition-all"
           >
-            Submit an Event →
+            {tr("Submit an Event →")}
           </Link>
         </div>
       </div>
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
     </div>
   );
 }

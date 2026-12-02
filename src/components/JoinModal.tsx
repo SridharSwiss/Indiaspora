@@ -1,6 +1,7 @@
 "use client";
 
 import { TIERS } from "@/lib/tiers";
+import { useTr } from "@/lib/i18n/client";
 import { useState, useEffect, useCallback } from "react";
 import { X, ChevronRight, CheckCircle2, Loader2, User, Mail, MapPin, Briefcase, ChevronDown } from "lucide-react";
 
@@ -24,6 +25,7 @@ interface Props {
 type Step = "tier" | "details" | "success";
 
 export default function JoinModal({ open, onClose }: Props) {
+  const { tr } = useTr();
   const [step, setStep] = useState<Step>("tier");
   const [tier, setTier] = useState("Community");
   const [form, setForm] = useState({ ...EMPTY_FORM });
@@ -62,10 +64,10 @@ export default function JoinModal({ open, onClose }: Props) {
   }, []);
 
   const submit = async () => {
-    if (!form.full_name.trim()) { setError("Please enter your full name."); return; }
-    if (!form.email.trim()) { setError("Please enter your email address."); return; }
+    if (!form.full_name.trim()) { setError(tr("Please enter your full name.")); return; }
+    if (!form.email.trim()) { setError(tr("Please enter your email address.")); return; }
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRe.test(form.email)) { setError("Please enter a valid email address."); return; }
+    if (!emailRe.test(form.email)) { setError(tr("Please enter a valid email address.")); return; }
 
     setLoading(true); setError("");
     try {
@@ -75,11 +77,11 @@ export default function JoinModal({ open, onClose }: Props) {
         body: JSON.stringify({ ...form, tier }),
       });
       const json = await res.json();
-      if (!res.ok) { setError(json.error || "Something went wrong. Please try again."); return; }
+      if (!res.ok) { setError(json.error || tr("Something went wrong. Please try again.")); return; }
       setSuccessEmail(form.email);
       setStep("success");
     } catch {
-      setError("Network error. Please check your connection and try again.");
+      setError(tr("Network error. Please check your connection and try again."));
     } finally {
       setLoading(false);
     }
@@ -91,7 +93,7 @@ export default function JoinModal({ open, onClose }: Props) {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Join Indiaspora Community"
+      aria-label={tr("Join Indiaspora Community")}
       style={{
         position: "fixed", inset: 0, zIndex: 1000,
         display: "flex", alignItems: "center", justifyContent: "center",
@@ -117,7 +119,7 @@ export default function JoinModal({ open, onClose }: Props) {
         {/* Close button */}
         <button
           onClick={onClose}
-          aria-label="Close"
+          aria-label={tr("Close")}
           style={{
             position: "absolute", top: 16, right: 16, zIndex: 10,
             width: 34, height: 34, borderRadius: "50%",
@@ -152,7 +154,7 @@ export default function JoinModal({ open, onClose }: Props) {
                       {done ? "✓" : i + 1}
                     </div>
                     <span style={{ fontSize: 12, fontWeight: 700, color: current ? "var(--text)" : done ? "#059669" : "var(--text-3)" }}>
-                      {s === "tier" ? "Choose Plan" : "Your Details"}
+                      {s === "tier" ? tr("Choose Plan") : tr("Your Details")}
                     </span>
                     {i === 0 && (
                       <ChevronRight size={14} style={{ color: "var(--text-3)", flexShrink: 0 }} />
@@ -163,12 +165,12 @@ export default function JoinModal({ open, onClose }: Props) {
             </div>
 
             <h2 style={{ margin: "0 0 4px", fontSize: 22, fontWeight: 800, color: "var(--text)", fontFamily: "'Syne',system-ui,sans-serif", letterSpacing: "-0.03em" }}>
-              {step === "tier" ? "Join Indiaspora" : "Tell us about yourself"}
+              {step === "tier" ? tr("Join Indiaspora") : tr("Tell us about yourself")}
             </h2>
             <p style={{ margin: "0 0 24px", fontSize: 14, color: "var(--text-2)", lineHeight: 1.6 }}>
               {step === "tier"
-                ? "Choose your membership level — you can upgrade anytime."
-                : "A few quick details to personalise your experience."}
+                ? tr("Choose your membership level — you can upgrade anytime.")
+                : tr("A few quick details to personalise your experience.")}
             </p>
           </div>
         )}
@@ -199,21 +201,21 @@ export default function JoinModal({ open, onClose }: Props) {
                       background: "linear-gradient(135deg,var(--sf),var(--sf-hi))",
                       color: "#fff", fontSize: 9.5, fontWeight: 800, padding: "3px 10px",
                       borderRadius: 999, textTransform: "uppercase", letterSpacing: "0.1em",
-                    }}>Most Popular</div>
+                    }}>{tr("Most Popular")}</div>
                   )}
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 10 }}>
-                    <div style={{ fontSize: 16, fontWeight: 800, color: t.color }}>{t.label}</div>
+                    <div style={{ fontSize: 16, fontWeight: 800, color: t.color }}>{tr(t.label)}</div>
                     {tier === t.id && (
                       <CheckCircle2 size={18} style={{ color: t.color, flexShrink: 0 }} />
                     )}
                   </div>
                   <div style={{ fontSize: 24, fontWeight: 800, color: "var(--text)", letterSpacing: "-0.04em", marginBottom: 4 }}>{t.price}</div>
-                  <div style={{ fontSize: 12, color: "var(--text-2)", marginBottom: 14, lineHeight: 1.5 }}>{t.desc}</div>
+                  <div style={{ fontSize: 12, color: "var(--text-2)", marginBottom: 14, lineHeight: 1.5 }}>{tr(t.desc)}</div>
                   <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 7 }}>
                     {t.features.map(f => (
                       <li key={f} style={{ display: "flex", gap: 7, alignItems: "flex-start", fontSize: 12, color: "var(--text-2)" }}>
                         <CheckCircle2 size={13} style={{ color: t.color, flexShrink: 0, marginTop: 1 }} />
-                        {f}
+                        {tr(f)}
                       </li>
                     ))}
                   </ul>
@@ -235,7 +237,7 @@ export default function JoinModal({ open, onClose }: Props) {
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.9"; (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "none"; }}
               >
-                Continue <ChevronRight size={16} />
+                {tr("Continue")} <ChevronRight size={16} />
               </button>
             </div>
           </div>
@@ -254,7 +256,7 @@ export default function JoinModal({ open, onClose }: Props) {
 
             {/* Name */}
             <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>Full Name <span style={{ color: "var(--sf)" }}>*</span></span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{tr("Full Name")} <span style={{ color: "var(--sf)" }}>*</span></span>
               <div style={{ position: "relative" }}>
                 <User size={14} style={{ position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)", pointerEvents: "none" }} />
                 <input
@@ -272,7 +274,7 @@ export default function JoinModal({ open, onClose }: Props) {
 
             {/* Email */}
             <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>Email Address <span style={{ color: "var(--sf)" }}>*</span></span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{tr("Email Address")} <span style={{ color: "var(--sf)" }}>*</span></span>
               <div style={{ position: "relative" }}>
                 <Mail size={14} style={{ position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)", pointerEvents: "none" }} />
                 <input
@@ -290,7 +292,7 @@ export default function JoinModal({ open, onClose }: Props) {
             {/* City + Profession side by side on wider screens */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>City</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{tr("City")}</span>
                 <div style={{ position: "relative" }}>
                   <MapPin size={14} style={{ position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)", pointerEvents: "none", zIndex: 1 }} />
                   <select
@@ -299,20 +301,20 @@ export default function JoinModal({ open, onClose }: Props) {
                     className="jm-input"
                     style={{ padding: "11px 36px 11px 36px", appearance: "none", WebkitAppearance: "none" }}
                   >
-                    <option value="">Select city…</option>
-                    {SWISS_CITIES.map(c => <option key={c} value={c}>{c}</option>)}
+                    <option value="">{tr("Select city…")}</option>
+                    {SWISS_CITIES.map(c => <option key={c} value={c}>{c === "Other" ? tr("Other") : c}</option>)}
                   </select>
                   <ChevronDown size={14} style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)", pointerEvents: "none" }} />
                 </div>
               </label>
 
               <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>Profession</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{tr("Profession")}</span>
                 <div style={{ position: "relative" }}>
                   <Briefcase size={14} style={{ position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)", pointerEvents: "none" }} />
                   <input
                     type="text"
-                    placeholder="Software Engineer"
+                    placeholder={tr("Software Engineer")}
                     value={form.profession}
                     onChange={e => setForm(f => ({ ...f, profession: e.target.value }))}
                     className="jm-input"
@@ -324,7 +326,7 @@ export default function JoinModal({ open, onClose }: Props) {
 
             {/* Interests */}
             <div>
-              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", marginBottom: 10 }}>Your Interests</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", marginBottom: 10 }}>{tr("Your Interests")}</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
                 {INTERESTS.map(i => (
                   <button
@@ -333,7 +335,7 @@ export default function JoinModal({ open, onClose }: Props) {
                     onClick={() => toggleInterest(i)}
                     className={`jm-interest${form.interests.includes(i) ? " active" : ""}`}
                   >
-                    {i}
+                    {tr(i)}
                   </button>
                 ))}
               </div>
@@ -348,7 +350,7 @@ export default function JoinModal({ open, onClose }: Props) {
                 style={{ width: 16, height: 16, accentColor: "var(--sf)", cursor: "pointer", marginTop: 2, flexShrink: 0 }}
               />
               <span style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.55 }}>
-                Send me the monthly Indiaspora newsletter with events, news and community highlights.
+                {tr("Send me the monthly Indiaspora newsletter with events, news and community highlights.")}
               </span>
             </label>
 
@@ -367,7 +369,7 @@ export default function JoinModal({ open, onClose }: Props) {
                 onMouseEnter={e => (e.currentTarget as HTMLElement).style.background = "var(--surface-3)"}
                 onMouseLeave={e => (e.currentTarget as HTMLElement).style.background = "var(--surface-2)"}
               >
-                ← Back
+                {tr("← Back")}
               </button>
               <button
                 onClick={submit}
@@ -384,7 +386,7 @@ export default function JoinModal({ open, onClose }: Props) {
                 }}
               >
                 {loading && <Loader2 size={15} style={{ animation: "jmSpin 1s linear infinite" }} />}
-                {loading ? "Joining…" : "Join the Community 🪔"}
+                {loading ? tr("Joining…") : tr("Join the Community 🪔")}
               </button>
             </div>
           </div>
@@ -403,14 +405,14 @@ export default function JoinModal({ open, onClose }: Props) {
               boxShadow: "0 8px 28px rgba(5,150,105,0.3)",
             }}>🪔</div>
             <h2 style={{ margin: "0 0 8px", fontSize: 26, fontWeight: 800, color: "var(--text)", fontFamily: "'Syne',system-ui,sans-serif", letterSpacing: "-0.03em" }}>
-              Welcome to Indiaspora!
+              {tr("Welcome to Indiaspora!")}
             </h2>
             <p style={{ margin: "0 0 8px", fontSize: 15, color: "var(--text-2)", lineHeight: 1.7 }}>
-              Your application is now pending review. We&apos;ll be in touch within 1–2 business days.
+              {tr("Your application is now pending review. We'll be in touch within 1–2 business days.")}
             </p>
             {successEmail && (
               <p style={{ margin: "0 0 32px", fontSize: 13, color: "var(--text-3)" }}>
-                A confirmation email has been sent to <strong style={{ color: "var(--text-2)" }}>{successEmail}</strong>
+                {tr("A confirmation email has been sent to")} <strong style={{ color: "var(--text-2)" }}>{successEmail}</strong>
               </p>
             )}
             <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>
@@ -427,7 +429,7 @@ export default function JoinModal({ open, onClose }: Props) {
                 onMouseEnter={e => { (e.currentTarget as HTMLElement).style.opacity = "0.9"; (e.currentTarget as HTMLElement).style.transform = "translateY(-1px)"; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLElement).style.opacity = "1"; (e.currentTarget as HTMLElement).style.transform = "none"; }}
               >
-                Start Exploring →
+                {tr("Start Exploring →")}
               </button>
             </div>
           </div>

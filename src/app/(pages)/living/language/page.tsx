@@ -20,17 +20,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Language Requirements & Integration Courses in Switzerland for Indians",
-  description: "Language levels for the C permit and Swiss citizenship, the fide test and its fees, subsidised German and French courses in Zurich, Basel, Geneva, Bern and Vaud.",
-  keywords: ["language requirement C permit Switzerland", "fide test", "A2 B1 Swiss citizenship", "subsidised German course Zurich", "French course Geneva integration", "Swiss German vs Standard German"],
-  alternates: { canonical: "https://indiaspora.ch/living/language" },
-  openGraph: {
-    title: "Language Requirements & Integration Courses in Switzerland",
-    description: "C permit and naturalisation language levels, the fide test and subsidised courses by canton.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Language Requirements & Integration Courses in Switzerland for Indians"),
+    description: tr("Language levels for the C permit and Swiss citizenship, the fide test and its fees, subsidised German and French courses in Zurich, Basel, Geneva, Bern and Vaud."),
+    keywords: ["language requirement C permit Switzerland", "fide test", "A2 B1 Swiss citizenship", "subsidised German course Zurich", "French course Geneva integration", "Swiss German vs Standard German"],
+    alternates: { canonical: "https://indiaspora.ch/living/language" },
+    openGraph: {
+      title: tr("Language Requirements & Integration Courses in Switzerland"),
+      description: tr("C permit and naturalisation language levels, the fide test and subsidised courses by canton."),
+    },
+  };
+}
 
 const SRC = {
   semLang: "https://www.sem.admin.ch/en/language-requirements",
@@ -96,37 +100,39 @@ function A({ href, children }: { href: string; children: React.ReactNode }) {
   return <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }} className="hover:underline">{children}</a>;
 }
 
-export default function LanguagePage() {
+export default async function LanguagePage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Language Requirements & Courses"
-        subtitle="Which level you need for a C permit or Swiss citizenship, how the fide test works, and where to find subsidised courses."
-        badge="Language Guide"
+        title={tr("Language Requirements & Courses")}
+        subtitle={tr("Which level you need for a C permit or Swiss citizenship, how the fide test works, and where to find subsidised courses.")}
+        badge={tr("Language Guide")}
         gradient="from-teal-500 to-cyan-500"
         heroImage="/images/heroes/living-language.webp"
-        heroImageAlt="Swiss language learning guide for Indian expats"
+        heroImageAlt={tr("Swiss language learning guide for Indian expats")}
         heroImagePosition="center 50%"
         breadcrumbs={[
-          { label: "Living", href: "/living" },
-          { label: "Language" },
+          { label: tr("Living"), href: tr.href("/living") },
+          { label: tr("Language") },
         ]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <section className="glass rounded-2xl p-6 border border-teal-500/30">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>In short</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Family reunification, B/C permits and naturalisation require proof of a national language (<A href={SRC.semLang}>SEM</A>).</li>
-            <li>• C permit: at least <strong>A2 spoken, A1 written</strong> (Canton of Zurich, <A href={SRC.zhC}>zh.ch</A>).</li>
-            <li>• Swiss citizenship: at least <strong>B1 spoken, A2 written</strong> (<A href={SRC.semNat}>SEM</A>); cantons may ask for more.</li>
-            <li>• The <strong>fide test</strong> covers A1–B1 and costs CHF 250 for both parts (<A href={SRC.fideTest}>fide</A>).</li>
-            <li>• Cantons and cities subsidise German and French courses; start at your canton&apos;s integration office.</li>
+            <li>{tr("• Family reunification, B/C permits and naturalisation require proof of a national language (")}<A href={SRC.semLang}>{tr("SEM")}</A>).</li>
+            <li>{tr("• C permit: at least")}{" "}<strong>{tr("A2 spoken, A1 written")}</strong>{" "}{tr("(Canton of Zurich,")}{" "}<A href={SRC.zhC}>zh.ch</A>).</li>
+            <li>{tr("• Swiss citizenship: at least")}{" "}<strong>{tr("B1 spoken, A2 written")}</strong> (<A href={SRC.semNat}>{tr("SEM")}</A>{tr("); cantons may ask for more.")}</li>
+            <li>{tr("• The")}{" "}<strong>{tr("fide test")}</strong>{" "}{tr("covers A1–B1 and costs CHF 250 for both parts (")}<A href={SRC.fideTest}>{tr("fide")}</A>).</li>
+            <li>{tr("• Cantons and cities subsidise German and French courses; start at your canton's integration office.")}</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Step by step</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Step by step")}</h2>
           <ol className="space-y-3">
             {[
               "Find out which language counts where you live: German (e.g. Zurich, Basel, Bern), French (Geneva, Vaud) or Italian (Ticino). The level must be in the language of your place of residence.",
@@ -137,23 +143,23 @@ export default function LanguagePage() {
             ].map((t, i) => (
               <li key={i} className="glass rounded-xl p-4 flex gap-3" style={{ color: "var(--text-2)" }}>
                 <span className="shrink-0 w-7 h-7 rounded-full bg-teal-500/20 text-teal-400 font-bold flex items-center justify-center">{i + 1}</span>
-                <span>{t}</span>
+                <span>{tr(t)}</span>
               </li>
             ))}
           </ol>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Minimum levels</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Minimum levels")}</h2>
           <div className="glass rounded-2xl p-2" style={{ overflowX: "auto" }}>
             <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
-              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">Situation</th><th className="p-3">Spoken</th><th className="p-3">Written</th><th className="p-3">Note</th></tr></thead>
+              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">{tr("Situation")}</th><th className="p-3">{tr("Spoken")}</th><th className="p-3">{tr("Written")}</th><th className="p-3">{tr("Note")}</th></tr></thead>
               <tbody>
                 {levels.map((l) => (
                   <tr key={l.step} className="border-t" style={{ borderColor: "var(--border)", color: "var(--text-2)" }}>
                     <td className="p-3 font-medium" style={{ color: "var(--text)" }}>{l.step}</td>
-                    <td className="p-3">{l.spoken}</td><td className="p-3">{l.written}</td>
-                    <td className="p-3">{l.note} <A href={l.src}>Source</A></td>
+                    <td className="p-3">{tr(l.spoken)}</td><td className="p-3">{tr(l.written)}</td>
+                    <td className="p-3">{tr(l.note)} <A href={l.src}>{tr("Source")}</A></td>
                   </tr>
                 ))}
               </tbody>
@@ -161,54 +167,54 @@ export default function LanguagePage() {
           </div>
           <div className="glass rounded-2xl p-2 mt-4" style={{ overflowX: "auto" }}>
             <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
-              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">fide test</th><th className="p-3">Fee</th><th className="p-3">Duration</th></tr></thead>
+              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">{tr("fide test")}</th><th className="p-3">{tr("Fee")}</th><th className="p-3">{tr("Duration")}</th></tr></thead>
               <tbody style={{ color: "var(--text-2)" }}>
-                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">Full test (oral + written)</td><td className="p-3">CHF 250</td><td className="p-3">100 min</td></tr>
-                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">Oral only (speaking &amp; comprehension)</td><td className="p-3">CHF 170</td><td className="p-3">40 min</td></tr>
-                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">Written only (reading &amp; writing)</td><td className="p-3">CHF 120</td><td className="p-3">60 min</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">{tr("Full test (oral + written)")}</td><td className="p-3">{tr("CHF 250")}</td><td className="p-3">{tr("100 min")}</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">{tr("Oral only (speaking & comprehension)")}</td><td className="p-3">{tr("CHF 170")}</td><td className="p-3">{tr("40 min")}</td></tr>
+                <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">{tr("Written only (reading & writing)")}</td><td className="p-3">{tr("CHF 120")}</td><td className="p-3">{tr("60 min")}</td></tr>
               </tbody>
             </table>
-            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>Source: <A href={SRC.fideTest}>fide-service.ch</A>. Results arrive by post after about four weeks.</p>
+            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<A href={SRC.fideTest}>fide-service.ch</A>{tr(". Results arrive by post after about four weeks.")}</p>
           </div>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-amber-500/20">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Tips for Indians</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Tips for Indians")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Good English does not count as proof: the level must be in a Swiss national language.</li>
-            <li>• Learn Standard German first. It is used in writing, media and official tests; Swiss German dialects differ by region.</li>
-            <li>• If you move canton (e.g. Zurich to Geneva), the required language may change.</li>
-            <li>• Ask about childcare: some subsidised courses in Zurich and Bern offer it, useful for parents.</li>
+            <li>{tr("• Good English does not count as proof: the level must be in a Swiss national language.")}</li>
+            <li>{tr("• Learn Standard German first. It is used in writing, media and official tests; Swiss German dialects differ by region.")}</li>
+            <li>{tr("• If you move canton (e.g. Zurich to Geneva), the required language may change.")}</li>
+            <li>{tr("• Ask about childcare: some subsidised courses in Zurich and Bern offer it, useful for parents.")}</li>
           </ul>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-sky-500/20">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Planning a C permit or citizenship? Get your certificate before you apply, since naturalisation needs proof at the time of application (<A href={SRC.semNat}>SEM</A>).</li>
-            <li>• Already at B1 or higher? fide points you to the fide dossier instead of the test (<A href={SRC.fideTest}>fide</A>).</li>
-            <li>• A degree completed in German, or at least three years of Swiss compulsory school, can count as proof in Zurich (<A href={SRC.zhC}>zh.ch</A>).</li>
+            <li>{tr("• Planning a C permit or citizenship? Get your certificate before you apply, since naturalisation needs proof at the time of application (")}<A href={SRC.semNat}>{tr("SEM")}</A>).</li>
+            <li>{tr("• Already at B1 or higher? fide points you to the fide dossier instead of the test (")}<A href={SRC.fideTest}>{tr("fide")}</A>).</li>
+            <li>{tr("• A degree completed in German, or at least three years of Swiss compulsory school, can count as proof in Zurich (")}<A href={SRC.zhC}>zh.ch</A>).</li>
           </ul>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-red-500/20">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Common mistakes to avoid")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Booking a certificate that is not on the SEM list of recognised certificates.</li>
-            <li>• Registering for fide too late: centres need at least 15 days.</li>
-            <li>• Assuming the federal minimum applies everywhere: some cantons ask for more for citizenship.</li>
+            <li>{tr("• Booking a certificate that is not on the SEM list of recognised certificates.")}</li>
+            <li>{tr("• Registering for fide too late: centres need at least 15 days.")}</li>
+            <li>{tr("• Assuming the federal minimum applies everywhere: some cantons ask for more for citizenship.")}</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="space-y-4">
             {resources.map((g) => (
               <div key={g.group} className="glass rounded-2xl p-5">
-                <h3 className="font-semibold text-teal-400 mb-3">{g.group}</h3>
+                <h3 className="font-semibold text-teal-400 mb-3">{tr(g.group)}</h3>
                 <ul className="space-y-2">
                   {g.items.map((r) => (
-                    <li key={r.url} style={{ color: "var(--text-2)" }}><A href={r.url}>{r.name}</A> — {r.what}</li>
+                    <li key={r.url} style={{ color: "var(--text-2)" }}><A href={r.url}>{tr(r.name)}</A> — {tr(r.what)}</li>
                   ))}
                 </ul>
               </div>
@@ -217,10 +223,10 @@ export default function LanguagePage() {
         </section>
       </div>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits L, B, C</Link> · <Link href="/living/education" style={{ color: "var(--in)" }}>Education</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
+        <p className="mt-3">{tr("Related:")}{" "}<Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("Permits L, B, C")}</Link> · <Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{tr("Education")}</Link> · <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("First 30 days")}</Link></p>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 "use client";
+import { useTr } from "@/lib/i18n/client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -72,6 +73,7 @@ const CARDS = [
 ];
 
 export default function ImageCards() {
+  const { tr, href } = useTr();
   const [active, setActive] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const dragStart = useRef(0);
@@ -112,7 +114,7 @@ export default function ImageCards() {
             color: "var(--sf-hi)",
           }}>
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: card.accent, flexShrink: 0, transition: "background 0.5s" }} aria-hidden />
-            Explore Indiaspora
+            {tr("Explore Indiaspora")}
           </div>
           <h2 style={{
             fontFamily: "'Playfair Display', Georgia, serif",
@@ -120,7 +122,7 @@ export default function ImageCards() {
             fontWeight: 700, lineHeight: 1.15,
             color: "var(--text)", margin: 0,
           }}>
-            Everything the Swiss-Indian community needs
+            {tr("Everything the Swiss-Indian community needs")}
           </h2>
         </div>
 
@@ -184,19 +186,19 @@ export default function ImageCards() {
                 background: card.accent, color: "#111",
                 fontSize: 11, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase",
                 marginBottom: 10,
-              }}>{card.label}</span>
+              }}>{tr(card.label)}</span>
               <h3 style={{
                 fontFamily: "'Playfair Display', Georgia, serif",
                 fontSize: "clamp(1.5rem, 3.5vw, 2.4rem)",
                 fontWeight: 700, color: "#fff", lineHeight: 1.1,
                 margin: "0 0 10px",
-              }}>{card.title}</h3>
+              }}>{tr(card.title)}</h3>
               <p style={{
                 color: "rgba(255,255,255,0.75)", fontSize: "clamp(0.82rem,1.4vw,0.95rem)",
                 margin: "0 0 20px", maxWidth: 480, lineHeight: 1.6,
-              }}>{card.sub}</p>
+              }}>{tr(card.sub)}</p>
               <Link
-                href={card.href}
+                href={href(card.href)}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 8,
                   padding: "10px 22px", borderRadius: 999,
@@ -207,14 +209,14 @@ export default function ImageCards() {
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.85"; }}
                 onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.opacity = "1"; }}
               >
-                Explore →
+                {tr("Explore")} →
               </Link>
             </div>
 
             {/* Prev/Next controls */}
             <button
               onClick={prev}
-              aria-label="Previous"
+              aria-label={tr("Previous")}
               style={{
                 position: "absolute", left: 16, top: "50%", transform: "translateY(-50%)",
                 width: 40, height: 40, borderRadius: "50%",
@@ -229,7 +231,7 @@ export default function ImageCards() {
             </button>
             <button
               onClick={next}
-              aria-label="Next"
+              aria-label={tr("Next")}
               style={{
                 position: "absolute", right: 16, top: "50%", transform: "translateY(-50%)",
                 width: 40, height: 40, borderRadius: "50%",
@@ -252,7 +254,7 @@ export default function ImageCards() {
                 <button
                   key={i}
                   onClick={() => { setActive(i); resetTimer(); }}
-                  aria-label={`Slide ${i + 1}`}
+                  aria-label={tr("Slide {n}", { n: i + 1 })}
                   style={{
                     width: i === active ? 22 : 6, height: 6, borderRadius: 99,
                     background: i === active ? card.accent : "rgba(255,255,255,0.35)",
@@ -314,7 +316,7 @@ export default function ImageCards() {
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   transition: "color 0.3s",
                 }}>
-                  {c.label}
+                  {tr(c.label)}
                 </span>
               </button>
             ))}

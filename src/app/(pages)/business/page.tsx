@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTr } from "@/lib/i18n/server";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import OrgLogo from "@/components/ui/OrgLogo";
@@ -43,24 +44,28 @@ const PAGE_FAQS: Faq[] = [
   { q: "How can I promote my business to the Indian community?", a: "See Advertise for banners, newsletter features and sponsored listings, or get your business listed for free.", links: [{ label: "Advertise", href: "/advertise" }, { label: "Get listed", href: "/get-verified" }] },
 ];
 
-export const metadata: Metadata = {
-  title: "Indian Business Network in Switzerland: Jobs, Chambers, Startups",
-  description: "Business resources for Indians in Switzerland: India–Swiss chambers of commerce and networks, jobs and work permits, Indian-founded startups and professional services.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Business Network in Switzerland: Jobs, Chambers, Startups"),
+  description: tr("Business resources for Indians in Switzerland: India–Swiss chambers of commerce and networks, jobs and work permits, Indian-founded startups and professional services."),
   alternates: { canonical: "https://indiaspora.ch/business" },
 };
+}
 
-export default function BusinessPage() {
+export default async function BusinessPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Business & Career in Switzerland"
-        subtitle="Advance your career in one of the world's most competitive economies. Connect with Indian professionals, explore top employers, and navigate work permits."
-        badge="Networks &amp; job portals"
+        title={tr("Business & Career in Switzerland")}
+        subtitle={tr("Advance your career in one of the world's most competitive economies. Connect with Indian professionals, explore top employers, and navigate work permits.")}
+        badge={tr("Networks & job portals")}
         gradient="from-teal-500 to-cyan-600"
         heroImage="/images/heroes/business-networking.webp"
-        heroImageAlt="Indian business community Switzerland"
+        heroImageAlt={tr("Indian business community Switzerland")}
         heroImagePosition="center 35%"
-        breadcrumbs={[{ label: "Business & Career" }]}
+        breadcrumbs={[{ label: tr("Business & Career") }]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -69,33 +74,33 @@ export default function BusinessPage() {
         <div className="glass rounded-2xl p-5 mb-16 border border-teal-500/20">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
             <div>
-              <div className="text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">India-EFTA TEPA</div>
-              <p className="text-xs" style={{ color: "var(--text-2)" }}>The India-EFTA Trade and Economic Partnership Agreement entered into force in <strong style={{ color: "var(--text)" }}>October 2025</strong> — opening major new opportunities for Swiss-Indian business.</p>
+              <div className="text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">{tr("India-EFTA TEPA")}</div>
+              <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("The India-EFTA Trade and Economic Partnership Agreement entered into force in")} <strong style={{ color: "var(--text)" }}>{tr("October 2025")}</strong> {tr("— opening major new opportunities for Swiss-Indian business.")}</p>
             </div>
             <div>
-              <div className="text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">Bilateral Trade (2024)</div>
-              <p className="text-xs" style={{ color: "var(--text-2)" }}>India-Switzerland total trade reached <strong style={{ color: "var(--text)" }}>CHF 22.4 billion</strong> in 2024, spanning pharma, machinery, watches, chemicals, and IT services.</p>
+              <div className="text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">{tr("Bilateral Trade (2024)")}</div>
+              <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("India-Switzerland total trade reached")} <strong style={{ color: "var(--text)" }}>{tr("CHF 22.4 billion")}</strong> {tr("in 2024, spanning pharma, machinery, watches, chemicals, and IT services.")}</p>
             </div>
             <div>
-              <div className="text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">Startup Ecosystem</div>
-              <p className="text-xs" style={{ color: "var(--text-2)" }}>Switzerland ranks <strong style={{ color: "var(--text)" }}>#8 globally</strong> in startup ecosystems. CHF 1.47bn raised in H1 2025. Infosys expanding at The Circle, Zurich Airport.</p>
+              <div className="text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">{tr("Startup Ecosystem")}</div>
+              <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("Switzerland ranks")} <strong style={{ color: "var(--text)" }}>{tr("#8 globally")}</strong> {tr("in startup ecosystems. CHF 1.47bn raised in H1 2025. Infosys expanding at The Circle, Zurich Airport.")}</p>
             </div>
           </div>
         </div>
 
         {/* Networks */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Professional Networks & Chambers</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Connect with established Indian business associations in Switzerland</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Professional Networks & Chambers")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Connect with established Indian business associations in Switzerland")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {networks.map((n) => (
               <a key={n.name} href={n.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 card-hover block group">
                 <div className="flex items-start justify-between mb-3">
                   <OrgLogo name={n.name} />
                   <h3 className="font-semibold text-sm leading-tight flex-1 mr-2 group-hover:text-teal-400 transition-colors" style={{ color: "var(--text)" }}>{n.name}</h3>
-                  <span className="text-xs bg-teal-500/20 text-teal-400 px-2 py-1 rounded-full shrink-0">{n.tag}</span>
+                  <span className="text-xs bg-teal-500/20 text-teal-400 px-2 py-1 rounded-full shrink-0">{tr(n.tag)}</span>
                 </div>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{n.desc}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(n.desc)}</p>
               </a>
             ))}
           </div>
@@ -103,14 +108,14 @@ export default function BusinessPage() {
 
         {/* Job Portals */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Job Search Portals</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Top platforms for finding jobs in Switzerland</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Job Search Portals")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Top platforms for finding jobs in Switzerland")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {jobPortals.map((j) => (
               <a key={j.name} href={j.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 card-hover group block">
                 <OrgLogo name={j.name} />
                 <h3 className="font-semibold mb-2 group-hover:text-teal-400 transition-colors" style={{ color: "var(--text)" }}>{j.name}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{j.desc}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(j.desc)}</p>
               </a>
             ))}
           </div>
@@ -118,15 +123,15 @@ export default function BusinessPage() {
 
         {/* Key Sectors */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Top Sectors for Indian Professionals</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Switzerland's strongest industries and their key employers</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Top Sectors for Indian Professionals")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Switzerland's strongest industries and their key employers")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {sectors.map((s) => (
               <div key={s.name} className="glass rounded-2xl p-5">
                 <div className="flex justify-between items-start mb-3">
                   <OrgLogo name={s.name} />
-                  <h3 className="font-semibold" style={{ color: "var(--text)" }}>{s.name}</h3>
-                  <span className="text-xs" style={{ color: "var(--text-2)" }}>{s.hub}</span>
+                  <h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr(s.name)}</h3>
+                  <span className="text-xs" style={{ color: "var(--text-2)" }}>{tr(s.hub)}</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {s.companies.map((c) => (
@@ -140,52 +145,52 @@ export default function BusinessPage() {
 
         {/* Work Permits */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Work Permits for Non-EU Nationals</h2>
-          <p className="mb-6" style={{ color: "var(--text-2)" }}>As an Indian national, you need a work permit to work in Switzerland. Annual quotas apply for non-EU/EFTA nationals.</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Work Permits for Non-EU Nationals")}</h2>
+          <p className="mb-6" style={{ color: "var(--text-2)" }}>{tr("As an Indian national, you need a work permit to work in Switzerland. Annual quotas apply for non-EU/EFTA nationals.")}</p>
           <div className="grid md:grid-cols-2 gap-5">
             {workPermitTypes.map((w) => (
               <a key={w.permit} href={w.link} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 block group card-hover">
-                <h3 className="font-semibold text-teal-400 mb-2 group-hover:text-teal-300 transition-colors">{w.permit}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{w.eligibility}</p>
+                <h3 className="font-semibold text-teal-400 mb-2 group-hover:text-teal-300 transition-colors">{tr(w.permit)}</h3>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(w.eligibility)}</p>
               </a>
             ))}
           </div>
           <div className="mt-4 p-4 rounded-xl bg-teal-500/10 border border-teal-500/20">
-            <p className="text-sm text-teal-300"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span><strong>India-EFTA TEPA (Oct 2025):</strong> The new trade agreement creates favourable conditions for Indian professionals. Your employer sponsors the permit. Check current quota status at <a href="https://www.sem.admin.ch" target="_blank" rel="noopener noreferrer" className="underline">sem.admin.ch</a></p>
+            <p className="text-sm text-teal-300"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span><strong>{tr("India-EFTA TEPA (Oct 2025):")}</strong> {tr("The new trade agreement creates favourable conditions for Indian professionals. Your employer sponsors the permit.")} {tr("Check current quota status at")} <a href="https://www.sem.admin.ch" target="_blank" rel="noopener noreferrer" className="underline">sem.admin.ch</a></p>
           </div>
         </section>
 
         {/* Startups */}
         <section className="mb-16">
           <div className="glass rounded-2xl p-8">
-            <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚀" size={17} /></span>Indian-Founded Startups & Ecosystem</h2>
-            <p className="mb-6" style={{ color: "var(--text-2)" }}>Switzerland ranks #8 globally in startup ecosystems with CHF 1.47bn raised in H1 2025 — Indians are building here</p>
+            <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚀" size={17} /></span>{tr("Indian-Founded Startups & Ecosystem")}</h2>
+            <p className="mb-6" style={{ color: "var(--text-2)" }}>{tr("Switzerland ranks #8 globally in startup ecosystems with CHF 1.47bn raised in H1 2025 — Indians are building here")}</p>
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h3 className="font-semibold text-teal-400 mb-3">Startup Hubs</h3>
+                <h3 className="font-semibold text-teal-400 mb-3">{tr("Startup Hubs")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• <a href="https://www.innosuisse.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Innosuisse</a> — Swiss Innovation Agency, funding for R&D</li>
-                  <li>• ETH Zurich's <a href="https://entrepreneurclub.ethz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Entrepreneur Club</a></li>
-                  <li>• EPFL Innovation Park — deep-tech startup campus, Lausanne</li>
-                  <li>• Zug Crypto Valley — blockchain & Web3 startups</li>
-                  <li>• <a href="https://venturelab.swiss" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Venturelab</a> — startup education and acceleration</li>
+                  <li>• <a href="https://www.innosuisse.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Innosuisse</a> — {tr("Swiss Innovation Agency, funding for R&D")}</li>
+                  <li>• {tr("ETH Zurich's")} <a href="https://entrepreneurclub.ethz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Entrepreneur Club</a></li>
+                  <li>• {tr("EPFL Innovation Park — deep-tech startup campus, Lausanne")}</li>
+                  <li>• {tr("Zug Crypto Valley — blockchain & Web3 startups")}</li>
+                  <li>• <a href="https://venturelab.swiss" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Venturelab</a> — {tr("startup education and acceleration")}</li>
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-teal-400 mb-3">Resources for Indian Entrepreneurs</h3>
+                <h3 className="font-semibold text-teal-400 mb-3">{tr("Resources for Indian Entrepreneurs")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• TiE Zurich — angel network, mentorship (<a href="https://tie.org/chapter/tie-zurich/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">tie.org</a>)</li>
-                  <li>• SICC — India-Switzerland trade connections</li>
-                  <li>• <a href="https://swissnex.org/india/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Swissnex India</a> — Swiss-India innovation bridge</li>
-                  <li>• <a href="https://startupindia.gov.in/content/sih/en/international/india-swiss_startup_bridge.html" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">India-Swiss Startup Bridge</a> — bilateral programme</li>
-                  <li>• <a href="https://www.uid.admin.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">uid.admin.ch</a> — Swiss company UID register</li>
+                  <li>• {tr("TiE Zurich — angel network, mentorship")} (<a href="https://tie.org/chapter/tie-zurich/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">tie.org</a>)</li>
+                  <li>• {tr("SICC — India-Switzerland trade connections")}</li>
+                  <li>• <a href="https://swissnex.org/india/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Swissnex India</a> — {tr("Swiss-India innovation bridge")}</li>
+                  <li>• <a href="https://startupindia.gov.in/content/sih/en/international/india-swiss_startup_bridge.html" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">India-Swiss Startup Bridge</a> — {tr("bilateral programme")}</li>
+                  <li>• <a href="https://www.uid.admin.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">uid.admin.ch</a> — {tr("Swiss company UID register")}</li>
                 </ul>
               </div>
             </div>
           </div>
         </section>
       </div>
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
     </div>
   );
 }

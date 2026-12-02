@@ -2,16 +2,22 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Hindu Temples, Pandits & Spiritual Centres in Switzerland",
-  description: "Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland — Zurich, Basel, Bern, Geneva.",
+type Tr = Awaited<ReturnType<typeof getTr>>;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Hindu Temples, Pandits & Spiritual Centres in Switzerland"),
+  description: tr("Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland — Zurich, Basel, Bern, Geneva."),
   keywords: ["Hindu temples Switzerland", "pandit Switzerland", "Hindu priest Switzerland", "Gruhapravesha Switzerland", "puja ceremony Zurich", "Satyanarayan puja Switzerland", "Hindu priest Zurich", "Gurdwara Switzerland", "Gurdwara Langenthal", "ISKCON Zurich Sunday feast", "Hindu temple Bern", "Hindu temple Lucerne", "Sivananda yoga Geneva"],
   openGraph: {
-    title: "Hindu Temples & Pandits in Switzerland",
-    description: "Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland.",
+    title: tr("Hindu Temples & Pandits in Switzerland"),
+    description: tr("Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland."),
   },
-};
+  };
+}
 
 type Place = { name: string; url: string | null; city: string; desc: string };
 
@@ -60,15 +66,15 @@ const PAGE_FAQS: Faq[] = [
   { q: "Where can I do Sivananda yoga in Geneva?", a: "At the Centre Sivananda de Yoga Vedanta, 1 rue des Minoteries, 1205 Genève. Source: sivananda.ch", links: [{ label: "sivananda.ch", href: "https://www.sivananda.ch" }] },
 ];
 
-function PlaceCard({ p }: { p: Place }) {
+function PlaceCard({ p, tr }: { tr: Tr; p: Place }) {
   const inner = (
     <>
       <div className="flex items-start justify-between gap-2 mb-2">
         <OrgLogo name={p.name} size={36} />
         <h3 className="font-semibold text-sm leading-tight" style={{ color: "var(--text)" }}>{p.name}</h3>
-        <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/20">{p.city}</span>
+        <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/20">{tr(p.city)}</span>
       </div>
-      <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{p.desc}</p>
+      <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(p.desc)}</p>
     </>
   );
   return p.url ? (
@@ -78,62 +84,63 @@ function PlaceCard({ p }: { p: Place }) {
   );
 }
 
-export default function SpiritualPage() {
+export default async function SpiritualPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Hindu Temples, Pandits & Spiritual Centres in Switzerland"
-        subtitle="Find Hindu temples, qualified pandits for home rituals (Gruhapravesha, Satyanarayan Puja), yoga ashrams, and satsang communities across Switzerland."
-        badge="🕉️ Spiritual Community"
+        title={tr("Hindu Temples, Pandits & Spiritual Centres in Switzerland")}
+        subtitle={tr("Find Hindu temples, qualified pandits for home rituals (Gruhapravesha, Satyanarayan Puja), yoga ashrams, and satsang communities across Switzerland.")}
+        badge={tr("🕉️ Spiritual Community")}
         heroImage="/images/heroes/community-spiritual.webp"
-        heroImageAlt="Indian cultural and spiritual event in Switzerland"
+        heroImageAlt={tr("Indian cultural and spiritual event in Switzerland")}
         heroImagePosition="center 25%"
-        breadcrumbs={[{ label: "Community", href: "/community" }, { label: "Temples & Spiritual" }]}
+        breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Temples & Spiritual") }]}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Hindu Priests & Pandit Services</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>For Gruhapravesha (housewarming), Satyanarayan Puja, Namkaran and other rituals, contact a temple directly</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Hindu Priests & Pandit Services")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("For Gruhapravesha (housewarming), Satyanarayan Puja, Namkaran and other rituals, contact a temple directly")}</p>
           <div className="glass rounded-2xl p-5 mb-4 border border-orange-500/20">
             <p className="text-sm" style={{ color: "var(--text-2)" }}>
-              <strong style={{ color: "var(--text)" }}>Need a Hindu priest in Switzerland?</strong> Finding a qualified pandit for Gruhapravesha (Griha Pravesh), Satyanarayan Puja, Namkaran, Upanayana, or other home rituals is one of the most common requests in the Swiss Indian community. We list no individual priests; the temples below can answer enquiries directly.
+              <strong style={{ color: "var(--text)" }}>{tr("Need a Hindu priest in Switzerland?")}</strong> {tr("Finding a qualified pandit for Gruhapravesha (Griha Pravesh), Satyanarayan Puja, Namkaran, Upanayana, or other home rituals is one of the most common requests in the Swiss Indian community. We list no individual priests; the temples below can answer enquiries directly.")}
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {pandits.map((p) => <PlaceCard key={p.name} p={p} />)}
+            {pandits.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
           </div>
         </section>
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Hindu Temples</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Temples and Hindu prayer centres in Switzerland</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Hindu Temples")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Temples and Hindu prayer centres in Switzerland")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {temples.map((p) => <PlaceCard key={p.name} p={p} />)}
+            {temples.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
           </div>
         </section>
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Yoga & Meditation Centres</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Indian yoga traditions, pranayama and meditation in Switzerland</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Yoga & Meditation Centres")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Indian yoga traditions, pranayama and meditation in Switzerland")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {yoga.map((p) => <PlaceCard key={p.name} p={p} />)}
+            {yoga.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
           </div>
         </section>
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Satsang & Devotional Groups</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Community bhajans, kathas and devotional gatherings</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Satsang & Devotional Groups")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Community bhajans, kathas and devotional gatherings")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {satsang.map((p) => <PlaceCard key={p.name} p={p} />)}
+            {satsang.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
           </div>
         </section>
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Gurdwaras in Switzerland</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Sikh prayer centres and Gurdwaras serving the Punjabi community across Switzerland</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Gurdwaras in Switzerland")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Sikh prayer centres and Gurdwaras serving the Punjabi community across Switzerland")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {gurdwaras.map((p) => <PlaceCard key={p.name} p={p} />)}
+            {gurdwaras.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
           </div>
         </section>
-        <p className="text-xs mb-4" style={{ color: "var(--text-2)" }}>Haus der Religionen in Bern also houses a mosque, a Buddhist centre and a church: <a href="https://haus-der-religionen.ch/" target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:text-purple-300">haus-der-religionen.ch</a></p>
+        <p className="text-xs mb-4" style={{ color: "var(--text-2)" }}>{tr("Haus der Religionen in Bern also houses a mosque, a Buddhist centre and a church:")} <a href="https://haus-der-religionen.ch/" target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:text-purple-300">haus-der-religionen.ch</a></p>
       </div>
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
     </div>
   );
 }

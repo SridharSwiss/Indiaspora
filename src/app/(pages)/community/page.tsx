@@ -103,7 +103,7 @@ export default async function CommunityPage() {
         <div className="grid grid-cols-2 gap-4 mt-16">
           {[{v:String(orgs.length),l:"Associations Listed"},{v:String(orgs.filter((o)=>o.city==="Nationwide").length),l:"Nationwide groups"}].map((s)=>(
             <div key={s.l} className="glass rounded-xl p-4 sm:p-6 text-center">
-              <div className="text-2xl sm:text-3xl font-black gradient-text mb-1">{s.v}</div>
+              <div className="text-2xl sm:text-3xl font-black gradient-text mb-1">{tr(s.v)}</div>
               <div className="text-xs sm:text-sm" style={{ color: "var(--text-2)" }}>{tr(s.l)}</div>
             </div>
           ))}

@@ -14,13 +14,17 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Swiss Residence Permits for Indians: L, B, C, G Permits, C Permit After 5 or 10 Years",
-  description: "Swiss permits for Indian nationals: L, B, C and G rules from the Foreign Nationals Act, C permit after 10 or 5 years, language levels, family reunification and permit lapse.",
-  keywords: ["Swiss Permit B Indian", "C permit Switzerland Indian 10 years", "early C permit 5 years B1", "family reunification Switzerland B permit", "change canton B permit", "permit lapse 6 months abroad Switzerland", "SEM permit Switzerland Indians"],
-  alternates: { canonical: "https://indiaspora.ch/living/permits" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Swiss Residence Permits for Indians: L, B, C, G Permits, C Permit After 5 or 10 Years"),
+    description: tr("Swiss permits for Indian nationals: L, B, C and G rules from the Foreign Nationals Act, C permit after 10 or 5 years, language levels, family reunification and permit lapse."),
+    keywords: ["Swiss Permit B Indian", "C permit Switzerland Indian 10 years", "early C permit 5 years B1", "family reunification Switzerland B permit", "change canton B permit", "permit lapse 6 months abroad Switzerland", "SEM permit Switzerland Indians"],
+    alternates: { canonical: "https://indiaspora.ch/living/permits" },
+  };
+}
 
 const A = "text-orange-400 hover:underline";
 const FED = "https://www.fedlex.admin.ch/eli/cc/2007/758/en";
@@ -112,132 +116,130 @@ function Box({ title, children }: { title: string; children: React.ReactNode }) 
   );
 }
 
-export default function PermitsPage() {
+export default async function PermitsPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Swiss Residence Permits for Indians"
-        subtitle="L, B, C and G permits explained from the Foreign Nationals Act: the 10-year and 5-year routes to a C permit, language levels, family reunification, changing canton and staying abroad."
-        badge="📄 Permits & Residency"
+        title={tr("Swiss Residence Permits for Indians")}
+        subtitle={tr("L, B, C and G permits explained from the Foreign Nationals Act: the 10-year and 5-year routes to a C permit, language levels, family reunification, changing canton and staying abroad.")}
+        badge={tr("📄 Permits & Residency")}
         gradient="from-blue-600 to-indigo-600"
         heroImage="/images/cities/gallery/bern-6.webp"
-        heroImageAlt="Federal Palace in Bern"
+        heroImageAlt={tr("Federal Palace in Bern")}
         heroImagePosition="center 40%"
-        breadcrumbs={[{ label: "Living in Switzerland", href: "/living" }, { label: "Permits" }]}
+        breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Permits") }]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
 
-        <Box title="In short">
+        <Box title={tr("In short")}>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Indians are third-country nationals: your employer must show no suitable Swiss/EU/EFTA candidate was found before you get a work permit (SEM).</li>
-            <li><strong>L</strong> = up to 1 year; <strong>B</strong> = more than 1 year, renewable; <strong>C</strong> = settlement, unlimited.</li>
-            <li>C permit: after <strong>10 years</strong> (A2 oral / A1 written), or after <strong>5 years</strong> on B with good language skills (B1 oral / A1 written).</li>
-            <li>On a B permit you can change employer without extra authorisation. To change canton, you must get a permit from the new canton first.</li>
-            <li>Leaving for more than <strong>6 months</strong> without deregistering ends a B or C permit.</li>
+            <li>{tr("Indians are third-country nationals: your employer must show no suitable Swiss/EU/EFTA candidate was found before you get a work permit (SEM).")}</li>
+            <li><strong>L</strong>{" "}{tr("= up to 1 year;")}{" "}<strong>B</strong>{" "}{tr("= more than 1 year, renewable;")}{" "}<strong>C</strong>{" "}{tr("= settlement, unlimited.")}</li>
+            <li>{tr("C permit: after")}{" "}<strong>{tr("10 years")}</strong>{" "}{tr("(A2 oral / A1 written), or after")}{" "}<strong>{tr("5 years")}</strong>{" "}{tr("on B with good language skills (B1 oral / A1 written).")}</li>
+            <li>{tr("On a B permit you can change employer without extra authorisation. To change canton, you must get a permit from the new canton first.")}</li>
+            <li>{tr("Leaving for more than")}{" "}<strong>{tr("6 months")}</strong>{" "}{tr("without deregistering ends a B or C permit.")}</li>
           </ul>
         </Box>
 
         <section>
-          <h2 className="text-xl font-bold mb-6" style={{ color: "var(--text)" }}>The four permit types</h2>
+          <h2 className="text-xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("The four permit types")}</h2>
           <div className="grid gap-4 md:grid-cols-2">
             {PERMITS.map((p) => (
               <div key={p.code} className={`glass rounded-xl p-5 border ${p.color}`}>
                 <div className="flex items-center gap-2 mb-3">
                   <span className={`text-2xl font-black ${p.accent}`}>{p.code}</span>
-                  <span className="font-bold text-sm" style={{ color: "var(--text)" }}>{p.name}</span>
+                  <span className="font-bold text-sm" style={{ color: "var(--text)" }}>{tr(p.name)}</span>
                 </div>
                 <div className="space-y-2 text-xs" style={{ color: "var(--text-2)" }}>
-                  <div><span className="font-semibold" style={{ color: "var(--text)" }}>Duration:</span> {p.duration}</div>
-                  <div><span className="font-semibold" style={{ color: "var(--text)" }}>Rules:</span> {p.rules}</div>
-                  <div><span className={`font-semibold ${p.accent}`}>→ Pathway:</span> {p.pathway}</div>
+                  <div><span className="font-semibold" style={{ color: "var(--text)" }}>{tr("Duration:")}</span> {tr(p.duration)}</div>
+                  <div><span className="font-semibold" style={{ color: "var(--text)" }}>{tr("Rules:")}</span> {tr(p.rules)}</div>
+                  <div><span className={`font-semibold ${p.accent}`}>{tr("→ Pathway:")}</span> {tr(p.pathway)}</div>
                 </div>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>
-            Ci permit holders: ask your cantonal migration office (in Geneva, the OCPM) about your rules. SEM counts time on a Ci permit fully towards naturalisation.
-          </p>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Ci permit holders: ask your cantonal migration office (in Geneva, the OCPM) about your rules. SEM counts time on a Ci permit fully towards naturalisation.")}</p>
         </section>
 
-        <Box title="Step by step: from arrival to C permit">
+        <Box title={tr("Step by step: from arrival to C permit")}>
           <ol className="list-decimal pl-5 space-y-1">
-            <li>Your employer applies for the work permit. Once it is approved, you enter Switzerland and register with your commune before you start work (FNIA Art. 12).</li>
-            <li>You get your permit card from the canton. Renew it before the expiry date shown on the card; the canton sends you a reminder or tells you how to apply.</li>
-            <li>Bring your family: apply within five years, or within 12 months for children over 12 (Art. 47).</li>
-            <li>Start learning the local language early. Get a recognised certificate (for example fide) for the level you will need.</li>
-            <li>After 5 years on B (early C, B1 oral) or 10 years in total (A2 oral), apply for the C permit at your cantonal migration office.</li>
-            <li>After 10 years with a C permit you can apply for naturalisation. See <a href="/living/legal" className={A}>Legal & citizenship</a>.</li>
+            <li>{tr("Your employer applies for the work permit. Once it is approved, you enter Switzerland and register with your commune before you start work (FNIA Art. 12).")}</li>
+            <li>{tr("You get your permit card from the canton. Renew it before the expiry date shown on the card; the canton sends you a reminder or tells you how to apply.")}</li>
+            <li>{tr("Bring your family: apply within five years, or within 12 months for children over 12 (Art. 47).")}</li>
+            <li>{tr("Start learning the local language early. Get a recognised certificate (for example fide) for the level you will need.")}</li>
+            <li>{tr("After 5 years on B (early C, B1 oral) or 10 years in total (A2 oral), apply for the C permit at your cantonal migration office.")}</li>
+            <li>{tr("After 10 years with a C permit you can apply for naturalisation. See")}{" "}<a href={tr.href("/living/legal")} className={A}>{tr("Legal & citizenship")}</a>.</li>
           </ol>
         </Box>
 
         <section>
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Language levels required</h2>
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Language levels required")}</h2>
           <div style={{ overflowX: "auto" }}>
             <table className="w-full text-xs border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
               <thead>
                 <tr style={{ borderBottom: "2px solid var(--border)" }}>
-                  {["Purpose", "Oral", "Written"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{h}</th>)}
+                  {["Purpose", "Oral", "Written"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{tr(h)}</th>)}
                 </tr>
               </thead>
               <tbody>
                 {LANG.map(([p, o, w]) => (
                   <tr key={p} style={{ borderBottom: "1px solid var(--border)" }}>
-                    <td className="py-2 pr-3" style={{ color: "var(--text)" }}>{p}</td>
-                    <td className="py-2 pr-3 text-teal-400 font-semibold">{o}</td>
-                    <td className="py-2" style={{ color: "var(--text-2)" }}>{w}</td>
+                    <td className="py-2 pr-3" style={{ color: "var(--text)" }}>{tr(p)}</td>
+                    <td className="py-2 pr-3 text-teal-400 font-semibold">{tr(o)}</td>
+                    <td className="py-2" style={{ color: "var(--text-2)" }}>{tr(w)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>
-            Source: <a href="https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf" target="_blank" rel="noopener noreferrer" className={A}>fide language skills overview</a>. The language is the national language spoken where you live. Integration criteria (Art. 58a FNIA): public safety and order, respect for the Constitution&apos;s values, language skills, and participation in working life or education.
-          </p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<a href="https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf" target="_blank" rel="noopener noreferrer" className={A}>{tr("fide language skills overview")}</a>{tr(". The language is the national language spoken where you live. Integration criteria (Art. 58a FNIA): public safety and order, respect for the Constitution's values, language skills, and participation in working life or education.")}</p>
         </section>
 
-        <Box title="Already living here? Key rules for long-term residents">
+        <Box title={tr("Already living here? Key rules for long-term residents")}>
           <ul className="list-disc pl-5 space-y-2">
-            <li><strong>Long trips to India:</strong> if you leave without deregistering, a B or C permit expires after six months. If you plan a long stay abroad on a C permit, ask your canton <em>before</em> leaving to keep it for up to four more years (Art. 61).</li>
-            <li><strong>Spouse on a C permit:</strong> after five uninterrupted, law-abiding years, a spouse of a C holder can get a C permit if the integration criteria are met (Art. 43 para. 5).</li>
-            <li><strong>Moving canton:</strong> on a C permit you may move if there are no grounds for revocation. On a B permit you need to be employed or not unemployed. Apply to the new canton first (Art. 37).</li>
-            <li><strong>Divorce or death of the main permit holder:</strong> a family member&apos;s permit does not end automatically. See <a href="https://www.ch.ch/en/right-to-reside-in-switzerland-after-death-or-divorce" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>.</li>
-            <li><strong>Job loss:</strong> register with the RAV/ORP at once (<a href="https://www.ch.ch/en/insurance/unemployment-insurance/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>) and tell your migration office if they ask you to.</li>
+            <li><strong>{tr("Long trips to India:")}</strong>{" "}{tr("if you leave without deregistering, a B or C permit expires after six months. If you plan a long stay abroad on a C permit, ask your canton")}{" "}<em>{tr("before")}</em>{" "}{tr("leaving to keep it for up to four more years (Art. 61).")}</li>
+            <li><strong>{tr("Spouse on a C permit:")}</strong>{" "}{tr("after five uninterrupted, law-abiding years, a spouse of a C holder can get a C permit if the integration criteria are met (Art. 43 para. 5).")}</li>
+            <li><strong>{tr("Moving canton:")}</strong>{" "}{tr("on a C permit you may move if there are no grounds for revocation. On a B permit you need to be employed or not unemployed. Apply to the new canton first (Art. 37).")}</li>
+            <li><strong>{tr("Divorce or death of the main permit holder:")}</strong>{" "}{tr("a family member's permit does not end automatically. See")}{" "}<a href="https://www.ch.ch/en/right-to-reside-in-switzerland-after-death-or-divorce" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>.</li>
+            <li><strong>{tr("Job loss:")}</strong>{" "}{tr("register with the RAV/ORP at once (")}<a href="https://www.ch.ch/en/insurance/unemployment-insurance/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>{tr(") and tell your migration office if they ask you to.")}</li>
           </ul>
         </Box>
 
-        <Box title="Tips for Indians">
+        <Box title={tr("Tips for Indians")}>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Unlike EU citizens, Indians are not covered by free movement. Every permit depends on its purpose and your integration.</li>
-            <li>Use the language of your canton (German, French or Italian). An English test does not count.</li>
-            <li>Keep copies of your permit decisions and language certificates. You will need them for the C permit and for naturalisation.</li>
+            <li>{tr("Unlike EU citizens, Indians are not covered by free movement. Every permit depends on its purpose and your integration.")}</li>
+            <li>{tr("Use the language of your canton (German, French or Italian). An English test does not count.")}</li>
+            <li>{tr("Keep copies of your permit decisions and language certificates. You will need them for the C permit and for naturalisation.")}</li>
           </ul>
         </Box>
 
-        <Box title="Common mistakes to avoid">
+        <Box title={tr("Common mistakes to avoid")}>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Moving to another canton before applying for the new canton&apos;s permit.</li>
-            <li>Staying in India for more than six months without arranging this with the canton first.</li>
-            <li>Waiting too long to bring children over 12 (12-month deadline).</li>
-            <li>Assuming the early C permit is automatic. You must apply and prove B1 oral.</li>
+            <li>{tr("Moving to another canton before applying for the new canton's permit.")}</li>
+            <li>{tr("Staying in India for more than six months without arranging this with the canton first.")}</li>
+            <li>{tr("Waiting too long to bring children over 12 (12-month deadline).")}</li>
+            <li>{tr("Assuming the early C permit is automatic. You must apply and prove B1 oral.")}</li>
           </ul>
         </Box>
       </div>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10 text-sm">
         <section>
-          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="space-y-6">
             {RESOURCES.map((g) => (
               <div key={g.group}>
-                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{g.group}</h3>
+                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{tr(g.group)}</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {g.items.map(([n, d, u]) => (
                     <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-4 block hover:border-orange-500/40 transition-colors">
                       <div className="text-sm font-semibold" style={{ color: "var(--text)" }}>{n} ↗</div>
-                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{d}</div>
+                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{tr(d)}</div>
                     </a>
                   ))}
                 </div>
@@ -248,10 +250,10 @@ export default function PermitsPage() {
 
 
         <section>
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Related guides")}</h2>
           <div className="flex flex-wrap gap-2">
             {[["Legal & citizenship", "/living/legal"], ["Taxes", "/living/taxes"], ["Pension", "/living/pension"], ["Family", "/living/family"], ["First 30 days", "/living/first-30-days"], ["Housing", "/living/housing"]].map(([l, h]) => (
-              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{l}</a>
+              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{tr(l)}</a>
             ))}
           </div>
         </section>

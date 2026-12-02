@@ -2,6 +2,7 @@
 import { useState, useRef, useCallback, DragEvent } from "react";
 import PageHeader from "@/components/ui/PageHeader";
 import Link from "next/link";
+import { useTr } from "@/lib/i18n/client";
 
 const CATEGORIES = ["Festival", "Cultural", "Networking", "Religious", "Food", "Arts", "Sports", "Other"];
 
@@ -27,6 +28,7 @@ const empty: FormState = {
 type UploadState = "idle" | "dragging" | "uploading" | "done" | "error";
 
 export default function SubmitEventPage() {
+  const { tr, href } = useTr();
   const [form, setForm] = useState<FormState>(empty);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [errorMsg, setErrorMsg] = useState("");
@@ -39,8 +41,8 @@ export default function SubmitEventPage() {
     setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const uploadFile = useCallback(async (file: File) => {
-    if (!file.type.startsWith("image/")) { setUploadError("Only image files are accepted."); setUploadState("error"); return; }
-    if (file.size > 5 * 1024 * 1024) { setUploadError("Image must be under 5 MB."); setUploadState("error"); return; }
+    if (!file.type.startsWith("image/")) { setUploadError(tr("Only image files are accepted.")); setUploadState("error"); return; }
+    if (file.size > 5 * 1024 * 1024) { setUploadError(tr("Image must be under 5 MB.")); setUploadState("error"); return; }
 
     setUploadState("uploading");
     setUploadError("");
@@ -56,11 +58,11 @@ export default function SubmitEventPage() {
       setForm((f) => ({ ...f, image_url: j.url }));
       setUploadState("done");
     } catch (err) {
-      setUploadError(err instanceof Error ? err.message : "Upload failed");
+      setUploadError(err instanceof Error ? err.message : tr("Upload failed"));
       setUploadState("error");
       setPreviewUrl("");
     }
-  }, []);
+  }, [tr]);
 
   const onDrop = useCallback((e: DragEvent<HTMLDivElement>) => {
     e.preventDefault();
@@ -111,7 +113,7 @@ export default function SubmitEventPage() {
       setPreviewUrl("");
       setUploadState("idle");
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Unknown error");
+      setErrorMsg(err instanceof Error ? err.message : tr("Unknown error"));
       setStatus("error");
     }
   }
@@ -119,23 +121,23 @@ export default function SubmitEventPage() {
   return (
     <div>
       <PageHeader
-        title="Submit an Event"
-        subtitle="Organising an Indian community event in Switzerland? List it here for free on the Indiaspora events calendar."
-        badge="Free Listing"
+        title={tr("Submit an Event")}
+        subtitle={tr("Organising an Indian community event in Switzerland? List it here for free on the Indiaspora events calendar.")}
+        badge={tr("Free Listing")}
         gradient="from-violet-500 to-purple-600"
         heroImage="/images/heroes/culture-festivals.webp"
-        heroImageAlt="Submit your Indian community event in Switzerland"
+        heroImageAlt={tr("Submit your Indian community event in Switzerland")}
         heroImagePosition="center 30%"
-        breadcrumbs={[{ label: "Events", href: "/events" }, { label: "Submit" }]}
+        breadcrumbs={[{ label: tr("Events"), href: href("/events") }, { label: tr("Submit") }]}
       />
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {status === "success" ? (
           <div className="glass rounded-2xl p-10 text-center">
             <div className="text-5xl mb-4">🎉</div>
-            <h2 className="text-2xl font-bold mb-3" style={{ color: "var(--text)" }}>Event Submitted!</h2>
+            <h2 className="text-2xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Event Submitted!")}</h2>
             <p className="mb-6" style={{ color: "var(--text-2)" }}>
-              Thank you! Your event is under review. Approved events appear on the events page within 12 hours.
+              {tr("Thank you! Your event is under review. Approved events appear on the events page within 12 hours.")}
             </p>
             <div className="flex gap-4 justify-center">
               <button
@@ -143,13 +145,13 @@ export default function SubmitEventPage() {
                 className="px-6 py-2.5 rounded-xl border text-sm font-semibold transition-all hover:border-violet-500/50"
                 style={{ borderColor: "var(--border)", color: "var(--text)" }}
               >
-                Submit another
+                {tr("Submit another")}
               </button>
               <Link
-                href="/events"
+                href={href("/events")}
                 className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 text-sm font-semibold text-white hover:from-violet-600 hover:to-purple-700 transition-all"
               >
-                View Events
+                {tr("View Events")}
               </Link>
             </div>
           </div>
@@ -158,18 +160,18 @@ export default function SubmitEventPage() {
             {/* Event Details */}
             <div className="glass rounded-2xl p-8 space-y-6">
               <div>
-                <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Event Details</h2>
+                <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Event Details")}</h2>
                 <p className="text-sm" style={{ color: "var(--text-2)" }}>
-                  All submitted events are reviewed for legitimacy before going live.
+                  {tr("All submitted events are reviewed for legitimacy before going live.")}
                 </p>
               </div>
 
               <Field label="Event Title *">
-                <input required type="text" placeholder="e.g. IAGZ Diwali Gala 2026" value={form.title} onChange={set("title")} className="field-input" />
+                <input required type="text" placeholder={tr("e.g. IAGZ Diwali Gala 2026")} value={form.title} onChange={set("title")} className="field-input" />
               </Field>
 
               <Field label="Organiser / Association *">
-                <input required type="text" placeholder="e.g. Indian Association Zurich (IAGZ)" value={form.organiser} onChange={set("organiser")} className="field-input" />
+                <input required type="text" placeholder={tr("e.g. Indian Association Zurich (IAGZ)")} value={form.organiser} onChange={set("organiser")} className="field-input" />
               </Field>
 
               <div className="grid sm:grid-cols-2 gap-4">
@@ -185,20 +187,20 @@ export default function SubmitEventPage() {
                   />
                 </Field>
                 <Field label="Location *">
-                  <input required type="text" placeholder="e.g. Mattenhofsaal, Zurich" value={form.location} onChange={set("location")} className="field-input" />
+                  <input required type="text" placeholder={tr("e.g. Mattenhofsaal, Zurich")} value={form.location} onChange={set("location")} className="field-input" />
                 </Field>
               </div>
 
               <Field label="Category *">
                 <select required value={form.category} onChange={set("category")} className="field-input">
-                  {CATEGORIES.map((c) => <option key={c} value={c}>{c}</option>)}
+                  {CATEGORIES.map((c) => <option key={c} value={c}>{tr(c)}</option>)}
                 </select>
               </Field>
 
               <Field label="Description *">
                 <textarea
                   required rows={4}
-                  placeholder="Describe the event — what to expect, who it's for, any special highlights, dress code, entry fee…"
+                  placeholder={tr("Describe the event — what to expect, who it's for, any special highlights, dress code, entry fee…")}
                   value={form.description} onChange={set("description")} className="field-input resize-none"
                 />
               </Field>
@@ -206,14 +208,14 @@ export default function SubmitEventPage() {
 
             {/* Links */}
             <div className="glass rounded-2xl p-8 space-y-6">
-              <h2 className="text-lg font-bold" style={{ color: "var(--text)" }}>Event Links</h2>
+              <h2 className="text-lg font-bold" style={{ color: "var(--text)" }}>{tr("Event Links")}</h2>
 
               <Field label="Event Website">
                 <div className="relative">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: "var(--text-3)" }}>🌐</span>
                   <input type="url" placeholder="https://your-event-page.ch" value={form.url} onChange={set("url")} className="field-input pl-8" />
                 </div>
-                <p className="text-xs mt-1" style={{ color: "var(--text-3)" }}>Your association&rsquo;s website or an event-specific page</p>
+                <p className="text-xs mt-1" style={{ color: "var(--text-3)" }}>{tr("Your association’s website or an event-specific page")}</p>
               </Field>
 
               <Field label="Tickets / Registration Link">
@@ -221,26 +223,26 @@ export default function SubmitEventPage() {
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-xs" style={{ color: "var(--text-3)" }}>🎟</span>
                   <input type="url" placeholder="https://… (Ticketmaster, Eventbrite, EventFrog, etc.)" value={form.tickets_url} onChange={set("tickets_url")} className="field-input pl-8" />
                 </div>
-                <p className="text-xs mt-1" style={{ color: "var(--text-3)" }}>Link to buy tickets or register — Swiss platforms: eventfrog.ch, ticketino.com</p>
+                <p className="text-xs mt-1" style={{ color: "var(--text-3)" }}>{tr("Link to buy tickets or register — Swiss platforms: eventfrog.ch, ticketino.com")}</p>
               </Field>
             </div>
 
             {/* Image upload */}
             <div className="glass rounded-2xl p-8 space-y-4">
               <div>
-                <h2 className="text-lg font-bold mb-1" style={{ color: "var(--text)" }}>Event Image</h2>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>Upload a banner or poster image for your event. JPG, PNG or WebP, max 5 MB.</p>
+                <h2 className="text-lg font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Event Image")}</h2>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("Upload a banner or poster image for your event. JPG, PNG or WebP, max 5 MB.")}</p>
               </div>
 
               {previewUrl && uploadState === "done" ? (
                 <div className="relative rounded-xl overflow-hidden">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={previewUrl} alt="Event preview" className="w-full h-48 object-cover rounded-xl" />
+                  <img src={previewUrl} alt={tr("Event preview")} className="w-full h-48 object-cover rounded-xl" />
                   <button
                     type="button" onClick={clearImage}
                     className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center text-sm hover:bg-black/80 transition-colors"
                   >✕</button>
-                  <div className="absolute bottom-2 left-2 text-xs px-2 py-0.5 rounded-full bg-green-500/80 text-white">✓ Uploaded</div>
+                  <div className="absolute bottom-2 left-2 text-xs px-2 py-0.5 rounded-full bg-green-500/80 text-white">✓ {tr("Uploaded")}</div>
                 </div>
               ) : (
                 <div
@@ -257,19 +259,19 @@ export default function SubmitEventPage() {
                   {uploadState === "uploading" ? (
                     <div className="space-y-2">
                       <div className="text-2xl">⏳</div>
-                      <p className="text-sm font-medium" style={{ color: "var(--text)" }}>Uploading…</p>
+                      <p className="text-sm font-medium" style={{ color: "var(--text)" }}>{tr("Uploading…")}</p>
                     </div>
                   ) : uploadState === "error" ? (
                     <div className="space-y-2">
                       <div className="text-2xl">⚠️</div>
                       <p className="text-sm text-red-400">{uploadError}</p>
-                      <p className="text-xs" style={{ color: "var(--text-3)" }}>Click to try again</p>
+                      <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr("Click to try again")}</p>
                     </div>
                   ) : (
                     <div className="space-y-2">
                       <div className="text-3xl">🖼</div>
                       <p className="text-sm font-medium" style={{ color: "var(--text)" }}>
-                        {uploadState === "dragging" ? "Drop image here" : "Drag & drop image or click to browse"}
+                        {uploadState === "dragging" ? tr("Drop image here") : tr("Drag & drop image or click to browse")}
                       </p>
                       <p className="text-xs" style={{ color: "var(--text-3)" }}>JPG · PNG · WebP · max 5 MB</p>
                     </div>
@@ -288,12 +290,12 @@ export default function SubmitEventPage() {
             {/* Contact */}
             <div className="glass rounded-2xl p-8 space-y-4">
               <div>
-                <h2 className="text-lg font-bold mb-1" style={{ color: "var(--text)" }}>Your Contact</h2>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>Not published — only used if we need to reach you about your submission.</p>
+                <h2 className="text-lg font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Your Contact")}</h2>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("Not published — only used if we need to reach you about your submission.")}</p>
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
                 <Field label="Your Name">
-                  <input type="text" placeholder="Full name" value={form.contact_name} onChange={set("contact_name")} className="field-input" />
+                  <input type="text" placeholder={tr("Full name")} value={form.contact_name} onChange={set("contact_name")} className="field-input" />
                 </Field>
                 <Field label="Your Email">
                   <input type="email" placeholder="you@example.com" value={form.contact_email} onChange={set("contact_email")} className="field-input" />
@@ -306,13 +308,13 @@ export default function SubmitEventPage() {
             )}
 
             <div className="flex items-center justify-between">
-              <p className="text-xs" style={{ color: "var(--text-2)" }}>Reviewed within 12 hours · Free listing</p>
+              <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("Reviewed within 12 hours · Free listing")}</p>
               <button
                 type="submit"
                 disabled={status === "submitting"}
                 className="px-8 py-3 rounded-xl bg-gradient-to-r from-violet-500 to-purple-600 font-semibold text-white hover:from-violet-600 hover:to-purple-700 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                {status === "submitting" ? "Submitting…" : "Submit Event →"}
+                {status === "submitting" ? tr("Submitting…") : tr("Submit Event →")}
               </button>
             </div>
           </form>
@@ -320,7 +322,7 @@ export default function SubmitEventPage() {
 
         {/* How it works */}
         <div className="mt-8 glass rounded-2xl p-6">
-          <h3 className="font-semibold mb-4 text-sm" style={{ color: "var(--text)" }}>How review works</h3>
+          <h3 className="font-semibold mb-4 text-sm" style={{ color: "var(--text)" }}>{tr("How review works")}</h3>
           <div className="space-y-3">
             {[
               ["🤖", "AI validation", "Claude checks that the event is a legitimate community event in Switzerland"],
@@ -330,8 +332,8 @@ export default function SubmitEventPage() {
               <div key={title as string} className="flex items-start gap-3">
                 <span className="text-xl shrink-0">{icon}</span>
                 <div>
-                  <p className="text-sm font-medium" style={{ color: "var(--text)" }}>{title}</p>
-                  <p className="text-xs" style={{ color: "var(--text-2)" }}>{desc}</p>
+                  <p className="text-sm font-medium" style={{ color: "var(--text)" }}>{tr(title as string)}</p>
+                  <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr(desc as string)}</p>
                 </div>
               </div>
             ))}
@@ -360,9 +362,10 @@ export default function SubmitEventPage() {
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  const { tr } = useTr();
   return (
     <div>
-      <label className="block text-xs font-semibold mb-1.5" style={{ color: "var(--text-2)" }}>{label}</label>
+      <label className="block text-xs font-semibold mb-1.5" style={{ color: "var(--text-2)" }}>{tr(label)}</label>
       {children}
     </div>
   );

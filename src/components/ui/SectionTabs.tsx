@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTr } from "@/lib/i18n/client";
 
 interface Tab {
   id: string;
@@ -8,6 +9,7 @@ interface Tab {
 }
 
 export default function SectionTabs({ tabs, accentColor = "var(--in)" }: { tabs: Tab[]; accentColor?: string }) {
+  const { tr } = useTr();
   const [active, setActive] = useState(tabs[0]?.id);
   const barRef = useRef<HTMLDivElement>(null);
 
@@ -76,7 +78,7 @@ export default function SectionTabs({ tabs, accentColor = "var(--in)" }: { tabs:
                 whiteSpace: "nowrap",
               }}
             >
-              {tab.label}
+              {tr(tab.label)}
             </button>
           );
         })}

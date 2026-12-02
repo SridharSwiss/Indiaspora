@@ -1,16 +1,20 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Bharatanatyam & Bollywood Dance Classes for Kids in Switzerland — Zurich, Zug, Uster",
-  description: "Bharatanatyam and Bollywood dance classes for children and adults in Zurich, Zug, Uster, Basel, Geneva and Lausanne. Also Carnatic music, tabla, sitar, and Indian classical arts. Find the best Indian dance school near you in Switzerland.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Bharatanatyam & Bollywood Dance Classes for Kids in Switzerland — Zurich, Zug, Uster"),
+  description: tr("Bharatanatyam and Bollywood dance classes for children and adults in Zurich, Zug, Uster, Basel, Geneva and Lausanne. Also Carnatic music, tabla, sitar, and Indian classical arts. Find the best Indian dance school near you in Switzerland."),
   keywords: ["Bharatanatyam classes Zurich", "Bollywood dance classes kids Switzerland", "Indian dance school Zurich", "Bharatanatyam Uster", "Bollywood dance Zug", "Indian classical dance Switzerland", "Carnatic music Switzerland", "tabla classes Zurich", "Indian music school Switzerland"],
   openGraph: {
-    title: "Bharatanatyam & Bollywood Dance Classes in Switzerland",
-    description: "Find Bharatanatyam and Bollywood dance classes for kids and adults in Zurich, Zug, Uster, Basel and Geneva.",
+    title: tr("Bharatanatyam & Bollywood Dance Classes in Switzerland"),
+    description: tr("Find Bharatanatyam and Bollywood dance classes for kids and adults in Zurich, Zug, Uster, Basel and Geneva."),
   },
-};
+  };
+}
 
 const danceSchools = [
   {
@@ -100,45 +104,46 @@ const yogaStudios = [
   { name: "Brahma Kumaris Switzerland", url: "https://www.brahmakumaris.org/ch-en", city: "Zurich / Geneva", desc: "Meditation and spiritual study centres. Free Raja Yoga meditation courses." },
 ];
 
-export default function ArtsPage() {
+export default async function ArtsPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Music & Dance"
-        subtitle="From Bharatanatyam to Bhangra — Switzerland's Indian arts community offers classical training, Bollywood fitness, and live music across all major cities."
-        badge="Arts & Culture"
+        title={tr("Music & Dance")}
+        subtitle={tr("From Bharatanatyam to Bhangra — Switzerland's Indian arts community offers classical training, Bollywood fitness, and live music across all major cities.")}
+        badge={tr("Arts & Culture")}
         gradient="from-rose-500 to-pink-600"
         heroImage="/images/heroes/culture-arts.webp"
-        heroImageAlt="Indiaspora Switzerland cultural dialogue event with Bharatanatyam dancer and alphorn"
+        heroImageAlt={tr("Indiaspora Switzerland cultural dialogue event with Bharatanatyam dancer and alphorn")}
         heroImagePosition="center 25%"
         breadcrumbs={[
-          { label: "Culture & Arts", href: "/culture" },
-          { label: "Music & Dance" },
+          { label: tr("Culture & Arts"), href: tr.href("/culture") },
+          { label: tr("Music & Dance") },
         ]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Dance Schools & Classes</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Classical and contemporary Indian dance across Switzerland</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Dance Schools & Classes")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Classical and contemporary Indian dance across Switzerland")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {danceSchools.map((d) => (
               <a key={d.name} href={d.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 card-hover block group">
                 <div className="flex justify-between items-start mb-2">
                   <OrgLogo name={d.name} />
                   <h3 className="font-semibold text-sm flex-1 mr-2 group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{d.name}</h3>
-                  <span className="text-xs bg-rose-500/20 text-rose-400 px-2 py-1 rounded-full shrink-0">{d.city}</span>
+                  <span className="text-xs bg-rose-500/20 text-rose-400 px-2 py-1 rounded-full shrink-0">{tr(d.city)}</span>
                 </div>
-                <p className="text-xs mb-1" style={{ color: "var(--text-3)" }}>{d.style} &middot; {d.level}</p>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{d.desc}</p>
+                <p className="text-xs mb-1" style={{ color: "var(--text-3)" }}>{tr(d.style)} &middot; {tr(d.level)}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(d.desc)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Music Teachers & Groups</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Carnatic, Hindustani, and fusion music communities in Switzerland</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Music Teachers & Groups")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Carnatic, Hindustani, and fusion music communities in Switzerland")}</p>
           <div className="grid md:grid-cols-2 gap-5">
             {musicGroups.map((m) => (
               m.url ? (
@@ -146,20 +151,20 @@ export default function ArtsPage() {
                   <div className="flex justify-between items-start mb-2">
                     <OrgLogo name={m.name} />
                     <h3 className="font-semibold group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{m.name}</h3>
-                    <span className="text-xs" style={{ color: "var(--text-2)" }}>{m.city}</span>
+                    <span className="text-xs" style={{ color: "var(--text-2)" }}>{tr(m.city)}</span>
                   </div>
-                  <p className="text-xs text-rose-400 mb-2">{m.genre}</p>
-                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{m.desc}</p>
+                  <p className="text-xs text-rose-400 mb-2">{tr(m.genre)}</p>
+                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(m.desc)}</p>
                 </a>
               ) : (
                 <div key={m.name} className="glass rounded-2xl p-5">
                   <div className="flex justify-between items-start mb-2">
                     <OrgLogo name={m.name} />
                     <h3 className="font-semibold" style={{ color: "var(--text)" }}>{m.name}</h3>
-                    <span className="text-xs" style={{ color: "var(--text-2)" }}>{m.city}</span>
+                    <span className="text-xs" style={{ color: "var(--text-2)" }}>{tr(m.city)}</span>
                   </div>
-                  <p className="text-xs text-rose-400 mb-2">{m.genre}</p>
-                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{m.desc}</p>
+                  <p className="text-xs text-rose-400 mb-2">{tr(m.genre)}</p>
+                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(m.desc)}</p>
                 </div>
               )
             ))}
@@ -167,15 +172,15 @@ export default function ArtsPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Yoga & Wellness</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Indian spiritual and wellness organisations in Switzerland</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Yoga & Wellness")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Indian spiritual and wellness organisations in Switzerland")}</p>
           <div className="grid md:grid-cols-3 gap-4">
             {yogaStudios.map((y) => (
               <a key={y.name} href={y.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 card-hover block group">
                 <OrgLogo name={y.name} />
                 <h3 className="font-semibold text-sm mb-1 group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{y.name}</h3>
-                <p className="text-xs mb-2" style={{ color: "var(--text-3)" }}>{y.city}</p>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{y.desc}</p>
+                <p className="text-xs mb-2" style={{ color: "var(--text-3)" }}>{tr(y.city)}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(y.desc)}</p>
               </a>
             ))}
           </div>

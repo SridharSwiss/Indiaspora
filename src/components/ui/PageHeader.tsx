@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import Script from "next/script";
+import { useTr } from "@/lib/i18n/client";
 
 interface BreadcrumbItem {
   label: string;
@@ -29,6 +30,7 @@ export default function PageHeader({
   heroImageAlt = "",
   heroImagePosition = "center 35%",
 }: PageHeaderProps) {
+  const { tr, href } = useTr();
   const breadcrumbSchema = breadcrumbs && {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -77,7 +79,7 @@ export default function PageHeader({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={heroImage}
-            alt={heroImageAlt}
+            alt={heroImageAlt ? tr(heroImageAlt) : ""}
             width={1920}
             height={1080}
             loading="eager"
@@ -112,11 +114,11 @@ export default function PageHeader({
             {/* Breadcrumbs */}
             {breadcrumbs && (
               <nav
-                aria-label="Breadcrumb"
+                aria-label={tr("Breadcrumb")}
                 style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6, marginBottom: 14 }}
               >
                 <Link
-                  href="/"
+                  href={href("/")}
                   style={{
                     color: "rgba(255,255,255,0.65)", fontSize: 12, fontWeight: 500,
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
@@ -127,14 +129,14 @@ export default function PageHeader({
                   onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,1)"; }}
                   onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.65)"; }}
                 >
-                  Home
+                  {tr("Home")}
                 </Link>
                 {breadcrumbs.map((crumb, i) => (
                   <span key={i} style={{ display: "flex", alignItems: "center", gap: 6 }}>
                     <ChevronRight style={{ width: 12, height: 12, color: "rgba(255,255,255,0.40)", flexShrink: 0 }} aria-hidden />
                     {crumb.href ? (
                       <Link
-                        href={crumb.href}
+                        href={href(crumb.href)}
                         style={{
                           color: "rgba(255,255,255,0.65)", fontSize: 12, fontWeight: 500,
                           fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
@@ -145,7 +147,7 @@ export default function PageHeader({
                         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,1)"; }}
                         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.color = "rgba(255,255,255,0.65)"; }}
                       >
-                        {crumb.label}
+                        {tr(crumb.label)}
                       </Link>
                     ) : (
                       <span style={{
@@ -153,7 +155,7 @@ export default function PageHeader({
                         fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                         textShadow: "0 1px 4px rgba(0,0,0,0.8)",
                       }}>
-                        {crumb.label}
+                        {tr(crumb.label)}
                       </span>
                     )}
                   </span>
@@ -178,7 +180,7 @@ export default function PageHeader({
                   background: "#CEB07A",
                   flexShrink: 0,
                 }} aria-hidden />
-                {badge}
+                {tr(badge)}
               </div>
             )}
 
@@ -191,7 +193,7 @@ export default function PageHeader({
               textShadow: "0 2px 16px rgba(0,0,0,0.90), 0 1px 4px rgba(0,0,0,0.70)",
               margin: "0 0 12px",
             }}>
-              {title}
+              {tr(title)}
             </h1>
 
             {/* Subtitle */}
@@ -203,7 +205,7 @@ export default function PageHeader({
               lineHeight: 1.65, maxWidth: 620, margin: 0,
               fontWeight: 400,
             }}>
-              {subtitle}
+              {tr(subtitle)}
             </p>
           </div>
         </div>
@@ -259,23 +261,23 @@ export default function PageHeader({
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {breadcrumbs && (
-          <nav aria-label="Breadcrumb" className="flex items-center flex-wrap gap-1.5 mb-5 text-xs sm:text-sm">
-            <Link href="/" className="transition-colors" style={{ color: "var(--text-3)" }}
+          <nav aria-label={tr("Breadcrumb")} className="flex items-center flex-wrap gap-1.5 mb-5 text-xs sm:text-sm">
+            <Link href={href("/")} className="transition-colors" style={{ color: "var(--text-3)" }}
               onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--sf)"}
               onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--text-3)"}>
-              Home
+              {tr("Home")}
             </Link>
             {breadcrumbs.map((crumb, i) => (
               <span key={i} className="flex items-center gap-1.5">
                 <ChevronRight className="w-3 h-3 shrink-0" style={{ color: "var(--text-3)" }} aria-hidden />
                 {crumb.href ? (
-                  <Link href={crumb.href} className="transition-colors" style={{ color: "var(--text-3)" }}
+                  <Link href={href(crumb.href)} className="transition-colors" style={{ color: "var(--text-3)" }}
                     onMouseEnter={e => (e.currentTarget as HTMLElement).style.color = "var(--sf)"}
                     onMouseLeave={e => (e.currentTarget as HTMLElement).style.color = "var(--text-3)"}>
-                    {crumb.label}
+                    {tr(crumb.label)}
                   </Link>
                 ) : (
-                  <span style={{ color: "var(--text-2)" }}>{crumb.label}</span>
+                  <span style={{ color: "var(--text-2)" }}>{tr(crumb.label)}</span>
                 )}
               </span>
             ))}
@@ -292,7 +294,7 @@ export default function PageHeader({
             backdropFilter: "blur(10px)",
           }}>
             <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: "var(--aurora-grad)" }} aria-hidden />
-            {badge}
+            {tr(badge)}
           </div>
         )}
 
@@ -302,11 +304,11 @@ export default function PageHeader({
 
         <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black mb-4 leading-[1.1] tracking-tight"
           style={{ color: "var(--text)" }}>
-          {title}
+          {tr(title)}
         </h1>
 
         <p className="text-base sm:text-lg lg:text-xl max-w-2xl leading-relaxed" style={{ color: "var(--text-2)" }}>
-          {subtitle}
+          {tr(subtitle)}
         </p>
       </div>
     </section>

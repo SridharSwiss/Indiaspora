@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
+import { getTr } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 import SupermarketTabs from "@/components/food/SupermarketTabs";
 
-export const metadata: Metadata = {
-  title: "Swiss Supermarket Decoder for Indians — Migros, Coop, Denner Guide",
-  description: "Decode Swiss supermarket labels, dairy, flour, spices and vegetables. A practical guide for Indians living in Switzerland — what to buy at Migros, Coop, Denner, Aldi and Lidl, with Indian cooking equivalents.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Swiss Supermarket Decoder for Indians — Migros, Coop, Denner Guide"),
+  description: tr("Decode Swiss supermarket labels, dairy, flour, spices and vegetables. A practical guide for Indians living in Switzerland — what to buy at Migros, Coop, Denner, Aldi and Lidl, with Indian cooking equivalents."),
   keywords: ["Swiss supermarket guide Indians", "Swiss flour Indian equivalent", "Migros Coop Indian cooking", "Swiss spice names German", "Swiss dairy guide Indians", "supermarket decoder Switzerland"],
 };
+}
 
 // ── Static data (server side) ────────────────────────────────────────────────
 
@@ -238,32 +242,33 @@ const QUICK_REF = [
   { label: "Make ghee from", answer: "Butter ungesalzen", sub: "~250g block from any store" },
 ];
 
-export default function SupermarketDecoderPage() {
+export default async function SupermarketDecoderPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Swiss Supermarket Decoder"
-        subtitle="Decode labels, find Indian substitutes, and shop confidently at Migros, Coop, Denner, Aldi and Lidl."
-        badge="Food Guide"
+        title={tr("Swiss Supermarket Decoder")}
+        subtitle={tr("Decode labels, find Indian substitutes, and shop confidently at Migros, Coop, Denner, Aldi and Lidl.")}
+        badge={tr("Food Guide")}
         gradient="from-amber-500 to-orange-500"
         heroImage="/hero-food.webp"
-        heroImageAlt="Swiss supermarket guide for Indians"
+        heroImageAlt={tr("Swiss supermarket guide for Indians")}
         heroImagePosition="center 40%"
         breadcrumbs={[
-          { label: "Food & Dining", href: "/food" },
-          { label: "Supermarket Decoder" },
+          { label: tr("Food & Dining"), href: tr.href("/food") },
+          { label: tr("Supermarket Decoder") },
         ]}
       />
       <SupermarketTabs
-        chains={CHAINS}
-        substitutes={SUBSTITUTES}
-        dairy={DAIRY}
-        flours={FLOURS}
-        spices={SPICES}
-        vegetables={VEGETABLES}
-        labels={LABELS}
-        hacks={HACKS}
-        quickRef={QUICK_REF}
+        chains={CHAINS.map(c => ({ ...c, tagline: tr(c.tagline), tips: c.tips.map(t => tr(t)), good: c.good.map(g => tr(g)), avoid: tr(c.avoid) }))}
+        substitutes={SUBSTITUTES.map(s => ({ ...s, need: tr(s.need), find: tr(s.find), note: tr(s.note) }))}
+        dairy={DAIRY.map(d => ({ ...d, what: tr(d.what), indian: tr(d.indian) }))}
+        flours={FLOURS.map(f => ({ ...f, what: tr(f.what), indian: tr(f.indian) }))}
+        spices={SPICES.map(s => ({ ...s, english: tr(s.english), indian: tr(s.indian) }))}
+        vegetables={VEGETABLES.map(v => ({ ...v, english: tr(v.english), indian: tr(v.indian) }))}
+        labels={LABELS.map(l => ({ ...l, meaning: tr(l.meaning), tip: tr(l.tip) }))}
+        hacks={HACKS.map(h => ({ ...h, category: tr(h.category), tips: h.tips.map(t => tr(t)) }))}
+        quickRef={QUICK_REF.map(q => ({ ...q, label: tr(q.label), answer: tr(q.answer), sub: tr(q.sub) }))}
       />
     </div>
   );

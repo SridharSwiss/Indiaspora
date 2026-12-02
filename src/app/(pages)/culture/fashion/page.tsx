@@ -1,15 +1,19 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Indian Fashion & Boutiques in Switzerland",
-  description: "Find Indian sarees, lehengas, designer wear, and jewellery in Switzerland — physical boutiques and online options.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Fashion & Boutiques in Switzerland"),
+  description: tr("Find Indian sarees, lehengas, designer wear, and jewellery in Switzerland — physical boutiques and online options."),
   openGraph: {
-    title: "Indian Fashion & Boutiques in Switzerland",
-    description: "Find Indian sarees, lehengas, designer wear, and jewellery in Switzerland — physical boutiques and online options.",
+    title: tr("Indian Fashion & Boutiques in Switzerland"),
+    description: tr("Find Indian sarees, lehengas, designer wear, and jewellery in Switzerland — physical boutiques and online options."),
   },
-};
+  };
+}
 
 const boutiques = [
   {
@@ -70,64 +74,65 @@ const jewellery = [
   { name: "Tanishq (India Duty-Free)", note: "Many Indians purchase Tanishq jewellery at Indian airports and bring it to Switzerland duty-free within the personal allowance limits (currently up to CHF 300 for goods from non-EU countries)." },
 ];
 
-export default function FashionPage() {
+export default async function FashionPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Indian Fashion & Boutiques"
-        subtitle="Find Indian ethnic wear in Switzerland — from Kanjivaram silk sarees to bridal lehengas — through boutiques, community networks, and online orders."
-        badge="Fashion Guide"
+        title={tr("Indian Fashion & Boutiques")}
+        subtitle={tr("Find Indian ethnic wear in Switzerland — from Kanjivaram silk sarees to bridal lehengas — through boutiques, community networks, and online orders.")}
+        badge={tr("Fashion Guide")}
         gradient="from-rose-500 to-pink-600"
         heroImage="/images/heroes/culture-fashion.webp"
-        heroImageAlt="Indian fashion and culture Switzerland"
+        heroImageAlt={tr("Indian fashion and culture Switzerland")}
         heroImagePosition="center 30%"
         breadcrumbs={[
-          { label: "Culture & Arts", href: "/culture" },
-          { label: "Fashion & Boutiques" },
+          { label: tr("Culture & Arts"), href: tr.href("/culture") },
+          { label: tr("Fashion & Boutiques") },
         ]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Physical Boutiques & Stores</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Physical Boutiques & Stores")}</h2>
           <div className="grid md:grid-cols-2 gap-5">
             {boutiques.map((b) => (
               <a key={b.name} href={b.url!} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 block group">
                 <div className="flex items-start justify-between mb-2">
                   <OrgLogo name={b.name} />
                   <h3 className="font-semibold group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{b.name}</h3>
-                  <span className="text-xs bg-rose-500/20 text-rose-400 px-2 py-1 rounded-full ml-2 shrink-0">{b.city}</span>
+                  <span className="text-xs bg-rose-500/20 text-rose-400 px-2 py-1 rounded-full ml-2 shrink-0">{tr(b.city)}</span>
                 </div>
-                <p className="text-xs mb-1" style={{ color: "var(--text-3)" }}>{b.speciality}</p>
+                <p className="text-xs mb-1" style={{ color: "var(--text-3)" }}>{tr(b.speciality)}</p>
                 {b.address && <p className="text-xs mb-2" style={{ color: "var(--text-3)" }}>{b.address}{b.phone ? ` · ${b.phone}` : ""}</p>}
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{b.desc}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(b.desc)}</p>
               </a>
             ))}
           </div>
-          <p className="text-xs mt-4" style={{ color: "var(--text-3)" }}>Note: boutique availability and hours change. Verify on Google Maps or call ahead before visiting.</p>
+          <p className="text-xs mt-4" style={{ color: "var(--text-3)" }}>{tr("Note: boutique availability and hours change. Verify on Google Maps or call ahead before visiting.")}</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Online Shopping & Imports</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Online Shopping & Imports")}</h2>
           <div className="grid md:grid-cols-2 gap-4">
             {online.map((o) => (
               <a key={o.name} href={o.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 card-hover block group">
                 <OrgLogo name={o.name} />
                 <h3 className="font-semibold text-sm mb-2 group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{o.name}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{o.desc}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(o.desc)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Community Channels</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Community Channels")}</h2>
           <div className="glass rounded-2xl p-6">
             <ul className="space-y-4">
               {community.map((c) => (
-                <li key={c.channel} className="pb-4 last:pb-0" style={{ borderBottom: "1px solid var(--border)" }}>
-                  <p className="font-medium text-sm mb-1" style={{ color: "var(--text)" }}>{c.channel}</p>
-                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{c.desc}</p>
+                <li key={tr(c.channel)} className="pb-4 last:pb-0" style={{ borderBottom: "1px solid var(--border)" }}>
+                  <p className="font-medium text-sm mb-1" style={{ color: "var(--text)" }}>{tr(c.channel)}</p>
+                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(c.desc)}</p>
                 </li>
               ))}
             </ul>
@@ -135,13 +140,13 @@ export default function FashionPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Gold & Jewellery</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Gold & Jewellery")}</h2>
           <div className="space-y-3">
             {jewellery.map((j) => (
               <div key={j.name} className="glass rounded-2xl p-5">
                 <OrgLogo name={j.name} />
                 <h3 className="font-semibold text-sm mb-1" style={{ color: "var(--text)" }}>{j.name}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{j.note}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(j.note)}</p>
               </div>
             ))}
           </div>

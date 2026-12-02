@@ -2,8 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { Mail, CheckCircle2, AlertCircle } from "lucide-react";
+import { useTr } from "@/lib/i18n/client";
 
 export default function UnsubscribePage() {
+  const { tr } = useTr();
   const [email, setEmail]   = useState("");
   useEffect(() => { const e = new URLSearchParams(window.location.search).get("email"); if (e) setEmail(e); }, []);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error" | "notfound">("idle");
@@ -37,10 +39,10 @@ export default function UnsubscribePage() {
           <div style={{ textAlign: "center" }}>
             <CheckCircle2 size={44} style={{ color: "#10b981", margin: "0 auto 16px" }} />
             <h1 style={{ margin: "0 0 8px", fontSize: 20, fontWeight: 800, color: "var(--text)", fontFamily: "'Playfair Display',Georgia,serif" }}>
-              You&apos;re unsubscribed
+              {tr("You're unsubscribed")}
             </h1>
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-3)", lineHeight: 1.6 }}>
-              {email} has been removed from the Indiaspora weekly digest. You won&apos;t receive any further emails.
+              {tr("{email} has been removed from the Indiaspora weekly digest. You won't receive any further emails.", { email })}
             </p>
           </div>
         ) : (
@@ -50,8 +52,8 @@ export default function UnsubscribePage() {
                 <Mail size={18} style={{ color: "#B08D57" }} />
               </div>
               <div>
-                <h1 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: "var(--text)", fontFamily: "'Playfair Display',Georgia,serif" }}>Unsubscribe</h1>
-                <p style={{ margin: 0, fontSize: 12, color: "var(--text-3)", marginTop: 2 }}>Remove your email from our weekly newsletter</p>
+                <h1 style={{ margin: 0, fontSize: 17, fontWeight: 800, color: "var(--text)", fontFamily: "'Playfair Display',Georgia,serif" }}>{tr("Unsubscribe")}</h1>
+                <p style={{ margin: 0, fontSize: 12, color: "var(--text-3)", marginTop: 2 }}>{tr("Remove your email from our weekly newsletter")}</p>
               </div>
             </div>
 
@@ -69,7 +71,7 @@ export default function UnsubscribePage() {
               />
               {status === "error" && (
                 <div style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, color: "#f87171" }}>
-                  <AlertCircle size={13} /> Something went wrong — please try again.
+                  <AlertCircle size={13} /> {tr("Something went wrong — please try again.")}
                 </div>
               )}
               <button type="submit" disabled={status === "loading"} style={{
@@ -78,12 +80,12 @@ export default function UnsubscribePage() {
                 fontWeight: 600, fontSize: 13, cursor: "pointer",
                 opacity: status === "loading" ? 0.6 : 1,
               }}>
-                {status === "loading" ? "Processing…" : "Unsubscribe"}
+                {status === "loading" ? tr("Processing…") : tr("Unsubscribe")}
               </button>
             </form>
 
             <p style={{ margin: "20px 0 0", fontSize: 11, color: "var(--text-3)", lineHeight: 1.6, textAlign: "center" }}>
-              Changed your mind? You can always re-subscribe from our homepage.
+              {tr("Changed your mind? You can always re-subscribe from our homepage.")}
             </p>
           </>
         )}

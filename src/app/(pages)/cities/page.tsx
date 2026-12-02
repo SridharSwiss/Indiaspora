@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import PageHeader from "@/components/ui/PageHeader";
 import Link from "next/link";
+import { getTr } from "@/lib/i18n/server";
 
 const cities = [
   {
@@ -52,24 +53,28 @@ const PAGE_FAQS: Faq[] = [
   { q: "What is it like for Indians living in Zurich?", a: "Our Zurich guide covers the Indian community, associations, temples, Indian food and practical tips for living in Zurich.", links: [{ label: "Indians in Zurich", href: "/cities/zurich" }] },
 ];
 
-export const metadata: Metadata = {
-  title: "Indian Community by City: Zurich, Geneva, Basel, Bern, Lausanne",
-  description: "City guides for Indians in Switzerland: Indian associations, temples, Indian grocery stores and restaurants, events and practical tips in Zurich, Geneva, Basel, Bern and Lausanne.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Community by City: Zurich, Geneva, Basel, Bern, Lausanne"),
+  description: tr("City guides for Indians in Switzerland: Indian associations, temples, Indian grocery stores and restaurants, events and practical tips in Zurich, Geneva, Basel, Bern and Lausanne."),
   alternates: { canonical: "https://indiaspora.ch/cities" },
-};
+  };
+}
 
-export default function CitiesPage() {
+export default async function CitiesPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Indians Across Swiss Cities"
-        subtitle="Explore the Indian community in each Swiss city — from Zurich's financial district to Geneva's international arena and Basel's pharma corridor."
-        badge="26 Cantons"
+        title={tr("Indians Across Swiss Cities")}
+        subtitle={tr("Explore the Indian community in each Swiss city — from Zurich's financial district to Geneva's international arena and Basel's pharma corridor.")}
+        badge={tr("26 Cantons")}
         gradient="from-blue-500 to-indigo-600"
         heroImage="/images/cities/gallery/zurich-6.webp"
-        heroImageAlt="Zurich old town on the Limmat"
+        heroImageAlt={tr("Zurich old town on the Limmat")}
         heroImagePosition="center 40%"
-        breadcrumbs={[{ label: "City Guides" }]}
+        breadcrumbs={[{ label: tr("City Guides") }]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -84,9 +89,9 @@ export default function CitiesPage() {
               <div className="p-6">
                 <div className="flex justify-between items-start mb-3">
                   <h2 className="text-xl font-bold group-hover:text-blue-400 transition-colors" style={{ color: "var(--text)" }}>{city.name}</h2>
-                  <span className="text-xs px-2 py-1 rounded-full" style={{ background: "var(--surface)", color: "var(--text-2)" }}>{city.population}</span>
+                  <span className="text-xs px-2 py-1 rounded-full" style={{ background: "var(--surface)", color: "var(--text-2)" }}>{tr(city.population)}</span>
                 </div>
-                <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>{city.desc}</p>
+                <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>{tr(city.desc)}</p>
                 <ul className="space-y-1">
                   {city.highlights.map((h) => (
                     <li key={h} className="text-xs flex items-center gap-2" style={{ color: "var(--text-2)" }}>
@@ -103,14 +108,14 @@ export default function CitiesPage() {
 
         {/* Canton Map Note */}
         <div className="glass rounded-2xl p-8 text-center">
-          <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Indians in All 26 Cantons</h3>
-          <p className="mb-4 max-w-2xl mx-auto" style={{ color: "var(--text-2)" }}>Beyond the main cities, Indian communities exist in Zug (crypto/finance), Lugano (Italian-speaking), St. Gallen, Winterthur, and across all 26 Swiss cantons. Each canton has its own integration office to help new residents settle in.</p>
+          <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Indians in All 26 Cantons")}</h3>
+          <p className="mb-4 max-w-2xl mx-auto" style={{ color: "var(--text-2)" }}>{tr("Beyond the main cities, Indian communities exist in Zug (crypto/finance), Lugano (Italian-speaking), St. Gallen, Winterthur, and across all 26 Swiss cantons. Each canton has its own integration office to help new residents settle in.")}</p>
           <a href="https://www.ch.ch/en/cantons/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300">
-            Find your canton's integration office at ch.ch →
+            {tr("Find your canton's integration office at ch.ch →")}
           </a>
         </div>
       </div>
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
     </div>
   );
 }

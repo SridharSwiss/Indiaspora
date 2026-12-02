@@ -12,6 +12,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import SeekAdviceForm from "@/components/ui/SeekAdviceForm";
 import { ExternalLink, Shield, Lightbulb, AlertTriangle } from "lucide-react";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { useTr } from "@/lib/i18n/client";
 
 const TABS = [
   { id: "pillar1", label: "🏛️ Pillar 1", sublabel: "State (AHV/OASI)" },
@@ -69,11 +70,12 @@ const H3 = { fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.1rem
 const P = { fontSize: 13, color: "var(--text-2)", lineHeight: 1.7, marginBottom: 14, fontFamily: F } as const;
 
 function KVList({ rows }: { rows: [string, string][] }) {
+  const { tr, href: trHref } = useTr();
   return (
     <ul style={{ paddingLeft: 18, margin: 0 }}>
       {rows.map(([k, v]) => (
         <li key={k} style={{ fontSize: 13, color: "var(--text-2)", marginBottom: 8, fontFamily: F }}>
-          <strong style={{ color: "var(--text)" }}>{k}:</strong> {v}
+          <strong style={{ color: "var(--text)" }}>{tr(k)}:</strong> {tr(v)}
         </li>
       ))}
     </ul>
@@ -81,22 +83,23 @@ function KVList({ rows }: { rows: [string, string][] }) {
 }
 
 function FigTable({ head, rows }: { head: string[]; rows: [string, string, string, boolean?][] }) {
+  const { tr, href: trHref } = useTr();
   return (
     <div style={{ overflowX: "auto" }}>
       <table style={{ width: "100%", borderCollapse: "collapse", fontVariantNumeric: "tabular-nums" }}>
         <thead>
           <tr style={{ background: `${GOLD}0.12)` }}>
             {head.map((h, i) => (
-              <th key={h} style={{ padding: "12px 16px", textAlign: i === 0 ? "left" : "right", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: ACCENT, textTransform: "uppercase", fontFamily: F, borderBottom: `1px solid ${GOLD}0.18)` }}>{h}</th>
+              <th key={h} style={{ padding: "12px 16px", textAlign: i === 0 ? "left" : "right", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: ACCENT, textTransform: "uppercase", fontFamily: F, borderBottom: `1px solid ${GOLD}0.18)` }}>{tr(h)}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map(([l, a, b, hi]) => (
             <tr key={l} style={{ borderBottom: "1px solid var(--border)" }}>
-              <td style={{ padding: "13px 16px", fontSize: 13, color: "var(--text-2)", fontFamily: F }}>{l}</td>
-              <td style={{ padding: "13px 16px", fontSize: 13, fontWeight: 700, textAlign: "right", color: "var(--text)", fontFamily: F }}>{a}</td>
-              <td style={{ padding: "13px 16px", fontSize: 13, fontWeight: 700, textAlign: "right", color: hi ? ACCENT : "var(--text)", fontFamily: F }}>{b}</td>
+              <td style={{ padding: "13px 16px", fontSize: 13, color: "var(--text-2)", fontFamily: F }}>{tr(l)}</td>
+              <td style={{ padding: "13px 16px", fontSize: 13, fontWeight: 700, textAlign: "right", color: "var(--text)", fontFamily: F }}>{tr(a)}</td>
+              <td style={{ padding: "13px 16px", fontSize: 13, fontWeight: 700, textAlign: "right", color: hi ? ACCENT : "var(--text)", fontFamily: F }}>{tr(b)}</td>
             </tr>
           ))}
         </tbody>
@@ -112,23 +115,22 @@ function SrcLine({ children }: { children: React.ReactNode }) {
 const LNK = { color: ACCENT, textDecoration: "underline" } as const;
 
 function Pillar1() {
+  const { tr, href: trHref } = useTr();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
         <SectionCard>
-          <h3 style={H3}>What is it?</h3>
-          <p style={P}>
-            Pillar 1 is the state <strong style={{ color: "var(--text)" }}>Old-Age and Survivors&apos; Insurance (OASI/AHV/AVS)</strong>, together with disability insurance (IV/AI) and income compensation (EO/APG). It is meant to cover basic living costs in retirement.
-          </p>
+          <h3 style={H3}>{tr("What is it?")}</h3>
+          <p style={P}>{tr("Pillar 1 is the state")}{" "}<strong style={{ color: "var(--text)" }}>{tr("Old-Age and Survivors' Insurance (OASI/AHV/AVS)")}</strong>{tr(", together with disability insurance (IV/AI) and income compensation (EO/APG). It is meant to cover basic living costs in retirement.")}</p>
           <KVList rows={[
-            ["Who pays", "Employees from 1 January after their 17th birthday (AHV-IV leaflet 2.01)."],
-            ["How", "Your employer deducts your share from your salary and pays it with the employer's share to the compensation office."],
-            ["Your record", "Contributions are recorded in your individual account (IK/CI). Request a statement to check for gaps."],
+            [tr("Who pays"), tr("Employees from 1 January after their 17th birthday (AHV-IV leaflet 2.01).")],
+            [tr("How"), tr("Your employer deducts your share from your salary and pays it with the employer's share to the compensation office.")],
+            [tr("Your record"), tr("Contributions are recorded in your individual account (IK/CI). Request a statement to check for gaps.")],
           ]} />
         </SectionCard>
 
         <SectionCard>
-          <h3 style={H3}>Contribution rates on salary</h3>
+          <h3 style={H3}>{tr("Contribution rates on salary")}</h3>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {[
               ["Total AHV + IV + EO", "10.6%", true],
@@ -142,37 +144,37 @@ function Pillar1() {
               </div>
             ))}
           </div>
-          <SrcLine>Source: <a href="https://www.ahv-iv.ch/p/2.01.e" target="_blank" rel="noopener noreferrer" style={LNK}>AHV-IV leaflet 2.01, salary contributions</a>. Unemployment insurance (ALV) is deducted separately.</SrcLine>
+          <SrcLine>{tr("Source:")}{" "}<a href="https://www.ahv-iv.ch/p/2.01.e" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("AHV-IV leaflet 2.01, salary contributions")}</a>{tr(". Unemployment insurance (ALV) is deducted separately.")}</SrcLine>
         </SectionCard>
       </div>
 
       <SectionCard>
-        <h3 style={{ ...H3, marginBottom: 4 }}>Key figures: AHV/IV pensions 2026 and 2027</h3>
-        <p style={{ fontSize: 12, color: "var(--text-3)", marginBottom: 16, fontFamily: F }}>Full individual pension (full contribution record), CHF per month</p>
-        <FigTable head={["Parameter", "2026", "2027"]} rows={[
-          ["Minimum full pension", "1,260", "1,280"],
-          ["Maximum full pension", "2,520", "2,560", true],
-          ["Minimum contribution, self-employed / non-employed (CHF per year)", "530", "541"],
+        <h3 style={{ ...H3, marginBottom: 4 }}>{tr("Key figures: AHV/IV pensions 2026 and 2027")}</h3>
+        <p style={{ fontSize: 12, color: "var(--text-3)", marginBottom: 16, fontFamily: F }}>{tr("Full individual pension (full contribution record), CHF per month")}</p>
+        <FigTable head={[tr("Parameter"), "2026", "2027"]} rows={[
+          [tr("Minimum full pension"), "1,260", "1,280"],
+          [tr("Maximum full pension"), "2,520", "2,560", true],
+          [tr("Minimum contribution, self-employed / non-employed (CHF per year)"), "530", "541"],
         ]} />
-        <SrcLine>Source: <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>Federal Council / FSIO, 2 October 2026: pensions rise by about 1.59% from 1 January 2027</a>.</SrcLine>
+        <SrcLine>{tr("Source:")}{" "}<a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("Federal Council / FSIO, 2 October 2026: pensions rise by about 1.59% from 1 January 2027")}</a>.</SrcLine>
       </SectionCard>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 14 }}>
-        <StatCard value="10.6%" label="AHV/IV/EO on gross salary (half each)" />
-        <StatCard value="CHF 2,560" label="Maximum monthly pension from 2027" />
-        <StatCard value="1 year" label="Minimum contributions for an AHV refund (Indian nationals, ZAS)" />
+        <StatCard value="10.6%" label={tr("AHV/IV/EO on gross salary (half each)")} />
+        <StatCard value="CHF 2,560" label={tr("Maximum monthly pension from 2027")} />
+        <StatCard value="1 year" label={tr("Minimum contributions for an AHV refund (Indian nationals, ZAS)")} />
       </div>
 
       <SectionCard>
-        <h3 style={{ ...H3, marginBottom: 10 }}>Check your Pillar 1 status</h3>
-        <p style={{ ...P, marginBottom: 16 }}>Request an individual account statement to find contribution gaps, and an estimate of your future pension.</p>
+        <h3 style={{ ...H3, marginBottom: 10 }}>{tr("Check your Pillar 1 status")}</h3>
+        <p style={{ ...P, marginBottom: 16 }}>{tr("Request an individual account statement to find contribution gaps, and an estimate of your future pension.")}</p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
           {[
             ["OASI Information Centre", "https://www.ahv-iv.ch/en/Contacts/Information-Center-OASI-DI"],
             ["Estimate your pension", "https://www.acor-avs.ch/requerant"],
           ].map(([label, url]) => (
             <a key={label} href={url} target="_blank" rel="noopener noreferrer" className="btn btn-sm" style={{ background: `${GOLD}0.12)`, border: `1px solid ${GOLD}0.28)`, color: ACCENT, display: "inline-flex", alignItems: "center", gap: 6, fontSize: 12 }}>
-              {label} <ExternalLink size={11} />
+              {tr(label)} <ExternalLink size={11} />
             </a>
           ))}
         </div>
@@ -182,77 +184,71 @@ function Pillar1() {
 }
 
 function Pillar2() {
+  const { tr, href: trHref } = useTr();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
         <SectionCard>
-          <h3 style={H3}>What is it?</h3>
-          <p style={P}>Your occupational pension (BVG/LPP), run by your employer&apos;s pension fund (Pensionskasse). You and your employer both pay in, and the savings are held in your own account.</p>
+          <h3 style={H3}>{tr("What is it?")}</h3>
+          <p style={P}>{tr("Your occupational pension (BVG/LPP), run by your employer's pension fund (Pensionskasse). You and your employer both pay in, and the savings are held in your own account.")}</p>
           <KVList rows={[
-            ["Mandatory from", "An annual salary of CHF 22,680 (2026) / CHF 23,040 (2027) with one employer."],
-            ["Coordination deduction", "CHF 26,460 (2026) / CHF 26,880 (2027). This is subtracted from your salary to give the insured salary."],
-            ["Your numbers", "Your yearly pension fund certificate shows your savings, contributions, risk cover and any possible buy-in."],
+            [tr("Mandatory from"), tr("An annual salary of CHF 22,680 (2026) / CHF 23,040 (2027) with one employer.")],
+            [tr("Coordination deduction"), tr("CHF 26,460 (2026) / CHF 26,880 (2027). This is subtracted from your salary to give the insured salary.")],
+            [tr("Your numbers"), tr("Your yearly pension fund certificate shows your savings, contributions, risk cover and any possible buy-in.")],
           ]} />
-          <SrcLine>Source: <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>FSIO, 2 October 2026</a>.</SrcLine>
+          <SrcLine>{tr("Source:")}{" "}<a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO, 2 October 2026")}</a>.</SrcLine>
         </SectionCard>
 
         <SectionCard>
-          <h3 style={H3}>Key BVG thresholds</h3>
-          <FigTable head={["CHF per year", "2026", "2027"]} rows={[
-            ["Entry threshold", "22,680", "23,040"],
-            ["Coordination deduction", "26,460", "26,880", true],
+          <h3 style={H3}>{tr("Key BVG thresholds")}</h3>
+          <FigTable head={[tr("CHF per year"), "2026", "2027"]} rows={[
+            [tr("Entry threshold"), "22,680", "23,040"],
+            [tr("Coordination deduction"), "26,460", "26,880", true],
           ]} />
-          <p style={{ fontSize: 12, color: "var(--text-2)", marginTop: 12, marginBottom: 0, lineHeight: 1.6, fontFamily: F }}>
-            Contribution rates, the conversion rate on the extra-mandatory part, and buy-in rules depend on your fund&apos;s regulations. Check your pension fund certificate.
-          </p>
+          <p style={{ fontSize: 12, color: "var(--text-2)", marginTop: 12, marginBottom: 0, lineHeight: 1.6, fontFamily: F }}>{tr("Contribution rates, the conversion rate on the extra-mandatory part, and buy-in rules depend on your fund's regulations. Check your pension fund certificate.")}</p>
         </SectionCard>
       </div>
 
       <SectionCard>
-        <h3 style={H3}>Leaving Switzerland for India?</h3>
+        <h3 style={H3}>{tr("Leaving Switzerland for India?")}</h3>
         <KVList rows={[
-          ["Cash payment", "If you leave Switzerland permanently, you can ask for your vested benefits to be paid out in cash. The block on the mandatory part only applies when you move to an EU state, Iceland or Norway and stay compulsorily insured there; no cash payment is possible if you move to Liechtenstein (FSIO FAQ)."],
-          ["Spouse", "If you are married, your spouse must give written consent."],
-          ["Where to apply", "Apply to your pension fund, or to the vested benefits institution (bank or insurer) that holds your money."],
-          ["Lost track of an old account?", "The 2nd pillar Central Office (sfbvg.ch) helps you find unclaimed vested benefits."],
+          [tr("Cash payment"), tr("If you leave Switzerland permanently, you can ask for your vested benefits to be paid out in cash. The block on the mandatory part only applies when you move to an EU state, Iceland or Norway and stay compulsorily insured there; no cash payment is possible if you move to Liechtenstein (FSIO FAQ).")],
+          [tr("Spouse"), tr("If you are married, your spouse must give written consent.")],
+          [tr("Where to apply"), tr("Apply to your pension fund, or to the vested benefits institution (bank or insurer) that holds your money.")],
+          [tr("Lost track of an old account?"), tr("The 2nd pillar Central Office (sfbvg.ch) helps you find unclaimed vested benefits.")],
         ]} />
-        <SrcLine>Sources: <a href="https://faq.bsv.admin.ch/en/node/469" target="_blank" rel="noopener noreferrer" style={LNK}>FSIO FAQ: withdrawing LPP capital when leaving Switzerland</a> · <a href="https://sfbvg.ch/en/tasks/cash-payment-on-departure-abroad" target="_blank" rel="noopener noreferrer" style={LNK}>LOB Guarantee Fund</a>.</SrcLine>
-        <Callout icon={<AlertTriangle size={16} />} title="Tax on the payout">
-          A capital payout is taxed. Before you leave, ask your pension fund or vested benefits institution, and the cantonal tax office, how much tax will be deducted.
-        </Callout>
+        <SrcLine>{tr("Sources:")}{" "}<a href="https://faq.bsv.admin.ch/en/node/469" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO FAQ: withdrawing LPP capital when leaving Switzerland")}</a> · <a href="https://sfbvg.ch/en/tasks/cash-payment-on-departure-abroad" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("LOB Guarantee Fund")}</a>.</SrcLine>
+        <Callout icon={<AlertTriangle size={16} />} title={tr("Tax on the payout")}>{tr("A capital payout is taxed. Before you leave, ask your pension fund or vested benefits institution, and the cantonal tax office, how much tax will be deducted.")}</Callout>
       </SectionCard>
     </div>
   );
 }
 
 function Pillar3() {
+  const { tr, href: trHref } = useTr();
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
         <SectionCard>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 14, padding: "4px 12px", borderRadius: 999, background: `${GOLD}0.12)`, border: `1px solid ${GOLD}0.22)`, fontSize: 10, fontWeight: 700, color: ACCENT, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: F }}>
-            <span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="👑" size={17} /></span>Pillar 3a: tied pension savings
-          </div>
-          <FigTable head={["Maximum deduction", "2026", "2027"]} rows={[
-            ["With a pension fund (2nd pillar)", "CHF 7,258", "CHF 7,373", true],
-            ["Without a pension fund (20% of earned income, max.)", "CHF 36,288", "CHF 36,864"],
+            <span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="👑" size={17} /></span>{tr("Pillar 3a: tied pension savings")}</div>
+          <FigTable head={[tr("Maximum deduction"), "2026", "2027"]} rows={[
+            [tr("With a pension fund (2nd pillar)"), tr("CHF 7,258"), tr("CHF 7,373"), true],
+            [tr("Without a pension fund (20% of earned income, max.)"), tr("CHF 36,288"), tr("CHF 36,864")],
           ]} />
           <KVList rows={[
-            ["Deductible", "Contributions reduce your taxable income. If you are taxed at source, claim it through a subsequent ordinary assessment (see Taxes)."],
-            ["Back-payments (new)", "From the 2026 tax year, you can make up missed years for up to ten years back (first for 2025). Conditions: AHV-liable income in Switzerland in both years, and the full regular contribution paid for the current year."],
-            ["Withdrawal", "From five years before to five years after the AHV reference age. Earlier if you leave Switzerland for good, start self-employment, buy a home you will live in, or buy into your pension fund."],
+            [tr("Deductible"), tr("Contributions reduce your taxable income. If you are taxed at source, claim it through a subsequent ordinary assessment (see Taxes).")],
+            [tr("Back-payments (new)"), tr("From the 2026 tax year, you can make up missed years for up to ten years back (first for 2025). Conditions: AHV-liable income in Switzerland in both years, and the full regular contribution paid for the current year.")],
+            [tr("Withdrawal"), tr("From five years before to five years after the AHV reference age. Earlier if you leave Switzerland for good, start self-employment, buy a home you will live in, or buy into your pension fund.")],
           ]} />
-          <SrcLine>Sources: <a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" style={LNK}>FSIO: Die dritte Säule</a> · <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>FSIO: 2027 amounts</a>.</SrcLine>
+          <SrcLine>{tr("Sources:")}{" "}<a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO: Die dritte Säule")}</a> · <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO: 2027 amounts")}</a>.</SrcLine>
         </SectionCard>
 
         <SectionCard>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 14, padding: "4px 12px", borderRadius: 999, background: "rgba(112,188,146,0.10)", border: "1px solid rgba(112,188,146,0.24)", fontSize: 10, fontWeight: 700, color: "#70BC92", letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: F }}>
-            <span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚀" size={17} /></span>Pillar 3b: free savings
-          </div>
-          <p style={P}>Pillar 3b is the name for your other private savings and investments, such as bank savings, securities or life insurance. There is no special deduction limit as with 3a, and you can access the money freely. These assets are part of your taxable wealth.</p>
-          <Callout icon={<Lightbulb size={16} />} title="Choosing a 3a provider">
-            Banks, insurers and app-based providers offer 3a accounts and funds. Compare fees, investment strategy and withdrawal conditions directly with each provider. Indiaspora does not recommend any one company.
-          </Callout>
+            <span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚀" size={17} /></span>{tr("Pillar 3b: free savings")}</div>
+          <p style={P}>{tr("Pillar 3b is the name for your other private savings and investments, such as bank savings, securities or life insurance. There is no special deduction limit as with 3a, and you can access the money freely. These assets are part of your taxable wealth.")}</p>
+          <Callout icon={<Lightbulb size={16} />} title={tr("Choosing a 3a provider")}>{tr("Banks, insurers and app-based providers offer 3a accounts and funds. Compare fees, investment strategy and withdrawal conditions directly with each provider. Indiaspora does not recommend any one company.")}</Callout>
         </SectionCard>
       </div>
     </div>
@@ -295,34 +291,36 @@ const RESOURCES: { group: string; items: [string, string, string][] }[] = [
 ];
 
 export default function PensionPage() {
+  const { tr, href: trHref, locale } = useTr();
   const [activeTab, setActiveTab] = useState("pillar1");
 
   return (
     <div>
       <PageHeader
-        title="Swiss Pension System"
-        subtitle="The three-pillar system explained — state pension (AHV), occupational pension (BVG), and private savings (Pillar 3). Your complete guide as an Indian in Switzerland."
-        badge="Retirement Guide"
+        title={tr("Swiss Pension System")}
+        subtitle={tr("The three-pillar system explained — state pension (AHV), occupational pension (BVG), and private savings (Pillar 3). Your complete guide as an Indian in Switzerland.")}
+        badge={tr("Retirement Guide")}
         gradient="from-amber-500 to-yellow-400"
         heroImage="/images/heroes/living-pension.webp"
-        heroImageAlt="Swiss pension guide for Indian expats"
+        heroImageAlt={tr("Swiss pension guide for Indian expats")}
         heroImagePosition="center 40%"
         breadcrumbs={[
-          { label: "Living in Switzerland", href: "/living" },
-          { label: "Swiss Pension System" },
+          { label: tr("Living in Switzerland"), href: trHref("/living") },
+          { label: tr("Swiss Pension System") },
         ]}
       />
+      {locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
         <div className="glass rounded-2xl p-6 mb-8" style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-          <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.3rem", color: "var(--text)", marginTop: 0, marginBottom: 10 }}>In short</h2>
+          <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.3rem", color: "var(--text)", marginTop: 0, marginBottom: 10 }}>{tr("In short")}</h2>
           <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, color: "var(--text-2)", lineHeight: 1.7 }}>
-            <li><strong style={{ color: "var(--text)" }}>AHV/IV/EO:</strong> 10.6% of salary, half paid by you, half by your employer.</li>
-            <li><strong style={{ color: "var(--text)" }}>AHV pension:</strong> CHF 1,260 to 2,520 a month in 2026; CHF 1,280 to 2,560 from 2027.</li>
-            <li><strong style={{ color: "var(--text)" }}>BVG:</strong> compulsory from CHF 22,680 salary (2026) / CHF 23,040 (2027).</li>
-            <li><strong style={{ color: "var(--text)" }}>Pillar 3a:</strong> up to CHF 7,258 (2026) / CHF 7,373 (2027) with a pension fund.</li>
-            <li><strong style={{ color: "var(--text)" }}>India:</strong> a social security agreement has been in force since 2011. Indian nationals can, under conditions, get an AHV refund when they leave for good, and can take 2nd-pillar and 3a savings in cash.</li>
+            <li><strong style={{ color: "var(--text)" }}>{tr("AHV/IV/EO:")}</strong>{" "}{tr("10.6% of salary, half paid by you, half by your employer.")}</li>
+            <li><strong style={{ color: "var(--text)" }}>{tr("AHV pension:")}</strong>{" "}{tr("CHF 1,260 to 2,520 a month in 2026; CHF 1,280 to 2,560 from 2027.")}</li>
+            <li><strong style={{ color: "var(--text)" }}>{tr("BVG:")}</strong>{" "}{tr("compulsory from CHF 22,680 salary (2026) / CHF 23,040 (2027).")}</li>
+            <li><strong style={{ color: "var(--text)" }}>{tr("Pillar 3a:")}</strong>{" "}{tr("up to CHF 7,258 (2026) / CHF 7,373 (2027) with a pension fund.")}</li>
+            <li><strong style={{ color: "var(--text)" }}>{tr("India:")}</strong>{" "}{tr("a social security agreement has been in force since 2011. Indian nationals can, under conditions, get an AHV refund when they leave for good, and can take 2nd-pillar and 3a savings in cash.")}</li>
           </ul>
         </div>
 
@@ -339,9 +337,9 @@ export default function PensionPage() {
               textAlign: "center",
             }}>
               <div style={{ fontSize: "1.8rem", fontWeight: 800, color, fontFamily: "'Playfair Display', Georgia, serif", lineHeight: 1 }}>{num}</div>
-              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginTop: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{title}</div>
-              <div style={{ fontSize: 10, color, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{sub}</div>
-              <div style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{note}</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginTop: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(title)}</div>
+              <div style={{ fontSize: 10, color, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(sub)}</div>
+              <div style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(note)}</div>
             </div>
           ))}
         </div>
@@ -368,10 +366,10 @@ export default function PensionPage() {
                 }}
               >
                 <div style={{ fontSize: 13, fontWeight: 700, color: isActive ? ACCENT : "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                  {tab.label}
+                  {tr(tab.label)}
                 </div>
                 <div style={{ fontSize: 10, color: isActive ? ACCENT : "var(--text-3)", marginTop: 2, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", opacity: 0.8 }}>
-                  {tab.sublabel}
+                  {tr(tab.sublabel)}
                 </div>
               </button>
             );
@@ -386,21 +384,21 @@ export default function PensionPage() {
         {/* India & leaving / long-term residents */}
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16, marginTop: 32 }}>
           <SectionCard>
-            <h3 style={H3}>India–Switzerland social security agreement</h3>
+            <h3 style={H3}>{tr("India–Switzerland social security agreement")}</h3>
             <KVList rows={[
-              ["In force", "Since 29 January 2011. It covers AHV/IV, accident and health insurance (FSIO overview)."],
-              ["AHV refund", "Indian nationals can, under conditions, get their AHV contributions refunded (ZAS). You need at least one year of contributions, and you and your family must have left Switzerland for good. The refund is at most 8.7% of insured income, is paid once you have settled abroad, and is taxed at source."],
-              ["Before you choose", "A refund replaces your future AHV pension. Ask ZAS for a refund estimate and about your pension rights under the agreement first."],
+              [tr("In force"), tr("Since 29 January 2011. It covers AHV/IV, accident and health insurance (FSIO overview).")],
+              [tr("AHV refund"), tr("Indian nationals can, under conditions, get their AHV contributions refunded (ZAS). You need at least one year of contributions, and you and your family must have left Switzerland for good. The refund is at most 8.7% of insured income, is paid once you have settled abroad, and is taxed at source.")],
+              [tr("Before you choose"), tr("A refund replaces your future AHV pension. Ask ZAS for a refund estimate and about your pension rights under the agreement first.")],
             ]} />
-            <SrcLine><a href="https://www.zas.admin.ch/en/reimbursement-of-contributions" target="_blank" rel="noopener noreferrer" style={LNK}>ZAS: refund of contributions</a> · <a href="https://www.bsv.admin.ch/dam/en/sd-web/OxwRjwKRe289/kurzuebersicht-abkommen.pdf" target="_blank" rel="noopener noreferrer" style={LNK}>FSIO: overview of agreements</a></SrcLine>
+            <SrcLine><a href="https://www.zas.admin.ch/en/reimbursement-of-contributions" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("ZAS: refund of contributions")}</a> · <a href="https://www.bsv.admin.ch/dam/en/sd-web/OxwRjwKRe289/kurzuebersicht-abkommen.pdf" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO: overview of agreements")}</a></SrcLine>
           </SectionCard>
           <SectionCard>
-            <h3 style={H3}>Already living here for years?</h3>
+            <h3 style={H3}>{tr("Already living here for years?")}</h3>
             <KVList rows={[
-              ["Check gaps", "Order your individual account statement to see whether any contribution years are missing."],
-              ["Pillar 3a back-payments", "From the 2026 tax year, missed 3a years (from 2025 onward) can be made up for up to ten years back."],
-              ["Changing jobs", "Your pension fund savings move to the new employer's fund. Between jobs, they go to a vested benefits account."],
-              ["Planning to retire in India", "Ask ZAS whether a pension paid abroad or a refund suits you, and ask your pension fund about a cash payment on departure."],
+              [tr("Check gaps"), tr("Order your individual account statement to see whether any contribution years are missing.")],
+              [tr("Pillar 3a back-payments"), tr("From the 2026 tax year, missed 3a years (from 2025 onward) can be made up for up to ten years back.")],
+              [tr("Changing jobs"), tr("Your pension fund savings move to the new employer's fund. Between jobs, they go to a vested benefits account.")],
+              [tr("Planning to retire in India"), tr("Ask ZAS whether a pension paid abroad or a refund suits you, and ask your pension fund about a cash payment on departure.")],
             ]} />
           </SectionCard>
         </div>
@@ -413,39 +411,34 @@ export default function PensionPage() {
         }}>
           <Shield size={16} style={{ color: "var(--text-3)", flexShrink: 0, marginTop: 2 }} />
           <p style={{ fontSize: 11, color: "var(--text-3)", lineHeight: 1.7, margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-            <strong style={{ color: "var(--text-2)" }}>Disclaimer:</strong> This information is for general guidance only and is not professional financial or legal advice. Swiss pension rules and thresholds are updated annually — always verify current figures with official sources (AHV-IV, your Pensionskasse, or a qualified Swiss financial advisor). Figures shown are for 2026 and 2027. For tax questions on Indian income, see our Taxes guide.
-          </p>
+            <strong style={{ color: "var(--text-2)" }}>{tr("Disclaimer:")}</strong>{" "}{tr("This information is for general guidance only and is not professional financial or legal advice. Swiss pension rules and thresholds are updated annually — always verify current figures with official sources (AHV-IV, your Pensionskasse, or a qualified Swiss financial advisor). Figures shown are for 2026 and 2027. For tax questions on Indian income, see our Taxes guide.")}</p>
         </div>
       </div>
 
       {/* Seek Advice */}
       <div style={{ marginTop: 56, padding: "36px 40px", borderRadius: 24, border: "1px solid rgba(201,169,110,0.18)", background: "rgba(201,169,110,0.03)" }}>
         <div style={{ marginBottom: 24 }}>
-          <span className="tag" style={{ marginBottom: 10, display: "inline-flex" }}>Community Help</span>
-          <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
-            Have a Pension Question?
-          </h2>
-          <p style={{ fontSize: 13, color: "var(--text-2)", marginTop: 6, marginBottom: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-            Ask the Indiaspora community — get guidance from Indians who've navigated Swiss pension planning before you.
-          </p>
+          <span className="tag" style={{ marginBottom: 10, display: "inline-flex" }}>{tr("Community Help")}</span>
+          <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>{tr("Have a Pension Question?")}</h2>
+          <p style={{ fontSize: 13, color: "var(--text-2)", marginTop: 6, marginBottom: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("Ask the Indiaspora community — get guidance from Indians who've navigated Swiss pension planning before you.")}</p>
         </div>
         <SeekAdviceForm defaultTopic="Pension / Retirement" compact />
       </div>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: trHref(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10 text-sm">
         <section>
-          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="space-y-6">
             {RESOURCES.map((g) => (
               <div key={g.group}>
-                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{g.group}</h3>
+                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{tr(g.group)}</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {g.items.map(([n, d, u]) => (
                     <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-4 block">
                       <div className="text-sm font-semibold" style={{ color: "var(--text)" }}>{n} ↗</div>
-                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{d}</div>
+                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{tr(d)}</div>
                     </a>
                   ))}
                 </div>
@@ -456,10 +449,10 @@ export default function PensionPage() {
 
 
         <section>
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Related guides")}</h2>
           <div className="flex flex-wrap gap-2">
             {[["Taxes", "/living/taxes"], ["Banking", "/living/banking"], ["Permits", "/living/permits"], ["Insurance", "/living/insurance"]].map(([l, h]) => (
-              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{l}</a>
+              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{tr(l)}</a>
             ))}
           </div>
         </section>

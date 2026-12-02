@@ -10,13 +10,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Swiss Health Insurance (Krankenkasse) Guide for Indians 2027",
-  description: "Krankenkasse for Indians in Switzerland: enrol within 3 months, 2027 average premium CHF 412/month, deductibles CHF 300–2,500, switch by 30 November.",
-  keywords: ["Krankenkasse India Switzerland", "Swiss health insurance Indians", "Krankenkasse 2027 premiums", "Franchise Krankenkasse CHF 2500", "health insurance switch 30 November Switzerland", "priminfo premium calculator", "Prämienverbilligung", "mandatory health insurance Switzerland deadline"],
-  alternates: { canonical: "https://indiaspora.ch/living/krankenkasse" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Swiss Health Insurance (Krankenkasse) Guide for Indians 2027"),
+    description: tr("Krankenkasse for Indians in Switzerland: enrol within 3 months, 2027 average premium CHF 412/month, deductibles CHF 300–2,500, switch by 30 November."),
+    keywords: ["Krankenkasse India Switzerland", "Swiss health insurance Indians", "Krankenkasse 2027 premiums", "Franchise Krankenkasse CHF 2500", "health insurance switch 30 November Switzerland", "priminfo premium calculator", "Prämienverbilligung", "mandatory health insurance Switzerland deadline"],
+    alternates: { canonical: "https://indiaspora.ch/living/krankenkasse" },
+  };
+}
 
 const schema = {
   "@context": "https://schema.org",
@@ -108,67 +112,67 @@ const PAGE_FAQS: Faq[] = [
 
 const linkCls = "text-orange-400 hover:underline";
 
-export default function KrankenkassePage() {
+export default async function KrankenkassePage() {
+  const tr = await getTr();
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div>
         <PageHeader
-          title="Swiss Health Insurance (Krankenkasse) Guide"
-          subtitle="Deadlines, 2027 premiums, deductibles, models and switching — explained for Indians new to Switzerland and those already living here."
-          badge="🏥 Health Insurance"
+          title={tr("Swiss Health Insurance (Krankenkasse) Guide")}
+          subtitle={tr("Deadlines, 2027 premiums, deductibles, models and switching — explained for Indians new to Switzerland and those already living here.")}
+          badge={tr("🏥 Health Insurance")}
           gradient="from-blue-500 to-teal-600"
           heroImage="/images/heroes/living-krankenkasse.webp"
-          heroImageAlt="Swiss health insurance guide for Indians"
+          heroImageAlt={tr("Swiss health insurance guide for Indians")}
           heroImagePosition="center 45%"
-          breadcrumbs={[{ label: "Living in Switzerland", href: "/living" }, { label: "Health Insurance" }]}
+          breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Health Insurance") }]}
         />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
 
           <div className="glass rounded-2xl p-6 border border-teal-500/30">
-            <h2 className="font-bold mb-3 text-teal-400">In short</h2>
+            <h2 className="font-bold mb-3 text-teal-400">{tr("In short")}</h2>
             <ul className="space-y-2 text-sm" style={{ color: "var(--text)" }}>
-              {IN_SHORT.map((b) => (<li key={b} className="flex gap-2"><span className="text-teal-400">•</span>{b}</li>))}
+              {IN_SHORT.map((b) => (<li key={b} className="flex gap-2"><span className="text-teal-400">•</span>{tr(b)}</li>))}
             </ul>
           </div>
 
           <div className="rounded-xl border-2 border-red-500/40 bg-red-500/5 p-5">
-            <div className="font-bold text-red-400 mb-2 text-sm">⏰ Newcomer deadline</div>
-            <p className="text-sm" style={{ color: "var(--text)" }}>
-              Take out basic insurance within <strong>3 months of arrival</strong> — for each family member individually. On time, cover is backdated to your arrival date. Late, cover only starts on enrolment and you pay a surcharge.
-            </p>
+            <div className="font-bold text-red-400 mb-2 text-sm">{tr("⏰ Newcomer deadline")}</div>
+            <p className="text-sm" style={{ color: "var(--text)" }}>{tr("Take out basic insurance within")}{" "}<strong>{tr("3 months of arrival")}</strong>{" "}{tr("— for each family member individually. On time, cover is backdated to your arrival date. Late, cover only starts on enrolment and you pay a surcharge.")}</p>
           </div>
 
           <section>
-            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Step by step for newcomers</h2>
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Step by step for newcomers")}</h2>
             <ol className="glass rounded-xl p-5 space-y-2 text-sm list-decimal list-inside" style={{ color: "var(--text-2)" }}>
-              <li>Register at your commune (see <Link href="/living/first-30-days" className={linkCls}>First 30 days</Link>).</li>
-              <li>Pick a deductible: adults CHF 300–2,500. Higher deductible = lower premium, more paid out of pocket.</li>
-              <li>Pick a model: standard (free choice of doctor) or an alternative model with a fixed first contact.</li>
-              <li>Compare all insurers for your postcode on <a href="https://www.priminfo.admin.ch/en/praemien" target="_blank" rel="noopener noreferrer" className={linkCls}>priminfo.ch</a>.</li>
-              <li>Apply directly to the insurer. If your employer covers accidents, ask to exclude accident cover.</li>
+              <li>{tr("Register at your commune (see")}{" "}<Link href={tr.href("/living/first-30-days")} className={linkCls}>{tr("First 30 days")}</Link>).</li>
+              <li>{tr("Pick a deductible: adults CHF 300–2,500. Higher deductible = lower premium, more paid out of pocket.")}</li>
+              <li>{tr("Pick a model: standard (free choice of doctor) or an alternative model with a fixed first contact.")}</li>
+              <li>{tr("Compare all insurers for your postcode on")}{" "}<a href="https://www.priminfo.admin.ch/en/praemien" target="_blank" rel="noopener noreferrer" className={linkCls}>priminfo.ch</a>.</li>
+              <li>{tr("Apply directly to the insurer. If your employer covers accidents, ask to exclude accident cover.")}</li>
             </ol>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>2027 average monthly premiums (official)</h2>
-            <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>National averages announced by FOPH. Your premium depends on canton, age, deductible, insurer and model.</p>
+            <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("2027 average monthly premiums (official)")}</h2>
+            <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>{tr("National averages announced by FOPH. Your premium depends on canton, age, deductible, insurer and model.")}</p>
             <div style={{ overflowX: "auto" }}>
               <table className="w-full text-sm border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
                 <thead>
                   <tr style={{ borderBottom: "2px solid var(--border)" }}>
-                    <th className="text-left py-2 pr-3" style={{ color: "var(--text)" }}>Group</th>
-                    <th className="text-right py-2 pr-3" style={{ color: "var(--text)" }}>2027 / month</th>
-                    <th className="text-right py-2" style={{ color: "var(--text)" }}>vs 2026</th>
+                    <th className="text-left py-2 pr-3" style={{ color: "var(--text)" }}>{tr("Group")}</th>
+                    <th className="text-right py-2 pr-3" style={{ color: "var(--text)" }}>{tr("2027 / month")}</th>
+                    <th className="text-right py-2" style={{ color: "var(--text)" }}>{tr("vs 2026")}</th>
                   </tr>
                 </thead>
                 <tbody>
                   {PREMIUMS_2027.map((r) => (
                     <tr key={r.group} style={{ borderBottom: "1px solid var(--border)" }}>
-                      <td className="py-2.5 pr-3" style={{ color: "var(--text-2)" }}>{r.group}</td>
+                      <td className="py-2.5 pr-3" style={{ color: "var(--text-2)" }}>{tr(r.group)}</td>
                       <td className="py-2.5 pr-3 text-right font-bold text-orange-400">{r.amount}</td>
-                      <td className="py-2.5 text-right" style={{ color: "var(--text-2)" }}>{r.change}</td>
+                      <td className="py-2.5 text-right" style={{ color: "var(--text-2)" }}>{tr(r.change)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -177,14 +181,14 @@ export default function KrankenkassePage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>What you pay on top of the premium</h2>
+            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("What you pay on top of the premium")}</h2>
             <div style={{ overflowX: "auto" }}>
               <table className="w-full text-sm border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
                 <tbody>
                   {COSTS.map((c) => (
                     <tr key={c.item} style={{ borderBottom: "1px solid var(--border)" }}>
-                      <td className="py-2.5 pr-3 font-semibold" style={{ color: "var(--text)" }}>{c.item}</td>
-                      <td className="py-2.5" style={{ color: "var(--text-2)" }}>{c.value}</td>
+                      <td className="py-2.5 pr-3 font-semibold" style={{ color: "var(--text)" }}>{tr(c.item)}</td>
+                      <td className="py-2.5" style={{ color: "var(--text-2)" }}>{tr(c.value)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -193,65 +197,65 @@ export default function KrankenkassePage() {
           </section>
 
           <section>
-            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Insurance models</h2>
+            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Insurance models")}</h2>
             <div className="grid gap-3 md:grid-cols-2">
               {MODELS.map((m) => (
                 <div key={m.name} className="glass rounded-xl p-4">
-                  <h3 className="font-bold text-sm text-teal-400 mb-1">{m.name}</h3>
-                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{m.desc}</p>
+                  <h3 className="font-bold text-sm text-teal-400 mb-1">{tr(m.name)}</h3>
+                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(m.desc)}</p>
                 </div>
               ))}
             </div>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Insurers (examples)</h2>
-            <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>Basic insurance benefits are set by law and identical at every insurer; premiums, models and service differ. This list is not a recommendation — priminfo.ch lists all authorised insurers.</p>
+            <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Insurers (examples)")}</h2>
+            <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>{tr("Basic insurance benefits are set by law and identical at every insurer; premiums, models and service differ. This list is not a recommendation — priminfo.ch lists all authorised insurers.")}</p>
             <div className="grid gap-3 md:grid-cols-2">
               {PROVIDERS.map((p) => (
                 <div key={p.name} className="glass rounded-xl p-4 flex items-center justify-between">
                   <OrgLogo name={p.name} />
-                  <h3 className="font-bold text-sm" style={{ color: "var(--text)" }}>{p.name}</h3>
-                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-xs text-orange-400 hover:underline">Website ↗</a>
+                  <h3 className="font-bold text-sm" style={{ color: "var(--text)" }}>{tr(p.name)}</h3>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-xs text-orange-400 hover:underline">{tr("Website ↗")}</a>
                 </div>
               ))}
             </div>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Already living here? Review every autumn</h2>
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Already living here? Review every autumn")}</h2>
             <div className="glass rounded-xl p-5 border border-blue-500/20">
               <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                <li>📅 <strong style={{ color: "var(--text)" }}>30 November:</strong> your cancellation must <em>arrive</em> at your insurer by this date to switch from 1 January. Send it by mid-November, registered or A-Post Plus, and keep proof.</li>
-                <li>📅 <strong style={{ color: "var(--text)" }}>Mid-year:</strong> only with the standard model and CHF 300 deductible — letter must arrive by 31 March, switch takes effect after end of June.</li>
-                <li>🔁 <strong style={{ color: "var(--text)" }}>Change deductible or model</strong> when you compare each autumn on priminfo.ch.</li>
-                <li>💰 <strong style={{ color: "var(--text)" }}>Premium reduction:</strong> on modest incomes your canton may reduce premiums — automatically in some cantons, by application in others.</li>
-                <li>👶 <strong style={{ color: "var(--text)" }}>New baby:</strong> insure the child within 3 months of birth; on time, cover runs from birth. See <Link href="/living/family" className={linkCls}>Family</Link>.</li>
+                <li>📅 <strong style={{ color: "var(--text)" }}>{tr("30 November:")}</strong>{" "}{tr("your cancellation must")}{" "}<em>{tr("arrive")}</em>{" "}{tr("at your insurer by this date to switch from 1 January. Send it by mid-November, registered or A-Post Plus, and keep proof.")}</li>
+                <li>📅 <strong style={{ color: "var(--text)" }}>{tr("Mid-year:")}</strong>{" "}{tr("only with the standard model and CHF 300 deductible — letter must arrive by 31 March, switch takes effect after end of June.")}</li>
+                <li>🔁 <strong style={{ color: "var(--text)" }}>{tr("Change deductible or model")}</strong>{" "}{tr("when you compare each autumn on priminfo.ch.")}</li>
+                <li>💰 <strong style={{ color: "var(--text)" }}>{tr("Premium reduction:")}</strong>{" "}{tr("on modest incomes your canton may reduce premiums — automatically in some cantons, by application in others.")}</li>
+                <li>👶 <strong style={{ color: "var(--text)" }}>{tr("New baby:")}</strong>{" "}{tr("insure the child within 3 months of birth; on time, cover runs from birth. See")}{" "}<Link href={tr.href("/living/family")} className={linkCls}>{tr("Family")}</Link>.</li>
               </ul>
             </div>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Common mistakes to avoid")}</h2>
             <ul className="glass rounded-xl p-5 space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-              <li>• Waiting past 3 months — you pay a surcharge and have no cover for the gap.</li>
-              <li>• Posting the cancellation on 30 November — it must <em>arrive</em> by then.</li>
-              <li>• Paying for accident cover twice when your employer already covers you.</li>
-              <li>• Confusing basic insurance with supplementary insurance (dental, private room) — see <Link href="/living/insurance" className={linkCls}>Insurance</Link>.</li>
+              <li>{tr("• Waiting past 3 months — you pay a surcharge and have no cover for the gap.")}</li>
+              <li>{tr("• Posting the cancellation on 30 November — it must")}{" "}<em>{tr("arrive")}</em>{" "}{tr("by then.")}</li>
+              <li>{tr("• Paying for accident cover twice when your employer already covers you.")}</li>
+              <li>{tr("• Confusing basic insurance with supplementary insurance (dental, private room) — see")}{" "}<Link href={tr.href("/living/insurance")} className={linkCls}>{tr("Insurance")}</Link>.</li>
             </ul>
           </section>
 
           <section>
-            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
             <div className="space-y-6">
               {RESOURCES.map((g) => (
                 <div key={g.group}>
-                  <h3 className="text-xs font-bold uppercase tracking-wide mb-2 text-teal-400">{g.group}</h3>
+                  <h3 className="text-xs font-bold uppercase tracking-wide mb-2 text-teal-400">{tr(g.group)}</h3>
                   <div className="grid sm:grid-cols-2 gap-3">
                     {g.items.map((r) => (
                       <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-xl p-4 block">
-                        <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{r.name} ↗</p>
-                        <p className="text-xs" style={{ color: "var(--text-3)" }}>{r.what}</p>
+                        <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{tr(r.name)} ↗</p>
+                        <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr(r.what)}</p>
                       </a>
                     ))}
                   </div>
@@ -260,12 +264,11 @@ export default function KrankenkassePage() {
             </div>
           </section>
 
-          <p className="text-sm" style={{ color: "var(--text-2)" }}>
-            Related: <Link href="/living/healthcare" className={linkCls}>Healthcare</Link> · <Link href="/living/insurance" className={linkCls}>Insurance</Link> · <Link href="/living/family" className={linkCls}>Family</Link> · <Link href="/living/first-30-days" className={linkCls}>First 30 days</Link>
+          <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("Related:")}{" "}<Link href={tr.href("/living/healthcare")} className={linkCls}>{tr("Healthcare")}</Link> · <Link href={tr.href("/living/insurance")} className={linkCls}>{tr("Insurance")}</Link> · <Link href={tr.href("/living/family")} className={linkCls}>{tr("Family")}</Link> · <Link href={tr.href("/living/first-30-days")} className={linkCls}>{tr("First 30 days")}</Link>
           </p>
         </div>
 
-        <FaqSection faqs={PAGE_FAQS} />
+        <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         </div>

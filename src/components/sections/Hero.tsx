@@ -1,4 +1,5 @@
 "use client";
+import { useTr } from "@/lib/i18n/client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -23,6 +24,7 @@ const SHORTCUTS = [
 const SANS = "'Plus Jakarta Sans', system-ui, sans-serif";
 
 export default function Hero() {
+  const { tr, href: lhref } = useTr();
   const [wordIndex, setWordIndex] = useState(0);
   const [joinOpen, setJoinOpen] = useState(false);
   useEffect(() => {
@@ -77,7 +79,7 @@ export default function Hero() {
             background: "rgba(201,169,110,0.10)", border: "1px solid rgba(201,169,110,0.30)",
             fontSize: 12, fontWeight: 700, color: "#E0C48E", fontFamily: SANS, letterSpacing: "0.06em",
           }}>
-            Free, independent community guide
+            {tr("Free, independent community guide")}
           </p>
 
           <h1
@@ -89,26 +91,25 @@ export default function Hero() {
               color: "rgba(245,240,230,0.97)", marginBottom: 28,
             }}
           >
-            Your Swiss Indian
+            {tr("Your Swiss Indian")}
             <br />
             <span style={{ fontStyle: "italic" }}>
               <span
                 key={wordIndex}
                 style={{ display: "inline-block", color: "#D4B47A", animation: "word-in 0.45s cubic-bezier(0.16,1,0.3,1) both" }}
               >
-                {ACCENT_WORDS[wordIndex]}
-              </span>{" "}Hub
+                {tr(ACCENT_WORDS[wordIndex])}
+              </span>{" "}{tr("Hub")}
             </span>
           </h1>
 
           <p style={{ fontSize: "clamp(0.95rem, 1.6vw, 1.1rem)", color: "rgba(225,215,198,0.92)", lineHeight: 1.7, maxWidth: 520, marginBottom: 36, fontFamily: SANS }}>
-            Upcoming events, Indian grocery stores and restaurants, temples and associations,
-            and step-by-step guides for permits, insurance and passports.
+            {tr("Upcoming events, Indian grocery stores and restaurants, temples and associations, and step-by-step guides for permits, insurance and passports.")}
           </p>
 
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBottom: 36 }}>
             <Link
-              href="/events"
+              href={lhref("/events")}
               className="hero-cta-primary"
               style={{
                 display: "inline-flex", alignItems: "center", gap: 9,
@@ -119,7 +120,7 @@ export default function Hero() {
                 boxShadow: "0 4px 28px rgba(201,169,110,0.30)",
               }}
             >
-              Explore upcoming events
+              {tr("Explore upcoming events")}
               <ArrowRight style={{ width: 15, height: 15 }} />
             </Link>
             <button
@@ -134,16 +135,16 @@ export default function Hero() {
                 border: "1px solid rgba(201,169,110,0.40)", cursor: "pointer",
               }}
             >
-              Join free
+              {tr("Join free")}
             </button>
           </div>
 
           {/* Task shortcuts */}
-          <nav aria-label="Popular pages" style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          <nav aria-label={tr("Popular pages")} style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
             {SHORTCUTS.map(({ href, label, icon: Icon }) => (
               <Link
                 key={href}
-                href={href}
+                href={lhref(href)}
                 style={{
                   display: "inline-flex", alignItems: "center", gap: 7,
                   padding: "8px 14px", borderRadius: 999,
@@ -153,7 +154,7 @@ export default function Hero() {
                 }}
               >
                 <Icon style={{ width: 14, height: 14, color: "var(--in-hi)" }} aria-hidden />
-                {label}
+                {tr(label)}
               </Link>
             ))}
           </nav>
@@ -170,7 +171,7 @@ export default function Hero() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={SIDE_IMAGE}
-                alt="Indian community in a Swiss old town street with Swiss and Indian flags"
+                alt={tr("Indian community in a Swiss old town street with Swiss and Indian flags")}
                 loading="lazy"
                 decoding="async"
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}
@@ -182,7 +183,7 @@ export default function Hero() {
 
       <a
         href="#categories"
-        aria-label="Scroll to explore"
+        aria-label={tr("Scroll to explore")}
         style={{
           position: "absolute", bottom: 28, left: "50%", transform: "translateX(-50%)",
           display: "flex", flexDirection: "column", alignItems: "center", gap: 6,
@@ -190,7 +191,7 @@ export default function Hero() {
           letterSpacing: "0.3em", textTransform: "uppercase", fontFamily: SANS, textDecoration: "none",
         }}
       >
-        <span>Explore</span>
+        <span>{tr("Explore")}</span>
         <ChevronDown className="animate-bob" style={{ width: 16, height: 16 }} />
       </a>
 

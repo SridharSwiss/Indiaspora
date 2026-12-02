@@ -1,16 +1,20 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
+import { getTr } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
-export const metadata: Metadata = {
-  title: "Indian Business Networking Switzerland — SICC, TiE, TEPA",
-  description: "Connect with Indian professionals via SICC, TiE Zurich, and networking groups in Geneva. India–Switzerland TEPA trade agreement resources and bilateral business events.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Business Networking Switzerland — SICC, TiE, TEPA"),
+  description: tr("Connect with Indian professionals via SICC, TiE Zurich, and networking groups in Geneva. India–Switzerland TEPA trade agreement resources and bilateral business events."),
   keywords: ["India Switzerland TEPA trade agreement", "SICC Swiss Indian Chamber of Commerce", "TiE Zurich", "Indian professional networking Geneva", "Indian business networking Switzerland"],
   openGraph: {
-    title: "Indian Business Networking Switzerland — SICC, TiE, TEPA",
-    description: "Connect with Indian professionals via SICC, TiE Zurich, and networking groups in Geneva. India–Switzerland TEPA trade agreement resources and bilateral business events.",
+    title: tr("Indian Business Networking Switzerland — SICC, TiE, TEPA"),
+    description: tr("Connect with Indian professionals via SICC, TiE Zurich, and networking groups in Geneva. India–Switzerland TEPA trade agreement resources and bilateral business events."),
   },
 };
+}
 
 const chambers = [
   {
@@ -62,48 +66,49 @@ const linkedin = [
   { name: "Swiss-Indian Chamber of Commerce", url: "https://www.linkedin.com/company/swiss---indian-chamber-of-commerce/", members: "4,800+ LinkedIn followers", desc: "Official SICC LinkedIn page — announcements, events, trade mission updates, and member spotlights." },
 ];
 
-export default function NetworkingPage() {
+export default async function NetworkingPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Networking & Chambers"
-        subtitle="Switzerland's Indian professional community is built on strong bilateral institutions, elite startup networks, and active industry forums."
-        badge="Business Networking"
+        title={tr("Networking & Chambers")}
+        subtitle={tr("Switzerland's Indian professional community is built on strong bilateral institutions, elite startup networks, and active industry forums.")}
+        badge={tr("Business Networking")}
         gradient="from-teal-500 to-cyan-600"
         heroImage="/images/heroes/business-networking.webp"
-        heroImageAlt="Indiaspora Switzerland business networking event in Zurich"
+        heroImageAlt={tr("Indiaspora Switzerland business networking event in Zurich")}
         heroImagePosition="center 30%"
         breadcrumbs={[
-          { label: "Business & Career", href: "/business" },
-          { label: "Networking & Chambers" },
+          { label: tr("Business & Career"), href: tr.href("/business") },
+          { label: tr("Networking & Chambers") },
         ]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Chambers & Business Bodies</h2>
-          <p className=" mb-8" style={{ color: "var(--text-2)" }}>Established institutions driving Switzerland–India economic relations</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Chambers & Business Bodies")}</h2>
+          <p className=" mb-8" style={{ color: "var(--text-2)" }}>{tr("Established institutions driving Switzerland–India economic relations")}</p>
           <div className="grid md:grid-cols-2 gap-5">
             {chambers.map((c) => (
               <a key={c.name} href={c.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-6 card-hover block group">
                 <div className="flex items-start justify-between mb-3">
                   <OrgLogo name={c.name} />
                   <h3 className="font-semibold group-hover:text-teal-400 transition-colors flex-1 mr-3" style={{ color: "var(--text)" }}>{c.name}</h3>
-                  <span className="text-xs bg-teal-500/20 text-teal-400 px-2 py-1 rounded-full shrink-0">{c.tag}</span>
+                  <span className="text-xs bg-teal-500/20 text-teal-400 px-2 py-1 rounded-full shrink-0">{tr(c.tag)}</span>
                 </div>
                 <div className="flex gap-4 mb-3">
-                  <span className="text-xs " style={{ color: "var(--text-2)" }}>Est. {c.founded}</span>
-                  <span className="text-xs " style={{ color: "var(--text-2)" }}>{c.members}</span>
+                  <span className="text-xs " style={{ color: "var(--text-2)" }}>{tr("Est. {year}", { year: tr(c.founded) })}</span>
+                  <span className="text-xs " style={{ color: "var(--text-2)" }}>{tr(c.members)}</span>
                 </div>
-                <p className="text-sm " style={{ color: "var(--text-2)" }}>{c.desc}</p>
+                <p className="text-sm " style={{ color: "var(--text-2)" }}>{tr(c.desc)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Key Annual Events</h2>
-          <p className=" mb-8" style={{ color: "var(--text-2)" }}>Put these on your calendar</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Key Annual Events")}</h2>
+          <p className=" mb-8" style={{ color: "var(--text-2)" }}>{tr("Put these on your calendar")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {events.map((e) => {
               const Wrapper = e.url ? "a" : "div";
@@ -113,10 +118,10 @@ export default function NetworkingPage() {
                   <div className="flex items-center justify-between mb-2">
                     <OrgLogo name={e.name} />
                     <h3 className="font-semibold text-sm group-hover:text-teal-400 transition-colors" style={{ color: "var(--text)" }}>{e.name}</h3>
-                    <span className="text-xs text-teal-400 ml-2 shrink-0">{e.timing}</span>
+                    <span className="text-xs text-teal-400 ml-2 shrink-0">{tr(e.timing)}</span>
                   </div>
-                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{e.desc}</p>
-                  {e.url && <span className="text-xs text-teal-400 mt-2 inline-block opacity-0 group-hover:opacity-100 transition-opacity">Learn more →</span>}
+                  <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(e.desc)}</p>
+                  {e.url && <span className="text-xs text-teal-400 mt-2 inline-block opacity-0 group-hover:opacity-100 transition-opacity">{tr("Learn more →")}</span>}
                 </Wrapper>
               );
             })}
@@ -124,25 +129,25 @@ export default function NetworkingPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Community Organisations</h2>
-          <p className=" mb-8" style={{ color: "var(--text-2)" }}>Associations, LinkedIn pages, and digital networks</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Community Organisations")}</h2>
+          <p className=" mb-8" style={{ color: "var(--text-2)" }}>{tr("Associations, LinkedIn pages, and digital networks")}</p>
           <div className="space-y-4">
             {linkedin.map((l) => (
               <a key={l.name} href={l.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 card-hover flex items-start justify-between gap-4 block group">
                 <div>
                   <OrgLogo name={l.name} />
                   <h3 className="font-semibold group-hover:text-teal-400 transition-colors mb-1" style={{ color: "var(--text)" }}>{l.name}</h3>
-                  <p className="text-sm " style={{ color: "var(--text-2)" }}>{l.desc}</p>
+                  <p className="text-sm " style={{ color: "var(--text-2)" }}>{tr(l.desc)}</p>
                 </div>
-                <span className="text-xs  shrink-0" style={{ color: "var(--text-2)" }}>{l.members}</span>
+                <span className="text-xs  shrink-0" style={{ color: "var(--text-2)" }}>{tr(l.members)}</span>
               </a>
             ))}
           </div>
         </section>
 
         <div className="glass rounded-2xl p-6 border border-teal-500/20">
-          <h3 className="text-base font-semibold text-teal-400 mb-2">Tip: How to join SICC</h3>
-          <p className="text-sm " style={{ color: "var(--text-2)" }}>Annual SICC membership starts at CHF 200 for individuals. Members get access to 50+ events per year, the member directory, trade mission invitations, and the SICC newsletter. The 2024 EFTA–India Trade Agreement creates new opportunities for member companies. Apply at <a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sicc.ch</a>.</p>
+          <h3 className="text-base font-semibold text-teal-400 mb-2">{tr("Tip: How to join SICC")}</h3>
+          <p className="text-sm " style={{ color: "var(--text-2)" }}>{tr("Annual SICC membership starts at CHF 200 for individuals. Members get access to 50+ events per year, the member directory, trade mission invitations, and the SICC newsletter. The 2024 EFTA–India Trade Agreement creates new opportunities for member companies.")} {tr("Apply at")} <a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sicc.ch</a>.</p>
         </div>
       </div>
     </div>

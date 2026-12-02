@@ -4,17 +4,21 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Indians in Basel — Community & Pharma Jobs Guide",
-  description: "Guide for Indians in Basel — pharma jobs Basel (Novartis, Roche), Indian community, InBa festival, registration, transport, and emergency contacts.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indians in Basel — Community & Pharma Jobs Guide"),
+  description: tr("Guide for Indians in Basel — pharma jobs Basel (Novartis, Roche), Indian community, InBa festival, registration, transport, and emergency contacts."),
   keywords: ["Indians in Basel", "Indian community Basel", "pharma jobs Basel", "Indian professionals Basel", "Novartis Roche Indian employees", "InBa Basel"],
   openGraph: {
-    title: "Indians in Basel — Community & Pharma Jobs Guide",
-    description: "Guide for Indians in Basel — pharma jobs Basel (Novartis, Roche), Indian community, InBa festival, registration, transport, and emergency contacts.",
+    title: tr("Indians in Basel — Community & Pharma Jobs Guide"),
+    description: tr("Guide for Indians in Basel — pharma jobs Basel (Novartis, Roche), Indian community, InBa festival, registration, transport, and emergency contacts."),
     type: "website",
   },
-};
+  };
+}
 
 const quickActions = [
   {
@@ -43,7 +47,8 @@ const quickActions = [
   },
 ];
 
-export default function BaselPage() {
+export default async function BaselPage() {
+  const tr = await getTr();
   const cardBase: React.CSSProperties = {
     background: "var(--surface-2)",
     border: "1px solid var(--border)",
@@ -123,16 +128,16 @@ export default function BaselPage() {
   return (
     <div>
       <PageHeader
-        title="Indians in Basel"
-        subtitle="Switzerland's pharmaceutical capital — home to Novartis, Roche, Art Basel, and a growing Indian professional community at the tri-national CH/DE/FR border."
-        badge="City Guide"
+        title={tr("Indians in Basel")}
+        subtitle={tr("Switzerland's pharmaceutical capital — home to Novartis, Roche, Art Basel, and a growing Indian professional community at the tri-national CH/DE/FR border.")}
+        badge={tr("City Guide")}
         gradient="from-red-600 to-orange-500"
         heroImage="/images/cities/gallery/basel-1.webp"
-        heroImageAlt="Basel on the Rhine"
+        heroImageAlt={tr("Basel on the Rhine")}
         heroImagePosition="center 45%"
         breadcrumbs={[
-          { label: "Cities", href: "/cities" },
-          { label: "Basel" },
+          { label: tr("Cities"), href: tr.href("/cities") },
+          { label: tr("Basel") },
         ]}
       />
 
@@ -140,7 +145,7 @@ export default function BaselPage() {
       <div style={{ maxWidth: 1120, margin: "0 auto", padding: "24px 20px 0" }}>
         <img
           src="/images/cities/basel.webp"
-          alt="Basel, Switzerland in summer"
+          alt={tr("Basel, Switzerland in summer")}
           style={{
             width: "100%",
             height: 280,
@@ -166,7 +171,7 @@ export default function BaselPage() {
       >
         {/* ── SECTION 1: Quick Actions ─────────────────────────────────── */}
         <section>
-          <p style={{ ...dt, marginBottom: 12 }}>Quick Links</p>
+          <p style={{ ...dt, marginBottom: 12 }}>{tr("Quick Links")}</p>
           <div
             style={{
               display: "grid",
@@ -199,10 +204,10 @@ export default function BaselPage() {
                     marginTop: 4,
                   }}
                 >
-                  {action.label}
+                  {tr(action.label)}
                 </span>
                 <span style={{ fontSize: "0.78rem", color: "var(--text-3)" }}>
-                  {action.sub}
+                  {tr(action.sub)}
                 </span>
               </a>
             ))}
@@ -212,19 +217,19 @@ export default function BaselPage() {
         {/* ── SECTION 2: Newcomer Track ────────────────────────────────── */}
         <section>
           <div style={sectionWrap("#f97316")}>
-            <span style={badge("#f97316")}>For Newcomers</span>
+            <span style={badge("#f97316")}>{tr("For Newcomers")}</span>
 
             {/* Registration */}
-            <h2 style={sectionHeading}>Address Registration</h2>
+            <h2 style={sectionHeading}>{tr("Address Registration")}</h2>
             <p style={sectionSubtext}>
-              Register within 14 days of moving in — mandatory for all residents.
+              {tr("Register within 14 days of moving in — mandatory for all residents.")}
             </p>
             <div style={cardBase}>
-              <p style={subhead}>Einwohneramt Basel-Stadt</p>
+              <p style={subhead}>{tr("Einwohneramt Basel-Stadt")}</p>
               <dl style={{ margin: 0 }}>
-                <dt style={dt}>Address</dt>
-                <dd style={dd}>Spiegelgasse 6, 4051 Basel</dd>
-                <dt style={dt}>Official Portal</dt>
+                <dt style={dt}>{tr("Address")}</dt>
+                <dd style={dd}>{tr("Spiegelgasse 6, 4051 Basel")}</dd>
+                <dt style={dt}>{tr("Official Portal")}</dt>
                 <dd style={{ ...dd, marginBottom: 4 }}>
                   <a
                     href="https://www.bs.ch/themen/einwohneramt"
@@ -235,19 +240,17 @@ export default function BaselPage() {
                     bs.ch/themen/einwohneramt
                   </a>
                 </dd>
-                <dt style={dt}>Deadline</dt>
-                <dd style={dd}>Within 14 days of moving in</dd>
-                <dt style={dt}>Documents Required</dt>
+                <dt style={dt}>{tr("Deadline")}</dt>
+                <dd style={dd}>{tr("Within 14 days of moving in")}</dd>
+                <dt style={dt}>{tr("Documents Required")}</dt>
                 <dd style={dd}>
-                  Valid passport or ID · Signed rental contract · Residence permit ·
-                  Birth and marriage certificates (for families) · Abmeldung from
-                  previous Swiss municipality
+                  {tr("Valid passport or ID · Signed rental contract · Residence permit · Birth and marriage certificates (for families) · Abmeldung from previous Swiss municipality")}
                 </dd>
               </dl>
             </div>
 
             {/* Utilities */}
-            <p style={{ ...subhead, marginTop: 24 }}>Utilities</p>
+            <p style={{ ...subhead, marginTop: 24 }}>{tr("Utilities")}</p>
             <div
               style={{
                 display: "grid",
@@ -256,11 +259,9 @@ export default function BaselPage() {
               }}
             >
               <div style={cardBase}>
-                <p style={{ ...dt, marginBottom: 6 }}>Electricity, Gas & Water</p>
+                <p style={{ ...dt, marginBottom: 6 }}>{tr("Electricity, Gas & Water")}</p>
                 <p style={{ ...dd, marginBottom: 4 }}>
-                  <strong style={{ color: "var(--text)" }}>IWB</strong> — Industrielle
-                  Werke Basel is the single provider for electricity, gas, water, and
-                  district heating in Basel-Stadt.
+                  <strong style={{ color: "var(--text)" }}>{tr("IWB")}</strong> {tr("— Industrielle Werke Basel is the single provider for electricity, gas, water, and district heating in Basel-Stadt.")}
                 </p>
                 <a
                   href="https://www.iwb.ch"
@@ -268,13 +269,13 @@ export default function BaselPage() {
                   rel="noopener noreferrer"
                   style={{ fontSize: "0.8rem", color: "#f97316", textDecoration: "none" }}
                 >
-                  iwb.ch →
+                  {tr("iwb.ch →")}
                 </a>
               </div>
               <div style={cardBase}>
-                <p style={{ ...dt, marginBottom: 6 }}>Internet Providers</p>
+                <p style={{ ...dt, marginBottom: 6 }}>{tr("Internet Providers")}</p>
                 <p style={{ ...dd, marginBottom: 4 }}>
-                  Swisscom · Sunrise · Salt · UPC. Compare plans at{" "}
+                  {tr("Swisscom · Sunrise · Salt · UPC. Compare plans at")}{" "}
                   <a
                     href="https://www.comparis.ch"
                     target="_blank"
@@ -289,13 +290,12 @@ export default function BaselPage() {
             </div>
 
             {/* Public Transport */}
-            <p style={{ ...subhead, marginTop: 24 }}>Public Transport</p>
+            <p style={{ ...subhead, marginTop: 24 }}>{tr("Public Transport")}</p>
             <div style={cardBase}>
               <dl style={{ margin: 0 }}>
-                <dt style={dt}>Within Basel City</dt>
+                <dt style={dt}>{tr("Within Basel City")}</dt>
                 <dd style={dd}>
-                  <strong style={{ color: "var(--text)" }}>BVB</strong> — Basler
-                  Verkehrs-Betriebe (
+                  <strong style={{ color: "var(--text)" }}>{tr("BVB")}</strong> {tr("— Basler Verkehrs-Betriebe (")}
                   <a
                     href="https://www.bvb.ch"
                     target="_blank"
@@ -306,10 +306,9 @@ export default function BaselPage() {
                   </a>
                   ) — Trams and buses within Basel city
                 </dd>
-                <dt style={dt}>Regional Connections</dt>
+                <dt style={dt}>{tr("Regional Connections")}</dt>
                 <dd style={dd}>
-                  <strong style={{ color: "var(--text)" }}>BLT</strong> — Baselland
-                  Transport (
+                  <strong style={{ color: "var(--text)" }}>{tr("BLT")}</strong> {tr("— Baselland Transport (")}
                   <a
                     href="https://www.blt.ch"
                     target="_blank"
@@ -320,22 +319,19 @@ export default function BaselPage() {
                   </a>
                   ) — Regional connections to Basel-Landschaft
                 </dd>
-                <dt style={dt}>TNW Pass</dt>
+                <dt style={dt}>{tr("TNW Pass")}</dt>
                 <dd style={dd}>
-                  Covers BVB + BLT + regional buses. Buy via BVB App or SBB App.
-                  Basel is very walkable; the old town (Altstadt) is compact and
-                  tram-connected.
+                  {tr("Covers BVB + BLT + regional buses. Buy via BVB App or SBB App. Basel is very walkable; the old town (Altstadt) is compact and tram-connected.")}
                 </dd>
-                <dt style={dt}>Tri-National Advantage</dt>
+                <dt style={dt}>{tr("Tri-National Advantage")}</dt>
                 <dd style={dd}>
-                  Basel sits at the CH/DE/FR border — German and French regional
-                  transport also accessible from the city.
+                  {tr("Basel sits at the CH/DE/FR border — German and French regional transport also accessible from the city.")}
                 </dd>
               </dl>
             </div>
 
             {/* Education */}
-            <p style={{ ...subhead, marginTop: 24 }}>Education &amp; Universities</p>
+            <p style={{ ...subhead, marginTop: 24 }}>{tr("Education & Universities")}</p>
             <div
               style={{
                 display: "grid",
@@ -345,25 +341,25 @@ export default function BaselPage() {
             >
               {[
                 {
-                  name: "University of Basel",
+                  name: tr("University of Basel"),
                   url: "https://www.unibas.ch",
                   note:
                     "Switzerland's oldest university (1460). Strong in medicine, chemistry, and life sciences.",
                 },
                 {
-                  name: "FHNW",
+                  name: tr("FHNW"),
                   url: "https://www.fhnw.ch",
                   note:
                     "University of Applied Sciences; engineering, business, and health programmes.",
                 },
                 {
-                  name: "International School Basel",
+                  name: tr("International School Basel"),
                   url: "https://www.isbasel.ch",
                   note:
                     "English-medium IB curriculum. Popular with Indian expat families.",
                 },
                 {
-                  name: "City School Enrollment",
+                  name: tr("City School Enrollment"),
                   url: "https://www.ed.bs.ch",
                   note:
                     "Public school enrollment via the Erziehungsdepartement (ed.bs.ch).",
@@ -381,31 +377,27 @@ export default function BaselPage() {
                     </a>
                   </p>
                   <p style={{ fontSize: "0.85rem", color: "var(--text-2)", lineHeight: 1.5 }}>
-                    {item.note}
+                    {tr(item.note)}
                   </p>
                 </div>
               ))}
             </div>
 
             {/* Friends & Expats */}
-            <p style={{ ...subhead, marginTop: 24 }}>Making Friends &amp; Expat Groups</p>
+            <p style={{ ...subhead, marginTop: 24 }}>{tr("Making Friends & Expat Groups")}</p>
             <div style={cardBase}>
               <ul style={{ margin: 0, paddingLeft: 18, color: "var(--text-2)", fontSize: "0.9rem", lineHeight: 1.8 }}>
                 <li>
-                  <strong style={{ color: "var(--text)" }}>Indian Community Basel</strong> — informal
-                  networks through pharma companies (Novartis, Roche)
+                  <strong style={{ color: "var(--text)" }}>{tr("Indian Community Basel")}</strong> {tr("— informal networks through pharma companies (Novartis, Roche)")}
                 </li>
                 <li>
-                  <strong style={{ color: "var(--text)" }}>InBa</strong> — India Basel festival
-                  community (annual Indian cultural festival at Theater Basel)
+                  <strong style={{ color: "var(--text)" }}>{tr("InBa")}</strong> {tr("— India Basel festival community (annual Indian cultural festival at Theater Basel)")}
                 </li>
                 <li>
-                  <strong style={{ color: "var(--text)" }}>InterNations Basel</strong> — expat
-                  networking and social events
+                  <strong style={{ color: "var(--text)" }}>{tr("InterNations Basel")}</strong> {tr("— expat networking and social events")}
                 </li>
                 <li>
-                  <strong style={{ color: "var(--text)" }}>Rotary / Lions clubs</strong> — professional
-                  networking for newcomers
+                  <strong style={{ color: "var(--text)" }}>{tr("Rotary / Lions clubs")}</strong> {tr("— professional networking for newcomers")}
                 </li>
               </ul>
             </div>
@@ -415,13 +407,12 @@ export default function BaselPage() {
         {/* ── SECTION 3: Resident Track ────────────────────────────────── */}
         <section>
           <div style={sectionWrap("#10b981")}>
-            <span style={badge("#10b981")}>Community &amp; Daily Life</span>
+            <span style={badge("#10b981")}>{tr("Community & Daily Life")}</span>
 
             {/* Indian Community */}
-            <h2 style={sectionHeading}>Indian Community</h2>
+            <h2 style={sectionHeading}>{tr("Indian Community")}</h2>
             <p style={sectionSubtext}>
-              Basel's Indian community is concentrated around the Novartis and Roche
-              campuses, with a strong professional network in pharma and life sciences.
+              {tr("Basel's Indian community is concentrated around the Novartis and Roche campuses, with a strong professional network in pharma and life sciences.")}
             </p>
             <div
               style={{
@@ -432,25 +423,25 @@ export default function BaselPage() {
             >
               {[
                 {
-                  name: "InBa — India Basel Festival",
+                  name: tr("InBa — India Basel Festival"),
                   url: null,
                   note:
                     "Annual festival (usually June at Theater Basel) celebrating Indian culture with music, dance, and cuisine.",
                 },
                 {
-                  name: "SMA Basel",
+                  name: tr("SMA Basel"),
                   url: "https://www.smabasel.ch",
                   note:
                     "Swiss Marathi Association Basel — cultural and social events for the Marathi-speaking community.",
                 },
                 {
-                  name: "Indian Embassy Berne",
+                  name: tr("Indian Embassy Berne"),
                   url: "https://www.indembassybern.gov.in",
                   note:
                     "Kirchenfeldstrasse 28, 3005 Bern. Handles all consular services for Basel residents.",
                 },
                 {
-                  name: "Novartis & Roche Networks",
+                  name: tr("Novartis & Roche Networks"),
                   url: null,
                   note:
                     "Largest informal Indian networks in Basel form through pharma colleagues at Dreispitz / St. Johann campuses.",
@@ -472,17 +463,17 @@ export default function BaselPage() {
                     )}
                   </p>
                   <p style={{ fontSize: "0.85rem", color: "var(--text-2)", lineHeight: 1.5 }}>
-                    {item.note}
+                    {tr(item.note)}
                   </p>
                 </div>
               ))}
             </div>
 
             {/* City Resources */}
-            <p style={{ ...subhead, marginTop: 24 }}>City Resources</p>
+            <p style={{ ...subhead, marginTop: 24 }}>{tr("City Resources")}</p>
             <div style={cardBase}>
               <dl style={{ margin: 0 }}>
-                <dt style={dt}>Canton Portal</dt>
+                <dt style={dt}>{tr("Canton Portal")}</dt>
                 <dd style={dd}>
                   <a
                     href="https://www.bs.ch"
@@ -492,40 +483,38 @@ export default function BaselPage() {
                   >
                     bs.ch
                   </a>{" "}
-                  — Canton Basel-Stadt main portal; all official services
+                  {tr("— Canton Basel-Stadt main portal; all official services")}
                 </dd>
-                <dt style={dt}>City Hall (Rathaus)</dt>
+                <dt style={dt}>{tr("City Hall (Rathaus)")}</dt>
                 <dd style={dd}>
-                  Marktplatz — historical seat of government; striking red-frescoed
-                  16th-century building, open for self-guided visits
+                  {tr("Marktplatz — historical seat of government; striking red-frescoed 16th-century building, open for self-guided visits")}
                 </dd>
-                <dt style={dt}>Geography</dt>
+                <dt style={dt}>{tr("Geography")}</dt>
                 <dd style={dd}>
-                  Basel sits at the tri-national border of Switzerland, Germany, and
-                  France (Dreiländereck). Shop and explore across three countries.
+                  {tr("Basel sits at the tri-national border of Switzerland, Germany, and France (Dreiländereck). Shop and explore across three countries.")}
                 </dd>
               </dl>
             </div>
 
             {/* Civic Engagement */}
-            <p style={{ ...subhead, marginTop: 24 }}>Civic Engagement</p>
+            <p style={{ ...subhead, marginTop: 24 }}>{tr("Civic Engagement")}</p>
             <div style={cardBase}>
               <ul style={{ margin: 0, paddingLeft: 18, color: "var(--text-2)", fontSize: "0.9rem", lineHeight: 1.8 }}>
-                <li>Neighbourhood associations by district (Wohnviertel)</li>
+                <li>{tr("Neighbourhood associations by district (Wohnviertel)")}</li>
                 <li>
-                  Volunteer:{" "}
+                  {tr("Volunteer:")}{" "}
                   <a
                     href="https://www.caritas-bl-so.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "#10b981", textDecoration: "none" }}
                   >
-                    Caritas Basel
+                    {tr("Caritas Basel")}
                   </a>{" "}
-                  and Sozialhilfe Basel
+                  {tr("and Sozialhilfe Basel")}
                 </li>
                 <li>
-                  Grossrat (cantonal parliament) public sessions — schedule at{" "}
+                  {tr("Grossrat (cantonal parliament) public sessions — schedule at")}{" "}
                   <a
                     href="https://www.grosserrat.bs.ch"
                     target="_blank"
@@ -543,11 +532,10 @@ export default function BaselPage() {
         {/* ── SECTION 4: Amenities & Recreation ───────────────────────── */}
         <section>
           <h2 style={{ ...sectionHeading, fontSize: "1.35rem", marginBottom: 6 }}>
-            Amenities &amp; Recreation
+            {tr("Amenities & Recreation")}
           </h2>
           <p style={sectionSubtext}>
-            Basel punches far above its size — more museums per capita than almost
-            anywhere in the world, Rhine swimming in summer, and the world's top art fair.
+            {tr("Basel punches far above its size — more museums per capita than almost anywhere in the world, Rhine swimming in summer, and the world's top art fair.")}
           </p>
 
           <div
@@ -559,20 +547,20 @@ export default function BaselPage() {
           >
             {/* Parks */}
             <div style={cardBase}>
-              <p style={{ ...dt, marginBottom: 12 }}>Parks &amp; Nature</p>
+              <p style={{ ...dt, marginBottom: 12 }}>{tr("Parks & Nature")}</p>
               <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
                 {[
-                  { name: "Kannenfeldpark", note: "Largest park in Basel; playground, outdoor chess, family area." },
-                  { name: "Lange Erlen", note: "Nature reserve and animal park (free entry); walks along the Wiese river." },
-                  { name: "Rheinufer", note: "Rhine riverside promenade. Rhine swimming is Basel's beloved summer tradition — float downstream." },
-                  { name: "Dreiländereck", note: "Tri-national border point where CH, DE, FR meet; landmark and riverside walks." },
+                  { name: tr("Kannenfeldpark"), note: "Largest park in Basel; playground, outdoor chess, family area." },
+                  { name: tr("Lange Erlen"), note: "Nature reserve and animal park (free entry); walks along the Wiese river." },
+                  { name: tr("Rheinufer"), note: "Rhine riverside promenade. Rhine swimming is Basel's beloved summer tradition — float downstream." },
+                  { name: tr("Dreiländereck"), note: "Tri-national border point where CH, DE, FR meet; landmark and riverside walks." },
                 ].map((p) => (
                   <li key={p.name}>
                     <span style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)" }}>
                       {p.name}
                     </span>
                     <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>
-                      {p.note}
+                      {tr(p.note)}
                     </span>
                   </li>
                 ))}
@@ -581,7 +569,7 @@ export default function BaselPage() {
 
             {/* Health & Safety */}
             <div style={cardBase}>
-              <p style={{ ...dt, marginBottom: 12 }}>Health &amp; Safety</p>
+              <p style={{ ...dt, marginBottom: 12 }}>{tr("Health & Safety")}</p>
               <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
                 <li>
                   <a
@@ -590,10 +578,10 @@ export default function BaselPage() {
                     rel="noopener noreferrer"
                     style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)", textDecoration: "none" }}
                   >
-                    Universitätsspital Basel (USB)
+                    {tr("Universitätsspital Basel (USB)")}
                   </a>
                   <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>
-                    Main university hospital, 24/7 ER — Petersgraben 4, 4031 Basel
+                    {tr("Main university hospital, 24/7 ER — Petersgraben 4, 4031 Basel")}
                   </span>
                 </li>
                 <li>
@@ -603,16 +591,16 @@ export default function BaselPage() {
                     rel="noopener noreferrer"
                     style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)", textDecoration: "none" }}
                   >
-                    Kantonsspital Baselland (KSBL)
+                    {tr("Kantonsspital Baselland (KSBL)")}
                   </a>
                   <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>
-                    Regional hospital serving Basel-Landschaft
+                    {tr("Regional hospital serving Basel-Landschaft")}
                   </span>
                 </li>
                 <li>
-                  <span style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)" }}>Late-Night Pharmacy</span>
+                  <span style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)" }}>{tr("Late-Night Pharmacy")}</span>
                   <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>
-                    Basel SBB station and Aeschenvorstadt area
+                    {tr("Basel SBB station and Aeschenvorstadt area")}
                   </span>
                 </li>
                 <li>
@@ -622,7 +610,7 @@ export default function BaselPage() {
                     rel="noopener noreferrer"
                     style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)", textDecoration: "none" }}
                   >
-                    Kantonspolizei Basel-Stadt
+                    {tr("Kantonspolizei Basel-Stadt")}
                   </a>
                   <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block" }}>
                     polizei.bs.ch
@@ -633,14 +621,14 @@ export default function BaselPage() {
 
             {/* Cultural & Sports */}
             <div style={cardBase}>
-              <p style={{ ...dt, marginBottom: 12 }}>Culture &amp; Sports</p>
+              <p style={{ ...dt, marginBottom: 12 }}>{tr("Culture & Sports")}</p>
               <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
                 {[
-                  { name: "Kunstmuseum Basel", url: "https://www.kunstmuseumbasel.ch", note: "One of Switzerland's most important art museums." },
-                  { name: "Fondation Beyeler", url: "https://www.fondationbeyeler.ch", note: "World-class modern art in Riehen — a must-visit." },
-                  { name: "Theater Basel", url: "https://www.theater-basel.ch", note: "Opera, ballet, and drama; venue for the annual InBa festival." },
-                  { name: "Basel Zoo", url: "https://www.zoobasel.ch", note: "Switzerland's oldest and most-visited zoo." },
-                  { name: "Rheinbad", url: null, note: "Outdoor Rhine swimming, summer — beloved local tradition." },
+                  { name: tr("Kunstmuseum Basel"), url: "https://www.kunstmuseumbasel.ch", note: "One of Switzerland's most important art museums." },
+                  { name: tr("Fondation Beyeler"), url: "https://www.fondationbeyeler.ch", note: "World-class modern art in Riehen — a must-visit." },
+                  { name: tr("Theater Basel"), url: "https://www.theater-basel.ch", note: "Opera, ballet, and drama; venue for the annual InBa festival." },
+                  { name: tr("Basel Zoo"), url: "https://www.zoobasel.ch", note: "Switzerland's oldest and most-visited zoo." },
+                  { name: tr("Rheinbad"), url: null, note: "Outdoor Rhine swimming, summer — beloved local tradition." },
                 ].map((c) => (
                   <li key={c.name}>
                     {c.url ? (
@@ -656,7 +644,7 @@ export default function BaselPage() {
                       <span style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)" }}>{c.name}</span>
                     )}
                     <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>
-                      {c.note}
+                      {tr(c.note)}
                     </span>
                   </li>
                 ))}
@@ -668,41 +656,41 @@ export default function BaselPage() {
         {/* ── SECTION 5: Indian Food & Grocery ─────────────────────────── */}
         <section style={{ marginBottom: 56 }}>
           <h2 style={{ ...sectionHeading, fontSize: "1.35rem", marginBottom: 6 }}>
-            Indian Restaurants &amp; Grocery
+            {tr("Indian Restaurants & Grocery")}
           </h2>
-          <p style={sectionSubtext}>Indian dining and grocery in Basel — links open in Google Maps.</p>
+          <p style={sectionSubtext}>{tr("Indian dining and grocery in Basel — links open in Google Maps.")}</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
 
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: "20px 22px" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>Restaurants</h3>
+              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>{tr("Restaurants")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: "Little India Basel", note: "Established North Indian near the Marktplatz", href: "https://maps.google.com/?q=Little+India+Restaurant+Basel" },
-                  { name: "Bombay Dreams Basel", note: "Bollywood atmosphere, broad menu", href: "https://maps.google.com/?q=Bombay+Dreams+Restaurant+Basel" },
-                  { name: "Goa Restaurant Basel", note: "Goan and coastal Indian cuisine", href: "https://maps.google.com/?q=Goa+Restaurant+Basel+Switzerland" },
-                  { name: "Namaste Basel", note: "Friendly neighbourhood Indian, Gundeldingen", href: "https://maps.google.com/?q=Namaste+Restaurant+Basel+Switzerland" },
-                  { name: "More on Maps →", note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Basel+Switzerland" },
+                  { name: tr("Little India Basel"), note: "Established North Indian near the Marktplatz", href: "https://maps.google.com/?q=Little+India+Restaurant+Basel" },
+                  { name: tr("Bombay Dreams Basel"), note: "Bollywood atmosphere, broad menu", href: "https://maps.google.com/?q=Bombay+Dreams+Restaurant+Basel" },
+                  { name: tr("Goa Restaurant Basel"), note: "Goan and coastal Indian cuisine", href: "https://maps.google.com/?q=Goa+Restaurant+Basel+Switzerland" },
+                  { name: tr("Namaste Basel"), note: "Friendly neighbourhood Indian, Gundeldingen", href: "https://maps.google.com/?q=Namaste+Restaurant+Basel+Switzerland" },
+                  { name: tr("More on Maps →"), note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Basel+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{r.note}</span>
+                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
             </div>
 
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: "20px 22px" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>Indian &amp; Asian Groceries</h3>
+              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>{tr("Indian & Asian Groceries")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: "Asia Market Basel", note: "Lange Gasse — Indian spices, lentils, rice", href: "https://maps.google.com/?q=Asia+Market+Basel+Switzerland" },
-                  { name: "Exotic Food Basel", note: "South Asian and tropical products, Gundeldingen", href: "https://maps.google.com/?q=Exotic+Food+Basel+Switzerland" },
-                  { name: "Indian Spice Shop Basel", note: "Spices, dals, frozen Indian snacks", href: "https://maps.google.com/?q=Indian+Spice+Shop+Basel+Switzerland" },
-                  { name: "More on Maps →", note: "Browse all Indian grocery stores", href: "https://www.google.com/maps/search/Indian+grocery+store+Basel+Switzerland" },
+                  { name: tr("Asia Market Basel"), note: "Lange Gasse — Indian spices, lentils, rice", href: "https://maps.google.com/?q=Asia+Market+Basel+Switzerland" },
+                  { name: tr("Exotic Food Basel"), note: "South Asian and tropical products, Gundeldingen", href: "https://maps.google.com/?q=Exotic+Food+Basel+Switzerland" },
+                  { name: tr("Indian Spice Shop Basel"), note: "Spices, dals, frozen Indian snacks", href: "https://maps.google.com/?q=Indian+Spice+Shop+Basel+Switzerland" },
+                  { name: tr("More on Maps →"), note: "Browse all Indian grocery stores", href: "https://www.google.com/maps/search/Indian+grocery+store+Basel+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{r.note}</span>
+                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
@@ -714,10 +702,10 @@ export default function BaselPage() {
         {/* ── SECTION 6: Emergency & Contacts ─────────────────────────── */}
         <section>
           <h2 style={{ ...sectionHeading, fontSize: "1.35rem", marginBottom: 6 }}>
-            Emergency &amp; Key Contacts
+            {tr("Emergency & Key Contacts")}
           </h2>
           <p style={sectionSubtext}>
-            Save these before you need them.
+            {tr("Save these before you need them.")}
           </p>
 
           <div
@@ -729,16 +717,16 @@ export default function BaselPage() {
           >
             {/* Emergency numbers */}
             <div style={cardBase}>
-              <p style={{ ...dt, marginBottom: 14 }}>Swiss Emergency Numbers</p>
+              <p style={{ ...dt, marginBottom: 14 }}>{tr("Swiss Emergency Numbers")}</p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {[
-                  { num: "117", label: "Police" },
-                  { num: "118", label: "Fire Brigade" },
-                  { num: "144", label: "Ambulance" },
-                  { num: "1414", label: "REGA helicopter rescue" },
-                  { num: "145", label: "Poison Control" },
-                  { num: "143", label: "Emotional support (Die Dargebotene Hand)" },
-                  { num: "112", label: "European emergency (roaming)" },
+                  { num: "117", label: tr("Police") },
+                  { num: "118", label: tr("Fire Brigade") },
+                  { num: "144", label: tr("Ambulance") },
+                  { num: "1414", label: tr("REGA helicopter rescue") },
+                  { num: "145", label: tr("Poison Control") },
+                  { num: "143", label: tr("Emotional support (Die Dargebotene Hand)") },
+                  { num: "112", label: tr("European emergency (roaming)") },
                 ].map((e) => (
                   <div key={e.num} style={emergencyPill}>
                     <span
@@ -753,7 +741,7 @@ export default function BaselPage() {
                       {e.num}
                     </span>
                     <span style={{ fontSize: "0.87rem", color: "var(--text-2)" }}>
-                      {e.label}
+                      {tr(e.label)}
                     </span>
                   </div>
                 ))}
@@ -762,9 +750,9 @@ export default function BaselPage() {
 
             {/* Basel contacts */}
             <div style={cardBase}>
-              <p style={{ ...dt, marginBottom: 14 }}>Basel Contacts</p>
+              <p style={{ ...dt, marginBottom: 14 }}>{tr("Basel Contacts")}</p>
               <dl style={{ margin: 0 }}>
-                <dt style={dt}>Kantonspolizei Basel-Stadt</dt>
+                <dt style={dt}>{tr("Kantonspolizei Basel-Stadt")}</dt>
                 <dd style={dd}>
                   <a
                     href="https://www.polizei.bs.ch"
@@ -775,9 +763,9 @@ export default function BaselPage() {
                     polizei.bs.ch
                   </a>
                 </dd>
-                <dt style={dt}>Rathaus Basel</dt>
+                <dt style={dt}>{tr("Rathaus Basel")}</dt>
                 <dd style={dd}>
-                  Marktplatz 9, 4001 Basel —{" "}
+                  {tr("Marktplatz 9, 4001 Basel —")}{" "}
                   <a
                     href="https://www.bs.ch"
                     target="_blank"
@@ -787,9 +775,9 @@ export default function BaselPage() {
                     bs.ch
                   </a>
                 </dd>
-                <dt style={dt}>Indian Embassy Berne</dt>
+                <dt style={dt}>{tr("Indian Embassy Berne")}</dt>
                 <dd style={dd}>
-                  Kirchenfeldstrasse 28, 3005 Bern —{" "}
+                  {tr("Kirchenfeldstrasse 28, 3005 Bern —")}{" "}
                   <a
                     href="https://www.indembassybern.gov.in"
                     target="_blank"
@@ -800,7 +788,7 @@ export default function BaselPage() {
                   </a>
                   <br />
                   <span style={{ fontSize: "0.8rem", color: "var(--text-3)" }}>
-                    Handles consular services (OCI, passport renewal) for all Basel residents
+                    {tr("Handles consular services (OCI, passport renewal) for all Basel residents")}
                   </span>
                 </dd>
               </dl>

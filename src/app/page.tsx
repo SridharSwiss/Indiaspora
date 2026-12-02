@@ -2,6 +2,7 @@ import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import Categories from "@/components/sections/Categories";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
 const ImageCards = dynamic(() => import("@/components/sections/ImageCards"));
 const Events = dynamic(() => import("@/components/sections/Events"));
@@ -24,7 +25,10 @@ const PAGE_FAQS: Faq[] = [
   { q: "Is Indiaspora free?", a: "Yes. Browsing is free and joining is free; members get every guide, the events calendar and the weekly digest.", links: [{ label: "Join free", href: "/join" }] },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const tr = await getTr();
+  // Translated copies so the FAQPage structured data matches the page language.
+  const faqs: Faq[] = PAGE_FAQS.map(f => ({ q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ label: tr(l.label), href: l.href })) }));
   return (
     <>
       <Hero />
@@ -36,7 +40,7 @@ export default function Home() {
       <TravelBanner />
       <JoinPrompt />
       <Resources />
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={faqs} />
     </>
   );
 }

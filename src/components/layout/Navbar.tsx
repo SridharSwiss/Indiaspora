@@ -9,6 +9,7 @@ import SearchOverlay from "@/components/ui/SearchOverlay";
 import { NAV_ITEMS } from "@/lib/data";
 import { createClient } from "@/lib/supabase/client";
 import JoinModal from "@/components/JoinModal";
+import { useTr } from "@/lib/i18n/client";
 
 type Theme = "light" | "dark" | "system";
 
@@ -33,6 +34,7 @@ function isDarkMode(t: Theme): boolean {
 }
 
 export default function Navbar() {
+  const { tr, href } = useTr();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
@@ -239,7 +241,7 @@ export default function Navbar() {
           WebkitBackdropFilter: scrolled ? "blur(20px) saturate(1.3)" : "none",
           transition: "background 0.4s ease, border-color 0.4s ease",
         }}
-        aria-label="Main navigation"
+        aria-label={tr("Main navigation")}
       >
         {/* Subtle scrim keeps the transparent nav readable over bright hero photos */}
         {lightNav && (
@@ -254,9 +256,9 @@ export default function Navbar() {
         >
           {/* Logo */}
           <Link
-            href="/"
+            href={href("/")}
             className="nav-logo z-10 flex items-center gap-2 min-w-0"
-            aria-label="Indiaspora home"
+            aria-label={tr("Indiaspora home")}
             style={{ textDecoration: "none" }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
@@ -310,7 +312,7 @@ export default function Navbar() {
                   }}
                 >
                   <Link
-                    href={item.href}
+                    href={href(item.href)}
                     className="flex items-center gap-1"
                     style={{
                       position: "relative", padding: item.children ? "8px 14px 8px 7px" : "8px 7px",
@@ -330,7 +332,7 @@ export default function Navbar() {
                       if (!active) (e.currentTarget as HTMLElement).style.color = lightNav ? "rgba(245,237,224,0.9)" : "var(--text)";
                     }}
                   >
-                    {item.label}
+                    {tr(item.label)}
                     {active && (
                       <span aria-hidden style={{
                         position: "absolute", bottom: 2, left: 10, right: 10,
@@ -344,7 +346,7 @@ export default function Navbar() {
                       data-menu-toggle
                       aria-expanded={open}
                       aria-controls={`nav-sub-${item.label}`}
-                      aria-label={`${item.label} submenu`}
+                      aria-label={tr("{item} submenu", { item: tr(item.label) })}
                       onClick={() => { cancelClose(); setActiveMenu(open ? null : item.label); }}
                       className="nav-sub-toggle"
                       style={{
@@ -390,10 +392,10 @@ export default function Navbar() {
                           return (
                             <Link
                               key={child.label}
-                              href={child.href}
+                              href={href(child.href)}
                               className={`nav-child-link${childActive ? " active" : ""}`}
                             >
-                              {child.label}
+                              {tr(child.label)}
                             </Link>
                           );
                         })}
@@ -412,8 +414,8 @@ export default function Navbar() {
             {/* Search icon */}
             <button
               onClick={() => setSearchOpen(true)}
-              aria-label="Search (⌘K)"
-              title="Search (⌘K)"
+              aria-label={tr("Search (⌘K)")}
+              title={tr("Search (⌘K)")}
               className="nav-icon-btn"
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
@@ -430,7 +432,7 @@ export default function Navbar() {
             {/* Theme toggle */}
             <button
               onClick={toggleTheme}
-              aria-label={mounted ? (dark ? "Switch to light mode" : "Switch to dark mode") : "Toggle colour theme"}
+              aria-label={mounted ? (dark ? tr("Switch to light mode") : tr("Switch to dark mode")) : tr("Toggle colour theme")}
               className="nav-icon-btn nav-theme-btn"
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
@@ -446,9 +448,9 @@ export default function Navbar() {
 
             {/* Seek Advice — icon only to save space */}
             <Link
-              href="/advice"
-              aria-label="Seek Advice"
-              title="Seek Advice"
+              href={href("/advice")}
+              aria-label={tr("Seek Advice")}
+              title={tr("Seek Advice")}
               className="hidden lg:inline-flex nav-icon-btn"
               style={{
                 alignItems: "center", justifyContent: "center",
@@ -466,7 +468,7 @@ export default function Navbar() {
 
             {/* Advertise — gold accent CTA */}
             <Link
-              href="/advertise"
+              href={href("/advertise")}
               className="hidden xl:inline-flex items-center"
               style={{
                 padding: "0 14px", height: 32,
@@ -480,7 +482,7 @@ export default function Navbar() {
               onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.background = "#B89860"; }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = "#CEB07A"; }}
             >
-              Advertise
+              {tr("Advertise")}
             </Link>
 
             {/* Auth */}
@@ -521,18 +523,18 @@ export default function Navbar() {
                   >
                     <style>{`@keyframes userMenuIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:none; } }`}</style>
                     <div style={{ padding: "10px 14px 12px", borderBottom: "1px solid var(--border)", marginBottom: 4 }}>
-                      <div style={{ fontSize: 9, color: "var(--text-3)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 3 }}>Signed in as</div>
+                      <div style={{ fontSize: 9, color: "var(--text-3)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: 3 }}>{tr("Signed in as")}</div>
                       <div style={{ fontSize: 13, color: "var(--text)", fontWeight: 600, wordBreak: "break-all" }}>{userEmail}</div>
                     </div>
                     {isAdmin && (
                       <Link
-                        href="/admin"
+                        href={href("/admin")}
                         role="menuitem"
                         onClick={() => setUserMenuOpen(false)}
                         className="user-menu-item"
                         style={{ display: "flex", alignItems: "center", gap: 9, padding: "9px 14px", borderRadius: 2, fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--sf)", fontWeight: 700, textDecoration: "none", transition: "background 0.12s" }}
                       >
-                        <Settings size={14} style={{ flexShrink: 0 }} /> Admin
+                        <Settings size={14} style={{ flexShrink: 0 }} /> {tr("Admin")}
                       </Link>
                     )}
                     <button
@@ -541,7 +543,7 @@ export default function Navbar() {
                       className="user-menu-item"
                       style={{ display: "flex", alignItems: "center", gap: 9, padding: "9px 14px", borderRadius: 2, fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-2)", fontWeight: 600, width: "100%", border: "none", background: "none", cursor: "pointer", textAlign: "left", transition: "background 0.12s" }}
                     >
-                      <LogOut size={14} style={{ flexShrink: 0 }} /> Sign out
+                      <LogOut size={14} style={{ flexShrink: 0 }} /> {tr("Sign out")}
                     </button>
                   </div>
                 )}
@@ -549,7 +551,7 @@ export default function Navbar() {
             ) : (
               <>
                 <Link
-                  href="/login"
+                  href={href("/login")}
                   className="hidden lg:inline-flex items-center gap-1.5 nav-icon-btn"
                   style={{
                     padding: "0 14px", height: 32,
@@ -565,10 +567,10 @@ export default function Navbar() {
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = lightNav ? "rgba(245,237,224,1)" : "var(--text)"; (e.currentTarget as HTMLElement).style.borderColor = lightNav ? "rgba(245,237,224,0.92)" : "var(--text)"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = lightNav ? "rgba(245,237,224,0.92)" : "var(--text-2)"; (e.currentTarget as HTMLElement).style.borderColor = lightNav ? "rgba(245,237,224,0.3)" : "var(--border-hi)"; }}
                 >
-                  Sign in
+                  {tr("Sign in")}
                 </Link>
                 <Link
-                  href="/join"
+                  href={href("/join")}
                   className="hidden lg:inline-flex items-center"
                   style={{
                     padding: "0 14px", height: 32,
@@ -583,7 +585,7 @@ export default function Navbar() {
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.background = lightNav ? "rgba(206,176,122,0.9)" : "#CEB07A"; }}
                 >
                   <UserPlus style={{ width: 11, height: 11, marginRight: 5 }} />
-                  Join
+                  {tr("Join")}
                 </Link>
               </>
             )}
@@ -602,12 +604,12 @@ export default function Navbar() {
                 transition: "color 0.3s, background 0.3s, border-color 0.3s",
               }}
               onClick={() => setIsOpen(true)}
-              aria-label="Open navigation menu"
+              aria-label={tr("Open navigation menu")}
               aria-expanded={isOpen}
               aria-controls="mobile-nav-drawer"
             >
               <Menu style={{ width: 16, height: 16, flexShrink: 0 }} />
-              <span>Menu</span>
+              <span>{tr("Menu")}</span>
             </button>
           </div>
         </div>
@@ -620,7 +622,7 @@ export default function Navbar() {
         <div
           id="mobile-nav-drawer"
           style={{ position: "fixed", inset: 0, zIndex: 200 }}
-          role="dialog" aria-modal aria-label="Navigation menu"
+          role="dialog" aria-modal aria-label={tr("Navigation menu")}
         >
           <style>{`
             @keyframes mnDrop { from { opacity:0; transform:scale(0.96) translateY(-6px); transform-origin:top right; } to { opacity:1; transform:none; } }
@@ -655,7 +657,7 @@ export default function Navbar() {
               }}
             >
               <Search size={13} style={{ color: "var(--text-3)", flexShrink: 0 }} />
-              <span style={{ fontSize: 12, color: "var(--text-3)", flex: 1, textAlign: "left" }}>Search indiaspora…</span>
+              <span style={{ fontSize: 12, color: "var(--text-3)", flex: 1, textAlign: "left" }}>{tr("Search indiaspora…")}</span>
               <kbd style={{ fontSize: 9, padding: "1px 5px", borderRadius: 4, border: "1px solid var(--border)", color: "var(--text-3)", fontFamily: "monospace" }}>⌘K</kbd>
             </button>
 
@@ -672,7 +674,7 @@ export default function Navbar() {
                       background: active ? "var(--sf-bg)" : "transparent",
                     }}>
                       <Link
-                        href={item.href}
+                        href={href(item.href)}
                         onClick={() => { if (!item.children) setIsOpen(false); }}
                         className="mobile-link"
                         style={{
@@ -693,12 +695,12 @@ export default function Navbar() {
                             {NAV_ICONS[item.label]}
                           </span>
                         )}
-                        {item.label}
+                        {tr(item.label)}
                       </Link>
                       {item.children && (
                         <button
                           onClick={() => setMobileOpen(expanded ? null : item.label)}
-                          aria-label={`${expanded ? "Collapse" : "Expand"} ${item.label}`}
+                          aria-label={expanded ? tr("Collapse {item}", { item: tr(item.label) }) : tr("Expand {item}", { item: tr(item.label) })}
                           style={{
                             width: 32, height: 34, flexShrink: 0,
                             display: "flex", alignItems: "center", justifyContent: "center",
@@ -729,7 +731,7 @@ export default function Navbar() {
                             return (
                               <Link
                                 key={child.label}
-                                href={child.href}
+                                href={href(child.href)}
                                 onClick={() => setIsOpen(false)}
                                 className="mn-sub-link"
                                 style={{
@@ -738,7 +740,7 @@ export default function Navbar() {
                                   background: childActive ? "var(--sf-bg)" : "transparent",
                                 }}
                               >
-                                {child.label}
+                                {tr(child.label)}
                               </Link>
                             );
                           })}
@@ -752,23 +754,23 @@ export default function Navbar() {
 
             {/* Divider + utility actions */}
             <div style={{ borderTop: "1px solid var(--border)", padding: "6px 6px 4px", display: "flex", flexDirection: "column", gap: 1 }}>
-              <Link href="/advice" onClick={() => setIsOpen(false)} className="mobile-link"
+              <Link href={href("/advice")} onClick={() => setIsOpen(false)} className="mobile-link"
                 style={{ padding: "7px 10px", borderRadius: 11, fontSize: 13, fontWeight: 500, color: "var(--text)", textDecoration: "none", display: "flex", alignItems: "center", gap: 8 }}>
-                <HelpCircle size={14} style={{ flexShrink: 0, color: "var(--text-3)" }} /> Seek Advice
+                <HelpCircle size={14} style={{ flexShrink: 0, color: "var(--text-3)" }} /> {tr("Seek Advice")}
               </Link>
               {userEmail ? (
                 <button onClick={signOut} style={{ padding: "7px 10px", borderRadius: 11, fontSize: 13, fontWeight: 500, color: "var(--text-2)", background: "none", border: "none", cursor: "pointer", textAlign: "left", display: "flex", alignItems: "center", gap: 8 }}>
-                  <LogOut size={14} style={{ flexShrink: 0, color: "var(--text-3)" }} /> Sign out ({userEmail.split("@")[0]})
+                  <LogOut size={14} style={{ flexShrink: 0, color: "var(--text-3)" }} /> {tr("Sign out ({name})", { name: userEmail.split("@")[0] })}
                 </button>
               ) : (
                 <div style={{ display: "flex", gap: 6, padding: "4px 2px 6px" }}>
-                  <Link href="/login" onClick={() => setIsOpen(false)}
+                  <Link href={href("/login")} onClick={() => setIsOpen(false)}
                     style={{ flex: 1, padding: "8px 0", borderRadius: 10, fontSize: 12, fontWeight: 600, color: "var(--text-2)", textDecoration: "none", textAlign: "center", border: "1px solid var(--border-hi)", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
-                    <User size={13} /> Sign in
+                    <User size={13} /> {tr("Sign in")}
                   </Link>
-                  <Link href="/join" onClick={() => setIsOpen(false)}
+                  <Link href={href("/join")} onClick={() => setIsOpen(false)}
                     style={{ flex: 1, padding: "8px 0", borderRadius: 10, fontSize: 12, fontWeight: 700, color: "#1A1410", background: "#CEB07A", textDecoration: "none", textAlign: "center", display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
-                    <UserPlus size={13} /> Join Free
+                    <UserPlus size={13} /> {tr("Join Free")}
                   </Link>
                 </div>
               )}

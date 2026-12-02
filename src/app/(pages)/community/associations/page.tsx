@@ -3,15 +3,21 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionTabs from "@/components/ui/SectionTabs";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Indian Associations & Clubs in Switzerland",
-  description: "Complete directory of Indian associations in Switzerland — city associations, regional language groups, professional networks, student bodies, cultural organisations and civil society.",
+type Tr = Awaited<ReturnType<typeof getTr>>;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Associations & Clubs in Switzerland"),
+  description: tr("Complete directory of Indian associations in Switzerland — city associations, regional language groups, professional networks, student bodies, cultural organisations and civil society."),
   openGraph: {
-    title: "Indian Associations & Clubs in Switzerland",
-    description: "Complete directory of Indian associations in Switzerland — city associations, regional language groups, professional networks, student bodies, cultural organisations and civil society.",
+    title: tr("Indian Associations & Clubs in Switzerland"),
+    description: tr("Complete directory of Indian associations in Switzerland — city associations, regional language groups, professional networks, student bodies, cultural organisations and civil society."),
   },
-};
+  };
+}
 
 type Org = { name: string; url: string | null; city: string; desc: string };
 
@@ -132,15 +138,15 @@ const PAGE_FAQS: Faq[] = [
 ];
 
 // ── Shared card component ─────────────────────────────────────────────────────
-function OrgCard({ org }: { org: Org }) {
+function OrgCard({ org, tr }: { tr: Tr; org: Org }) {
   const inner = (
     <>
       <div className="flex items-start justify-between gap-2 mb-2">
         <OrgLogo name={org.name} size={36} />
         <h3 className="font-semibold text-sm leading-tight group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{org.name}</h3>
-        <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/20">{org.city}</span>
+        <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400 border border-orange-500/20">{tr(org.city)}</span>
       </div>
-      <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{org.desc}</p>
+      <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(org.desc)}</p>
     </>
   );
   return org.url ? (
@@ -150,139 +156,140 @@ function OrgCard({ org }: { org: Org }) {
   );
 }
 
-function Section({ title, desc, items, cols = 3 }: { title: string; desc: string; items: Org[]; cols?: number }) {
+function Section({ title, desc, items, cols = 3, tr }: { tr: Tr; title: string; desc: string; items: Org[]; cols?: number }) {
   return (
     <div className="mb-10">
       <h3 className="text-base font-bold mb-1" style={{ color: "var(--text)" }}>{title}</h3>
       <p className="text-xs mb-4" style={{ color: "var(--text-2)" }}>{desc}</p>
       <div className={`grid grid-cols-1 sm:grid-cols-2 ${cols === 3 ? "lg:grid-cols-3" : ""} gap-4`}>
-        {items.map((o) => <OrgCard key={o.name} org={o} />)}
+        {items.map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
       </div>
     </div>
   );
 }
 
-export default function AssociationsPage() {
+export default async function AssociationsPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Indian Associations & Clubs in Switzerland"
-        subtitle="The most complete directory of Indian associations in Switzerland — from city-level pan-Indian organisations to language communities, professional networks, student bodies, arts groups and civil society."
-        badge="🏛️ 50+ Associations"
+        title={tr("Indian Associations & Clubs in Switzerland")}
+        subtitle={tr("The most complete directory of Indian associations in Switzerland — from city-level pan-Indian organisations to language communities, professional networks, student bodies, arts groups and civil society.")}
+        badge={tr("🏛️ 50+ Associations")}
         heroImage="/images/events/garba.webp"
-        heroImageAlt="Garba dancers at a community celebration"
+        heroImageAlt={tr("Garba dancers at a community celebration")}
         heroImagePosition="center 30%"
-        breadcrumbs={[{ label: "Community", href: "/community" }, { label: "Associations & Clubs" }]}
+        breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Associations & Clubs") }]}
       />
 
       <SectionTabs tabs={[
-        { id: "umbrella", label: "City Associations" },
-        { id: "regional", label: "Regional & Language" },
-        { id: "professional", label: "Professional" },
-        { id: "students", label: "Students" },
-        { id: "sikh", label: "Sikh Community" },
-        { id: "sports", label: "Sports" },
-        { id: "cultural", label: "Cultural & Spiritual" },
-        { id: "civil", label: "Civil Society" },
+        { id: "umbrella", label: tr("City Associations") },
+        { id: "regional", label: tr("Regional & Language") },
+        { id: "professional", label: tr("Professional") },
+        { id: "students", label: tr("Students") },
+        { id: "sikh", label: tr("Sikh Community") },
+        { id: "sports", label: tr("Sports") },
+        { id: "cultural", label: tr("Cultural & Spiritual") },
+        { id: "civil", label: tr("Civil Society") },
       ]} accentColor="var(--in)" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
 
         {/* Umbrella */}
         <section id="umbrella" className="mb-14">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>City & Pan-Swiss Associations</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>General Indian associations serving entire cities or cantons — the first stop for any newcomer</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("City & Pan-Swiss Associations")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("General Indian associations serving entire cities or cantons — the first stop for any newcomer")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {umbrella.map((o) => <OrgCard key={o.name} org={o} />)}
+            {umbrella.map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
           </div>
         </section>
 
         {/* Regional */}
         <section id="regional" className="mb-14">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Regional & Language Communities</h2>
-          <p className="text-sm mb-8" style={{ color: "var(--text-2)" }}>Associations organised by language, state of origin or regional identity</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Regional & Language Communities")}</h2>
+          <p className="text-sm mb-8" style={{ color: "var(--text-2)" }}>{tr("Associations organised by language, state of origin or regional identity")}</p>
 
-          <Section title="Marathi" desc="Maharashtra-origin community" items={marathi} />
-          <Section title="Gujarati" desc="Gujarati-speaking community and Navratri celebrations" items={gujarati} />
-          <Section title="Tamil" desc="Tamil-speaking community across Switzerland" items={tamil} />
-          <Section title="Telugu" desc="Telugu-speaking community — TAS and Swiss Telugu NRI Forum" items={telugu} />
-          <Section title="Malayalam / Kerala" desc="Kerala diaspora — city-level associations and arts organisations" items={malayalam} />
-          <Section title="Bengali" desc="Bengali cultural community — Durga Puja and arts" items={bengali} />
-          <Section title="Kannada" desc="Kannada-speaking community" items={kannada} />
+          <Section tr={tr} title={tr("Marathi")} desc={tr("Maharashtra-origin community")} items={marathi} />
+          <Section tr={tr} title={tr("Gujarati")} desc={tr("Gujarati-speaking community and Navratri celebrations")} items={gujarati} />
+          <Section tr={tr} title={tr("Tamil")} desc={tr("Tamil-speaking community across Switzerland")} items={tamil} />
+          <Section tr={tr} title={tr("Telugu")} desc={tr("Telugu-speaking community — TAS and Swiss Telugu NRI Forum")} items={telugu} />
+          <Section tr={tr} title={tr("Malayalam / Kerala")} desc={tr("Kerala diaspora — city-level associations and arts organisations")} items={malayalam} />
+          <Section tr={tr} title={tr("Bengali")} desc={tr("Bengali cultural community — Durga Puja and arts")} items={bengali} />
+          <Section tr={tr} title={tr("Kannada")} desc={tr("Kannada-speaking community")} items={kannada} />
         </section>
 
         {/* Professional */}
         <section id="professional" className="mb-14">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Professional & Business Networks</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Career, entrepreneurship, trade and cross-sector professional networks</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Professional & Business Networks")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Career, entrepreneurship, trade and cross-sector professional networks")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {professional.map((o) => <OrgCard key={o.name} org={o} />)}
+            {professional.map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
           </div>
         </section>
 
         {/* Students */}
         <section id="students" className="mb-14">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Student Associations</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Indian student organisations at Swiss universities</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Student Associations")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Indian student organisations at Swiss universities")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {students.map((o) => <OrgCard key={o.name} org={o} />)}
+            {students.map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
           </div>
           <p className="text-xs mt-4" style={{ color: "var(--text-3)" }}>
-            For a full guide to Indian students in Switzerland including scholarships and visa information, see the{" "}
-            <a href="/community/students" className="text-orange-400 hover:text-orange-300">Students page</a>.
+            {tr("For a full guide to Indian students in Switzerland including scholarships and visa information, see the")}{" "}
+            <a href={tr.href("/community/students")} className="text-orange-400 hover:text-orange-300">{tr("Students page")}</a>.
           </p>
         </section>
 
         {/* Sikh */}
         <section id="sikh" className="mb-14">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Sikh Community</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Gurudwaras and Sikh associations across Switzerland</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Sikh Community")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Gurudwaras and Sikh associations across Switzerland")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {sikh.map((o) => <OrgCard key={o.name} org={o} />)}
+            {sikh.map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
           </div>
         </section>
 
         {/* Sports */}
         <section id="sports" className="mb-14">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Sports Clubs</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Indian community sports organisations in Switzerland</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Sports Clubs")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Indian community sports organisations in Switzerland")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {sports.map((o) => <OrgCard key={o.name} org={o} />)}
+            {sports.map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
           </div>
         </section>
 
         {/* Cultural */}
         <section id="cultural" className="mb-14">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Cultural, Arts & Spiritual Organisations</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Hindu culture, classical arts, yoga and spiritual community organisations</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Cultural, Arts & Spiritual Organisations")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Hindu culture, classical arts, yoga and spiritual community organisations")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {cultural.map((o) => <OrgCard key={o.name} org={o} />)}
+            {cultural.map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
           </div>
           <p className="text-xs mt-4" style={{ color: "var(--text-3)" }}>
-            For temples, ISKCON, Sathya Sai, and yoga centres see the{" "}
-            <a href="/community/spiritual" className="text-orange-400 hover:text-orange-300">Temples & Spiritual page</a>.
+            {tr("For temples, ISKCON, Sathya Sai, and yoga centres see the")}{" "}
+            <a href={tr.href("/community/spiritual")} className="text-orange-400 hover:text-orange-300">{tr("Temples & Spiritual page")}</a>.
           </p>
         </section>
 
         {/* Civil Society */}
         <section id="civil" className="mb-14">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Civil Society & Binational Platforms</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Organisations building India–Switzerland bridges across trade, culture and community</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Civil Society & Binational Platforms")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Organisations building India–Switzerland bridges across trade, culture and community")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {civil.filter(o => o.name !== "SICC – Swiss-Indian Chamber of Commerce").map((o) => <OrgCard key={o.name} org={o} />)}
+            {civil.filter(o => o.name !== "SICC – Swiss-Indian Chamber of Commerce").map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
           </div>
         </section>
 
         <div className="glass rounded-2xl p-6 border border-orange-500/20">
           <p className="text-sm" style={{ color: "var(--text-2)" }}>
-            <span className="text-orange-400 font-semibold">Source:</span> This directory combines the{" "}
-            <a href="https://www.indembassybern.gov.in/page/indian-associations-in-switzerland-and-liechtenstein/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">Embassy of India Bern's official registered list</a>{" "}
-            with independently verified websites. Know of an association not listed here?{" "}
-            <a href="/events/submit" className="text-orange-400 hover:text-orange-300">Let us know</a>.
+            <span className="text-orange-400 font-semibold">{tr("Source:")}</span> {tr("This directory combines the")}{" "}
+            <a href="https://www.indembassybern.gov.in/page/indian-associations-in-switzerland-and-liechtenstein/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">{tr("Embassy of India Bern's official registered list")}</a>{" "}
+            {tr("with independently verified websites. Know of an association not listed here?")}{" "}
+            <a href={tr.href("/events/submit")} className="text-orange-400 hover:text-orange-300">{tr("Let us know")}</a>.
           </p>
         </div>
       </div>
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
     </div>
   );
 }

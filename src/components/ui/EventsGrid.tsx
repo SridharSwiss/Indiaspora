@@ -1,4 +1,5 @@
 "use client";
+import { useTr } from "@/lib/i18n/client";
 
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import { useState, useEffect, useCallback } from "react";
@@ -25,6 +26,7 @@ function EventCard({
   muted?: boolean;
   onOpen: (e: EventItem) => void;
 }) {
+  const { tr } = useTr();
   return (
     <button
       onClick={() => onOpen(event)}
@@ -48,14 +50,14 @@ function EventCard({
               className="text-xs px-2 py-1 rounded-full font-medium text-white"
               style={{ background: "rgba(0,0,0,0.55)", backdropFilter: "blur(4px)" }}
             >
-              {event.category}
+              {tr(event.category)}
             </span>
           </div>
         </div>
       )}
       <div className="p-5 flex flex-col gap-3">
         <h3 className="font-bold text-base leading-snug group-hover:text-violet-400 transition-colors" style={{ color: "var(--text)" }}>
-          {event.title}
+          {tr(event.title)}
         </h3>
         {event.date && (() => {
           const d = event.daysUntil;
@@ -64,7 +66,7 @@ function EventCard({
           const near    = d !== undefined && d <= 14 && !urgent && !soon;
           const color   = urgent ? "#ef4444" : soon ? "#f97316" : near ? "#eab308" : muted ? "var(--text-3)" : "var(--acc-purple)";
           const bg      = urgent ? "rgba(239,68,68,0.10)" : soon ? "rgba(249,115,22,0.10)" : near ? "rgba(234,179,8,0.10)" : "transparent";
-          const label   = urgent ? ` · in ${d}d` : soon ? ` · in ${d}d` : near ? ` · in ${d}d` : "";
+          const label   = urgent || soon || near ? ` · ${tr("in {d}d", { d: d as number })}` : "";
           return (
             <div className="flex items-center gap-2">
               <span className="rounded-full shrink-0" style={{ width: 3, minHeight: "2rem", background: color }} />
@@ -79,12 +81,12 @@ function EventCard({
           <p className="text-xs" style={{ color: "var(--text-2)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="📍" size={17} /></span>{event.location}</p>
         )}
         {event.description && (
-          <p className="text-xs leading-relaxed line-clamp-3" style={{ color: "var(--text-2)" }}>{event.description}</p>
+          <p className="text-xs leading-relaxed line-clamp-3" style={{ color: "var(--text-2)" }}>{tr(event.description)}</p>
         )}
         <div className="flex items-center justify-between pt-1 border-t" style={{ borderColor: "var(--border, rgba(255,255,255,0.08))" }}>
-          {event.organiser && (() => { const org = event.organiser.replace(/^by[:\s]+/i, "").trim(); return org ? <span className="text-xs font-medium" style={{ color: "var(--text-2)" }}>by {org}</span> : <span />; })()}
+          {event.organiser && (() => { const org = event.organiser.replace(/^by[:\s]+/i, "").trim(); return org ? <span className="text-xs font-medium" style={{ color: "var(--text-2)" }}>{tr("by {org}", { org })}</span> : <span />; })()}
           <span className="text-xs font-semibold text-violet-400 group-hover:text-violet-300 transition-colors">
-            View details ↗
+            {tr("View details ↗")}
           </span>
         </div>
       </div>
@@ -93,6 +95,7 @@ function EventCard({
 }
 
 function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => void }) {
+  const { tr } = useTr();
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", onKey);
@@ -107,7 +110,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
     <div
       role="dialog"
       aria-modal
-      aria-label={event.title}
+      aria-label={tr(event.title)}
       style={{ position: "fixed", inset: 0, zIndex: 500 }}
     >
       <style>{`
@@ -192,7 +195,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
           {/* Close */}
           <button
             onClick={onClose}
-            aria-label="Close"
+            aria-label={tr("Close")}
             style={{
               position: "absolute", top: 14, right: 14, zIndex: 10,
               width: 36, height: 36, borderRadius: "50%",
@@ -215,7 +218,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
                   fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
                   padding: "4px 10px", borderRadius: 999,
                   background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)", color: "#fff",
-                }}>{event.category}</span>
+                }}>{tr(event.category)}</span>
               </div>
             )}
 
@@ -224,7 +227,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
               <h2 style={{
                 margin: 0, fontSize: 22, fontWeight: 800, lineHeight: 1.2,
                 fontFamily: "'Playfair Display', Georgia, serif", color: "var(--text)",
-              }}>{event.title}</h2>
+              }}>{tr(event.title)}</h2>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {event.date && (
@@ -242,19 +245,19 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
                 {event.organiser && (
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                     <span style={{ fontSize: 16 }}>🏛️</span>
-                    <span style={{ fontSize: 13, color: "var(--text-2)" }}>by {event.organiser.replace(/^by[:\s]+/i, "").trim()}</span>
+                    <span style={{ fontSize: 13, color: "var(--text-2)" }}>{tr("by {org}", { org: event.organiser.replace(/^by[:\s]+/i, "").trim() })}</span>
                   </div>
                 )}
               </div>
 
               {event.description && (
-                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "var(--text-2)" }}>{event.description}</p>
+                <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "var(--text-2)" }}>{tr(event.description)}</p>
               )}
 
               {event.url && (
                 <div style={{ marginTop: "auto", paddingTop: 8, borderTop: "1px solid var(--border-2)" }}>
                   <p style={{ margin: "0 0 10px", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-3)" }}>
-                    Official event page
+                    {tr("Official event page")}
                   </p>
                   <a
                     href={event.url} target="_blank" rel="noopener noreferrer"
@@ -280,7 +283,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
               )}
 
               <p style={{ margin: "4px 0 0", fontSize: 11, color: "var(--text-3)" }}>
-                Press <kbd style={{ padding: "1px 5px", borderRadius: 4, border: "1px solid var(--border-2)", fontSize: 10, fontFamily: "monospace" }}>Esc</kbd> or tap outside to close
+                {tr("Press")} <kbd style={{ padding: "1px 5px", borderRadius: 4, border: "1px solid var(--border-2)", fontSize: 10, fontFamily: "monospace" }}>Esc</kbd> {tr("or tap outside to close")}
               </p>
             </div>
           </div>
@@ -291,6 +294,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
 }
 
 function FeaturedEventCard({ event, onOpen }: { event: EventItem; onOpen: (e: EventItem) => void }) {
+  const { tr } = useTr();
   return (
     <button
       onClick={() => onOpen(event)}
@@ -303,19 +307,20 @@ function FeaturedEventCard({ event, onOpen }: { event: EventItem; onOpen: (e: Ev
         </div>
       )}
       <div className="p-6 flex flex-col gap-3 flex-1 min-w-0">
-        <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--acc-purple)" }}>✦ Featured event · {event.category}</span>
-        <h3 className="font-bold text-xl leading-snug" style={{ color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>{event.title}</h3>
+        <span className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--acc-purple)" }}>{tr("✦ Featured event · {category}", { category: tr(event.category) })}</span>
+        <h3 className="font-bold text-xl leading-snug" style={{ color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>{tr(event.title)}</h3>
         {event.date && <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>📅 {event.date}</p>}
         {event.location && <p className="text-sm" style={{ color: "var(--text-2)" }}>📍 {event.location}</p>}
-        {event.organiser && <p className="text-xs" style={{ color: "var(--text-2)" }}>by {event.organiser.replace(/^by[:\s]+/i, "").trim()}</p>}
-        {event.description && <p className="text-sm leading-relaxed line-clamp-3" style={{ color: "var(--text-2)" }}>{event.description}</p>}
-        <span className="text-sm font-semibold mt-auto" style={{ color: "var(--acc-purple)" }}>View details ↗</span>
+        {event.organiser && <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("by {org}", { org: event.organiser.replace(/^by[:\s]+/i, "").trim() })}</p>}
+        {event.description && <p className="text-sm leading-relaxed line-clamp-3" style={{ color: "var(--text-2)" }}>{tr(event.description)}</p>}
+        <span className="text-sm font-semibold mt-auto" style={{ color: "var(--acc-purple)" }}>{tr("View details ↗")}</span>
       </div>
     </button>
   );
 }
 
 export function EventsGrid({ events, muted, featured }: { events: EventItem[]; muted?: boolean; featured?: EventItem }) {
+  const { tr } = useTr();
   const [selected, setSelected] = useState<EventItem | null>(null);
 
   const openEvent = useCallback((event: EventItem) => {
@@ -343,7 +348,7 @@ export function EventsGrid({ events, muted, featured }: { events: EventItem[]; m
         ))}
         {events.length === 0 && (
           <p className="col-span-3 text-sm" style={{ color: "var(--text-2)" }}>
-            No upcoming events listed yet. Check back soon.
+            {tr("No upcoming events listed yet. Check back soon.")}
           </p>
         )}
       </div>

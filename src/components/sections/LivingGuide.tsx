@@ -1,4 +1,5 @@
 "use client";
+import { useTr } from "@/lib/i18n/client";
 
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import { useState } from "react";
@@ -32,6 +33,7 @@ const QUICK_LINKS = [
 ];
 
 export default function LivingGuide() {
+  const { tr } = useTr();
   const [activeTab, setActiveTab] = useState(0);
   const acc = TAB_ACCENT[activeTab % TAB_ACCENT.length];
 
@@ -53,15 +55,15 @@ export default function LivingGuide() {
         {/* Header */}
         <div style={{ textAlign: "center", marginBottom: 56 }}>
           <AnimateIn from="up">
-            <span className="tag" style={{ marginBottom: 20, display: "inline-flex" }}>Settle In</span>
+            <span className="tag" style={{ marginBottom: 20, display: "inline-flex" }}>{tr("Settle In")}</span>
             <h2 style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: "clamp(2rem, 4vw, 3rem)",
               fontWeight: 700, lineHeight: 1.1,
               color: "var(--text)", margin: "0 0 16px",
             }}>
-              Living in{" "}
-              <em className="gradient-text" style={{ fontStyle: "italic" }}>Switzerland</em>
+              {tr("Living in")}{" "}
+              <em className="gradient-text" style={{ fontStyle: "italic" }}>{tr("Switzerland")}</em>
             </h2>
           </AnimateIn>
           <AnimateIn from="up" delay={80}>
@@ -70,7 +72,7 @@ export default function LivingGuide() {
               maxWidth: 500, margin: "0 auto",
               fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
             }}>
-              Your comprehensive guide to settling into Swiss life — from day one to feeling at home
+              {tr("Your comprehensive guide to settling into Swiss life — from day one to feeling at home")}
             </p>
           </AnimateIn>
         </div>
@@ -106,7 +108,7 @@ export default function LivingGuide() {
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   letterSpacing: "0.02em",
                 }}>
-                  {link.label}
+                  {tr(link.label)}
                 </span>
               </a>
             ))}
@@ -153,10 +155,10 @@ export default function LivingGuide() {
                         marginBottom: 2,
                         transition: "color 0.22s",
                       }}>
-                        {guide.title}
+                        {tr(guide.title)}
                       </div>
                       <div style={{ fontSize: 11, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                        {guide.steps.length} key steps
+                        {tr("{n} key steps", { n: guide.steps.length })}
                       </div>
                     </div>
                     {isActive && (
@@ -185,13 +187,13 @@ export default function LivingGuide() {
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   textTransform: "uppercase", letterSpacing: "0.08em",
                 }}>
-                  Pro Tip
+                  {tr("Pro Tip")}
                 </div>
                 <p style={{
                   fontSize: 13, color: "var(--text-2)", lineHeight: 1.65, margin: 0,
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 }}>
-                  Join the Indian expat Facebook groups for Zurich, Geneva, and Basel immediately upon arrival. Community members are incredibly helpful and can guide you through Swiss bureaucracy.
+                  {tr("Join the Indian expat Facebook groups for Zurich, Geneva, and Basel immediately upon arrival. Community members are incredibly helpful and can guide you through Swiss bureaucracy.")}
                 </p>
               </div>
             </div>
@@ -222,10 +224,10 @@ export default function LivingGuide() {
                   fontFamily: "'Playfair Display', Georgia, serif",
                   color: "var(--text)",
                 }}>
-                  {LIVING_GUIDE[activeTab].title}
+                  {tr(LIVING_GUIDE[activeTab].title)}
                 </h3>
                 <p style={{ fontSize: 12, color: "var(--text-2)", margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                  Step-by-step guide
+                  {tr("Step-by-step guide")}
                 </p>
               </div>
             </div>
@@ -250,7 +252,7 @@ export default function LivingGuide() {
                     color: "var(--text-2)",
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   }}>
-                    {step}
+                    {tr(step)}
                   </p>
                 </li>
               ))}
@@ -266,7 +268,7 @@ export default function LivingGuide() {
                 transition: "opacity 0.2s",
               }}
             >
-              Read Full Guide <ArrowRight style={{ width: 13, height: 13 }} />
+              {tr("Read Full Guide")} <ArrowRight style={{ width: 13, height: 13 }} />
             </button>
           </div>
         </div>

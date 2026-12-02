@@ -1,16 +1,20 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Indian Festivals in Switzerland 2026 — Diwali Zurich, Navratri, Durga Puja",
-  description: "Indian festivals 2026: Diwali celebration Zurich, Navratri Garba night, Durga Puja SwissPuja Basel/Zurich, Holi Lausanne Lake Geneva, Pongal — dates, venues, and event tickets for the Swiss Indian community.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Festivals in Switzerland 2026 — Diwali Zurich, Navratri, Durga Puja"),
+  description: tr("Indian festivals 2026: Diwali celebration Zurich, Navratri Garba night, Durga Puja SwissPuja Basel/Zurich, Holi Lausanne Lake Geneva, Pongal — dates, venues, and event tickets for the Swiss Indian community."),
   keywords: ["Diwali Zurich 2026", "Navratri Garba Switzerland", "Durga Puja Switzerland 2026", "Indian festival calendar Switzerland 2026", "Holi party Lausanne", "Diwali celebration Zurich tickets", "Navratri Dandiya Geneva", "SwissPuja Durga Puja schedule"],
   openGraph: {
-    title: "Diwali Zurich, Navratri & Indian Festivals 2026",
-    description: "Diwali Zurich 2026, Navratri Garba night, SwissPuja Durga Puja, Holi Lausanne — dates, venues, and event info for the Swiss Indian community.",
+    title: tr("Diwali Zurich, Navratri & Indian Festivals 2026"),
+    description: tr("Diwali Zurich 2026, Navratri Garba night, SwissPuja Durga Puja, Holi Lausanne — dates, venues, and event info for the Swiss Indian community."),
   },
-};
+  };
+}
 
 const festivals = [
   {
@@ -132,7 +136,8 @@ const typeColors: Record<string, string> = {
   Community: "bg-green-500/20 text-green-400",
 };
 
-export default function FestivalsPage() {
+export default async function FestivalsPage() {
+  const tr = await getTr();
   const eventSchemas = [
     {
       "@context": "https://schema.org",
@@ -202,16 +207,16 @@ export default function FestivalsPage() {
       <div>
       <PageHeader
 
-        title="Indian Festivals in Switzerland"
-        subtitle="India's vibrant festival calendar comes alive in Switzerland — from Diwali Mela in Zurich to Pongal in Geneva."
-        badge="100+ Events / Year"
+        title={tr("Indian Festivals in Switzerland")}
+        subtitle={tr("India's vibrant festival calendar comes alive in Switzerland — from Diwali Mela in Zurich to Pongal in Geneva.")}
+        badge={tr("100+ Events / Year")}
         gradient="from-rose-500 to-pink-600"
         heroImage="/images/heroes/culture-festivals.webp"
-        heroImageAlt="Indian festival cultural event Switzerland"
+        heroImageAlt={tr("Indian festival cultural event Switzerland")}
         heroImagePosition="center 20%"
         breadcrumbs={[
-          { label: "Culture & Arts", href: "/culture" },
-          { label: "Festivals & Events" },
+          { label: tr("Culture & Arts"), href: tr.href("/culture") },
+          { label: tr("Festivals & Events") },
         ]}
       />
 
@@ -223,11 +228,11 @@ export default function FestivalsPage() {
                 <div className="flex-1 mr-3">
                   <OrgLogo name={f.name} />
                   <h3 className="font-semibold group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{f.name}</h3>
-                  <p className="text-xs text-rose-400 mt-0.5">{f.date} &middot; {f.location}</p>
+                  <p className="text-xs text-rose-400 mt-0.5">{tr(f.date)} &middot; {tr(f.location)}</p>
                 </div>
-                <span className={`text-xs px-2 py-1 rounded-full shrink-0 ${typeColors[f.type] ?? " text-[color:var(--text-2)]"}`}>{f.type}</span>
+                <span className={`text-xs px-2 py-1 rounded-full shrink-0 ${typeColors[f.type] ?? " text-[color:var(--text-2)]"}`}>{tr(f.type)}</span>
               </div>
-              <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>{f.desc}</p>
+              <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>{tr(f.desc)}</p>
               <p className="text-xs" style={{ color: "var(--text-3)" }}>Organised by {f.organiser}</p>
             </a>
           ))}
@@ -235,12 +240,12 @@ export default function FestivalsPage() {
 
         <div className="mt-10 glass rounded-2xl p-6 border border-rose-500/20">
           <p className="text-sm" style={{ color: "var(--text-2)" }}>
-            <span className="text-rose-400 font-semibold">Stay updated:</span> Most festival announcements come through{" "}
-            <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">IAGZ (iagz.ch)</a>,{" "}
-            <a href="https://indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">Indian Association Geneva</a>{" "}
-            (est. 1947, 500+ members), and the{" "}
-            <a href="https://www.indembassybern.gov.in/page/diaspora-events/" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">Embassy of India diaspora events page</a>.
-            {" "}The Embassy of India Berne also maintains a diaspora events calendar at indembassybern.gov.in.
+            <span className="text-rose-400 font-semibold">{tr("Stay updated:")}</span> {tr("Most festival announcements come through")}{" "}
+            <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">{tr("IAGZ (iagz.ch)")}</a>,{" "}
+            <a href="https://indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">{tr("Indian Association Geneva")}</a>{" "}
+            {tr("(est. 1947, 500+ members), and the")}{" "}
+            <a href="https://www.indembassybern.gov.in/page/diaspora-events/" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">{tr("Embassy of India diaspora events page")}</a>.
+            {" "}{tr("The Embassy of India Berne also maintains a diaspora events calendar at indembassybern.gov.in.")}
           </p>
         </div>
       </div>

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
 // Sources (checked 28 Nov 2026):
 //  About Switzerland (FDFA), compulsory education: https://www.aboutswitzerland.eda.admin.ch/en/compulsory-education
@@ -30,12 +31,15 @@ const SRC = {
 };
 const lnk = (href: string, label: string) => <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{label}</a>;
 
-export const metadata: Metadata = {
-  title: "Swiss School System Explained for Indian Parents (2026)",
-  description: "Swiss school system for Indian families: compulsory school from age 4, free public schools by address, DaZ language support, Sek I tracks, Gymnasium vs apprenticeship.",
-  keywords: ["swiss school system", "school in switzerland for indian children", "harmos", "kindergarten switzerland age", "gymnasium zurich exam", "ETH admission indian degree"],
-  alternates: { canonical: "https://indiaspora.ch/living/education" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Swiss School System Explained for Indian Parents (2026)"),
+    description: tr("Swiss school system for Indian families: compulsory school from age 4, free public schools by address, DaZ language support, Sek I tracks, Gymnasium vs apprenticeship."),
+    keywords: ["swiss school system", "school in switzerland for indian children", "harmos", "kindergarten switzerland age", "gymnasium zurich exam", "ETH admission indian degree"],
+    alternates: { canonical: "https://indiaspora.ch/living/education" },
+  };
+}
 
 const PAGE_FAQS: Faq[] = [
   { q: "At what age does school start in Switzerland?", a: "Compulsory schooling lasts 11 years and starts at about age 4 with Kindergarten, which usually lasts two years. Exact cut-off dates are set by the canton." },
@@ -128,186 +132,186 @@ const arts: { name: string; url: string; city: string; note: string }[] = [
   { name: "Conservatorio della Svizzera italiana", url: "https://www.conservatorio.ch/", city: "Lugano", note: "Italian-language conservatory — classical music performance, composition, and pedagogy." },
 ];
 
-export default function EducationPage() {
+export default async function EducationPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Education in Switzerland"
-        subtitle="From nursery to university — navigating Swiss education as an Indian family."
-        badge="Education Guide"
+        title={tr("Education in Switzerland")}
+        subtitle={tr("From nursery to university — navigating Swiss education as an Indian family.")}
+        badge={tr("Education Guide")}
         gradient="from-purple-500 to-violet-500"
         heroImage="/images/heroes/living-education-zurich.webp"
-        heroImageAlt="Education for Indian families in Switzerland"
+        heroImageAlt={tr("Education for Indian families in Switzerland")}
         heroImagePosition="center 50%"
         breadcrumbs={[
-          { label: "Living in Switzerland", href: "/living" },
-          { label: "Education" },
+          { label: tr("Living in Switzerland"), href: tr.href("/living") },
+          { label: tr("Education") },
         ]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)", lineHeight: 1.75 }}>
         <div className="glass rounded-2xl p-6">
-          <p className="font-semibold" style={{ color: "var(--text)" }}>In short</p>
+          <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("In short")}</p>
           <ul className="mt-2 space-y-1">
-            <li>• School is compulsory for <strong>11 years</strong>, starting at about <strong>age 4</strong> with (usually) <strong>2 years of Kindergarten</strong> ({lnk(SRC.about, "About Switzerland")}). The HarmoS agreement between cantons harmonises these basics.</li>
-            <li>• Public school is <strong>free</strong> ({lnk(SRC.const, "Constitution Art. 19")}) and taught in the local language (German, French or Italian).</li>
-            <li>• Your <strong>commune</strong> assigns the school based on your address.</li>
-            <li>• Newcomers get language support, e.g. <strong>DaZ</strong> in Canton Zurich ({lnk(SRC.zhDaz, "zh.ch")}).</li>
-            <li>• After primary: Sek I (about 3 years), then <strong>apprenticeship (VET)</strong> or <strong>Gymnasium → Matura</strong>.</li>
+            <li>{tr("• School is compulsory for")}{" "}<strong>{tr("11 years")}</strong>{tr(", starting at about")}{" "}<strong>{tr("age 4")}</strong>{" "}{tr("with (usually)")}{" "}<strong>{tr("2 years of Kindergarten")}</strong> ({lnk(SRC.about, "About Switzerland")}{tr("). The HarmoS agreement between cantons harmonises these basics.")}</li>
+            <li>{tr("• Public school is")}{" "}<strong>{tr("free")}</strong> ({lnk(SRC.const, "Constitution Art. 19")}{tr(") and taught in the local language (German, French or Italian).")}</li>
+            <li>{tr("• Your")}{" "}<strong>{tr("commune")}</strong>{" "}{tr("assigns the school based on your address.")}</li>
+            <li>{tr("• Newcomers get language support, e.g.")}{" "}<strong>{tr("DaZ")}</strong>{" "}{tr("in Canton Zurich (")}{lnk(SRC.zhDaz, "zh.ch")}).</li>
+            <li>{tr("• After primary: Sek I (about 3 years), then")}{" "}<strong>{tr("apprenticeship (VET)")}</strong>{" "}{tr("or")}{" "}<strong>{tr("Gymnasium → Matura")}</strong>.</li>
           </ul>
         </div>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Step by step for new arrivals</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Step by step for new arrivals")}</h2>
           <ol className="list-decimal pl-5 space-y-2">
-            <li>Register at your commune (see <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>first 30 days</Link>) and contact its school office.</li>
-            <li>The school holds a first meeting with you. In Canton Zurich, newly arrived school-age children are admitted to the public school straight away, regardless of residence status ({lnk(SRC.zhNew, "zh.ch")}).</li>
-            <li>Bring previous school reports so the school can place your child.</li>
-            <li>Ask about language support: DaZ lessons, and in some communes a reception class (Aufnahmeklasse) ({lnk(SRC.zhDaz, "zh.ch DaZ")}).</li>
-            <li>Ask about after-school care (Hort / Tagesschule); see our <Link href="/living/family" style={{ color: "var(--in)" }}>family guide</Link>.</li>
+            <li>{tr("Register at your commune (see")}{" "}<Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("first 30 days")}</Link>{tr(") and contact its school office.")}</li>
+            <li>{tr("The school holds a first meeting with you. In Canton Zurich, newly arrived school-age children are admitted to the public school straight away, regardless of residence status (")}{lnk(SRC.zhNew, "zh.ch")}).</li>
+            <li>{tr("Bring previous school reports so the school can place your child.")}</li>
+            <li>{tr("Ask about language support: DaZ lessons, and in some communes a reception class (Aufnahmeklasse) (")}{lnk(SRC.zhDaz, "zh.ch DaZ")}).</li>
+            <li>{tr("Ask about after-school care (Hort / Tagesschule); see our")}{" "}<Link href={tr.href("/living/family")} style={{ color: "var(--in)" }}>{tr("family guide")}</Link>.</li>
           </ol>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>School stages and transitions</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("School stages and transitions")}</h2>
           <div style={{ overflowX: "auto" }}>
             <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
-              <thead><tr style={{ color: "var(--text)" }}><th className="py-2 pr-4">Stage</th><th className="py-2 pr-4">Approx. age</th><th className="py-2">Key points</th></tr></thead>
+              <thead><tr style={{ color: "var(--text)" }}><th className="py-2 pr-4">{tr("Stage")}</th><th className="py-2 pr-4">{tr("Approx. age")}</th><th className="py-2">{tr("Key points")}</th></tr></thead>
               <tbody>
-                <tr><td className="py-2 pr-4">Kindergarten</td><td className="py-2 pr-4">4–6</td><td className="py-2">Part of compulsory school, usually 2 years ({lnk(SRC.about, "source")}).</td></tr>
-                <tr><td className="py-2 pr-4">Primary</td><td className="py-2 pr-4">6–12</td><td className="py-2">A second national language and English are taught ({lnk(SRC.about, "source")}).</td></tr>
-                <tr><td className="py-2 pr-4">Lower secondary (Sek I)</td><td className="py-2 pr-4">12–15</td><td className="py-2">Usually 3 years, after an assessment around age 12. In Zurich: no exam; tracks A (most demanding) and B, some communes also C ({lnk(SRC.zhSek, "zh.ch")}).</td></tr>
-                <tr><td className="py-2 pr-4">Langgymnasium (Zurich)</td><td className="py-2 pr-4">from ~12</td><td className="py-2">6 years after 6th grade; central entrance exam (ZAP) in early March; 6-month probation ({lnk(SRC.zhLang, "zh.ch")}).</td></tr>
-                <tr><td className="py-2 pr-4">Kurzgymnasium (Zurich)</td><td className="py-2 pr-4">from ~14–15</td><td className="py-2">4 years, entry from 2nd or 3rd year of Sek via ZAP ({lnk(SRC.zhKurz, "zh.ch")}).</td></tr>
-                <tr><td className="py-2 pr-4">Upper secondary</td><td className="py-2 pr-4">~15+</td><td className="py-2">Choice between vocational education and training (apprenticeship) and the general academic route (Gymnasium/Matura) ({lnk(SRC.about, "source")}).</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Kindergarten")}</td><td className="py-2 pr-4">4–6</td><td className="py-2">{tr("Part of compulsory school, usually 2 years (")}{lnk(SRC.about, "source")}).</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Primary")}</td><td className="py-2 pr-4">6–12</td><td className="py-2">{tr("A second national language and English are taught (")}{lnk(SRC.about, "source")}).</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Lower secondary (Sek I)")}</td><td className="py-2 pr-4">12–15</td><td className="py-2">{tr("Usually 3 years, after an assessment around age 12. In Zurich: no exam; tracks A (most demanding) and B, some communes also C (")}{lnk(SRC.zhSek, "zh.ch")}).</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Langgymnasium (Zurich)")}</td><td className="py-2 pr-4">{tr("from ~12")}</td><td className="py-2">{tr("6 years after 6th grade; central entrance exam (ZAP) in early March; 6-month probation (")}{lnk(SRC.zhLang, "zh.ch")}).</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Kurzgymnasium (Zurich)")}</td><td className="py-2 pr-4">{tr("from ~14–15")}</td><td className="py-2">{tr("4 years, entry from 2nd or 3rd year of Sek via ZAP (")}{lnk(SRC.zhKurz, "zh.ch")}).</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Upper secondary")}</td><td className="py-2 pr-4">~15+</td><td className="py-2">{tr("Choice between vocational education and training (apprenticeship) and the general academic route (Gymnasium/Matura) (")}{lnk(SRC.about, "source")}).</td></tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-3">Other cantons have their own Gymnasium rules; ask your cantonal education department. Moving commune or canton? Register at the new commune, which organises schooling and assigns the new school. Education allowance (min. CHF 268/month) is paid from 15 at the earliest while your child is in post-compulsory training, up to 25 ({lnk(SRC.famz, "BSV")}).</p>
+          <p className="mt-3">{tr("Other cantons have their own Gymnasium rules; ask your cantonal education department. Moving commune or canton? Register at the new commune, which organises schooling and assigns the new school. Education allowance (min. CHF 268/month) is paid from 15 at the earliest while your child is in post-compulsory training, up to 25 (")}{lnk(SRC.famz, "BSV")}).</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>University admission with an Indian degree (ETH example)</h2>
-          <p>ETH Zurich admits Master&apos;s applicants with a foreign Bachelor&apos;s from a recognised university covering at least 3 years / 180 ECTS, equivalent in content to the ETH Bachelor, with good to very good grades ({lnk(SRC.ethPre, "ETH prerequisites")}). Foreign-degree applicants use the international window: for autumn 2027 it is 1–30 November 2026 ({lnk(SRC.ethDates, "ETH dates")}). For other universities, check their own admission pages linked below.</p>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("University admission with an Indian degree (ETH example)")}</h2>
+          <p>{tr("ETH Zurich admits Master's applicants with a foreign Bachelor's from a recognised university covering at least 3 years / 180 ECTS, equivalent in content to the ETH Bachelor, with good to very good grades (")}{lnk(SRC.ethPre, "ETH prerequisites")}{tr("). Foreign-degree applicants use the international window: for autumn 2027 it is 1–30 November 2026 (")}{lnk(SRC.ethDates, "ETH dates")}{tr("). For other universities, check their own admission pages linked below.")}</p>
         </section>
 
         <div className="glass rounded-2xl p-6">
-          <p className="font-semibold" style={{ color: "var(--text)" }}>Tips for Indians</p>
+          <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Tips for Indians")}</p>
           <ul className="mt-2 space-y-1">
-            <li>• An apprenticeship is a mainstream route here, not a fallback: the Swiss system offers it side by side with Gymnasium.</li>
-            <li>• The Gymnasium entrance exam in Zurich is in early March; prepare in advance.</li>
+            <li>{tr("• An apprenticeship is a mainstream route here, not a fallback: the Swiss system offers it side by side with Gymnasium.")}</li>
+            <li>{tr("• The Gymnasium entrance exam in Zurich is in early March; prepare in advance.")}</li>
           </ul>
         </div>
         <div className="glass rounded-2xl p-6">
-          <p className="font-semibold" style={{ color: "var(--text)" }}>Common mistakes to avoid</p>
+          <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Common mistakes to avoid")}</p>
           <ul className="mt-2 space-y-1">
-            <li>• Choosing a flat before checking which school the address belongs to.</li>
-            <li>• Not asking for language support in the first weeks.</li>
-            <li>• Missing the ETH international application window (November).</li>
+            <li>{tr("• Choosing a flat before checking which school the address belongs to.")}</li>
+            <li>{tr("• Not asking for language support in the first weeks.")}</li>
+            <li>{tr("• Missing the ETH international application window (November).")}</li>
           </ul>
         </div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>School Options</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("School Options")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {schoolTypes.map((s) => (
               <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-6 block group">
                 <div className="text-3xl mb-3">{s.icon}</div>
                 <OrgLogo name={s.name} />
-                <h3 className="text-base font-semibold mb-2 group-hover:text-indigo-400 transition-colors" style={{ color: "var(--text)" }}>{s.name}</h3>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{s.desc}</p>
+                <h3 className="text-base font-semibold mb-2 group-hover:text-indigo-400 transition-colors" style={{ color: "var(--text)" }}>{tr(s.name)}</h3>
+                <p className="text-sm/60" style={{ color: "var(--text)" }}>{tr(s.desc)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Cantonal & Federal Universities</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Switzerland has 12 cantonal universities plus the ETH Domain — all publicly funded and research-intensive.</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Cantonal & Federal Universities")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Switzerland has 12 cantonal universities plus the ETH Domain — all publicly funded and research-intensive.")}</p>
           <div className="space-y-3">
             {cantonal.map((u) => (
               <a key={u.name} href={u.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 flex items-start justify-between gap-4 group">
                 <div>
                   <OrgLogo name={u.name} />
-                  <h3 className="text-base font-semibold group-hover:text-purple-400 transition-colors" style={{ color: "var(--text)" }}>{u.name}</h3>
-                  <p className="text-sm mt-1" style={{ color: "var(--text-2)" }}>{u.note}</p>
+                  <h3 className="text-base font-semibold group-hover:text-purple-400 transition-colors" style={{ color: "var(--text)" }}>{tr(u.name)}</h3>
+                  <p className="text-sm mt-1" style={{ color: "var(--text-2)" }}>{tr(u.note)}</p>
                 </div>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 whitespace-nowrap shrink-0">{u.city}</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 whitespace-nowrap shrink-0">{tr(u.city)}</span>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Universities of Applied Sciences (Fachhochschulen)</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Practice-oriented degrees — strong employer ties and pathways to industry. Many offer English-taught Master's programmes.</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Universities of Applied Sciences (Fachhochschulen)")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Practice-oriented degrees — strong employer ties and pathways to industry. Many offer English-taught Master's programmes.")}</p>
           <div className="space-y-3">
             {fachhochschulen.map((u) => (
               <a key={u.name} href={u.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 flex items-start justify-between gap-4 group">
                 <div>
                   <OrgLogo name={u.name} />
-                  <h3 className="text-base font-semibold group-hover:text-indigo-400 transition-colors" style={{ color: "var(--text)" }}>{u.name}</h3>
-                  <p className="text-sm mt-1" style={{ color: "var(--text-2)" }}>{u.note}</p>
+                  <h3 className="text-base font-semibold group-hover:text-indigo-400 transition-colors" style={{ color: "var(--text)" }}>{tr(u.name)}</h3>
+                  <p className="text-sm mt-1" style={{ color: "var(--text-2)" }}>{tr(u.note)}</p>
                 </div>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 whitespace-nowrap shrink-0">{u.city}</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 whitespace-nowrap shrink-0">{tr(u.city)}</span>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Arts, Music & Design Universities</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Switzerland's conservatories and arts academies are internationally recognised, especially for music performance and design.</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Arts, Music & Design Universities")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Switzerland's conservatories and arts academies are internationally recognised, especially for music performance and design.")}</p>
           <div className="space-y-3">
             {arts.map((u) => (
               <a key={u.name} href={u.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 flex items-start justify-between gap-4 group">
                 <div>
                   <OrgLogo name={u.name} />
-                  <h3 className="text-base font-semibold group-hover:text-pink-400 transition-colors" style={{ color: "var(--text)" }}>{u.name}</h3>
-                  <p className="text-sm mt-1" style={{ color: "var(--text-2)" }}>{u.note}</p>
+                  <h3 className="text-base font-semibold group-hover:text-pink-400 transition-colors" style={{ color: "var(--text)" }}>{tr(u.name)}</h3>
+                  <p className="text-sm mt-1" style={{ color: "var(--text-2)" }}>{tr(u.note)}</p>
                 </div>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 whitespace-nowrap shrink-0">{u.city}</span>
+                <span className="text-xs px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 whitespace-nowrap shrink-0">{tr(u.city)}</span>
               </a>
             ))}
           </div>
         </section>
 
         <div className="glass rounded-2xl p-6 border border-purple-500/20">
-          <h3 className="text-base font-semibold text-purple-400 mb-2">Tip for New Arrivals</h3>
-          <p className="text-sm/70" style={{ color: "var(--text)" }}>Contact your Gemeinde (municipality) as soon as you register — they will tell you which public school your child is assigned to and what language support is available. Public schooling is free of charge (Federal Constitution Art. 19).</p>
+          <h3 className="text-base font-semibold text-purple-400 mb-2">{tr("Tip for New Arrivals")}</h3>
+          <p className="text-sm/70" style={{ color: "var(--text)" }}>{tr("Contact your Gemeinde (municipality) as soon as you register — they will tell you which public school your child is assigned to and what language support is available. Public schooling is free of charge (Federal Constitution Art. 19).")}</p>
         </div>
 
         <div className="glass rounded-2xl p-6 border border-indigo-500/20 flex items-start justify-between gap-6">
           <div>
-            <h3 className="text-base font-semibold mb-1" style={{ color: "var(--text)" }}>Zurich Education Deep-Dive</h3>
-            <p className="text-sm" style={{ color: "var(--text-2)" }}>A detailed canton-level guide covering compulsory schooling phases, Gymnasium pathways, Berufslehre apprenticeships, tertiary options, and key statistics for Indian families settling in Zurich.</p>
+            <h3 className="text-base font-semibold mb-1" style={{ color: "var(--text)" }}>{tr("Zurich Education Deep-Dive")}</h3>
+            <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("A detailed canton-level guide covering compulsory schooling phases, Gymnasium pathways, Berufslehre apprenticeships, tertiary options, and key statistics for Indian families settling in Zurich.")}</p>
           </div>
-          <a href="/living/education/zurich" className="shrink-0 text-sm font-bold px-4 py-2 rounded-xl bg-indigo-500/15 text-indigo-400 hover:bg-indigo-500/25 transition-colors whitespace-nowrap">
-            View Guide →
-          </a>
+          <a href={tr.href("/living/education/zurich")} className="shrink-0 text-sm font-bold px-4 py-2 rounded-xl bg-indigo-500/15 text-indigo-400 hover:bg-indigo-500/25 transition-colors whitespace-nowrap">{tr("View Guide →")}</a>
         </div>
       </div>
 
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 text-sm" style={{ color: "var(--text-2)" }}>
-        <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+        <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
         <div className="space-y-6">
           {RESOURCES.map(g => (
             <div key={g.group} className="glass rounded-2xl p-6">
-              <p className="font-semibold mb-2" style={{ color: "var(--text)" }}>{g.group}</p>
+              <p className="font-semibold mb-2" style={{ color: "var(--text)" }}>{tr(g.group)}</p>
               <ul className="space-y-1">
-                {g.items.map(([n, d, u]) => <li key={u + n}><a href={u} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 600 }}>{n}</a> — {d}</li>)}
+                {g.items.map(([n, d, u]) => <li key={u + n}><a href={u} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 600 }}>{n}</a> — {tr(d)}</li>)}
               </ul>
             </div>
           ))}
         </div>
       </section>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-6 text-sm" style={{ color: "var(--text-2)" }}>
-        <p>Related: <Link href="/living/family" style={{ color: "var(--in)" }}>Family</Link> · <Link href="/living/language" style={{ color: "var(--in)" }}>Language</Link> · <Link href="/living/housing" style={{ color: "var(--in)" }}>Housing</Link> · <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
+        <p>{tr("Related:")}{" "}<Link href={tr.href("/living/family")} style={{ color: "var(--in)" }}>{tr("Family")}</Link> · <Link href={tr.href("/living/language")} style={{ color: "var(--in)" }}>{tr("Language")}</Link> · <Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{tr("Housing")}</Link> · <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("Permits")}</Link> · <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("First 30 days")}</Link></p>
       </div>
     </div>
   );

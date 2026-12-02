@@ -12,13 +12,17 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Swiss Taxes for Indians: Quellensteuer, NOV, India–Switzerland DTAA and Pillar 3a",
-  description: "Swiss tax guide for Indians: tax at source on a B permit, when the ordinary assessment (NOV) applies, the 31 March deadline, DTAA rules for Indian income, and pillar 3a.",
-  keywords: ["Quellensteuer Indians Switzerland", "nachträgliche ordentliche Veranlagung", "NOV 31 March", "DTAA India Switzerland", "Indian rental income Swiss tax", "Pillar 3a 2026 7258", "C permit tax return Switzerland"],
-  alternates: { canonical: "https://indiaspora.ch/living/taxes" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Swiss Taxes for Indians: Quellensteuer, NOV, India–Switzerland DTAA and Pillar 3a"),
+    description: tr("Swiss tax guide for Indians: tax at source on a B permit, when the ordinary assessment (NOV) applies, the 31 March deadline, DTAA rules for Indian income, and pillar 3a."),
+    keywords: ["Quellensteuer Indians Switzerland", "nachträgliche ordentliche Veranlagung", "NOV 31 March", "DTAA India Switzerland", "Indian rental income Swiss tax", "Pillar 3a 2026 7258", "C permit tax return Switzerland"],
+    alternates: { canonical: "https://indiaspora.ch/living/taxes" },
+  };
+}
 
 const L = "text-orange-400 hover:underline";
 const DTA = "https://res.cloudinary.com/adminch/image/private/s--w3vQjBbj--/v1719844893/Bundespublikationen/0-672-942-31d.pdf";
@@ -96,140 +100,138 @@ const PAGE_FAQS: Faq[] = [
   { q: "When do I get my first tax return on a C permit?", a: "Tax at source stops once you hold a C permit. From then on, you file an ordinary tax return. Your cantonal tax office sends you the forms and sets the deadline." },
 ];
 
-export default function TaxesPage() {
+export default async function TaxesPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Swiss Taxes for Indians"
-        subtitle="Tax at source on a B permit, when the ordinary assessment (NOV/TOU) applies, the India–Switzerland DTA income by income, and the pillar 3a deduction."
-        badge="🧾 Taxes"
+        title={tr("Swiss Taxes for Indians")}
+        subtitle={tr("Tax at source on a B permit, when the ordinary assessment (NOV/TOU) applies, the India–Switzerland DTA income by income, and the pillar 3a deduction.")}
+        badge={tr("🧾 Taxes")}
         gradient="from-emerald-600 to-teal-600"
         heroImage="/images/heroes/living-taxes.webp"
-        heroImageAlt="Swiss tax guide for Indian expats"
+        heroImageAlt={tr("Swiss tax guide for Indian expats")}
         heroImagePosition="center 35%"
-        breadcrumbs={[{ label: "Living in Switzerland", href: "/living" }, { label: "Taxes" }]}
+        breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Taxes") }]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
 
         <section className="glass rounded-2xl p-6">
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>In short</h2>
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="list-disc pl-5 space-y-1" style={{ color: "var(--text-2)" }}>
-            <li>B or L permit: your employer deducts <strong>tax at source</strong> each month.</li>
-            <li>A gross salary of at least <strong>CHF 120,000</strong> means a mandatory ordinary assessment (NOV). It is also mandatory if you have wealth or other income above your canton&apos;s limits.</li>
-            <li>You may also apply for a NOV voluntarily to claim pillar 3a and other real costs. The deadline is <strong>31 March</strong> of the following year.</li>
-            <li>C permit: no tax at source; you file a normal tax return each year.</li>
-            <li>Declare your Indian income and assets. The DTA decides which country taxes what.</li>
-            <li>Pillar 3a maximum: <strong>CHF 7,258</strong> (2026), <strong>CHF 7,373</strong> (2027), if you have a pension fund.</li>
+            <li>{tr("B or L permit: your employer deducts")}{" "}<strong>{tr("tax at source")}</strong>{" "}{tr("each month.")}</li>
+            <li>{tr("A gross salary of at least")}{" "}<strong>{tr("CHF 120,000")}</strong>{" "}{tr("means a mandatory ordinary assessment (NOV). It is also mandatory if you have wealth or other income above your canton's limits.")}</li>
+            <li>{tr("You may also apply for a NOV voluntarily to claim pillar 3a and other real costs. The deadline is")}{" "}<strong>{tr("31 March")}</strong>{" "}{tr("of the following year.")}</li>
+            <li>{tr("C permit: no tax at source; you file a normal tax return each year.")}</li>
+            <li>{tr("Declare your Indian income and assets. The DTA decides which country taxes what.")}</li>
+            <li>{tr("Pillar 3a maximum:")}{" "}<strong>{tr("CHF 7,258")}</strong> (2026), <strong>{tr("CHF 7,373")}</strong>{" "}{tr("(2027), if you have a pension fund.")}</li>
           </ul>
         </section>
 
         <div className="rounded-xl border-2 border-red-500/40 bg-red-500/5 p-5">
-          <div className="font-bold text-red-400 mb-2 text-sm"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="⚠️" size={17} /></span>Declare your Indian assets</div>
-          <p className="text-sm" style={{ color: "var(--text)" }}>
-            In an ordinary assessment you declare your worldwide income and wealth, including Indian bank accounts, funds and property (<a href="https://www.ch.ch/en/taxes-and-finances/tax-return/" target="_blank" rel="noopener noreferrer" className={L}>ch.ch</a>). Even when a DTA exempts Indian income, Switzerland may use it to set your tax rate.
-          </p>
+          <div className="font-bold text-red-400 mb-2 text-sm"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="⚠️" size={17} /></span>{tr("Declare your Indian assets")}</div>
+          <p className="text-sm" style={{ color: "var(--text)" }}>{tr("In an ordinary assessment you declare your worldwide income and wealth, including Indian bank accounts, funds and property (")}<a href="https://www.ch.ch/en/taxes-and-finances/tax-return/" target="_blank" rel="noopener noreferrer" className={L}>ch.ch</a>{tr("). Even when a DTA exempts Indian income, Switzerland may use it to set your tax rate.")}</p>
         </div>
 
         <section>
-          <h2 className="text-xl font-bold mb-6" style={{ color: "var(--text)" }}>Which tax track are you on?</h2>
+          <h2 className="text-xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Which tax track are you on?")}</h2>
           <div className="grid gap-5 md:grid-cols-2">
             {TAX_TRACKS.map((track) => (
               <div key={track.title} className={`glass rounded-xl p-5 border ${track.color}`}>
-                <h3 className={`font-bold text-sm mb-3 ${track.accent}`}>{track.title}</h3>
+                <h3 className={`font-bold text-sm mb-3 ${track.accent}`}>{tr(track.title)}</h3>
                 <ol className="space-y-2 mb-3">
                   {track.steps.map((step, i) => (
                     <li key={i} className="flex gap-2 text-xs" style={{ color: "var(--text-2)" }}>
-                      <span className={`font-bold ${track.accent} flex-shrink-0`}>{i + 1}.</span><span>{step}</span>
+                      <span className={`font-bold ${track.accent} flex-shrink-0`}>{i + 1}.</span><span>{tr(step)}</span>
                     </li>
                   ))}
                 </ol>
-                <div className="rounded-lg border border-orange-500/20 bg-orange-500/5 p-2.5 text-xs text-orange-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>{track.warning}</div>
+                <div className="rounded-lg border border-orange-500/20 bg-orange-500/5 p-2.5 text-xs text-orange-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>{tr(track.warning)}</div>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>Sources: <a href={ZH_QS} target="_blank" rel="noopener noreferrer" className={L}>Canton Zurich, tax at source</a>, <a href={ZH_NOV} target="_blank" rel="noopener noreferrer" className={L}>Canton Zurich, NOV</a>, <a href="https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung" target="_blank" rel="noopener noreferrer" className={L}>Canton Thurgau StP 113 Nr. 3</a>. In Geneva the NOV is called TOU (taxation ordinaire ultérieure).</p>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Sources:")}{" "}<a href={ZH_QS} target="_blank" rel="noopener noreferrer" className={L}>{tr("Canton Zurich, tax at source")}</a>, <a href={ZH_NOV} target="_blank" rel="noopener noreferrer" className={L}>{tr("Canton Zurich, NOV")}</a>, <a href="https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung" target="_blank" rel="noopener noreferrer" className={L}>{tr("Canton Thurgau StP 113 Nr. 3")}</a>{tr(". In Geneva the NOV is called TOU (taxation ordinaire ultérieure).")}</p>
         </section>
 
         <section>
-          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>India–Switzerland DTA, income by income</h2>
-          <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>
-            Agreement of 2 November 1994, amended by protocols of 2000 and 2010 (<a href={DTA} target="_blank" rel="noopener noreferrer" className={L}>SR 0.672.942.31</a>; <a href="https://www.estv.admin.ch/en/india-en" target="_blank" rel="noopener noreferrer" className={L}>ESTV India page</a>). The table covers someone who is tax resident in Switzerland.
-          </p>
+          <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("India–Switzerland DTA, income by income")}</h2>
+          <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>{tr("Agreement of 2 November 1994, amended by protocols of 2000 and 2010 (")}<a href={DTA} target="_blank" rel="noopener noreferrer" className={L}>{tr("SR 0.672.942.31")}</a>; <a href="https://www.estv.admin.ch/en/india-en" target="_blank" rel="noopener noreferrer" className={L}>{tr("ESTV India page")}</a>{tr("). The table covers someone who is tax resident in Switzerland.")}</p>
           <div style={{ overflowX: "auto" }}>
             <table className="w-full text-xs border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
               <thead><tr style={{ borderBottom: "2px solid var(--border)" }}>
-                {["Income type", "Taxed where", "Treaty rule"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{h}</th>)}
+                {["Income type", "Taxed where", "Treaty rule"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{tr(h)}</th>)}
               </tr></thead>
               <tbody>
                 {DTAA_ITEMS.map((row) => (
                   <tr key={row.income} style={{ borderBottom: "1px solid var(--border)" }}>
-                    <td className="py-2.5 pr-3 font-semibold" style={{ color: "var(--text)" }}>{row.income}</td>
-                    <td className="py-2.5 pr-3 text-teal-400">{row.taxedIn}</td>
-                    <td className="py-2.5" style={{ color: "var(--text-2)" }}>{row.note}</td>
+                    <td className="py-2.5 pr-3 font-semibold" style={{ color: "var(--text)" }}>{tr(row.income)}</td>
+                    <td className="py-2.5 pr-3 text-teal-400">{tr(row.taxedIn)}</td>
+                    <td className="py-2.5" style={{ color: "var(--text-2)" }}>{tr(row.note)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>Your Indian filing obligations (ITR, TDS) follow Indian law. Check the Income Tax Department of India or an Indian tax adviser.</p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Your Indian filing obligations (ITR, TDS) follow Indian law. Check the Income Tax Department of India or an Indian tax adviser.")}</p>
         </section>
 
         <section className="glass rounded-2xl p-6">
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Pillar 3a: the deduction you have to claim</h2>
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Pillar 3a: the deduction you have to claim")}</h2>
           <div style={{ overflowX: "auto" }}>
             <table className="w-full text-xs border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
               <thead><tr style={{ borderBottom: "2px solid var(--border)" }}>
-                {["", "2026", "2027"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{h}</th>)}
+                {["", "2026", "2027"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{tr(h)}</th>)}
               </tr></thead>
               <tbody>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3" style={{ color: "var(--text)" }}>With a pension fund (2nd pillar)</td><td className="py-2 pr-3 text-teal-400 font-semibold">CHF 7,258</td><td className="py-2 text-teal-400 font-semibold">CHF 7,373</td></tr>
-                <tr><td className="py-2 pr-3" style={{ color: "var(--text)" }}>Without a pension fund (20% of earned income, max.)</td><td className="py-2 pr-3">CHF 36,288</td><td className="py-2">CHF 36,864</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3" style={{ color: "var(--text)" }}>{tr("With a pension fund (2nd pillar)")}</td><td className="py-2 pr-3 text-teal-400 font-semibold">{tr("CHF 7,258")}</td><td className="py-2 text-teal-400 font-semibold">{tr("CHF 7,373")}</td></tr>
+                <tr><td className="py-2 pr-3" style={{ color: "var(--text)" }}>{tr("Without a pension fund (20% of earned income, max.)")}</td><td className="py-2 pr-3">{tr("CHF 36,288")}</td><td className="py-2">{tr("CHF 36,864")}</td></tr>
               </tbody>
             </table>
           </div>
           <ul className="list-disc pl-5 space-y-1 mt-3 text-xs" style={{ color: "var(--text-2)" }}>
-            <li>Contributions are deductible. If you are taxed at source, you claim the deduction only through a NOV.</li>
-            <li>From the 2026 tax year, you can make up missed contributions for up to ten years back (first for 2025). You need AHV-liable income in Switzerland in both years, and you must have paid the full regular amount for the current year.</li>
-            <li>Early withdrawal is allowed if you leave Switzerland for good. See <a href="/living/pension" className={L}>Pension</a>.</li>
+            <li>{tr("Contributions are deductible. If you are taxed at source, you claim the deduction only through a NOV.")}</li>
+            <li>{tr("From the 2026 tax year, you can make up missed contributions for up to ten years back (first for 2025). You need AHV-liable income in Switzerland in both years, and you must have paid the full regular amount for the current year.")}</li>
+            <li>{tr("Early withdrawal is allowed if you leave Switzerland for good. See")}{" "}<a href={tr.href("/living/pension")} className={L}>{tr("Pension")}</a>.</li>
           </ul>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>Source: <a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" className={L}>FSIO, pillar 3a</a>; <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" className={L}>FSIO, 2 October 2026</a>.</p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" className={L}>{tr("FSIO, pillar 3a")}</a>; <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" className={L}>{tr("FSIO, 2 October 2026")}</a>.</p>
         </section>
 
         <section className="glass rounded-2xl p-6">
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <ul className="list-disc pl-5 space-y-1" style={{ color: "var(--text-2)" }}>
-            <li><strong>Just got your C permit?</strong> Tax at source stops and you move to the ordinary return. Expect forms from your commune or canton.</li>
-            <li><strong>Pay rise to CHF 120,000 or more?</strong> The NOV becomes mandatory and continues in later years.</li>
-            <li><strong>Built up savings?</strong> In Zurich, wealth of CHF 80,000 or more (CHF 160,000 for couples) triggers a mandatory NOV. Property abroad (for example in India) does not count towards this trigger.</li>
-            <li><strong>Leaving Switzerland?</strong> In Zurich, you must apply for a NOV no later than your deregistration date.</li>
+            <li><strong>{tr("Just got your C permit?")}</strong>{" "}{tr("Tax at source stops and you move to the ordinary return. Expect forms from your commune or canton.")}</li>
+            <li><strong>{tr("Pay rise to CHF 120,000 or more?")}</strong>{" "}{tr("The NOV becomes mandatory and continues in later years.")}</li>
+            <li><strong>{tr("Built up savings?")}</strong>{" "}{tr("In Zurich, wealth of CHF 80,000 or more (CHF 160,000 for couples) triggers a mandatory NOV. Property abroad (for example in India) does not count towards this trigger.")}</li>
+            <li><strong>{tr("Leaving Switzerland?")}</strong>{" "}{tr("In Zurich, you must apply for a NOV no later than your deregistration date.")}</li>
           </ul>
         </section>
 
         <section className="glass rounded-2xl p-6">
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Common mistakes to avoid")}</h2>
           <ul className="list-disc pl-5 space-y-1" style={{ color: "var(--text-2)" }}>
-            <li>Paying into pillar 3a while taxed at source and never applying for a NOV, so you never get the deduction.</li>
-            <li>Missing 31 March. The NOV deadline cannot be extended.</li>
-            <li>Leaving Indian accounts or property out of the return because the income is &quot;already taxed in India&quot;.</li>
+            <li>{tr("Paying into pillar 3a while taxed at source and never applying for a NOV, so you never get the deduction.")}</li>
+            <li>{tr("Missing 31 March. The NOV deadline cannot be extended.")}</li>
+            <li>{tr("Leaving Indian accounts or property out of the return because the income is \"already taxed in India\".")}</li>
           </ul>
         </section>
       </div>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10 text-sm">
         <section>
-          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="space-y-6">
             {RESOURCES.map((g) => (
               <div key={g.group}>
-                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{g.group}</h3>
+                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{tr(g.group)}</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {g.items.map(([n, d, u]) => (
                     <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-4 block hover:border-orange-500/40 transition-colors">
                       <div className="text-sm font-semibold" style={{ color: "var(--text)" }}>{n} ↗</div>
-                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{d}</div>
+                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{tr(d)}</div>
                     </a>
                   ))}
                 </div>
@@ -240,10 +242,10 @@ export default function TaxesPage() {
 
 
         <section>
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Related guides")}</h2>
           <div className="flex flex-wrap gap-2">
             {[["Pension", "/living/pension"], ["Banking", "/living/banking"], ["Permits", "/living/permits"], ["First 30 days", "/living/first-30-days"], ["Housing", "/living/housing"]].map(([l, h]) => (
-              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{l}</a>
+              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{tr(l)}</a>
             ))}
           </div>
         </section>

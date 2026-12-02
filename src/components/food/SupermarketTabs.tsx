@@ -4,6 +4,7 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import OrgLogo from "@/components/ui/OrgLogo";
 import React, { useState } from "react";
 import Link from "next/link";
+import { useTr } from "@/lib/i18n/client";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 interface Chain { name: string; emoji: string; tagline: string; tips: string[]; good: string[]; avoid: string }
@@ -53,6 +54,7 @@ function Tag({ children, color = "green" }: { children: React.ReactNode; color?:
 
 export default function SupermarketTabs({ chains, substitutes, dairy, flours, spices, vegetables, labels, hacks, quickRef }: Props) {
   const [active, setActive] = useState<TabId>("chains");
+  const { tr, href } = useTr();
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -79,7 +81,7 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
                 }}
               >
                 <span className="text-sm">{t.emoji}</span>
-                {t.label}
+                {tr(t.label)}
               </button>
             );
           })}
@@ -99,21 +101,21 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
                   <div>
                     <OrgLogo name={c.name} />
                     <h3 className="font-bold text-base" style={{ color: "var(--text)" }}>{c.name}</h3>
-                    <p className="text-xs" style={{ color: "var(--text-3)" }}>{c.tagline}</p>
+                    <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr(c.tagline)}</p>
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold mb-1 text-green-400">✓ Good for:</p>
-                  <p className="text-xs" style={{ color: "var(--text-2)" }}>{c.good.join(" · ")}</p>
+                  <p className="text-xs font-semibold mb-1 text-green-400">✓ {tr("Good for:")}</p>
+                  <p className="text-xs" style={{ color: "var(--text-2)" }}>{c.good.map((g) => tr(g)).join(" · ")}</p>
                 </div>
                 <div>
-                  <p className="text-xs font-semibold mb-1 text-amber-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="⚠" size={17} /></span>Note:</p>
-                  <p className="text-xs" style={{ color: "var(--text-2)" }}>{c.avoid}</p>
+                  <p className="text-xs font-semibold mb-1 text-amber-400"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="⚠" size={17} /></span>{tr("Note:")}</p>
+                  <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr(c.avoid)}</p>
                 </div>
                 <ul className="space-y-1">
                   {c.tips.map((t, i) => (
                     <li key={i} className="text-xs flex gap-2" style={{ color: "var(--text-2)" }}>
-                      <span className="shrink-0 text-amber-400">›</span>{t}
+                      <span className="shrink-0 text-amber-400">›</span>{tr(t)}
                     </li>
                   ))}
                 </ul>
@@ -126,7 +128,7 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
         {active === "substitutes" && (
           <>
             <p className="text-sm mb-5" style={{ color: "var(--text-2)" }}>
-              What you need vs. what Swiss supermarkets carry. Red = Indian store only.
+              {tr("What you need vs. what Swiss supermarkets carry. Red = Indian store only.")}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {substitutes.map((s) => {
@@ -134,13 +136,13 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
                 return (
                   <div key={s.need} className="glass rounded-xl p-4 flex flex-col gap-1">
                     <div className="flex items-start justify-between gap-2">
-                      <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{s.need}</p>
+                      <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{tr(s.need)}</p>
                       <Tag color={isIndianOnly ? "red" : "green"}>
-                        {isIndianOnly ? "Indian store" : "Swiss supermarket"}
+                        {isIndianOnly ? tr("Indian store") : tr("Swiss supermarket")}
                       </Tag>
                     </div>
-                    <p className="text-xs font-medium text-amber-400">{s.find}</p>
-                    <p className="text-xs" style={{ color: "var(--text-3)" }}>{s.note}</p>
+                    <p className="text-xs font-medium text-amber-400">{tr(s.find)}</p>
+                    <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr(s.note)}</p>
                   </div>
                 );
               })}
@@ -152,14 +154,14 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
         {active === "dairy" && (
           <>
             <p className="text-sm mb-5" style={{ color: "var(--text-2)" }}>
-              Swiss dairy aisles carry 40+ milk and cream variants — decoded in Indian cooking terms.
+              {tr("Swiss dairy aisles carry 40+ milk and cream variants — decoded in Indian cooking terms.")}
             </p>
             <div className="overflow-x-auto rounded-2xl glass">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b" style={{ borderColor: "var(--border-2)" }}>
                     {["German label", "French label", "What it is", "Indian cooking use"].map(h => (
-                      <th key={h} className="text-left p-3 font-semibold text-xs" style={{ color: "var(--text-3)" }}>{h}</th>
+                      <th key={h} className="text-left p-3 font-semibold text-xs" style={{ color: "var(--text-3)" }}>{tr(h)}</th>
                     ))}
                   </tr>
                 </thead>
@@ -168,8 +170,8 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
                     <tr key={d.german} className={i % 2 === 0 ? "" : "bg-white/[0.02]"} style={{ borderBottom: "1px solid var(--border-2)" }}>
                       <td className="p-3 font-medium text-xs" style={{ color: "var(--text)" }}>{d.german}</td>
                       <td className="p-3 text-xs" style={{ color: "var(--text-2)" }}>{d.french}</td>
-                      <td className="p-3 text-xs" style={{ color: "var(--text-2)" }}>{d.what}</td>
-                      <td className="p-3 text-xs" style={{ color: "var(--sf-hi)" }}>{d.indian}</td>
+                      <td className="p-3 text-xs" style={{ color: "var(--text-2)" }}>{tr(d.what)}</td>
+                      <td className="p-3 text-xs" style={{ color: "var(--sf-hi)" }}>{tr(d.indian)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -184,8 +186,8 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
             {flours.map((f) => (
               <div key={f.swiss} className="glass rounded-xl p-4 space-y-1">
                 <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{f.swiss}</p>
-                <p className="text-xs" style={{ color: "var(--text-2)" }}>{f.what}</p>
-                <p className="text-xs font-medium" style={{ color: "var(--sf-hi)" }}>→ {f.indian}</p>
+                <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr(f.what)}</p>
+                <p className="text-xs font-medium" style={{ color: "var(--sf-hi)" }}>→ {tr(f.indian)}</p>
               </div>
             ))}
           </div>
@@ -195,14 +197,14 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
         {active === "spices" && (
           <>
             <p className="text-sm mb-5" style={{ color: "var(--text-2)" }}>
-              German and French names on Swiss packaging — decoded to Indian names with availability notes.
+              {tr("German and French names on Swiss packaging — decoded to Indian names with availability notes.")}
             </p>
             <div className="overflow-x-auto rounded-2xl glass">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="border-b" style={{ borderColor: "var(--border-2)" }}>
                     {["German", "French", "English", "Indian name & notes"].map(h => (
-                      <th key={h} className="text-left p-3 font-semibold text-xs" style={{ color: "var(--text-3)" }}>{h}</th>
+                      <th key={h} className="text-left p-3 font-semibold text-xs" style={{ color: "var(--text-3)" }}>{tr(h)}</th>
                     ))}
                   </tr>
                 </thead>
@@ -211,8 +213,8 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
                     <tr key={s.german} className={i % 2 === 0 ? "" : "bg-white/[0.02]"} style={{ borderBottom: "1px solid var(--border-2)" }}>
                       <td className="p-3 font-medium text-xs" style={{ color: "var(--text)" }}>{s.german}</td>
                       <td className="p-3 text-xs" style={{ color: "var(--text-2)" }}>{s.french}</td>
-                      <td className="p-3 text-xs" style={{ color: "var(--text-2)" }}>{s.english}</td>
-                      <td className="p-3 text-xs" style={{ color: "var(--sf-hi)" }}>{s.indian}</td>
+                      <td className="p-3 text-xs" style={{ color: "var(--text-2)" }}>{tr(s.english)}</td>
+                      <td className="p-3 text-xs" style={{ color: "var(--sf-hi)" }}>{tr(s.indian)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -227,11 +229,11 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
             {vegetables.map((v) => (
               <div key={v.german} className="glass rounded-xl p-3 space-y-1">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{v.english}</p>
+                  <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{tr(v.english)}</p>
                   <p className="text-xs" style={{ color: "var(--text-3)" }}>/ {v.german}</p>
                 </div>
                 <p className="text-xs" style={{ color: "var(--text-3)" }}>{v.french}</p>
-                <p className="text-xs font-medium" style={{ color: "var(--sf-hi)" }}>→ {v.indian}</p>
+                <p className="text-xs font-medium" style={{ color: "var(--sf-hi)" }}>→ {tr(v.indian)}</p>
               </div>
             ))}
           </div>
@@ -243,8 +245,8 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
             {labels.map((l) => (
               <div key={l.label} className="glass rounded-xl p-4 space-y-1">
                 <p className="text-sm font-bold" style={{ color: "var(--text)" }}>{l.label}</p>
-                <p className="text-xs" style={{ color: "var(--text-2)" }}>{l.meaning}</p>
-                <p className="text-xs italic" style={{ color: "var(--sf-hi)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>{l.tip}</p>
+                <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr(l.meaning)}</p>
+                <p className="text-xs italic" style={{ color: "var(--sf-hi)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>{tr(l.tip)}</p>
               </div>
             ))}
           </div>
@@ -257,12 +259,12 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
               <div key={h.category} className="glass rounded-2xl p-5">
                 <div className="flex items-center gap-2 mb-3">
                   <span className="text-xl">{h.icon}</span>
-                  <h3 className="font-semibold text-base" style={{ color: "var(--text)" }}>{h.category}</h3>
+                  <h3 className="font-semibold text-base" style={{ color: "var(--text)" }}>{tr(h.category)}</h3>
                 </div>
                 <ul className="space-y-2">
                   {h.tips.map((t, i) => (
                     <li key={i} className="text-sm flex gap-2" style={{ color: "var(--text-2)" }}>
-                      <span className="shrink-0 text-amber-400 font-bold">›</span>{t}
+                      <span className="shrink-0 text-amber-400 font-bold">›</span>{tr(t)}
                     </li>
                   ))}
                 </ul>
@@ -274,27 +276,27 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
         {/* Quick Ref */}
         {active === "quickref" && (
           <>
-            <p className="text-sm mb-5" style={{ color: "var(--text-2)" }}>Most-asked questions answered at a glance.</p>
+            <p className="text-sm mb-5" style={{ color: "var(--text-2)" }}>{tr("Most-asked questions answered at a glance.")}</p>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {quickRef.map((r) => (
                 <div key={r.label} className="glass rounded-xl p-4 text-center space-y-1">
-                  <p className="text-xs font-medium" style={{ color: "var(--text-3)" }}>{r.label}</p>
-                  <p className="text-base font-bold" style={{ color: "var(--sf-hi)" }}>{r.answer}</p>
-                  <p className="text-xs" style={{ color: "var(--text-2)" }}>{r.sub}</p>
+                  <p className="text-xs font-medium" style={{ color: "var(--text-3)" }}>{tr(r.label)}</p>
+                  <p className="text-base font-bold" style={{ color: "var(--sf-hi)" }}>{tr(r.answer)}</p>
+                  <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr(r.sub)}</p>
                 </div>
               ))}
             </div>
             <div className="mt-8 glass rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold mb-1" style={{ color: "var(--text)" }}>Need Indian grocery stores?</p>
-                <p className="text-xs" style={{ color: "var(--text-2)" }}>Find physical stores and online delivery options across Switzerland.</p>
+                <p className="text-sm font-semibold mb-1" style={{ color: "var(--text)" }}>{tr("Need Indian grocery stores?")}</p>
+                <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("Find physical stores and online delivery options across Switzerland.")}</p>
               </div>
               <Link
-                href="/food/grocery"
+                href={href("/food/grocery")}
                 className="shrink-0 text-xs font-bold px-4 py-2 rounded-lg"
                 style={{ background: "var(--sf)", color: "var(--on-sf)", textDecoration: "none" }}
               >
-                Indian Grocery Stores →
+                {tr("Indian Grocery Stores")} →
               </Link>
             </div>
           </>

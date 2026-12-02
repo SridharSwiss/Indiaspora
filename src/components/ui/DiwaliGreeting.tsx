@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Share2, Download, X } from "lucide-react";
 import { DIWALI_CAMPAIGN } from "./DiwaliSplash";
+import { useTr } from "@/lib/i18n/client";
 
 // The full-screen splash covers the festival itself; this small card carries the wishes through the days that follow.
 // Dates come from DIWALI_CAMPAIGN; outside the window nothing is rendered and the image is never requested.
@@ -15,6 +16,7 @@ const SHARE_TEXT = "Shubh Deepavali! Happy Diwali from the Swiss Indian communit
 
 export default function DiwaliGreeting() {
   const pathname = usePathname();
+  const { tr } = useTr();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -43,8 +45,8 @@ export default function DiwaliGreeting() {
   async function share() {
     const url = "https://indiaspora.ch";
     try {
-      if (navigator.share) { await navigator.share({ title: "Shubh Deepavali", text: SHARE_TEXT, url }); return; }
-      await navigator.clipboard.writeText(`${SHARE_TEXT} ${url}`);
+      if (navigator.share) { await navigator.share({ title: "Shubh Deepavali", text: tr(SHARE_TEXT), url }); return; }
+      await navigator.clipboard.writeText(`${tr(SHARE_TEXT)} ${url}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch { /* user cancelled */ }
@@ -53,7 +55,7 @@ export default function DiwaliGreeting() {
   return (
     <aside
       role="status"
-      aria-label="Diwali greeting"
+      aria-label={tr("Diwali greeting")}
       className="diwali-greeting"
       style={{
         position: "fixed", top: 76, right: 16, zIndex: 60,
@@ -69,7 +71,7 @@ export default function DiwaliGreeting() {
         <img src="/images/events/diwali.webp" alt="" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 60%" }} />
         <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, rgba(20,16,9,0.15), rgba(20,16,9,0.95))" }} />
         <button
-          type="button" onClick={close} aria-label="Close greeting"
+          type="button" onClick={close} aria-label={tr("Close greeting")}
           style={{ position: "absolute", top: 8, right: 8, width: 28, height: 28, borderRadius: 999, border: "none", cursor: "pointer", background: "rgba(0,0,0,0.5)", color: "#F6EEDD", display: "grid", placeItems: "center" }}
         >
           <X size={15} />
@@ -81,14 +83,14 @@ export default function DiwaliGreeting() {
       <div style={{ padding: "12px 16px 16px" }}>
         <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 4 }}>Happy Diwali · Frohe Diwali · Joyeuse Diwali</div>
         <p style={{ fontSize: 13, lineHeight: 1.55, color: "rgba(246,238,221,0.86)", margin: "0 0 12px" }}>
-          May the lights of Diwali bring warmth to your home, sweetness to your table and fresh beginnings to your year. From the Indiaspora community to you and your family.
+          {tr("May the lights of Diwali bring warmth to your home, sweetness to your table and fresh beginnings to your year. From the Indiaspora community to you and your family.")}
         </p>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button type="button" onClick={share} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 12px", borderRadius: 999, border: "none", cursor: "pointer", background: "#CEB07A", color: "#1A1410", fontSize: 12, fontWeight: 700 }}>
-            <Share2 size={14} /> {copied ? "Link copied" : "Share the wishes"}
+            <Share2 size={14} /> {copied ? tr("Link copied") : tr("Share the wishes")}
           </button>
           <a href="/images/diwali/diwali-2026-square.jpg" download style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "8px 12px", borderRadius: 999, border: "1px solid rgba(206,176,122,0.5)", color: "#E3C58B", fontSize: 12, fontWeight: 600, textDecoration: "none" }}>
-            <Download size={14} /> Get the card
+            <Download size={14} /> {tr("Get the card")}
           </a>
         </div>
       </div>

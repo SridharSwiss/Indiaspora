@@ -13,16 +13,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Welcome to Switzerland — First Steps for Indians",
-  description: "Arriving in Switzerland from India? Register at your commune within 14 days, get health insurance within 3 months, open a bank account, SIM card and transport pass.",
-  alternates: { canonical: "https://indiaspora.ch/living/welcome" },
-  openGraph: {
-    title: "Welcome to Switzerland — First Steps for Indians",
-    description: "Step-by-step arrival guide: commune registration, health insurance, bank account, SIM card, transport and the Indian Embassy.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Welcome to Switzerland — First Steps for Indians"),
+    description: tr("Arriving in Switzerland from India? Register at your commune within 14 days, get health insurance within 3 months, open a bank account, SIM card and transport pass."),
+    alternates: { canonical: "https://indiaspora.ch/living/welcome" },
+    openGraph: {
+      title: tr("Welcome to Switzerland — First Steps for Indians"),
+      description: tr("Step-by-step arrival guide: commune registration, health insurance, bank account, SIM card, transport and the Indian Embassy."),
+    },
+  };
+}
 
 const IN_SHORT = [
   "Register at your commune (Gemeinde / commune) — generally within 14 days of moving in.",
@@ -130,44 +134,46 @@ const PAGE_FAQS: Faq[] = [
 
 const linkCls = "text-green-400 hover:underline";
 
-export default function WelcomePage() {
+export default async function WelcomePage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Welcome to Switzerland"
-        subtitle="Your first weeks in Switzerland can feel overwhelming. This step-by-step guide covers everything you need to do to settle in smoothly."
-        badge="Getting Started"
+        title={tr("Welcome to Switzerland")}
+        subtitle={tr("Your first weeks in Switzerland can feel overwhelming. This step-by-step guide covers everything you need to do to settle in smoothly.")}
+        badge={tr("Getting Started")}
         gradient="from-green-500 to-emerald-500"
         heroImage="/images/heroes/living-welcome.webp"
-        heroImageAlt="Welcome guide for Indians in Switzerland"
+        heroImageAlt={tr("Welcome guide for Indians in Switzerland")}
         heroImagePosition="center 45%"
         breadcrumbs={[
-          { label: "Living in Switzerland", href: "/living" },
-          { label: "Welcome Guide" },
+          { label: tr("Living in Switzerland"), href: tr.href("/living") },
+          { label: tr("Welcome Guide") },
         ]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <div className="glass rounded-2xl p-6 border border-green-500/30">
-          <h2 className="text-lg font-bold mb-3 text-green-400">In short</h2>
+          <h2 className="text-lg font-bold mb-3 text-green-400">{tr("In short")}</h2>
           <ul className="space-y-2 text-sm" style={{ color: "var(--text)" }}>
-            {IN_SHORT.map((b) => (<li key={b} className="flex gap-2"><span className="text-green-400">•</span>{b}</li>))}
+            {IN_SHORT.map((b) => (<li key={b} className="flex gap-2"><span className="text-green-400">•</span>{tr(b)}</li>))}
           </ul>
         </div>
 
         <section>
-          <h2 className="text-2xl font-bold mb-8" style={{ color: "var(--text)" }}>Your First 6 Steps</h2>
+          <h2 className="text-2xl font-bold mb-8" style={{ color: "var(--text)" }}>{tr("Your First 6 Steps")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {steps.map((s) => (
-              <a key={s.step} href={s.url} {...(s.url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})} className="glass card-hover rounded-2xl p-6 block group">
+              <a key={s.step} href={s.url} {...(s.url.startsWith("http") ? { target: "_blank", rel: tr("noopener noreferrer") } : {})} className="glass card-hover rounded-2xl p-6 block group">
                 <div className="flex items-start gap-4">
                   <div className="w-10 h-10 rounded-full bg-green-500/20 flex items-center justify-center text-lg flex-shrink-0">
                     {s.icon}
                   </div>
                   <div>
-                    <p className="text-xs text-green-400 font-medium mb-1">Step {s.step}</p>
-                    <h3 className="text-base font-semibold mb-2 group-hover:text-green-400 transition-colors" style={{ color: "var(--text)" }}>{s.title}</h3>
-                    <p className="text-sm" style={{ color: "var(--text-2)" }}>{s.description}</p>
+                    <p className="text-xs text-green-400 font-medium mb-1">{tr("Step")}{" "}{s.step}</p>
+                    <h3 className="text-base font-semibold mb-2 group-hover:text-green-400 transition-colors" style={{ color: "var(--text)" }}>{tr(s.title)}</h3>
+                    <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(s.description)}</p>
                   </div>
                 </div>
               </a>
@@ -176,51 +182,51 @@ export default function WelcomePage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Next steps for settling in</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Next steps for settling in")}</h2>
           <div className="glass rounded-2xl p-6">
             <ul className="space-y-3 text-sm" style={{ color: "var(--text)" }}>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>Day-by-day checklist: <Link href="/living/first-30-days" className={linkCls}>First 30 days</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>Finding a flat and your rights as a tenant: <Link href="/living/housing" className={linkCls}>Housing</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>Household contents and liability insurance: <Link href="/living/insurance" className={linkCls}>Insurance</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>Moving with children (school, childcare, allowances): <Link href="/living/family" className={linkCls}>Family</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>Permits and renewals: <Link href="/living/permits" className={linkCls}>Permits</Link> · Taxes: <Link href="/living/taxes" className={linkCls}>Taxes</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>Waste and recycling rules in your commune: <Link href="/living/recycling" className={linkCls}>Recycling</Link></span></li>
+              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Day-by-day checklist:")}{" "}<Link href={tr.href("/living/first-30-days")} className={linkCls}>{tr("First 30 days")}</Link></span></li>
+              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Finding a flat and your rights as a tenant:")}{" "}<Link href={tr.href("/living/housing")} className={linkCls}>{tr("Housing")}</Link></span></li>
+              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Household contents and liability insurance:")}{" "}<Link href={tr.href("/living/insurance")} className={linkCls}>{tr("Insurance")}</Link></span></li>
+              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Moving with children (school, childcare, allowances):")}{" "}<Link href={tr.href("/living/family")} className={linkCls}>{tr("Family")}</Link></span></li>
+              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Permits and renewals:")}{" "}<Link href={tr.href("/living/permits")} className={linkCls}>{tr("Permits")}</Link>{" "}{tr("· Taxes:")}{" "}<Link href={tr.href("/living/taxes")} className={linkCls}>{tr("Taxes")}</Link></span></li>
+              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Waste and recycling rules in your commune:")}{" "}<Link href={tr.href("/living/recycling")} className={linkCls}>{tr("Recycling")}</Link></span></li>
             </ul>
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {ALREADY_HERE.map((a) => (
               <a key={a.title} href={a.href} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 block">
-                <h3 className="text-sm font-semibold mb-2 text-green-400">{a.title}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{a.text}</p>
+                <h3 className="text-sm font-semibold mb-2 text-green-400">{tr(a.title)}</h3>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(a.text)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <div className="glass rounded-2xl p-6 border border-green-500/20">
-          <h3 className="text-base font-semibold text-green-400 mb-2">Embassy of India, Berne</h3>
+          <h3 className="text-base font-semibold text-green-400 mb-2">{tr("Embassy of India, Berne")}</h3>
           <div className="text-sm" style={{ color: "var(--text-2)" }}>
-            <p>Kirchenfeldstrasse 28, CH-3005 Berne</p>
-            <p>Consular: +41 31 350 1130 (09:00–17:30, working days)</p>
-            <a href="https://www.indembassybern.gov.in/page/contact-us/" target="_blank" rel="noopener noreferrer" className={linkCls}>indembassybern.gov.in — contact</a>
+            <p>{tr("Kirchenfeldstrasse 28, CH-3005 Berne")}</p>
+            <p>{tr("Consular: +41 31 350 1130 (09:00–17:30, working days)")}</p>
+            <a href="https://www.indembassybern.gov.in/page/contact-us/" target="_blank" rel="noopener noreferrer" className={linkCls}>{tr("indembassybern.gov.in — contact")}</a>
           </div>
         </div>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="space-y-6">
             {RESOURCES.map((g) => (
               <div key={g.group}>
-                <h3 className="text-sm font-bold uppercase tracking-wide mb-3 text-green-400">{g.group}</h3>
+                <h3 className="text-sm font-bold uppercase tracking-wide mb-3 text-green-400">{tr(g.group)}</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {g.items.map((r) => (
                     <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-xl p-4 block">
-                      <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{r.name} ↗</p>
-                      <p className="text-xs" style={{ color: "var(--text-3)" }}>{r.what}</p>
+                      <p className="text-sm font-semibold" style={{ color: "var(--text)" }}>{tr(r.name)} ↗</p>
+                      <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr(r.what)}</p>
                     </a>
                   ))}
                 </div>
@@ -230,7 +236,7 @@ export default function WelcomePage() {
         </section>
       </div>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       </div>

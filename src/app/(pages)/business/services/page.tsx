@@ -1,15 +1,19 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
+import { getTr } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
-export const metadata: Metadata = {
-  title: "Professional Services for Indians in Switzerland",
-  description: "Find Indian-background lawyers, accountants, relocation consultants, and financial advisors in Switzerland.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Professional Services for Indians in Switzerland"),
+  description: tr("Find Indian-background lawyers, accountants, relocation consultants, and financial advisors in Switzerland."),
   openGraph: {
-    title: "Professional Services for Indians in Switzerland",
-    description: "Find Indian-background lawyers, accountants, relocation consultants, and financial advisors in Switzerland.",
+    title: tr("Professional Services for Indians in Switzerland"),
+    description: tr("Find Indian-background lawyers, accountants, relocation consultants, and financial advisors in Switzerland."),
   },
 };
+}
 
 const categories = [
   {
@@ -61,20 +65,21 @@ const categories = [
   },
 ];
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Professional Services"
-        subtitle="Specialist lawyers, accountants, and advisors who understand the India–Switzerland context — from permit renewals to NRI tax planning."
-        badge="Professional Services"
+        title={tr("Professional Services")}
+        subtitle={tr("Specialist lawyers, accountants, and advisors who understand the India–Switzerland context — from permit renewals to NRI tax planning.")}
+        badge={tr("Professional Services")}
         gradient="from-teal-500 to-cyan-600"
         heroImage="/images/heroes/business-services.webp"
-        heroImageAlt="Indian professional services Switzerland"
+        heroImageAlt={tr("Indian professional services Switzerland")}
         heroImagePosition="center 40%"
         breadcrumbs={[
-          { label: "Business & Career", href: "/business" },
-          { label: "Professional Services" },
+          { label: tr("Business & Career"), href: tr.href("/business") },
+          { label: tr("Professional Services") },
         ]}
       />
 
@@ -83,15 +88,15 @@ export default function ServicesPage() {
           <section key={cat.title}>
             <div className="flex items-center gap-3 mb-2">
               <span className="text-2xl">{cat.icon}</span>
-              <h2 className={`text-2xl font-bold ${cat.color}`}>{cat.title}</h2>
+              <h2 className={`text-2xl font-bold ${cat.color}`}>{tr(cat.title)}</h2>
             </div>
-            <p className=" mb-6" style={{ color: "var(--text-2)" }}>{cat.desc}</p>
+            <p className=" mb-6" style={{ color: "var(--text-2)" }}>{tr(cat.desc)}</p>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {cat.items.map((item) => (
                 <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-5 card-hover block group">
                   <OrgLogo name={item.name} />
                   <h3 className="font-semibold text-sm mb-2 group-hover:text-teal-400 transition-colors" style={{ color: "var(--text)" }}>{item.name}</h3>
-                  <p className="text-sm " style={{ color: "var(--text-2)" }}>{item.note}</p>
+                  <p className="text-sm " style={{ color: "var(--text-2)" }}>{tr(item.note)}</p>
                 </a>
               ))}
             </div>
@@ -99,8 +104,8 @@ export default function ServicesPage() {
         ))}
 
         <div className="glass rounded-2xl p-6 border border-teal-500/20">
-          <h3 className="text-base font-semibold text-teal-400 mb-2">Community Referrals</h3>
-          <p className="text-sm " style={{ color: "var(--text-2)" }}>The best professional referrals often come from the community. Ask in the IAGZ member network (<a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">iagz.ch</a>), the SICC member directory (<a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sicc.ch</a>), or the Swiss India Professional Network (<a href="https://sipn.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sipn.ch</a>) for tried-and-tested advisors who understand the Indian context.</p>
+          <h3 className="text-base font-semibold text-teal-400 mb-2">{tr("Community Referrals")}</h3>
+          <p className="text-sm " style={{ color: "var(--text-2)" }}>{tr("The best professional referrals often come from the community. Ask in the IAGZ member network")} (<a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">iagz.ch</a>), {tr("the SICC member directory")} (<a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sicc.ch</a>), {tr("or the Swiss India Professional Network")} (<a href="https://sipn.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sipn.ch</a>) {tr("for tried-and-tested advisors who understand the Indian context.")}</p>
         </div>
       </div>
     </div>

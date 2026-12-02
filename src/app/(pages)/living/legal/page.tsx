@@ -14,13 +14,17 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Swiss Citizenship, OCI and Legal Help for Indians in Switzerland",
-  description: "Swiss naturalisation for Indians (10 years, C permit, B1/A2), surrendering your Indian passport, OCI from Bern, and free conciliation for tenancy and job disputes.",
-  keywords: ["Swiss naturalisation Indian", "Swiss citizenship 10 years C permit", "surrender Indian passport Switzerland", "OCI Switzerland Bern VFS", "free legal advice Switzerland", "Schlichtungsbehörde tenancy dispute", "labour dispute Switzerland"],
-  alternates: { canonical: "https://indiaspora.ch/living/legal" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Swiss Citizenship, OCI and Legal Help for Indians in Switzerland"),
+    description: tr("Swiss naturalisation for Indians (10 years, C permit, B1/A2), surrendering your Indian passport, OCI from Bern, and free conciliation for tenancy and job disputes."),
+    keywords: ["Swiss naturalisation Indian", "Swiss citizenship 10 years C permit", "surrender Indian passport Switzerland", "OCI Switzerland Bern VFS", "free legal advice Switzerland", "Schlichtungsbehörde tenancy dispute", "labour dispute Switzerland"],
+    alternates: { canonical: "https://indiaspora.ch/living/legal" },
+  };
+}
 
 const A = "text-slate-300 underline hover:text-white";
 
@@ -73,106 +77,108 @@ function Box({ title, children }: { title: string; children: React.ReactNode }) 
   );
 }
 
-export default function LegalPage() {
+export default async function LegalPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Legal, Citizenship & Indian Documents"
-        subtitle="Swiss naturalisation, surrendering your Indian passport, OCI for you and your children, and where to get low-cost help with rent and job disputes."
-        badge="Legal Guide"
+        title={tr("Legal, Citizenship & Indian Documents")}
+        subtitle={tr("Swiss naturalisation, surrendering your Indian passport, OCI for you and your children, and where to get low-cost help with rent and job disputes.")}
+        badge={tr("Legal Guide")}
         gradient="from-slate-500 to-gray-600"
         heroImage="/images/heroes/living-legal.webp"
-        heroImageAlt="Legal services for Indians in Switzerland"
+        heroImageAlt={tr("Legal services for Indians in Switzerland")}
         heroImagePosition="center 35%"
-        breadcrumbs={[{ label: "Living in Switzerland", href: "/living" }, { label: "Legal & Citizenship" }]}
+        breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Legal & Citizenship") }]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
-        <Box title="In short">
+        <Box title={tr("In short")}>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Swiss citizenship: <strong>10 years</strong> of residence and a <strong>C permit</strong>. Language <strong>B1 oral / A2 written</strong> (fide).</li>
-            <li>Cantons and communes run the procedure. SEM issues the federal naturalisation permit.</li>
-            <li>India has no dual citizenship: after naturalising, surrender your Indian passport through the Embassy in Bern / VFS, then apply for <strong>OCI</strong>.</li>
-            <li>Tenancy and job disputes go first to a conciliation authority. It charges no court costs for housing disputes, or for job disputes up to CHF 30,000 (CPC Art. 113).</li>
-            <li>For permits (L/B/C), see <a href="/living/permits" className={A}>our permits guide</a>.</li>
+            <li>{tr("Swiss citizenship:")}{" "}<strong>{tr("10 years")}</strong>{" "}{tr("of residence and a")}{" "}<strong>{tr("C permit")}</strong>{tr(". Language")}{" "}<strong>{tr("B1 oral / A2 written")}</strong>{" "}{tr("(fide).")}</li>
+            <li>{tr("Cantons and communes run the procedure. SEM issues the federal naturalisation permit.")}</li>
+            <li>{tr("India has no dual citizenship: after naturalising, surrender your Indian passport through the Embassy in Bern / VFS, then apply for")}{" "}<strong>{tr("OCI")}</strong>.</li>
+            <li>{tr("Tenancy and job disputes go first to a conciliation authority. It charges no court costs for housing disputes, or for job disputes up to CHF 30,000 (CPC Art. 113).")}</li>
+            <li>{tr("For permits (L/B/C), see")}{" "}<a href={tr.href("/living/permits")} className={A}>{tr("our permits guide")}</a>.</li>
           </ul>
         </Box>
 
-        <Box title="Step by step: becoming Swiss">
+        <Box title={tr("Step by step: becoming Swiss")}>
           <ol className="list-decimal pl-5 space-y-1">
-            <li>Check that you have 10 years of counting residence (B, C or Ci fully; L does not count) and a C permit.</li>
-            <li>Check the canton and commune residence period (two to five years, depending on the canton).</li>
-            <li>Get a recognised language certificate (B1 oral, A2 written, or higher if your canton asks for it).</li>
-            <li>Apply to your canton or commune. Expect an assessment of your integration and familiarity with Swiss life.</li>
-            <li>After you receive Swiss citizenship: surrender your Indian passport and get the surrender certificate, then apply for OCI.</li>
+            <li>{tr("Check that you have 10 years of counting residence (B, C or Ci fully; L does not count) and a C permit.")}</li>
+            <li>{tr("Check the canton and commune residence period (two to five years, depending on the canton).")}</li>
+            <li>{tr("Get a recognised language certificate (B1 oral, A2 written, or higher if your canton asks for it).")}</li>
+            <li>{tr("Apply to your canton or commune. Expect an assessment of your integration and familiarity with Swiss life.")}</li>
+            <li>{tr("After you receive Swiss citizenship: surrender your Indian passport and get the surrender certificate, then apply for OCI.")}</li>
           </ol>
         </Box>
 
         <section>
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Which years count towards naturalisation</h2>
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Which years count towards naturalisation")}</h2>
           <div style={{ overflowX: "auto" }}>
             <table className="w-full text-xs border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
               <thead><tr style={{ borderBottom: "2px solid var(--border)" }}>
-                {["Status", "Counts"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{h}</th>)}
+                {["Status", "Counts"].map((h) => <th key={h} className="text-left py-2 pr-3 font-bold" style={{ color: "var(--text)" }}>{tr(h)}</th>)}
               </tr></thead>
               <tbody>
                 {[["B permit, C permit, Ci permit, legitimation card", "Fully"], ["F permit (temporary admission)", "Half"], ["L permit, N (asylum procedure)", "Not at all"], ["Years aged 8–18", "Double (min. 6 actual years)"]].map(([s, c]) => (
                   <tr key={s} style={{ borderBottom: "1px solid var(--border)" }}>
-                    <td className="py-2 pr-3" style={{ color: "var(--text)" }}>{s}</td>
-                    <td className="py-2 text-teal-400 font-semibold">{c}</td>
+                    <td className="py-2 pr-3" style={{ color: "var(--text)" }}>{tr(s)}</td>
+                    <td className="py-2 text-teal-400 font-semibold">{tr(c)}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>Source: <a href="https://www.sem.admin.ch/en/ordinary-naturalisation" target="_blank" rel="noopener noreferrer" className={A}>SEM, ordinary naturalisation</a>.</p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<a href="https://www.sem.admin.ch/en/ordinary-naturalisation" target="_blank" rel="noopener noreferrer" className={A}>{tr("SEM, ordinary naturalisation")}</a>.</p>
         </section>
 
-        <Box title="Indian passport surrender and OCI">
-          <p>The Embassy of India in Bern says OCI applications for naturalised former Indians need: your Swiss or foreign passport, the <strong>cancelled/surrendered Indian passport</strong> with the <strong>surrender certificate</strong>, the renunciation certificate, and your naturalisation certificate (Einbürgerungsurkunde / Bürgerrechtsnachweis). You fill in the form at <a href="https://ociservices.gov.in" target="_blank" rel="noopener noreferrer" className={A}>ociservices.gov.in</a> and submit it to VFS Global, Weststrasse 2, 3005 Bern. OCI payments go only through the VFS bank account. If you hold an Indian Voter ID or ration card, you must surrender it and give an undertaking with the application.</p>
-          <p>For <strong>minors</strong>, both parents must sign the application and give consent. Attach the parents&apos; passports, residence permits and marriage certificate.</p>
-          <p className="text-xs" style={{ color: "var(--text-3)" }}>Fees and processing times change. Check the <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" className={A}>Embassy</a> and the <a href="https://www.vfsglobal.com/one-pager/india/switzerland/consular-services/pdf/Print-Surrender-of-Indian-Passport-Renunciation-of-Indian-Nationality-Checklist-July-2025.pdf" target="_blank" rel="noopener noreferrer" className={A}>VFS surrender checklist</a> before you apply.</p>
+        <Box title={tr("Indian passport surrender and OCI")}>
+          <p>{tr("The Embassy of India in Bern says OCI applications for naturalised former Indians need: your Swiss or foreign passport, the")}{" "}<strong>{tr("cancelled/surrendered Indian passport")}</strong>{" "}{tr("with the")}{" "}<strong>{tr("surrender certificate")}</strong>{tr(", the renunciation certificate, and your naturalisation certificate (Einbürgerungsurkunde / Bürgerrechtsnachweis). You fill in the form at")}{" "}<a href="https://ociservices.gov.in" target="_blank" rel="noopener noreferrer" className={A}>ociservices.gov.in</a>{" "}{tr("and submit it to VFS Global, Weststrasse 2, 3005 Bern. OCI payments go only through the VFS bank account. If you hold an Indian Voter ID or ration card, you must surrender it and give an undertaking with the application.")}</p>
+          <p>{tr("For")}{" "}<strong>{tr("minors")}</strong>{tr(", both parents must sign the application and give consent. Attach the parents' passports, residence permits and marriage certificate.")}</p>
+          <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr("Fees and processing times change. Check the")}{" "}<a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" className={A}>{tr("Embassy")}</a>{" "}{tr("and the")}{" "}<a href="https://www.vfsglobal.com/one-pager/india/switzerland/consular-services/pdf/Print-Surrender-of-Indian-Passport-Renunciation-of-Indian-Nationality-Checklist-July-2025.pdf" target="_blank" rel="noopener noreferrer" className={A}>{tr("VFS surrender checklist")}</a>{" "}{tr("before you apply.")}</p>
         </Box>
 
-        <Box title="Low-cost help with disputes">
+        <Box title={tr("Low-cost help with disputes")}>
           <ul className="list-disc pl-5 space-y-2">
-            <li><strong>Rent:</strong> contact your commune&apos;s conciliation authority (Schlichtungsbehörde / autorité de conciliation). To contest a termination, you have 30 days (<a href="https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>). The Swiss Tenants&apos; Association advises its members.</li>
-            <li><strong>Work:</strong> raise the problem with your employer in writing first. If that fails, you normally go first to the conciliation authority (CPC Art. 197), then to the labour court (<a href="https://www.ch.ch/en/labour-disputes" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>).</li>
-            <li><strong>Costs:</strong> no court costs at conciliation for housing disputes, or for job disputes up to CHF 30,000. If you cannot afford a lawyer, ask about cantonal legal aid (CPC Art. 117 ff.).</li>
+            <li><strong>{tr("Rent:")}</strong>{" "}{tr("contact your commune's conciliation authority (Schlichtungsbehörde / autorité de conciliation). To contest a termination, you have 30 days (")}<a href="https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>{tr("). The Swiss Tenants' Association advises its members.")}</li>
+            <li><strong>{tr("Work:")}</strong>{" "}{tr("raise the problem with your employer in writing first. If that fails, you normally go first to the conciliation authority (CPC Art. 197), then to the labour court (")}<a href="https://www.ch.ch/en/labour-disputes" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>).</li>
+            <li><strong>{tr("Costs:")}</strong>{" "}{tr("no court costs at conciliation for housing disputes, or for job disputes up to CHF 30,000. If you cannot afford a lawyer, ask about cantonal legal aid (CPC Art. 117 ff.).")}</li>
           </ul>
         </Box>
 
-        <Box title="Already living here?">
+        <Box title={tr("Already living here?")}>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Long-term residents: keep the dates of all your permits. You must show your residence history for naturalisation.</li>
-            <li>If your children were born in Switzerland, their years aged 8–18 count double.</li>
-            <li>After naturalising, the OCI document list asks you to surrender any Indian Voter ID or ration card.</li>
+            <li>{tr("Long-term residents: keep the dates of all your permits. You must show your residence history for naturalisation.")}</li>
+            <li>{tr("If your children were born in Switzerland, their years aged 8–18 count double.")}</li>
+            <li>{tr("After naturalising, the OCI document list asks you to surrender any Indian Voter ID or ration card.")}</li>
           </ul>
         </Box>
 
-        <Box title="Common mistakes to avoid">
+        <Box title={tr("Common mistakes to avoid")}>
           <ul className="list-disc pl-5 space-y-1">
-            <li>Counting L permit years towards citizenship (they do not count).</li>
-            <li>Travelling on your Indian passport after becoming Swiss. Your Indian citizenship ends, so surrender the passport.</li>
-            <li>Missing the 30-day deadline to contest a rental termination.</li>
+            <li>{tr("Counting L permit years towards citizenship (they do not count).")}</li>
+            <li>{tr("Travelling on your Indian passport after becoming Swiss. Your Indian citizenship ends, so surrender the passport.")}</li>
+            <li>{tr("Missing the 30-day deadline to contest a rental termination.")}</li>
           </ul>
         </Box>
       </div>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10 text-sm">
         <section>
-          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="space-y-6">
             {RESOURCES.map((g) => (
               <div key={g.group}>
-                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{g.group}</h3>
+                <h3 className="font-bold mb-2" style={{ color: "var(--text)" }}>{tr(g.group)}</h3>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {g.items.map(([n, d, u]) => (
                     <a key={u} href={u} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-xl p-4 block">
                       <div className="text-sm font-semibold" style={{ color: "var(--text)" }}>{n} ↗</div>
-                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{d}</div>
+                      <div className="text-xs mt-1" style={{ color: "var(--text-2)" }}>{tr(d)}</div>
                     </a>
                   ))}
                 </div>
@@ -183,10 +189,10 @@ export default function LegalPage() {
 
 
         <section>
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Related guides</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Related guides")}</h2>
           <div className="flex flex-wrap gap-2">
             {[["Permits", "/living/permits"], ["Indian passport renewal", "/living/indian-passport-renewal-switzerland"], ["Housing", "/living/housing"], ["Taxes", "/living/taxes"], ["Family", "/living/family"]].map(([l, h]) => (
-              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{l}</a>
+              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{tr(l)}</a>
             ))}
           </div>
         </section>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExternalLink, ArrowRight } from "lucide-react";
 import { RESOURCES } from "@/lib/data";
 import AnimateIn from "@/components/ui/AnimateIn";
+import { getTr } from "@/lib/i18n/server";
 
 const CATEGORY_STYLE: Record<string, { bg: string; color: string; border: string }> = {
   Official:  { bg: "rgba(128,168,208,0.14)", color: "#80A8D0", border: "rgba(128,168,208,0.28)" },
@@ -14,26 +15,27 @@ const CATEGORY_STYLE: Record<string, { bg: string; color: string; border: string
 };
 const DEFAULT_CAT = { bg: "rgba(180,170,160,0.14)", color: "var(--text-2)", border: "rgba(180,170,160,0.28)" };
 
-export default function Resources() {
+export default async function Resources() {
+  const tr = await getTr();
   return (
     <section id="resources" className="py-24" style={{ background: "var(--bg)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <AnimateIn from="left">
-            <span className="tag mb-4">Essential Links</span>
+            <span className="tag mb-4">{tr("Essential Links")}</span>
             <h2 className="text-4xl lg:text-5xl font-bold mt-3" style={{ color: "var(--text)" }}>
-              Key <span className="gradient-text">Resources</span>
+              {tr("Key")} <span className="gradient-text">{tr("Resources")}</span>
             </h2>
           </AnimateIn>
           <AnimateIn from="right" delay={100}>
             <p className=" mt-3 max-w-xl mx-auto" style={{ color: "var(--text-2)" }}>
-              Curated links to official, community, and lifestyle resources every Indian in Switzerland needs
+              {tr("Curated links to official, community, and lifestyle resources every Indian in Switzerland needs")}
             </p>
             <p className="mt-4 text-sm flex flex-wrap justify-center gap-x-5 gap-y-2" style={{ color: "var(--text-2)" }}>
-              <span>Popular guides:</span>
-              <Link href="/living/indian-passport-renewal-switzerland" style={{ color: "var(--in)", fontWeight: 700 }}>Indian passport renewal in Switzerland</Link>
-              <Link href="/food/grocery" style={{ color: "var(--in)", fontWeight: 700 }}>Indian grocery stores near you</Link>
-              <Link href="/cities/zurich" style={{ color: "var(--in)", fontWeight: 700 }}>Indians in Zurich</Link>
+              <span>{tr("Popular guides:")}</span>
+              <Link href={tr.href("/living/indian-passport-renewal-switzerland")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Indian passport renewal in Switzerland")}</Link>
+              <Link href={tr.href("/food/grocery")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Indian grocery stores near you")}</Link>
+              <Link href={tr.href("/cities/zurich")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Indians in Zurich")}</Link>
             </p>
           </AnimateIn>
         </div>
@@ -58,7 +60,7 @@ export default function Resources() {
                         fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                         letterSpacing: "0.06em", textTransform: "uppercase",
                       }}>
-                        {r.category}
+                        {tr(r.category)}
                       </span>
                       <ExternalLink style={{ width: 13, height: 13, color: "var(--text-2)", flexShrink: 0 }} />
                     </div>
@@ -70,10 +72,10 @@ export default function Resources() {
                     }}
                       className="resource-title"
                     >
-                      {r.title}
+                      {tr(r.title)}
                     </h3>
                     <p style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                      {r.description}
+                      {tr(r.description)}
                     </p>
                   </>
                 );
@@ -87,18 +89,18 @@ export default function Resources() {
             background:"radial-gradient(ellipse at 70% 30%, rgba(201,169,110,0.07) 0%, transparent 65%)" }} />
           <div className="relative">
             <h3 className="text-2xl lg:text-3xl font-bold mb-3" style={{ color: "var(--text)" }}>
-              Know a Resource We&apos;re Missing?
+              {tr("Know a Resource We're Missing?")}
             </h3>
             <p className=" mb-8 max-w-lg mx-auto" style={{ color: "var(--text-2)" }}>
-              Help grow the most comprehensive Indian community directory in Switzerland.
+              {tr("Help grow the most comprehensive Indian community directory in Switzerland.")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/resources" className="btn btn-primary">
-                Browse All Resources
+              <Link href={tr.href("/resources")} className="btn btn-primary">
+                {tr("Browse All Resources")}
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a href="mailto:hello@indiaspora.ch?subject=Resource%20Suggestion" className="btn btn-outline">
-                Suggest a Link
+                {tr("Suggest a Link")}
               </a>
             </div>
           </div>

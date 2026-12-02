@@ -1,4 +1,5 @@
 "use client";
+import { useTr } from "@/lib/i18n/client";
 
 import { useState, useEffect, useRef, useMemo } from "react";
 import { usePathname } from "next/navigation";
@@ -38,6 +39,7 @@ type ActiveBanner = "signin" | "newsletter" | null;
 
 export default function BannerManager() {
   const pathname = usePathname();
+  const { tr, href } = useTr();
   const [active, setActive]     = useState<ActiveBanner>(null);
   const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null); // null = unknown
 
@@ -165,7 +167,7 @@ export default function BannerManager() {
 
   const submitNewsletter = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!consent) { setNlError("Please tick the consent box to continue."); return; }
+    if (!consent) { setNlError(tr("Please tick the consent box to continue.")); return; }
     setNlStatus("loading");
     setNlError("");
     try {
@@ -175,12 +177,12 @@ export default function BannerManager() {
         body: JSON.stringify({ email, consent }),
       });
       const json = await res.json();
-      if (!res.ok) { setNlStatus("error"); setNlError(json.error || "Something went wrong."); return; }
+      if (!res.ok) { setNlStatus("error"); setNlError(json.error || tr("Something went wrong.")); return; }
       setNlStatus("success");
       setTimeout(dismissNewsletter, 3000);
     } catch {
       setNlStatus("error");
-      setNlError("Network error — please try again.");
+      setNlError(tr("Network error — please try again."));
     }
   };
 
@@ -233,8 +235,8 @@ export default function BannerManager() {
 
       {/* ── SIGN-IN PROMPT — card on desktop, slim bar on mobile ── */}
       {active === "signin" && (
-        <div role="region" aria-label="Join Indiaspora" className="bm-signin" style={bannerStyle}>
-          <button onClick={dismissSignin} aria-label="Dismiss" className="bm-close" style={{
+        <div role="region" aria-label={tr("Join Indiaspora")} className="bm-signin" style={bannerStyle}>
+          <button onClick={dismissSignin} aria-label={tr("Dismiss")} className="bm-close" style={{
             background: "none", border: "none", cursor: "pointer",
             color: "var(--text-2)", padding: 0, borderRadius: 6, lineHeight: 1,
             width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center",
@@ -244,29 +246,29 @@ export default function BannerManager() {
 
           <div className="bm-text">
             <p className="bm-title" style={{ margin: 0, fontWeight: 800, color: "var(--text)", fontFamily: "'Playfair Display',Georgia,serif" }}>
-              Join the Swiss-Indian community
+              {tr("Join the Swiss-Indian community")}
             </p>
             <p className="bm-sub" style={{ margin: 0, fontSize: 12, color: "var(--text-2)", marginTop: 2 }}>
-              Free account: save listings, post events and get the weekly digest.
+              {tr("Free account: save listings, post events and get the weekly digest.")}
             </p>
           </div>
 
           <div className="bm-actions" style={{ display: "flex", gap: 8 }}>
-            <Link href="/join" onClick={dismissSignin} style={{
+            <Link href={href("/join")} onClick={dismissSignin} style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
               padding: "8px 14px", borderRadius: 10, minHeight: 40,
               background: "#B08D57", color: "#1A1410",
               fontWeight: 700, fontSize: 13, textDecoration: "none", whiteSpace: "nowrap",
             }}>
-              <UserPlus size={14} aria-hidden /> Join free
+              <UserPlus size={14} aria-hidden /> {tr("Join free")}
             </Link>
-            <Link href="/login" onClick={dismissSignin} className="bm-login" style={{
+            <Link href={href("/login")} onClick={dismissSignin} className="bm-login" style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
               padding: "8px 14px", borderRadius: 10, minHeight: 40,
               border: "1px solid var(--border-hi)", color: "var(--text)",
               fontWeight: 700, fontSize: 13, textDecoration: "none", whiteSpace: "nowrap",
             }}>
-              <LogIn size={14} aria-hidden /> Sign in
+              <LogIn size={14} aria-hidden /> {tr("Sign in")}
             </Link>
           </div>
         </div>
@@ -274,8 +276,8 @@ export default function BannerManager() {
 
       {/* ── NEWSLETTER BANNER ── */}
       {active === "newsletter" && (
-        <div role="region" aria-label="Newsletter subscription" style={{ ...bannerStyle, padding: "22px 24px 20px" }}>
-          <button onClick={dismissNewsletter} aria-label="Dismiss" style={{
+        <div role="region" aria-label={tr("Newsletter subscription")} style={{ ...bannerStyle, padding: "22px 24px 20px" }}>
+          <button onClick={dismissNewsletter} aria-label={tr("Dismiss")} style={{
             position: "absolute", top: 14, right: 14,
             background: "none", border: "none", cursor: "pointer",
             color: "var(--text-3, rgba(200,185,165,0.5))", padding: 4, borderRadius: 6, lineHeight: 1,
@@ -286,8 +288,8 @@ export default function BannerManager() {
           {nlStatus === "success" ? (
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 10, padding: "8px 0", textAlign: "center" }}>
               <CheckCircle2 size={36} style={{ color: "#10b981" }} />
-              <p style={{ margin: 0, fontWeight: 700, fontSize: 15, color: "var(--text, #f5ede0)" }}>You&apos;re subscribed!</p>
-              <p style={{ margin: 0, fontSize: 13, color: "var(--text-3, rgba(200,185,165,0.7))" }}>Weekly digest of Indian community events and news in Switzerland.</p>
+              <p style={{ margin: 0, fontWeight: 700, fontSize: 15, color: "var(--text, #f5ede0)" }}>{tr("You're subscribed!")}</p>
+              <p style={{ margin: 0, fontSize: 13, color: "var(--text-3, rgba(200,185,165,0.7))" }}>{tr("Weekly digest of Indian community events and news in Switzerland.")}</p>
             </div>
           ) : (
             <>
@@ -301,10 +303,10 @@ export default function BannerManager() {
                 </div>
                 <div>
                   <p style={{ margin: 0, fontWeight: 800, fontSize: 15, color: "var(--text, #f5ede0)", fontFamily: "'Playfair Display',Georgia,serif" }}>
-                    Stay in the loop
+                    {tr("Stay in the loop")}
                   </p>
                   <p style={{ margin: 0, fontSize: 12, color: "var(--text-3, rgba(200,185,165,0.65))", marginTop: 1 }}>
-                    Weekly digest — events, community news &amp; more across Switzerland
+                    {tr("Weekly digest — events, community news & more across Switzerland")}
                   </p>
                 </div>
               </div>
@@ -329,14 +331,14 @@ export default function BannerManager() {
                     opacity: nlStatus === "loading" ? 0.7 : 1,
                   }}>
                     {nlStatus === "loading" && <Loader2 size={14} style={{ animation: "bmSpin 1s linear infinite" }} />}
-                    Subscribe
+                    {tr("Subscribe")}
                   </button>
                 </div>
                 <label style={{ display: "flex", alignItems: "flex-start", gap: 8, cursor: "pointer" }}>
                   <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)}
                     style={{ marginTop: 2, accentColor: "#B08D57", flexShrink: 0 }} />
                   <span style={{ fontSize: 11, color: "var(--text-3, rgba(200,185,165,0.6))", lineHeight: 1.5 }}>
-                    I agree to receive the weekly Indiaspora newsletter. I can unsubscribe at any time.
+                    {tr("I agree to receive the weekly Indiaspora newsletter. I can unsubscribe at any time.")}
                   </span>
                 </label>
                 {nlError && <p style={{ margin: "8px 0 0", fontSize: 11, color: "#f87171" }}>{nlError}</p>}

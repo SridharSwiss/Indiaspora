@@ -1,3 +1,4 @@
+import { getTr } from "@/lib/i18n/server";
 // Full-screen Diwali greeting shown FIRST when the site opens, during the campaign window below.
 // The page HTML is cached, so the exact date check runs in a tiny inline script that executes before first paint.
 // Outside the campaign window (checked at render time) this component renders NOTHING: no markup, no heading,
@@ -114,14 +115,15 @@ setTimeout(close,rm?6000:9500)}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',wire);else wire();
 }catch(e){}})();`;
 
-export default function DiwaliSplash() {
+export default async function DiwaliSplash() {
   // Outside the campaign window render nothing at all (no hidden heading, no image download)
   if (!isDiwaliCampaignActive()) return null;
+  const tr = await getTr();
   return (
     <>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <script dangerouslySetInnerHTML={{ __html: GATE }} />
-      <div id="dw-splash" role="dialog" aria-modal="true" aria-label="Happy Diwali from Indiaspora">
+      <div id="dw-splash" role="dialog" aria-modal="true" aria-label={tr("Happy Diwali from Indiaspora")}>
         <div className="dw-photo" aria-hidden="true" />
         <div className="dw-veil" aria-hidden="true" />
         <div className="dw-sparks" aria-hidden="true">
@@ -129,18 +131,18 @@ export default function DiwaliSplash() {
             <i key={i} style={{ left: `${l}%`, width: s, height: s, animationDuration: `${d}s`, animationDelay: `${dl}s` }} />
           ))}
         </div>
-        <button id="dw-skip" className="dw-skip" type="button" aria-label="Skip greeting and enter the site">×</button>
+        <button id="dw-skip" className="dw-skip" type="button" aria-label={tr("Skip greeting and enter the site")}>×</button>
         <div className="dw-inner">
-          <div className="dw-eyebrow">Festival of Lights · {DIWALI_CAMPAIGN.festivalDate}</div>
+          <div className="dw-eyebrow">{tr("Festival of Lights · {date}", { date: DIWALI_CAMPAIGN.festivalDate })}</div>
           {/* Not an <h1>: the page behind the overlay keeps its own single h1 */}
           <p className="dw-title">Shubh Deepavali</p>
           <div className="dw-langs" aria-live="off">
             {LANGS.map((t) => <span key={t}>{t}</span>)}
           </div>
           <p className="dw-wish">
-            May the lights of Diwali bring warmth to your home, sweetness to your table and fresh beginnings to your year. From all of us at Indiaspora, to you and your family.
+            {tr("May the lights of Diwali bring warmth to your home, sweetness to your table and fresh beginnings to your year. From all of us at Indiaspora, to you and your family.")}
           </p>
-          <button id="dw-cta" className="dw-cta" type="button">Enter Indiaspora →</button>
+          <button id="dw-cta" className="dw-cta" type="button">{tr("Enter Indiaspora →")}</button>
         </div>
         <div className="dw-diyas" aria-hidden="true">
           <Diya size={54} delay={0.9} left="14%" />

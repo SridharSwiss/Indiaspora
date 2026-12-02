@@ -1,16 +1,20 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
+import { getTr } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
-export const metadata: Metadata = {
-  title: "Indian Catering for Birthday Parties, Weddings & Events in Switzerland",
-  description: "Indian catering for birthday parties, weddings, Diwali celebrations, corporate events, and tiffin delivery in Zurich, Geneva, Basel, Bern, and Zug. Home chefs and full-service caterers available across Switzerland.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Catering for Birthday Parties, Weddings & Events in Switzerland"),
+  description: tr("Indian catering for birthday parties, weddings, Diwali celebrations, corporate events, and tiffin delivery in Zurich, Geneva, Basel, Bern, and Zug. Home chefs and full-service caterers available across Switzerland."),
   keywords: ["Indian catering Zurich", "Indian catering birthday party Zurich", "Indian wedding catering Switzerland", "Indian food for party Zurich", "tiffin delivery Zurich", "Indian home chef Zurich", "Indian caterer Basel", "Indian food delivery Switzerland"],
   openGraph: {
-    title: "Indian Catering for Parties & Events in Switzerland",
-    description: "Indian catering for birthday parties, weddings, Diwali events, and daily tiffin in Zurich, Geneva, Basel and Bern.",
+    title: tr("Indian Catering for Parties & Events in Switzerland"),
+    description: tr("Indian catering for birthday parties, weddings, Diwali events, and daily tiffin in Zurich, Geneva, Basel and Bern."),
   },
 };
+}
 
 const caterers = [
   {
@@ -74,62 +78,63 @@ const planningTips = [
   { heading: "Payment & contracts", body: "For large events, agree on a written menu, delivery times, and deposit (typically 30–50%) upfront. Day-of payment is usually by TWINT or bank transfer. Credit cards are rarely accepted for home chefs." },
 ];
 
-export default function CateringPage() {
+export default async function CateringPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Catering & Tiffin Services"
-        subtitle="Miss home-cooked food? Dozens of home chefs across Switzerland offer authentic Indian tiffin delivery and event catering."
-        badge="Tiffin & Catering"
+        title={tr("Catering & Tiffin Services")}
+        subtitle={tr("Miss home-cooked food? Dozens of home chefs across Switzerland offer authentic Indian tiffin delivery and event catering.")}
+        badge={tr("Tiffin & Catering")}
         gradient="from-pink-500 to-rose-500"
         heroImage="/images/heroes/food-catering.webp"
-        heroImageAlt="Indian catering and food in Switzerland"
+        heroImageAlt={tr("Indian catering and food in Switzerland")}
         heroImagePosition="center 55%"
         breadcrumbs={[
-          { label: "Food & Dining", href: "/food" },
-          { label: "Catering & Tiffin" },
+          { label: tr("Food & Dining"), href: tr.href("/food") },
+          { label: tr("Catering & Tiffin") },
         ]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Known Catering Providers</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Known Catering Providers")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {caterers.map((c) => (
               <a key={c.name} href={c.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-5 block group">
                 <div className="flex items-start justify-between mb-1">
                   <OrgLogo name={c.name} />
                   <h3 className="text-base font-semibold group-hover:text-pink-400 transition-colors" style={{ color: "var(--text)" }}>{c.name}</h3>
-                  <span className="text-xs px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 flex-shrink-0 ml-2">{c.city}</span>
+                  <span className="text-xs px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-400 flex-shrink-0 ml-2">{tr(c.city)}</span>
                 </div>
-                <p className="text-xs/40 mb-2" style={{ color: "var(--text)" }}>{c.type}</p>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{c.note}</p>
+                <p className="text-xs/40 mb-2" style={{ color: "var(--text)" }}>{tr(c.type)}</p>
+                <p className="text-sm/60" style={{ color: "var(--text)" }}>{tr(c.note)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Types of Services</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Types of Services")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {tiffinTypes.map((t) => (
               <div key={t.name} className="glass card-hover rounded-2xl p-5">
                 <OrgLogo name={t.name} />
-                <h3 className="text-base font-semibold text-pink-400 mb-2">{t.name}</h3>
-                <p className="text-sm/60" style={{ color: "var(--text)" }}>{t.desc}</p>
+                <h3 className="text-base font-semibold text-pink-400 mb-2">{tr(t.name)}</h3>
+                <p className="text-sm/60" style={{ color: "var(--text)" }}>{tr(t.desc)}</p>
               </div>
             ))}
           </div>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>How to Find Tiffin Services</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("How to Find Tiffin Services")}</h2>
           <div className="glass rounded-2xl p-6">
             <ul className="space-y-3">
               {findTiffin.map((f) => (
                 <li key={f} className="flex items-start gap-3/70 text-sm" style={{ color: "var(--text)" }}>
                   <span className="text-pink-400 mt-0.5 flex-shrink-0">•</span>
-                  {f}
+                  {tr(f)}
                 </li>
               ))}
             </ul>
@@ -137,19 +142,19 @@ export default function CateringPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>Planning Tips</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Planning Tips")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {planningTips.map((t) => (
               <div key={t.heading} className="glass rounded-2xl p-5">
-                <h3 className="text-base font-semibold text-pink-400 mb-2">{t.heading}</h3>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{t.body}</p>
+                <h3 className="text-base font-semibold text-pink-400 mb-2">{tr(t.heading)}</h3>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(t.body)}</p>
               </div>
             ))}
           </div>
         </section>
 
         <div className="glass rounded-2xl p-6 border border-pink-500/20">
-          <p className="text-sm/70" style={{ color: "var(--text)" }}><span className="text-pink-400 font-semibold">Note:</span> Most tiffin services are run by home chefs and are not commercial entities. Always confirm allergen information, delivery areas, and pricing directly. Payment is typically via TWINT or bank transfer.</p>
+          <p className="text-sm/70" style={{ color: "var(--text)" }}><span className="text-pink-400 font-semibold">{tr("Note:")}</span> {tr("Most tiffin services are run by home chefs and are not commercial entities. Always confirm allergen information, delivery areas, and pricing directly. Payment is typically via TWINT or bank transfer.")}</p>
         </div>
       </div>
     </div>

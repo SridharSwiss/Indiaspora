@@ -1,4 +1,5 @@
 "use client";
+import { useTr } from "@/lib/i18n/client";
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -74,6 +75,7 @@ const fallback = {
 };
 
 export default function Categories() {
+  const { tr, href } = useTr();
   const cats = FEATURED_CATEGORIES.slice(0, 6);
 
   return (
@@ -83,19 +85,19 @@ export default function Categories() {
         {/* Header */}
         <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", marginBottom: 56, gap: 24, flexWrap: "wrap" }}>
           <AnimateIn from="left">
-            <span className="tag" style={{ marginBottom: 14, display: "inline-flex" }}>What We Cover</span>
+            <span className="tag" style={{ marginBottom: 14, display: "inline-flex" }}>{tr("What We Cover")}</span>
             <h2 style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.08,
               color: "var(--text)", margin: 0,
             }}>
-              Everything for<br />
-              <em className="gradient-text" style={{ fontStyle: "italic" }}>Swiss Indians</em>
+              {tr("Everything for")}<br />
+              <em className="gradient-text" style={{ fontStyle: "italic" }}>{tr("Swiss Indians")}</em>
             </h2>
           </AnimateIn>
           <AnimateIn from="right">
-            <Link href="/events" className="btn btn-outline btn-sm">
-              Browse All <ArrowRight style={{ width: 12, height: 12 }} />
+            <Link href={href("/events")} className="btn btn-outline btn-sm">
+              {tr("Browse All")} <ArrowRight style={{ width: 12, height: 12 }} />
             </Link>
           </AnimateIn>
         </div>
@@ -112,7 +114,7 @@ export default function Categories() {
                 threshold={0.06}
               >
                 <Link
-                  href={cat.href}
+                  href={href(cat.href)}
                   className="cat-card"
                   style={{
                     "--accent": m.accent,
@@ -142,22 +144,22 @@ export default function Categories() {
                     {m.stat && (
                       <div className="cat-stat-wrap">
                         <span className="cat-stat-num" style={{ color: m.accent }}>{m.stat}</span>
-                        <span className="cat-stat-label">{m.statLabel}</span>
+                        <span className="cat-stat-label">{m.statLabel ? tr(m.statLabel) : m.statLabel}</span>
                       </div>
                     )}
                   </div>
 
                   {/* Title */}
                   <h3 className="cat-title">
-                    {cat.title}
+                    {tr(cat.title)}
                   </h3>
 
                   {/* Description */}
-                  <p className="cat-desc">{cat.description}</p>
+                  <p className="cat-desc">{tr(cat.description)}</p>
 
                   {/* CTA */}
                   <div className="cat-cta" style={{ color: m.accent }}>
-                    <span>Explore</span>
+                    <span>{tr("Explore")}</span>
                     <span className="cat-arrow-wrap">
                       <ArrowRight style={{ width: 13, height: 13 }} className="cat-arrow-icon" />
                     </span>
@@ -188,14 +190,14 @@ export default function Categories() {
                   color: "var(--in-hi)", lineHeight: 1, display: "block",
                   whiteSpace: "nowrap",
                 }}>
-                  {s.v}
+                  {s.v === "Free" ? tr("Free") : s.v}
                 </span>
                 <span className="cat-stat-label" style={{
                   fontSize: 12, color: "var(--text-2)",
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   fontWeight: 600,
                 }}>
-                  {s.l}
+                  {tr(s.l)}
                 </span>
               </div>
             ))}

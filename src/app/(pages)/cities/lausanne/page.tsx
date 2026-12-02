@@ -4,16 +4,20 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Indians in Lausanne — EPFL Students & Community Guide",
-  description: "Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indians in Lausanne — EPFL Students & Community Guide"),
+  description: tr("Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources."),
   keywords: ["Indians in Lausanne", "EPFL Indian students", "cost of living Lausanne", "Indian students EPFL", "Swiss student visa blocked account", "YUVA EPFL"],
   openGraph: {
-    title: "Indians in Lausanne — EPFL Students & Community Guide",
-    description: "Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources.",
+    title: tr("Indians in Lausanne — EPFL Students & Community Guide"),
+    description: tr("Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources."),
   },
-};
+  };
+}
 
 /* ─── inline style helpers ─────────────────────────────────────── */
 
@@ -237,20 +241,21 @@ const emergencyContacts = [
 
 /* ─── Component ─────────────────────────────────────────────────── */
 
-export default function LausannePage() {
+export default async function LausannePage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Indians in Lausanne"
-        subtitle="Olympic capital on Lake Geneva — home to EPFL, YUVA, and a growing Indian student and professional community on the shores of Lac Léman."
-        badge="City Guide"
+        title={tr("Indians in Lausanne")}
+        subtitle={tr("Olympic capital on Lake Geneva — home to EPFL, YUVA, and a growing Indian student and professional community on the shores of Lac Léman.")}
+        badge={tr("City Guide")}
         gradient="from-purple-600 to-indigo-600"
         heroImage="/images/cities/gallery/lausanne-1.webp"
-        heroImageAlt="Lausanne Cathedral at dusk"
+        heroImageAlt={tr("Lausanne Cathedral at dusk")}
         heroImagePosition="center 35%"
         breadcrumbs={[
-          { label: "Cities", href: "/cities" },
-          { label: "Lausanne" },
+          { label: tr("Cities"), href: tr.href("/cities") },
+          { label: tr("Lausanne") },
         ]}
       />
 
@@ -268,7 +273,7 @@ export default function LausannePage() {
         <div style={{ marginTop: 32 }}>
           <img
             src="/images/cities/lausanne.webp"
-            alt="Lausanne, Switzerland in summer"
+            alt={tr("Lausanne, Switzerland in summer")}
             style={{
               width: "100%",
               height: 260,
@@ -285,7 +290,7 @@ export default function LausannePage() {
               textAlign: "right",
             }}
           >
-            Lausanne — Olympic capital on Lac Léman
+            {tr("Lausanne — Olympic capital on Lac Léman")}
           </p>
         </div>
 
@@ -304,7 +309,7 @@ export default function LausannePage() {
               marginBottom: 16,
             }}
           >
-            Quick Links
+            {tr("Quick Links")}
           </h2>
           <div
             style={{
@@ -337,9 +342,9 @@ export default function LausannePage() {
                     marginBottom: 4,
                   }}
                 >
-                  {qa.label}
+                  {tr(qa.label)}
                 </span>
-                <span style={{ fontSize: 12, color: "var(--text-3)" }}>{qa.sub}</span>
+                <span style={{ fontSize: 12, color: "var(--text-3)" }}>{tr(qa.sub)}</span>
               </a>
             ))}
           </div>
@@ -360,7 +365,7 @@ export default function LausannePage() {
                 padding: "3px 10px",
               }}
             >
-              For Newcomers
+              {tr("For Newcomers")}
             </span>
             <h2
               style={{
@@ -370,7 +375,7 @@ export default function LausannePage() {
                 margin: 0,
               }}
             >
-              Getting Started in Lausanne
+              {tr("Getting Started in Lausanne")}
             </h2>
           </div>
 
@@ -385,20 +390,20 @@ export default function LausannePage() {
                   marginBottom: 4,
                 }}
               >
-                Registration — Contrôle des habitants
+                {tr("Registration — Contrôle des habitants")}
               </h3>
               <p style={{ fontSize: 14, color: "var(--text-2)", marginBottom: 12 }}>
-                <strong>Office:</strong>{" "}
+                <strong>{tr("Office:")}</strong>{" "}
                 <a
                   href="https://www.lausanne.ch/vie-pratique/population/arriver-a-lausanne.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ color: "#f97316" }}
                 >
-                  Contrôle des habitants de Lausanne
+                  {tr("Contrôle des habitants de Lausanne")}
                 </a>
                 {"  "}·{"  "}
-                <strong>Deadline:</strong> Within 8 days of arrival (Vaud canton — stricter than most cantons)
+                <strong>{tr("Deadline:")}</strong> {tr("Within 8 days of arrival (Vaud canton — stricter than most cantons)")}
               </p>
               <div
                 style={{
@@ -416,7 +421,7 @@ export default function LausannePage() {
                     marginBottom: 10,
                   }}
                 >
-                  Documents required
+                  {tr("Documents required")}
                 </p>
                 <ul
                   style={{
@@ -446,7 +451,7 @@ export default function LausannePage() {
                   marginBottom: 12,
                 }}
               >
-                Utilities
+                {tr("Utilities")}
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {utilities.map((u) => (
@@ -465,7 +470,7 @@ export default function LausannePage() {
                       {u.name}
                     </a>
                     <p style={{ fontSize: 13, color: "var(--text-2)", margin: "4px 0 0" }}>
-                      {u.note}
+                      {tr(u.note)}
                     </p>
                   </div>
                 ))}
@@ -482,7 +487,7 @@ export default function LausannePage() {
                   marginBottom: 4,
                 }}
               >
-                Public Transport
+                {tr("Public Transport")}
               </h3>
               <p
                 style={{
@@ -491,7 +496,7 @@ export default function LausannePage() {
                   marginBottom: 12,
                 }}
               >
-                Lausanne is hilly — the metro and funiculars are essential for steep routes.
+                {tr("Lausanne is hilly — the metro and funiculars are essential for steep routes.")}
               </p>
               <div
                 style={{
@@ -516,7 +521,7 @@ export default function LausannePage() {
                       {t.name}
                     </a>
                     <p style={{ fontSize: 13, color: "var(--text-2)", margin: "4px 0 0" }}>
-                      {t.note}
+                      {tr(t.note)}
                     </p>
                   </div>
                 ))}
@@ -533,7 +538,7 @@ export default function LausannePage() {
                   marginBottom: 12,
                 }}
               >
-                Education &amp; Universities
+                {tr("Education & Universities")}
               </h3>
               <div
                 style={{
@@ -558,7 +563,7 @@ export default function LausannePage() {
                       {e.name}
                     </a>
                     <p style={{ fontSize: 13, color: "var(--text-2)", margin: "4px 0 0" }}>
-                      {e.note}
+                      {tr(e.note)}
                     </p>
                   </div>
                 ))}
@@ -575,7 +580,7 @@ export default function LausannePage() {
                   marginBottom: 12,
                 }}
               >
-                Making Friends &amp; Expat Groups
+                {tr("Making Friends & Expat Groups")}
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 {socialGroups.map((g) => (
@@ -615,7 +620,7 @@ export default function LausannePage() {
                 padding: "3px 10px",
               }}
             >
-              Community &amp; Daily Life
+              {tr("Community & Daily Life")}
             </span>
             <h2
               style={{
@@ -625,7 +630,7 @@ export default function LausannePage() {
                 margin: 0,
               }}
             >
-              Living in Lausanne
+              {tr("Living in Lausanne")}
             </h2>
           </div>
 
@@ -640,10 +645,10 @@ export default function LausannePage() {
                   marginBottom: 4,
                 }}
               >
-                Indian Community
+                {tr("Indian Community")}
               </h3>
               <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 12 }}>
-                The EPFL Indian community is the core of Lausanne's Indian population — very active networks among students, postdocs, and researchers.
+                {tr("The EPFL Indian community is the core of Lausanne's Indian population — very active networks among students, postdocs, and researchers.")}
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {community.map((c) => (
@@ -668,7 +673,7 @@ export default function LausannePage() {
                       </span>
                     )}
                     <p style={{ fontSize: 13, color: "var(--text-2)", margin: "4px 0 0" }}>
-                      {c.note}
+                      {tr(c.note)}
                     </p>
                   </div>
                 ))}
@@ -685,7 +690,7 @@ export default function LausannePage() {
                   marginBottom: 12,
                 }}
               >
-                City &amp; Cantonal Resources
+                {tr("City & Cantonal Resources")}
               </h3>
               <div
                 style={{
@@ -710,7 +715,7 @@ export default function LausannePage() {
                       {r.name}
                     </a>
                     <p style={{ fontSize: 13, color: "var(--text-2)", margin: "4px 0 0" }}>
-                      {r.note}
+                      {tr(r.note)}
                     </p>
                   </div>
                 ))}
@@ -727,7 +732,7 @@ export default function LausannePage() {
                   marginBottom: 12,
                 }}
               >
-                Civic Engagement
+                {tr("Civic Engagement")}
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 {civicNotes.map((n) => (
@@ -762,7 +767,7 @@ export default function LausannePage() {
               marginBottom: 24,
             }}
           >
-            Amenities &amp; Recreation
+            {tr("Amenities & Recreation")}
           </h2>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
@@ -776,7 +781,7 @@ export default function LausannePage() {
                   marginBottom: 12,
                 }}
               >
-                Parks &amp; Nature
+                {tr("Parks & Nature")}
               </h3>
               <div
                 style={{
@@ -791,7 +796,7 @@ export default function LausannePage() {
                       {p.name}
                     </p>
                     <p style={{ fontSize: 13, color: "var(--text-2)", margin: "4px 0 0" }}>
-                      {p.note}
+                      {tr(p.note)}
                     </p>
                   </div>
                 ))}
@@ -808,7 +813,7 @@ export default function LausannePage() {
                   marginBottom: 12,
                 }}
               >
-                Health &amp; Safety
+                {tr("Health & Safety")}
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {health.map((h) => (
@@ -827,13 +832,13 @@ export default function LausannePage() {
                       {h.name}
                     </a>
                     <p style={{ fontSize: 13, color: "var(--text-2)", margin: "4px 0 0" }}>
-                      {h.note}
+                      {tr(h.note)}
                     </p>
                   </div>
                 ))}
               </div>
               <p style={{ fontSize: 13, color: "var(--text-3)", marginTop: 10 }}>
-                Late-night pharmacies: Pharmacie de la Gare (near Lausanne HB) and Pharmacie Principale.
+                {tr("Late-night pharmacies: Pharmacie de la Gare (near Lausanne HB) and Pharmacie Principale.")}
               </p>
             </div>
 
@@ -847,7 +852,7 @@ export default function LausannePage() {
                   marginBottom: 12,
                 }}
               >
-                Culture &amp; Sport
+                {tr("Culture & Sport")}
               </h3>
               <div
                 style={{
@@ -872,7 +877,7 @@ export default function LausannePage() {
                       {c.name}
                     </a>
                     <p style={{ fontSize: 13, color: "var(--text-2)", margin: "4px 0 0" }}>
-                      {c.note}
+                      {tr(c.note)}
                     </p>
                   </div>
                 ))}
@@ -883,40 +888,40 @@ export default function LausannePage() {
 
         {/* ── SECTION 5: Indian Food & Grocery ── */}
         <section style={{ marginBottom: 56 }}>
-          <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>Indian Restaurants &amp; Grocery</h2>
-          <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 24 }}>Indian dining and grocery in Lausanne — links open in Google Maps.</p>
+          <h2 style={{ fontSize: 20, fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>{tr("Indian Restaurants & Grocery")}</h2>
+          <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 24 }}>{tr("Indian dining and grocery in Lausanne — links open in Google Maps.")}</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
 
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: "20px 22px" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>Restaurants</h3>
+              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>{tr("Restaurants")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: "Bollywood Lausanne", note: "Flon district — generous curries, popular with EPFL crowd", href: "https://maps.google.com/?q=Bollywood+Restaurant+Lausanne" },
-                  { name: "India Gate Lausanne", note: "Near the train station, classic tandoori menu", href: "https://maps.google.com/?q=India+Gate+Restaurant+Lausanne" },
-                  { name: "Namaste Lausanne", note: "Vegetarian-friendly, south of the lake", href: "https://maps.google.com/?q=Namaste+Restaurant+Lausanne+Switzerland" },
-                  { name: "Taj Mahal Lausanne", note: "Classic North Indian near city centre", href: "https://maps.google.com/?q=Taj+Mahal+Restaurant+Lausanne+Switzerland" },
-                  { name: "More on Maps →", note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Lausanne+Switzerland" },
+                  { name: tr("Bollywood Lausanne"), note: "Flon district — generous curries, popular with EPFL crowd", href: "https://maps.google.com/?q=Bollywood+Restaurant+Lausanne" },
+                  { name: tr("India Gate Lausanne"), note: "Near the train station, classic tandoori menu", href: "https://maps.google.com/?q=India+Gate+Restaurant+Lausanne" },
+                  { name: tr("Namaste Lausanne"), note: "Vegetarian-friendly, south of the lake", href: "https://maps.google.com/?q=Namaste+Restaurant+Lausanne+Switzerland" },
+                  { name: tr("Taj Mahal Lausanne"), note: "Classic North Indian near city centre", href: "https://maps.google.com/?q=Taj+Mahal+Restaurant+Lausanne+Switzerland" },
+                  { name: tr("More on Maps →"), note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Lausanne+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{r.note}</span>
+                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
             </div>
 
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: "20px 22px" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>Indian &amp; Asian Groceries</h3>
+              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>{tr("Indian & Asian Groceries")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: "Asia Market Lausanne", note: "Rue de Genève — Indian spices, basmati, lentils", href: "https://maps.google.com/?q=Asia+Market+Lausanne+Switzerland" },
-                  { name: "Exotic Food Lausanne", note: "South Asian and tropical products", href: "https://maps.google.com/?q=Exotic+Food+Lausanne+Switzerland" },
-                  { name: "Sri Lanka Supermarket", note: "Indian and Sri Lankan groceries, central Lausanne", href: "https://maps.google.com/?q=Sri+Lanka+Supermarket+Lausanne+Switzerland" },
-                  { name: "More on Maps →", note: "Browse all Indian grocery stores", href: "https://www.google.com/maps/search/Indian+grocery+store+Lausanne+Switzerland" },
+                  { name: tr("Asia Market Lausanne"), note: "Rue de Genève — Indian spices, basmati, lentils", href: "https://maps.google.com/?q=Asia+Market+Lausanne+Switzerland" },
+                  { name: tr("Exotic Food Lausanne"), note: "South Asian and tropical products", href: "https://maps.google.com/?q=Exotic+Food+Lausanne+Switzerland" },
+                  { name: tr("Sri Lanka Supermarket"), note: "Indian and Sri Lankan groceries, central Lausanne", href: "https://maps.google.com/?q=Sri+Lanka+Supermarket+Lausanne+Switzerland" },
+                  { name: tr("More on Maps →"), note: "Browse all Indian grocery stores", href: "https://www.google.com/maps/search/Indian+grocery+store+Lausanne+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{r.note}</span>
+                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
@@ -935,7 +940,7 @@ export default function LausannePage() {
               marginBottom: 20,
             }}
           >
-            Emergency &amp; Contacts
+            {tr("Emergency & Contacts")}
           </h2>
 
           {/* Emergency numbers grid */}
@@ -958,7 +963,7 @@ export default function LausannePage() {
                 marginBottom: 16,
               }}
             >
-              Swiss Emergency Numbers
+              {tr("Swiss Emergency Numbers")}
             </p>
             <div
               style={{
@@ -991,7 +996,7 @@ export default function LausannePage() {
                   >
                     {e.number}
                   </span>
-                  <span style={{ fontSize: 12, color: "var(--text-3)" }}>{e.label}</span>
+                  <span style={{ fontSize: 12, color: "var(--text-3)" }}>{tr(e.label)}</span>
                 </div>
               ))}
             </div>
@@ -1020,7 +1025,7 @@ export default function LausannePage() {
                     minWidth: 220,
                   }}
                 >
-                  {c.label}
+                  {tr(c.label)}
                 </span>
                 <a
                   href={c.url}
@@ -1033,7 +1038,7 @@ export default function LausannePage() {
                     fontWeight: 500,
                   }}
                 >
-                  {c.value}
+                  {tr(c.value)}
                 </a>
               </div>
             ))}

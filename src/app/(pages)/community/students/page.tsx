@@ -1,16 +1,20 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Indian Students in Switzerland — ETH, EPFL, Visa Guide",
-  description: "Guide for Indian students in Switzerland — InSAZ ETH Zurich, EPFL Indian students, Swiss student visa blocked account, scholarships, and cost of living tips.",
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+  title: tr("Indian Students in Switzerland — ETH, EPFL, Visa Guide"),
+  description: tr("Guide for Indian students in Switzerland — InSAZ ETH Zurich, EPFL Indian students, Swiss student visa blocked account, scholarships, and cost of living tips."),
   keywords: ["Indian students Switzerland", "InSAZ ETH Zurich", "EPFL Indian students", "Swiss student visa blocked account", "Indian student association Switzerland", "cost of living Lausanne EPFL Indian student"],
   openGraph: {
-    title: "Indian Students in Switzerland — ETH, EPFL, Visa Guide",
-    description: "Guide for Indian students in Switzerland — InSAZ ETH Zurich, EPFL Indian students, Swiss student visa blocked account, scholarships, and cost of living tips.",
+    title: tr("Indian Students in Switzerland — ETH, EPFL, Visa Guide"),
+    description: tr("Guide for Indian students in Switzerland — InSAZ ETH Zurich, EPFL Indian students, Swiss student visa blocked account, scholarships, and cost of living tips."),
   },
-};
+  };
+}
 
 const cantonal: { name: string; url: string; city: string; rank: string; desc: string }[] = [
   { name: "ETH Zurich", url: "https://www.ethz.ch", city: "Zurich", rank: "#7 QS World", desc: "Switzerland's premier technical university. Many Master's in English. Strong Indian community (InSAZ)." },
@@ -64,76 +68,77 @@ const scholarships = [
   { name: "SNSF Doc.CH", url: "https://www.snf.ch/en/GBkQmrFv8tVWGvk8/funding/projects/doc-ch", desc: "Swiss National Science Foundation doctoral scholarships in humanities and social sciences." },
 ];
 
-export default function StudentsPage() {
+export default async function StudentsPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Indian Students in Switzerland"
-        subtitle="Universities, scholarships, student associations and visa information for Indian students in Switzerland."
-        badge="🎓 Student Guide"
+        title={tr("Indian Students in Switzerland")}
+        subtitle={tr("Universities, scholarships, student associations and visa information for Indian students in Switzerland.")}
+        badge={tr("🎓 Student Guide")}
         heroImage="/images/heroes/community-students.webp"
-        heroImageAlt="Indian students in Switzerland"
+        heroImageAlt={tr("Indian students in Switzerland")}
         heroImagePosition="center 50%"
-        breadcrumbs={[{ label: "Community", href: "/community" }, { label: "Students" }]}
+        breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Students") }]}
       />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Cantonal & Federal Universities</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Switzerland has 12 cantonal universities plus the two federal polytechnics (ETH/EPFL) — all publicly funded and research-intensive.</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Cantonal & Federal Universities")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Switzerland has 12 cantonal universities plus the two federal polytechnics (ETH/EPFL) — all publicly funded and research-intensive.")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {cantonal.map((u) => (
               <a key={u.name} href={u.url} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-5 card-hover block group">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <OrgLogo name={u.name} />
                   <h3 className="font-semibold text-sm leading-tight group-hover:text-blue-400 transition-colors" style={{ color: "var(--text)" }}>{u.name}</h3>
-                  <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">{u.city}</span>
+                  <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">{tr(u.city)}</span>
                 </div>
-                <p className="text-xs text-blue-400 mb-1">{u.rank}</p>
-                <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{u.desc}</p>
+                <p className="text-xs text-blue-400 mb-1">{tr(u.rank)}</p>
+                <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(u.desc)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Universities of Applied Sciences (Fachhochschulen)</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Practice-oriented degrees with strong industry ties. Many offer English-taught Master's programmes and sponsored placements.</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Universities of Applied Sciences (Fachhochschulen)")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Practice-oriented degrees with strong industry ties. Many offer English-taught Master's programmes and sponsored placements.")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {fachhochschulen.map((u) => (
               <a key={u.name} href={u.url} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-5 card-hover block group">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <OrgLogo name={u.name} />
                   <h3 className="font-semibold text-sm leading-tight group-hover:text-indigo-400 transition-colors" style={{ color: "var(--text)" }}>{u.name}</h3>
-                  <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/20">{u.city}</span>
+                  <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/20">{tr(u.city)}</span>
                 </div>
-                <p className="text-xs text-indigo-400 mb-1">{u.focus}</p>
-                <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{u.desc}</p>
+                <p className="text-xs text-indigo-400 mb-1">{tr(u.focus)}</p>
+                <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(u.desc)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Arts, Music & Design Schools</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Switzerland's conservatories and art academies are internationally recognised — strong in music performance, fine arts, and design.</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Arts, Music & Design Schools")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Switzerland's conservatories and art academies are internationally recognised — strong in music performance, fine arts, and design.")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {artsUniversities.map((u) => (
               <a key={u.name} href={u.url} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-5 card-hover block group">
                 <div className="flex items-start justify-between gap-2 mb-2">
                   <OrgLogo name={u.name} />
                   <h3 className="font-semibold text-sm leading-tight group-hover:text-pink-400 transition-colors" style={{ color: "var(--text)" }}>{u.name}</h3>
-                  <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-400 border border-pink-500/20">{u.city}</span>
+                  <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-400 border border-pink-500/20">{tr(u.city)}</span>
                 </div>
-                <p className="text-xs text-pink-400 mb-1">{u.focus}</p>
-                <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{u.desc}</p>
+                <p className="text-xs text-pink-400 mb-1">{tr(u.focus)}</p>
+                <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(u.desc)}</p>
               </a>
             ))}
           </div>
         </section>
 
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Indian Student Associations</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Connect with fellow Indian students at Swiss universities</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Indian Student Associations")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Connect with fellow Indian students at Swiss universities")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {associations.map((a) =>
               a.url ? (
@@ -141,18 +146,18 @@ export default function StudentsPage() {
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <OrgLogo name={a.name} />
                     <h3 className="font-semibold text-sm leading-tight group-hover:text-blue-400 transition-colors" style={{ color: "var(--text)" }}>{a.name}</h3>
-                    <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">{a.city}</span>
+                    <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">{tr(a.city)}</span>
                   </div>
-                  <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{a.desc}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(a.desc)}</p>
                 </a>
               ) : (
                 <div key={a.name} className="glass rounded-xl p-5">
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <OrgLogo name={a.name} />
                     <h3 className="font-semibold text-sm leading-tight" style={{ color: "var(--text)" }}>{a.name}</h3>
-                    <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">{a.city}</span>
+                    <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/20">{tr(a.city)}</span>
                   </div>
-                  <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{a.desc}</p>
+                  <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(a.desc)}</p>
                 </div>
               )
             )}
@@ -160,14 +165,14 @@ export default function StudentsPage() {
         </section>
 
         <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>Scholarships & Funding</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>Scholarships open to Indian students studying in Switzerland</p>
+          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Scholarships & Funding")}</h2>
+          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Scholarships open to Indian students studying in Switzerland")}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {scholarships.map((s) => (
               <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-5 card-hover block group">
                 <OrgLogo name={s.name} />
                 <h3 className="font-semibold text-sm leading-tight group-hover:text-blue-400 transition-colors mb-2" style={{ color: "var(--text)" }}>{s.name}</h3>
-                <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{s.desc}</p>
+                <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(s.desc)}</p>
               </a>
             ))}
           </div>
@@ -175,26 +180,26 @@ export default function StudentsPage() {
 
         <section>
           <div className="glass rounded-2xl p-6">
-            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>Student Visa & Permit</h2>
+            <h2 className="text-xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Student Visa & Permit")}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 text-sm">
               <div style={{ color: "var(--text-2)" }}>
-                <h3 className="font-semibold text-blue-400 mb-3">Before Arrival</h3>
+                <h3 className="font-semibold text-blue-400 mb-3">{tr("Before Arrival")}</h3>
                 <ul className="space-y-2">
-                  <li>• Apply for a student visa (Type D) at the Swiss Embassy in India</li>
-                  <li>• You need an admission letter from a Swiss university</li>
-                  <li>• Proof of financial means: CHF 21,000/year minimum</li>
-                  <li>• Health insurance arranged before or immediately on arrival</li>
+                  <li>{tr("• Apply for a student visa (Type D) at the Swiss Embassy in India")}</li>
+                  <li>{tr("• You need an admission letter from a Swiss university")}</li>
+                  <li>{tr("• Proof of financial means: CHF 21,000/year minimum")}</li>
+                  <li>{tr("• Health insurance arranged before or immediately on arrival")}</li>
                 </ul>
               </div>
               <div style={{ color: "var(--text-2)" }}>
-                <h3 className="font-semibold text-blue-400 mb-3">After Arrival</h3>
+                <h3 className="font-semibold text-blue-400 mb-3">{tr("After Arrival")}</h3>
                 <ul className="space-y-2">
-                  <li>• Register at local commune (Gemeinde/Commune) within 14 days</li>
-                  <li>• Apply for Residence Permit B (student) at cantonal migration office</li>
-                  <li>• Work permitted up to 15 hours/week during semester</li>
-                  <li>• Full permit details at SEM:</li>
+                  <li>{tr("• Register at local commune (Gemeinde/Commune) within 14 days")}</li>
+                  <li>{tr("• Apply for Residence Permit B (student) at cantonal migration office")}</li>
+                  <li>{tr("• Work permitted up to 15 hours/week during semester")}</li>
+                  <li>{tr("• Full permit details at SEM:")}</li>
                 </ul>
-                <a href="https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht-eu_efta/ausweis-b--auslaender.html" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-blue-400 hover:text-blue-300 text-xs">sem.admin.ch — Permit B details</a>
+                <a href="https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht-eu_efta/ausweis-b--auslaender.html" target="_blank" rel="noopener noreferrer" className="mt-2 inline-block text-blue-400 hover:text-blue-300 text-xs">{tr("sem.admin.ch — Permit B details")}</a>
               </div>
             </div>
           </div>

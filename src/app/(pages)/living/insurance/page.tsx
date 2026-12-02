@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
 // Sources (checked 28 Nov 2026):
 //  FOPH, health insurance obligation (3 months, retroactive cover, newborns, ends when moving abroad):
@@ -29,12 +30,15 @@ const PRIMINFO = "https://www.priminfo.admin.ch/";
 const SKS = "https://www.konsumentenschutz.ch/";
 const CHECKED = "28 November 2026";
 
-export const metadata: Metadata = {
-  title: "Insurance in Switzerland: What Is Compulsory and What You Need (2026)",
-  description: "Which insurances are compulsory in Switzerland: health, accident, car liability, contents in some cantons. Plus liability, legal protection, checklists and switching rules.",
-  keywords: ["insurance switzerland compulsory", "mandatory insurance switzerland", "household contents insurance switzerland", "liability insurance switzerland expat", "legal protection insurance switzerland", "cancel insurance switzerland", "insurance switzerland newcomers"],
-  alternates: { canonical: "https://indiaspora.ch/living/insurance" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Insurance in Switzerland: What Is Compulsory and What You Need (2026)"),
+    description: tr("Which insurances are compulsory in Switzerland: health, accident, car liability, contents in some cantons. Plus liability, legal protection, checklists and switching rules."),
+    keywords: ["insurance switzerland compulsory", "mandatory insurance switzerland", "household contents insurance switzerland", "liability insurance switzerland expat", "legal protection insurance switzerland", "cancel insurance switzerland", "insurance switzerland newcomers"],
+    alternates: { canonical: "https://indiaspora.ch/living/insurance" },
+  };
+}
 
 const card = "glass rounded-2xl p-6";
 const h2 = "text-2xl font-bold mb-4";
@@ -102,45 +106,47 @@ const PAGE_FAQS: Faq[] = [
   { q: "Where can I compare insurance neutrally?", a: "For basic health insurance, use the federal premium calculator priminfo.admin.ch. For other products, the Swiss consumer protection foundation (konsumentenschutz.ch) offers neutral information." },
 ];
 
-export default function InsurancePage() {
+export default async function InsurancePage() {
+  const tr = await getTr();
   const faqLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: PAGE_FAQS.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   return (
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <PageHeader
-        title="Insurance in Switzerland"
-        subtitle="What is compulsory, what is worth having, and how to arrange, compare and cancel it. For newcomers and long-term residents."
-        badge="Living guide"
+        title={tr("Insurance in Switzerland")}
+        subtitle={tr("What is compulsory, what is worth having, and how to arrange, compare and cancel it. For newcomers and long-term residents.")}
+        badge={tr("Living guide")}
         heroImage="/images/heroes/living-insurance.webp"
-        breadcrumbs={[{ label: "Living", href: "/living" }, { label: "Insurance" }]}
+        breadcrumbs={[{ label: tr("Living"), href: tr.href("/living") }, { label: tr("Insurance") }]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)", lineHeight: 1.75 }}>
         <div className={card}>
-          <p className="font-semibold" style={{ color: "var(--text)" }}>In short</p>
+          <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("In short")}</p>
           <ul className="mt-2 space-y-1">
-            <li>• <strong>Health insurance is compulsory</strong> for every family member: take it out within <strong>3 months</strong> of arrival or birth. <a href={BAG_HEALTH} {...ext} style={a}>FOPH</a></li>
-            <li>• <strong>Accident insurance</strong> comes through your employer. From <strong>8 hours/week</strong> with one employer it also covers accidents outside work. <a href={BAG_UVG} {...ext} style={a}>FOPH</a></li>
-            <li>• Non-working spouse and children: include <strong>accident cover in their health insurance</strong>.</li>
-            <li>• <strong>Car liability</strong> is compulsory to drive. In <strong>Vaud</strong>, insuring household contents against fire and natural hazards (with ECA) is compulsory.</li>
-            <li>• <strong>Liability</strong> and <strong>contents</strong> insurance are voluntary in most places but very common; landlords often ask for liability cover. Zurich requires it for dogs.</li>
-            <li>• You can withdraw from a new private contract within <strong>14 days</strong>, and cancel any contract after <strong>3 years</strong> with <strong>3 months&apos; notice</strong> (VVG).</li>
+            <li>• <strong>{tr("Health insurance is compulsory")}</strong>{" "}{tr("for every family member: take it out within")}{" "}<strong>{tr("3 months")}</strong>{" "}{tr("of arrival or birth.")}{" "}<a href={BAG_HEALTH} {...ext} style={a}>{tr("FOPH")}</a></li>
+            <li>• <strong>{tr("Accident insurance")}</strong>{" "}{tr("comes through your employer. From")}{" "}<strong>{tr("8 hours/week")}</strong>{" "}{tr("with one employer it also covers accidents outside work.")}{" "}<a href={BAG_UVG} {...ext} style={a}>{tr("FOPH")}</a></li>
+            <li>{tr("• Non-working spouse and children: include")}{" "}<strong>{tr("accident cover in their health insurance")}</strong>.</li>
+            <li>• <strong>{tr("Car liability")}</strong>{" "}{tr("is compulsory to drive. In")}{" "}<strong>{tr("Vaud")}</strong>{tr(", insuring household contents against fire and natural hazards (with ECA) is compulsory.")}</li>
+            <li>• <strong>{tr("Liability")}</strong>{" "}{tr("and")}{" "}<strong>{tr("contents")}</strong>{" "}{tr("insurance are voluntary in most places but very common; landlords often ask for liability cover. Zurich requires it for dogs.")}</li>
+            <li>{tr("• You can withdraw from a new private contract within")}{" "}<strong>{tr("14 days")}</strong>{tr(", and cancel any contract after")}{" "}<strong>{tr("3 years")}</strong>{" "}{tr("with")}{" "}<strong>{tr("3 months' notice")}</strong>{" "}{tr("(VVG).")}</li>
           </ul>
-          <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>Information checked {CHECKED}. This is general information, not insurance advice. Rules differ by canton: confirm with your canton and insurer.</p>
+          <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>{tr("Information checked")}{" "}{CHECKED}{tr(". This is general information, not insurance advice. Rules differ by canton: confirm with your canton and insurer.")}</p>
         </div>
 
         <section>
-          <h2 className={h2} style={{ color: "var(--text)" }}>Compulsory vs recommended: overview</h2>
+          <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Compulsory vs recommended: overview")}</h2>
           <div style={{ overflowX: "auto" }}>
             <table className="w-full text-sm" style={{ borderCollapse: "collapse", fontVariantNumeric: "tabular-nums", minWidth: 640 }}>
               <thead><tr style={{ borderBottom: "1px solid var(--border-2)", color: "var(--text)" }}>
-                <th className="text-left py-2 pr-3">Insurance</th><th className="text-left py-2 px-2">Compulsory?</th><th className="text-left py-2 px-2">Typical trigger / why</th><th className="text-left py-2 pl-2">Where to arrange</th></tr></thead>
+                <th className="text-left py-2 pr-3">{tr("Insurance")}</th><th className="text-left py-2 px-2">{tr("Compulsory?")}</th><th className="text-left py-2 px-2">{tr("Typical trigger / why")}</th><th className="text-left py-2 pl-2">{tr("Where to arrange")}</th></tr></thead>
               <tbody>{ROWS.map(r => (
                 <tr key={r.name} style={{ borderBottom: "1px solid var(--border)", verticalAlign: "top" }}>
-                  <td className="py-2 pr-3 font-semibold" style={{ color: "var(--text)" }}>{r.name}</td>
-                  <td className="py-2 px-2">{r.compulsory}</td>
-                  <td className="py-2 px-2">{r.why}{r.src && <> (<a href={r.src} {...ext} style={a}>source</a>)</>}</td>
-                  <td className="py-2 pl-2">{r.where}</td>
+                  <td className="py-2 pr-3 font-semibold" style={{ color: "var(--text)" }}>{tr(r.name)}</td>
+                  <td className="py-2 px-2">{tr(r.compulsory)}</td>
+                  <td className="py-2 px-2">{tr(r.why)}{r.src && <> (<a href={r.src} {...ext} style={a}>{tr("source")}</a>)</>}</td>
+                  <td className="py-2 pl-2">{tr(r.where)}</td>
                 </tr>
               ))}</tbody>
             </table>
@@ -148,98 +154,98 @@ export default function InsurancePage() {
         </section>
 
         <section>
-          <h2 className={h2} style={{ color: "var(--text)" }}>First-week insurance checklist for a family</h2>
+          <h2 className={h2} style={{ color: "var(--text)" }}>{tr("First-week insurance checklist for a family")}</h2>
           <ol className="space-y-2 list-decimal pl-5">
-            <li><strong>Register with your commune</strong>, then choose a health insurer for <em>each</em> family member (each person is insured individually). Deadline: 3 months. Compare premiums on <a href={PRIMINFO} {...ext} style={a}>priminfo.admin.ch</a>. Details: <Link href="/living/krankenkasse" style={a}>Krankenkasse guide</Link>.</li>
-            <li><strong>Accident cover:</strong> if you are employed at least 8 h/week, your employer covers you. For a non-working spouse and the children, ask the health insurer to include accident cover.</li>
-            <li><strong>Before signing a lease:</strong> check whether the landlord wants proof of private liability insurance.</li>
-            <li><strong>On moving in:</strong> decide on household contents insurance. In Vaud, contact an ECA agency on arrival, as contents must be insured against fire and natural hazards (<a href={VD_ECA} {...ext} style={a}>vd.ch</a>). In other cantons ask the cantonal building insurance or commune.</li>
-            <li><strong>Car:</strong> order a liability insurance certificate from a Swiss insurer before registering the vehicle (<a href={BS_CAR} {...ext} style={a}>example: Basel-Stadt</a>). See <Link href="/living/driving-license" style={a}>driving licence</Link>.</li>
-            <li><strong>Dog:</strong> check your canton&apos;s dog rules. Zurich requires liability cover of at least CHF 1 million for every dog (<a href={ZH_DOGS} {...ext} style={a}>zh.ch</a>).</li>
-            <li><strong>Later:</strong> consider legal protection, travel, and life/risk insurance or pillar 3a (<Link href="/living/pension" style={a}>pension guide</Link>).</li>
+            <li><strong>{tr("Register with your commune")}</strong>{tr(", then choose a health insurer for")}{" "}<em>{tr("each")}</em>{" "}{tr("family member (each person is insured individually). Deadline: 3 months. Compare premiums on")}{" "}<a href={PRIMINFO} {...ext} style={a}>priminfo.admin.ch</a>{tr(". Details:")}{" "}<Link href={tr.href("/living/krankenkasse")} style={a}>{tr("Krankenkasse guide")}</Link>.</li>
+            <li><strong>{tr("Accident cover:")}</strong>{" "}{tr("if you are employed at least 8 h/week, your employer covers you. For a non-working spouse and the children, ask the health insurer to include accident cover.")}</li>
+            <li><strong>{tr("Before signing a lease:")}</strong>{" "}{tr("check whether the landlord wants proof of private liability insurance.")}</li>
+            <li><strong>{tr("On moving in:")}</strong>{" "}{tr("decide on household contents insurance. In Vaud, contact an ECA agency on arrival, as contents must be insured against fire and natural hazards (")}<a href={VD_ECA} {...ext} style={a}>vd.ch</a>{tr("). In other cantons ask the cantonal building insurance or commune.")}</li>
+            <li><strong>{tr("Car:")}</strong>{" "}{tr("order a liability insurance certificate from a Swiss insurer before registering the vehicle (")}<a href={BS_CAR} {...ext} style={a}>{tr("example: Basel-Stadt")}</a>{tr("). See")}{" "}<Link href={tr.href("/living/driving-license")} style={a}>{tr("driving licence")}</Link>.</li>
+            <li><strong>{tr("Dog:")}</strong>{" "}{tr("check your canton's dog rules. Zurich requires liability cover of at least CHF 1 million for every dog (")}<a href={ZH_DOGS} {...ext} style={a}>zh.ch</a>).</li>
+            <li><strong>{tr("Later:")}</strong>{" "}{tr("consider legal protection, travel, and life/risk insurance or pillar 3a (")}<Link href={tr.href("/living/pension")} style={a}>{tr("pension guide")}</Link>).</li>
           </ol>
         </section>
 
         <section>
-          <h2 className={h2} style={{ color: "var(--text)" }}>The main types explained</h2>
+          <h2 className={h2} style={{ color: "var(--text)" }}>{tr("The main types explained")}</h2>
           <div className="space-y-4">
-            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Health insurance</h3><p>Compulsory for all residents. If you enrol within 3 months, cover and premiums start from the beginning of your residence and costs since then are reimbursed. If late, cover starts only on enrolment and a surcharge may apply unless the delay is justified (<a href={BAG_HEALTH} {...ext} style={a}>FOPH</a>). Everything else (deductibles, models, supplementary cover) is in our <Link href="/living/krankenkasse" style={a}>Krankenkasse guide</Link>.</p></div>
-            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Accident insurance (UVG / LAA)</h3><p>Every person employed in Switzerland is insured against occupational accidents and illnesses. People who work at least 8 hours a week for the same employer are also insured against non-occupational accidents. Unemployed and non-employed people must have accident cover as part of their health insurance (<a href={BAG_UVG} {...ext} style={a}>FOPH</a>). If you are fully covered by UVG, ask your health insurer whether you can exclude accident cover there.</p></div>
-            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Household contents (Hausrat / ménage)</h3><p>Covers your own belongings. In Vaud, every person or business domiciled in the canton must insure their contents with ECA against fire and natural hazards; newcomers already insured with a licensed Swiss insurer may keep that contract until it expires, but for no more than five years (<a href={VD_ECA} {...ext} style={a}>vd.ch</a>). Theft and water damage are separate, voluntary cover. Rules differ in other cantons.</p></div>
-            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Private liability (Privathaftpflicht / RC privée)</h3><p>Pays for damage you or your family cause to other people or their property, e.g. to a rented flat. It is not compulsory by federal law, but landlords often ask for it. Contents insurance does not cover damage to others. Zurich requires liability cover of at least CHF 1 million for all dogs (<a href={ZH_DOGS} {...ext} style={a}>zh.ch</a>).</p></div>
-            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Legal protection (Rechtsschutz / protection juridique)</h3><p>Voluntary. Pays lawyer and procedure costs within the policy limits. Policies are often split into private, tenancy, employment and traffic modules: check that the ones you need are included and note any waiting period in the terms. Tenants can also get advice from tenants&apos; associations (<Link href="/living/legal" style={a}>legal guide</Link>).</p></div>
-            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Car insurance</h3><p>Liability insurance is compulsory: a vehicle may only be used on public roads if liability insurance has been taken out. Your insurer sends the certificate electronically to the road traffic office; there is no cover before the date on the certificate (<a href={BS_CAR} {...ext} style={a}>bs.ch</a>). Partial and fully comprehensive cover (Teilkasko / Vollkasko) are voluntary.</p></div>
-            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>Travel, life and pillar 3a</h3><p>All voluntary. Check what your health insurance and credit cards already cover abroad before buying travel insurance. For parents visiting from India, see <Link href="/living/parents-visiting" style={a}>parents visiting</Link>. Life/risk insurance and pillar 3a are covered in the <Link href="/living/pension" style={a}>pension guide</Link>.</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr("Health insurance")}</h3><p>{tr("Compulsory for all residents. If you enrol within 3 months, cover and premiums start from the beginning of your residence and costs since then are reimbursed. If late, cover starts only on enrolment and a surcharge may apply unless the delay is justified (")}<a href={BAG_HEALTH} {...ext} style={a}>{tr("FOPH")}</a>{tr("). Everything else (deductibles, models, supplementary cover) is in our")}{" "}<Link href={tr.href("/living/krankenkasse")} style={a}>{tr("Krankenkasse guide")}</Link>.</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr("Accident insurance (UVG / LAA)")}</h3><p>{tr("Every person employed in Switzerland is insured against occupational accidents and illnesses. People who work at least 8 hours a week for the same employer are also insured against non-occupational accidents. Unemployed and non-employed people must have accident cover as part of their health insurance (")}<a href={BAG_UVG} {...ext} style={a}>{tr("FOPH")}</a>{tr("). If you are fully covered by UVG, ask your health insurer whether you can exclude accident cover there.")}</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr("Household contents (Hausrat / ménage)")}</h3><p>{tr("Covers your own belongings. In Vaud, every person or business domiciled in the canton must insure their contents with ECA against fire and natural hazards; newcomers already insured with a licensed Swiss insurer may keep that contract until it expires, but for no more than five years (")}<a href={VD_ECA} {...ext} style={a}>vd.ch</a>{tr("). Theft and water damage are separate, voluntary cover. Rules differ in other cantons.")}</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr("Private liability (Privathaftpflicht / RC privée)")}</h3><p>{tr("Pays for damage you or your family cause to other people or their property, e.g. to a rented flat. It is not compulsory by federal law, but landlords often ask for it. Contents insurance does not cover damage to others. Zurich requires liability cover of at least CHF 1 million for all dogs (")}<a href={ZH_DOGS} {...ext} style={a}>zh.ch</a>).</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr("Legal protection (Rechtsschutz / protection juridique)")}</h3><p>{tr("Voluntary. Pays lawyer and procedure costs within the policy limits. Policies are often split into private, tenancy, employment and traffic modules: check that the ones you need are included and note any waiting period in the terms. Tenants can also get advice from tenants' associations (")}<Link href={tr.href("/living/legal")} style={a}>{tr("legal guide")}</Link>).</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr("Car insurance")}</h3><p>{tr("Liability insurance is compulsory: a vehicle may only be used on public roads if liability insurance has been taken out. Your insurer sends the certificate electronically to the road traffic office; there is no cover before the date on the certificate (")}<a href={BS_CAR} {...ext} style={a}>bs.ch</a>{tr("). Partial and fully comprehensive cover (Teilkasko / Vollkasko) are voluntary.")}</p></div>
+            <div><h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr("Travel, life and pillar 3a")}</h3><p>{tr("All voluntary. Check what your health insurance and credit cards already cover abroad before buying travel insurance. For parents visiting from India, see")}{" "}<Link href={tr.href("/living/parents-visiting")} style={a}>{tr("parents visiting")}</Link>{tr(". Life/risk insurance and pillar 3a are covered in the")}{" "}<Link href={tr.href("/living/pension")} style={a}>{tr("pension guide")}</Link>.</p></div>
           </div>
         </section>
 
         <section>
-          <h2 className={h2} style={{ color: "var(--text)" }}>Already living here: review, switch and adjust</h2>
-          <p>For private insurance (contents, liability, legal protection, car, travel, life), the Insurance Contract Act sets these minimum rules (<a href={VVG} {...ext} style={a}>VVG, fedlex</a>):</p>
+          <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Already living here: review, switch and adjust")}</h2>
+          <p>{tr("For private insurance (contents, liability, legal protection, car, travel, life), the Insurance Contract Act sets these minimum rules (")}<a href={VVG} {...ext} style={a}>{tr("VVG, fedlex")}</a>):</p>
           <div className="mt-3" style={{ overflowX: "auto" }}>
             <table className="w-full text-sm" style={{ borderCollapse: "collapse", fontVariantNumeric: "tabular-nums", minWidth: 520 }}>
               <thead><tr style={{ borderBottom: "1px solid var(--border-2)", color: "var(--text)" }}>
-                <th className="text-left py-2 pr-3">Situation</th><th className="text-left py-2 px-2">Rule</th><th className="text-left py-2 pl-2">Form</th></tr></thead>
+                <th className="text-left py-2 pr-3">{tr("Situation")}</th><th className="text-left py-2 px-2">{tr("Rule")}</th><th className="text-left py-2 pl-2">{tr("Form")}</th></tr></thead>
               <tbody>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">Just signed and changed your mind</td><td className="py-2 px-2">Withdraw within <strong>14 days</strong> (Art. 2a)</td><td className="py-2 pl-2">Written or provable text form</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">Long contract (e.g. 5 or 10 years)</td><td className="py-2 px-2">Cancel at end of year <strong>3</strong> or any later year, <strong>3 months&apos; notice</strong> (Art. 35a)</td><td className="py-2 pl-2">Written or provable text form</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">Basic health insurance</td><td className="py-2 px-2">Separate rules (KVG). See <Link href="/living/krankenkasse" style={a}>Krankenkasse guide</Link></td><td className="py-2 pl-2">Compare on <a href={PRIMINFO} {...ext} style={a}>priminfo</a></td></tr>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">Changing car insurer</td><td className="py-2 px-2">New certificate must reach the road traffic office by the time old cover ends (<a href={BS_CAR} {...ext} style={a}>bs.ch</a>)</td><td className="py-2 pl-2">New insurer sends it</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">{tr("Just signed and changed your mind")}</td><td className="py-2 px-2">{tr("Withdraw within")}{" "}<strong>{tr("14 days")}</strong>{" "}{tr("(Art. 2a)")}</td><td className="py-2 pl-2">{tr("Written or provable text form")}</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">{tr("Long contract (e.g. 5 or 10 years)")}</td><td className="py-2 px-2">{tr("Cancel at end of year")}{" "}<strong>3</strong>{" "}{tr("or any later year,")}{" "}<strong>{tr("3 months' notice")}</strong>{" "}{tr("(Art. 35a)")}</td><td className="py-2 pl-2">{tr("Written or provable text form")}</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">{tr("Basic health insurance")}</td><td className="py-2 px-2">{tr("Separate rules (KVG). See")}{" "}<Link href={tr.href("/living/krankenkasse")} style={a}>{tr("Krankenkasse guide")}</Link></td><td className="py-2 pl-2">{tr("Compare on")}{" "}<a href={PRIMINFO} {...ext} style={a}>{tr("priminfo")}</a></td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3">{tr("Changing car insurer")}</td><td className="py-2 px-2">{tr("New certificate must reach the road traffic office by the time old cover ends (")}<a href={BS_CAR} {...ext} style={a}>bs.ch</a>)</td><td className="py-2 pl-2">{tr("New insurer sends it")}</td></tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-3">Your policy terms (AVB / CGA) may give you extra exit rights, for example after a claim or a premium increase. Read them before you cancel.</p>
+          <p className="mt-3">{tr("Your policy terms (AVB / CGA) may give you extra exit rights, for example after a claim or a premium increase. Read them before you cancel.")}</p>
 
-          <h3 className="font-semibold mt-6" style={{ color: "var(--text)" }}>Life events: when to review your cover</h3>
+          <h3 className="font-semibold mt-6" style={{ color: "var(--text)" }}>{tr("Life events: when to review your cover")}</h3>
           <div className="mt-2" style={{ overflowX: "auto" }}>
             <table className="w-full text-sm" style={{ borderCollapse: "collapse", minWidth: 520 }}>
               <thead><tr style={{ borderBottom: "1px solid var(--border-2)", color: "var(--text)" }}>
-                <th className="text-left py-2 pr-3">Event</th><th className="text-left py-2 pl-2">What to check</th></tr></thead>
+                <th className="text-left py-2 pr-3">{tr("Event")}</th><th className="text-left py-2 pl-2">{tr("What to check")}</th></tr></thead>
               <tbody>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Baby born</td><td className="py-2 pl-2">Health insurance for the child within 3 months of birth (<a href={BAG_HEALTH} {...ext} style={a}>FOPH</a>). Ask whether family liability and contents policies include the child.</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Stop working / under 8 h a week</td><td className="py-2 pl-2">Non-occupational UVG cover no longer applies: add accident cover to health insurance (<a href={BAG_UVG} {...ext} style={a}>FOPH</a>).</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Move canton</td><td className="py-2 pl-2">Health premiums depend on where you live: tell your insurer. Check the new canton&apos;s contents and building insurance rules (e.g. Vaud ECA). Re-register your car if needed, with a new insurance certificate.</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Buy property</td><td className="py-2 pl-2">Ask the cantonal building insurance office about building insurance; check owner&apos;s liability and update the contents sum insured.</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Retire</td><td className="py-2 pl-2">Accident cover moves to health insurance once UVG ends. Review life/risk insurance and pillar 3a (<Link href="/living/pension" style={a}>pension guide</Link>).</td></tr>
-                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">Leave Switzerland</td><td className="py-2 pl-2">Basic health insurance ends when you move abroad, unless an agreement keeps you insured (e.g. some cross-border workers or pensioners) (<a href={BAG_HEALTH} {...ext} style={a}>FOPH</a>). Notify each insurer in writing with your departure date and check the policy terms for private contracts.</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">{tr("Baby born")}</td><td className="py-2 pl-2">{tr("Health insurance for the child within 3 months of birth (")}<a href={BAG_HEALTH} {...ext} style={a}>{tr("FOPH")}</a>{tr("). Ask whether family liability and contents policies include the child.")}</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">{tr("Stop working / under 8 h a week")}</td><td className="py-2 pl-2">{tr("Non-occupational UVG cover no longer applies: add accident cover to health insurance (")}<a href={BAG_UVG} {...ext} style={a}>{tr("FOPH")}</a>).</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">{tr("Move canton")}</td><td className="py-2 pl-2">{tr("Health premiums depend on where you live: tell your insurer. Check the new canton's contents and building insurance rules (e.g. Vaud ECA). Re-register your car if needed, with a new insurance certificate.")}</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">{tr("Buy property")}</td><td className="py-2 pl-2">{tr("Ask the cantonal building insurance office about building insurance; check owner's liability and update the contents sum insured.")}</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">{tr("Retire")}</td><td className="py-2 pl-2">{tr("Accident cover moves to health insurance once UVG ends. Review life/risk insurance and pillar 3a (")}<Link href={tr.href("/living/pension")} style={a}>{tr("pension guide")}</Link>).</td></tr>
+                <tr style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold">{tr("Leave Switzerland")}</td><td className="py-2 pl-2">{tr("Basic health insurance ends when you move abroad, unless an agreement keeps you insured (e.g. some cross-border workers or pensioners) (")}<a href={BAG_HEALTH} {...ext} style={a}>{tr("FOPH")}</a>{tr("). Notify each insurer in writing with your departure date and check the policy terms for private contracts.")}</td></tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-3"><strong>Once a year</strong> (autumn, when health premiums are published): compare health premiums on priminfo, check sums insured on contents, and remove double cover (e.g. accident cover in health insurance if you are fully covered by UVG).</p>
+          <p className="mt-3"><strong>{tr("Once a year")}</strong>{" "}{tr("(autumn, when health premiums are published): compare health premiums on priminfo, check sums insured on contents, and remove double cover (e.g. accident cover in health insurance if you are fully covered by UVG).")}</p>
         </section>
 
         <section className={card}>
-          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>Tips for Indians</h2>
+          <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Tips for Indians")}</h2>
           <ul className="space-y-1">
-            <li>• In India, health cover often comes from the employer. In Switzerland the <strong>employer does not pay</strong> basic health insurance: each person buys their own policy.</li>
-            <li>• Indian policies (health, life, motor) usually do not replace Swiss compulsory cover. Keep them only if useful in India.</li>
-            <li>• Liability insurance is uncommon in India but is a routine request from Swiss landlords.</li>
-            <li>• Insurance letters arrive in German, French or Italian. Most insurers offer English contact; ask for it.</li>
+            <li>{tr("• In India, health cover often comes from the employer. In Switzerland the")}{" "}<strong>{tr("employer does not pay")}</strong>{" "}{tr("basic health insurance: each person buys their own policy.")}</li>
+            <li>{tr("• Indian policies (health, life, motor) usually do not replace Swiss compulsory cover. Keep them only if useful in India.")}</li>
+            <li>{tr("• Liability insurance is uncommon in India but is a routine request from Swiss landlords.")}</li>
+            <li>{tr("• Insurance letters arrive in German, French or Italian. Most insurers offer English contact; ask for it.")}</li>
           </ul>
         </section>
 
         <section>
-          <h2 className={h2} style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Common mistakes to avoid")}</h2>
           <ul className="space-y-1">
-            <li>• Missing the 3-month health insurance deadline for a spouse, child or newborn.</li>
-            <li>• Assuming the employer&apos;s accident insurance covers the family.</li>
-            <li>• Signing a long contract without knowing the 3-year cancellation rule.</li>
-            <li>• Forgetting to tell insurers when you move canton, buy a car or leave Switzerland.</li>
-            <li>• Paying twice for the same risk (e.g. accident cover in both UVG and health insurance).</li>
+            <li>{tr("• Missing the 3-month health insurance deadline for a spouse, child or newborn.")}</li>
+            <li>{tr("• Assuming the employer's accident insurance covers the family.")}</li>
+            <li>{tr("• Signing a long contract without knowing the 3-year cancellation rule.")}</li>
+            <li>{tr("• Forgetting to tell insurers when you move canton, buy a car or leave Switzerland.")}</li>
+            <li>{tr("• Paying twice for the same risk (e.g. accident cover in both UVG and health insurance).")}</li>
           </ul>
         </section>
 
-        <FaqSection faqs={PAGE_FAQS} />
+        <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
         <section>
-          <h2 className={h2} style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="grid gap-4 sm:grid-cols-2">
             {RESOURCES.map(g => (
               <div key={g.group} className={card}>
-                <h3 className="font-semibold mb-2" style={{ color: "var(--text)" }}>{g.group}</h3>
+                <h3 className="font-semibold mb-2" style={{ color: "var(--text)" }}>{tr(g.group)}</h3>
                 <ul className="space-y-2">
                   {g.items.map(([name, what, href]) => (
-                    <li key={href}><a href={href} {...ext} style={a}>{name}</a><br /><span style={{ color: "var(--text-3)" }}>{what}</span></li>
+                    <li key={href}><a href={href} {...ext} style={a}>{tr(name)}</a><br /><span style={{ color: "var(--text-3)" }}>{tr(what)}</span></li>
                   ))}
                 </ul>
               </div>
@@ -247,7 +253,7 @@ export default function InsurancePage() {
           </div>
         </section>
 
-        <p className="mt-3">Related: <Link href="/living/krankenkasse" style={a}>Health insurance</Link> · <Link href="/living/pension" style={a}>Pension &amp; 3a</Link> · <Link href="/living/housing" style={a}>Housing</Link> · <Link href="/living/legal" style={a}>Legal</Link> · <Link href="/living/first-30-days" style={a}>First 30 days</Link> · <Link href="/living/banking" style={a}>Banking</Link> · <Link href="/living/taxes" style={a}>Taxes</Link></p>
+        <p className="mt-3">{tr("Related:")}{" "}<Link href={tr.href("/living/krankenkasse")} style={a}>{tr("Health insurance")}</Link> · <Link href={tr.href("/living/pension")} style={a}>{tr("Pension & 3a")}</Link> · <Link href={tr.href("/living/housing")} style={a}>{tr("Housing")}</Link> · <Link href={tr.href("/living/legal")} style={a}>{tr("Legal")}</Link> · <Link href={tr.href("/living/first-30-days")} style={a}>{tr("First 30 days")}</Link> · <Link href={tr.href("/living/banking")} style={a}>{tr("Banking")}</Link> · <Link href={tr.href("/living/taxes")} style={a}>{tr("Taxes")}</Link></p>
       </div>
     </div>
   );

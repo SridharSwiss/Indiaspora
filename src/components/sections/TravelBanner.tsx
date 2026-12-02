@@ -3,8 +3,10 @@
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useTr } from "@/lib/i18n/client";
 
 export default function TravelBanner() {
+  const { tr, href } = useTr();
   return (
     <section
       style={{
@@ -19,7 +21,7 @@ export default function TravelBanner() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/cities/gallery/lausanne-1.webp"
-        alt="Lausanne Cathedral at sunset"
+        alt={tr("Lausanne Cathedral at sunset")}
         style={{
           position: "absolute", inset: 0, width: "100%", height: "100%",
           objectFit: "cover", objectPosition: "center 40%",
@@ -54,7 +56,7 @@ export default function TravelBanner() {
             fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
             color: "#CEB07A",
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-          }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚂" size={17} /></span>Travel & Journeys
+          }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚂" size={17} /></span>{tr("Travel & Journeys")}
           </div>
 
           <h2 style={{
@@ -64,8 +66,8 @@ export default function TravelBanner() {
             color: "rgba(245,237,220,0.96)",
             marginBottom: 14,
           }}>
-            Switzerland to India —<br />
-            <span style={{ color: "#CEB07A", fontStyle: "italic" }}>and Back</span>
+            {tr("Switzerland to India —")}<br />
+            <span style={{ color: "#CEB07A", fontStyle: "italic" }}>{tr("and Back")}</span>
           </h2>
 
           <p style={{
@@ -74,12 +76,11 @@ export default function TravelBanner() {
             color: "rgba(180,162,138,0.90)",
             lineHeight: 1.75, maxWidth: 440, marginBottom: 28,
           }}>
-            Flight deals, SBB Swiss Travel Pass tips, Pilatus & Titlis for visiting parents,
-            and routes for the family back home. Travel smarter with the Indiaspora community.
+            {tr("Flight deals, SBB Swiss Travel Pass tips, Pilatus & Titlis for visiting parents, and routes for the family back home. Travel smarter with the Indiaspora community.")}
           </p>
 
           <Link
-            href="/travel"
+            href={href("/travel")}
             style={{
               display: "inline-flex", alignItems: "center", gap: 9,
               padding: "13px 28px", borderRadius: 999,
@@ -104,7 +105,7 @@ export default function TravelBanner() {
               el.style.boxShadow = "0 4px 24px rgba(201,169,110,0.35)";
             }}
           >
-            Explore Travel Guide
+            {tr("Explore Travel Guide")}
             <ArrowRight style={{ width: 14, height: 14 }} />
           </Link>
         </div>

@@ -16,17 +16,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Waste & Recycling in Switzerland: Bag Fees, Sorting & Recycling Points",
-  description: "How rubbish works in Zurich, Basel, Bern, Geneva and Lausanne: official fee bags (Züri-Sack, Bebbi-Sagg), what goes where, recycling points and waste apps.",
-  keywords: ["Züri-Sack", "Bebbi-Sagg price", "recycling Switzerland", "taxe au sac Lausanne", "waste Geneva", "recycling Zurich Indians"],
-  alternates: { canonical: "https://indiaspora.ch/living/recycling" },
-  openGraph: {
-    title: "Waste & Recycling in Switzerland",
-    description: "Fee bags, sorting and recycling points in Zurich, Basel, Bern, Geneva and Lausanne.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Waste & Recycling in Switzerland: Bag Fees, Sorting & Recycling Points"),
+    description: tr("How rubbish works in Zurich, Basel, Bern, Geneva and Lausanne: official fee bags (Züri-Sack, Bebbi-Sagg), what goes where, recycling points and waste apps."),
+    keywords: ["Züri-Sack", "Bebbi-Sagg price", "recycling Switzerland", "taxe au sac Lausanne", "waste Geneva", "recycling Zurich Indians"],
+    alternates: { canonical: "https://indiaspora.ch/living/recycling" },
+    openGraph: {
+      title: tr("Waste & Recycling in Switzerland"),
+      description: tr("Fee bags, sorting and recycling points in Zurich, Basel, Bern, Geneva and Lausanne."),
+    },
+  };
+}
 
 const SRC = {
   zhSack: "https://www.stadt-zuerich.ch/de/umwelt-und-energie/entsorgung/zueri-sack.html",
@@ -82,35 +86,37 @@ const resources: { group: string; items: { name: string; what: string; url: stri
   ] },
 ];
 
-export default function RecyclingPage() {
+export default async function RecyclingPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Waste & Recycling"
-        subtitle="Fee bags, sorting rules and recycling points in Zurich, Basel, Bern, Geneva and Lausanne."
-        badge="Waste Guide"
+        title={tr("Waste & Recycling")}
+        subtitle={tr("Fee bags, sorting rules and recycling points in Zurich, Basel, Bern, Geneva and Lausanne.")}
+        badge={tr("Waste Guide")}
         heroImage="/images/heroes/living-recycling.webp"
-        heroImageAlt="Recycling and waste separation guide for Switzerland"
+        heroImageAlt={tr("Recycling and waste separation guide for Switzerland")}
         heroImagePosition="center 45%"
         breadcrumbs={[
-          { label: "Living", href: "/living" },
-          { label: "Recycling" },
+          { label: tr("Living"), href: tr.href("/living") },
+          { label: tr("Recycling") },
         ]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <section className="glass rounded-2xl p-6 border border-emerald-500/30">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>In short</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Household waste goes in your commune&apos;s <strong>official fee bag</strong>; the bag price includes disposal (<A href={SRC.bs}>Basel</A>, <A href={SRC.zhSack}>Zurich</A>).</li>
-            <li>• Recyclables (glass, PET, aluminium, paper, batteries…) stay <strong>out of the bag</strong> (<A href={SRC.geCity}>Geneva</A>).</li>
-            <li>• PET bottles go to a PET collection point (<A href={SRC.pet}>PET-Recycling</A>).</li>
-            <li>• Every city has its own days and apps: Dräggwägg (Basel), Déchets Genève (Geneva).</li>
-            <li>• Fee bags are local: buy the bags of the commune you live in.</li>
+            <li>{tr("• Household waste goes in your commune's")}{" "}<strong>{tr("official fee bag")}</strong>{tr("; the bag price includes disposal (")}<A href={SRC.bs}>{tr("Basel")}</A>, <A href={SRC.zhSack}>{tr("Zurich")}</A>).</li>
+            <li>{tr("• Recyclables (glass, PET, aluminium, paper, batteries…) stay")}{" "}<strong>{tr("out of the bag")}</strong> (<A href={SRC.geCity}>{tr("Geneva")}</A>).</li>
+            <li>{tr("• PET bottles go to a PET collection point (")}<A href={SRC.pet}>{tr("PET-Recycling")}</A>).</li>
+            <li>{tr("• Every city has its own days and apps: Dräggwägg (Basel), Déchets Genève (Geneva).")}</li>
+            <li>{tr("• Fee bags are local: buy the bags of the commune you live in.")}</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Step by step for newcomers</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Step by step for newcomers")}</h2>
           <ol className="space-y-3">
             {[
               "Find your city's waste page (table below) and note your collection days.",
@@ -121,23 +127,23 @@ export default function RecyclingPage() {
             ].map((t, i) => (
               <li key={i} className="glass rounded-xl p-4 flex gap-3" style={{ color: "var(--text-2)" }}>
                 <span className="shrink-0 w-7 h-7 rounded-full bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center">{i + 1}</span>
-                <span>{t}</span>
+                <span>{tr(t)}</span>
               </li>
             ))}
           </ol>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>City by city</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("City by city")}</h2>
           <div className="glass rounded-2xl p-2" style={{ overflowX: "auto" }}>
             <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
-              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">City</th><th className="p-3">Household waste</th><th className="p-3">Good to know</th></tr></thead>
+              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">{tr("City")}</th><th className="p-3">{tr("Household waste")}</th><th className="p-3">{tr("Good to know")}</th></tr></thead>
               <tbody>
                 {cities.map((c) => (
                   <tr key={c.city} className="border-t align-top" style={{ borderColor: "var(--border)", color: "var(--text-2)" }}>
-                    <td className="p-3 font-medium"><A href={c.url}>{c.city}</A></td>
-                    <td className="p-3">{c.bag}</td>
-                    <td className="p-3">{c.other}</td>
+                    <td className="p-3 font-medium"><A href={c.url}>{tr(c.city)}</A></td>
+                    <td className="p-3">{tr(c.bag)}</td>
+                    <td className="p-3">{tr(c.other)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -146,10 +152,10 @@ export default function RecyclingPage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Example: what goes where in Basel-Stadt</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Example: what goes where in Basel-Stadt")}</h2>
           <div className="glass rounded-2xl p-2" style={{ overflowX: "auto" }}>
             <table className="w-full text-left">
-              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">Item</th><th className="p-3">Where</th></tr></thead>
+              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">{tr("Item")}</th><th className="p-3">{tr("Where")}</th></tr></thead>
               <tbody style={{ color: "var(--text-2)" }}>
                 {[
                   ["Non-recyclable household waste", "Bebbi-Sagg, collected on your street's days"],
@@ -159,50 +165,50 @@ export default function RecyclingPage() {
                   ["Green waste", "Collection with a CHF 3 sticker, or your own/neighbourhood compost"],
                   ["Electronics, fridges, PET, larger amounts", "Recyclingpark (many items free)"],
                 ].map(([i, w]) => (
-                  <tr key={i} className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3 font-medium">{i}</td><td className="p-3">{w}</td></tr>
+                  <tr key={i} className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3 font-medium">{tr(i)}</td><td className="p-3">{tr(w)}</td></tr>
                 ))}
               </tbody>
             </table>
-            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>Sources: <A href={SRC.bs}>bs.ch waste collection</A>, <A href={SRC.bsRec}>bs.ch recycling stations</A>.</p>
+            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Sources:")}{" "}<A href={SRC.bs}>{tr("bs.ch waste collection")}</A>, <A href={SRC.bsRec}>{tr("bs.ch recycling stations")}</A>.</p>
           </div>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-amber-500/20">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Tips for Indians</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Tips for Indians")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• There is no informal kabadiwala: sorting is done by you, and the fee is in the bag.</li>
-            <li>• Sorting well saves money: fewer fee bags. Geneva has made sorting compulsory (<A href={SRC.geCanton}>ge.ch</A>).</li>
-            <li>• Ask your building manager where the containers and the paper collection point are.</li>
+            <li>{tr("• There is no informal kabadiwala: sorting is done by you, and the fee is in the bag.")}</li>
+            <li>{tr("• Sorting well saves money: fewer fee bags. Geneva has made sorting compulsory (")}<A href={SRC.geCanton}>ge.ch</A>).</li>
+            <li>{tr("• Ask your building manager where the containers and the paper collection point are.")}</li>
           </ul>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-sky-500/20">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Basel prices rose on 1 January 2026; old Bebbi sacks remain valid (<A href={SRC.bs}>bs.ch</A>).</li>
-            <li>• Lausanne reduced its fixed déchèteries to four from 1 July 2025 (<A href={SRC.ls}>lausanne.ch</A>).</li>
-            <li>• Basel&apos;s Quartierentsorgungspunkt Kannenfeld closed on 28 July 2026 (<A href={SRC.bsRec}>bs.ch</A>).</li>
+            <li>{tr("• Basel prices rose on 1 January 2026; old Bebbi sacks remain valid (")}<A href={SRC.bs}>bs.ch</A>).</li>
+            <li>{tr("• Lausanne reduced its fixed déchèteries to four from 1 July 2025 (")}<A href={SRC.ls}>lausanne.ch</A>).</li>
+            <li>{tr("• Basel's Quartierentsorgungspunkt Kannenfeld closed on 28 July 2026 (")}<A href={SRC.bsRec}>bs.ch</A>).</li>
           </ul>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-red-500/20">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Common mistakes to avoid")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Using plain bags instead of the official fee bag.</li>
-            <li>• Putting bags out too early (Geneva: not before 7 pm the evening before).</li>
-            <li>• Throwing PET, glass or batteries in household waste.</li>
-            <li>• Using fee bags from your previous commune after a move.</li>
+            <li>{tr("• Using plain bags instead of the official fee bag.")}</li>
+            <li>{tr("• Putting bags out too early (Geneva: not before 7 pm the evening before).")}</li>
+            <li>{tr("• Throwing PET, glass or batteries in household waste.")}</li>
+            <li>{tr("• Using fee bags from your previous commune after a move.")}</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="space-y-4">
             {resources.map((g) => (
               <div key={g.group} className="glass rounded-2xl p-5">
-                <h3 className="font-semibold text-emerald-400 mb-3">{g.group}</h3>
+                <h3 className="font-semibold text-emerald-400 mb-3">{tr(g.group)}</h3>
                 <ul className="space-y-2">
-                  {g.items.map((r) => (<li key={r.url} style={{ color: "var(--text-2)" }}><A href={r.url}>{r.name}</A> — {r.what}</li>))}
+                  {g.items.map((r) => (<li key={r.url} style={{ color: "var(--text-2)" }}><A href={r.url}>{tr(r.name)}</A> — {tr(r.what)}</li>))}
                 </ul>
               </div>
             ))}
@@ -210,10 +216,10 @@ export default function RecyclingPage() {
         </section>
       </div>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <p className="mt-3">Related: <Link href="/living/housing" style={{ color: "var(--in)" }}>Housing</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
+        <p className="mt-3">{tr("Related:")}{" "}<Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{tr("Housing")}</Link> · <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("First 30 days")}</Link></p>
       </div>
     </div>
   );

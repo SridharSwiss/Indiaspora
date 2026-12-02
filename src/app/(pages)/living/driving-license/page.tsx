@@ -19,17 +19,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Convert an Indian Driving Licence in Switzerland (Kontrollfahrt)",
-  description: "Exchange your Indian licence within 12 months: control drive (one attempt), eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud, plus checks from age 75.",
-  keywords: ["convert Indian driving license Switzerland", "Kontrollfahrt", "course de contrôle", "Indian license exchange Zurich", "échange permis Genève", "Führerausweis umtauschen"],
-  alternates: { canonical: "https://indiaspora.ch/living/driving-license" },
-  openGraph: {
-    title: "Convert an Indian Driving Licence in Switzerland",
-    description: "12-month deadline, one-attempt control drive, documents and fees by canton.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Convert an Indian Driving Licence in Switzerland (Kontrollfahrt)"),
+    description: tr("Exchange your Indian licence within 12 months: control drive (one attempt), eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud, plus checks from age 75."),
+    keywords: ["convert Indian driving license Switzerland", "Kontrollfahrt", "course de contrôle", "Indian license exchange Zurich", "échange permis Genève", "Führerausweis umtauschen"],
+    alternates: { canonical: "https://indiaspora.ch/living/driving-license" },
+    openGraph: {
+      title: tr("Convert an Indian Driving Licence in Switzerland"),
+      description: tr("12-month deadline, one-attempt control drive, documents and fees by canton."),
+    },
+  };
+}
 
 const SRC = {
   zh: "https://www.zh.ch/de/mobilitaet/fuehrerausweis-fahren-lernen/auslaendischer-fuehrerausweis/auslaendischen-fuehrerausweis-umtauschen.html",
@@ -94,36 +98,38 @@ const resources: { group: string; items: { name: string; what: string; url: stri
   ] },
 ];
 
-export default function DrivingLicensePage() {
+export default async function DrivingLicensePage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Converting Your Indian Driving Licence"
-        subtitle="12 months to exchange it, a control drive with one attempt, and what each canton asks for."
-        badge="Driving Guide"
+        title={tr("Converting Your Indian Driving Licence")}
+        subtitle={tr("12 months to exchange it, a control drive with one attempt, and what each canton asks for.")}
+        badge={tr("Driving Guide")}
         gradient="from-blue-500 to-indigo-600"
         heroImage="/images/heroes/living-driving-license.webp"
-        heroImageAlt="Swiss driving licence guide for Indians"
+        heroImageAlt={tr("Swiss driving licence guide for Indians")}
         heroImagePosition="center 40%"
         breadcrumbs={[
-          { label: "Living", href: "/living" },
-          { label: "Driving Licence" },
+          { label: tr("Living"), href: tr.href("/living") },
+          { label: tr("Driving Licence") },
         ]}
       />
+      {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <section className="glass rounded-2xl p-6 border border-red-500/30">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>In short</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• You have <strong>12 months</strong> from entry to exchange your Indian licence (<A href={SRC.zh}>Zurich</A>, <A href={SRC.ge}>Geneva</A>, <A href={SRC.vd}>Vaud</A>).</li>
-            <li>• Licences from countries without an agreement can require a <strong>control drive</strong> and/or theory test.</li>
-            <li>• The control drive can be taken <strong>only once</strong>; fail it and you need a full Swiss licence (<A href={SRC.zh}>Zurich</A>).</li>
-            <li>• You need an eye test, a photo, your original licence and ID; non-Latin-script licences need a translation.</li>
-            <li>• From age 75: medical check every two years (<A href={SRC.zh75}>Zurich</A>).</li>
+            <li>{tr("• You have")}{" "}<strong>{tr("12 months")}</strong>{" "}{tr("from entry to exchange your Indian licence (")}<A href={SRC.zh}>{tr("Zurich")}</A>, <A href={SRC.ge}>{tr("Geneva")}</A>, <A href={SRC.vd}>{tr("Vaud")}</A>).</li>
+            <li>{tr("• Licences from countries without an agreement can require a")}{" "}<strong>{tr("control drive")}</strong>{" "}{tr("and/or theory test.")}</li>
+            <li>{tr("• The control drive can be taken")}{" "}<strong>{tr("only once")}</strong>{tr("; fail it and you need a full Swiss licence (")}<A href={SRC.zh}>{tr("Zurich")}</A>).</li>
+            <li>{tr("• You need an eye test, a photo, your original licence and ID; non-Latin-script licences need a translation.")}</li>
+            <li>{tr("• From age 75: medical check every two years (")}<A href={SRC.zh75}>{tr("Zurich")}</A>).</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Step by step (Zurich example)</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Step by step (Zurich example)")}</h2>
           <ol className="space-y-3">
             {[
               "Note your entry date and put a reminder well before the 12 months are up.",
@@ -136,24 +142,24 @@ export default function DrivingLicensePage() {
             ].map((t, i) => (
               <li key={i} className="glass rounded-xl p-4 flex gap-3" style={{ color: "var(--text-2)" }}>
                 <span className="shrink-0 w-7 h-7 rounded-full bg-blue-500/20 text-blue-400 font-bold flex items-center justify-center">{i + 1}</span>
-                <span>{t}</span>
+                <span>{tr(t)}</span>
               </li>
             ))}
           </ol>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>Source: <A href={SRC.zh}>Strassenverkehrsamt Zurich</A>.</p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<A href={SRC.zh}>{tr("Strassenverkehrsamt Zurich")}</A>.</p>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>By canton</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("By canton")}</h2>
           <div className="glass rounded-2xl p-2" style={{ overflowX: "auto" }}>
             <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
-              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">Canton</th><th className="p-3">Office</th><th className="p-3">Key facts</th></tr></thead>
+              <thead><tr style={{ color: "var(--text)" }}><th className="p-3">{tr("Canton")}</th><th className="p-3">{tr("Office")}</th><th className="p-3">{tr("Key facts")}</th></tr></thead>
               <tbody>
                 {cantons.map((c) => (
                   <tr key={c.canton} className="border-t align-top" style={{ borderColor: "var(--border)", color: "var(--text-2)" }}>
-                    <td className="p-3 font-medium" style={{ color: "var(--text)" }}>{c.canton}</td>
-                    <td className="p-3"><A href={c.url}>{c.office}</A></td>
-                    <td className="p-3">{c.facts}</td>
+                    <td className="p-3 font-medium" style={{ color: "var(--text)" }}>{tr(c.canton)}</td>
+                    <td className="p-3"><A href={c.url}>{tr(c.office)}</A></td>
+                    <td className="p-3">{tr(c.facts)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -162,40 +168,40 @@ export default function DrivingLicensePage() {
         </section>
 
         <section className="glass rounded-2xl p-6 border border-amber-500/20">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Tips for Indians</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Tips for Indians")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Start early: the control drive is a real driving test, and there is no second try.</li>
-            <li>• Take lessons with a Swiss driving school to learn local rules such as priority from the right and roundabouts; Zurich recommends preparing with a driving school (<A href={SRC.zhPrep}>zh.ch</A>).</li>
-            <li>• Your Indian licence must still be valid; if it has expired, renew it in India first (<A href={SRC.ge}>Geneva</A>).</li>
+            <li>{tr("• Start early: the control drive is a real driving test, and there is no second try.")}</li>
+            <li>{tr("• Take lessons with a Swiss driving school to learn local rules such as priority from the right and roundabouts; Zurich recommends preparing with a driving school (")}<A href={SRC.zhPrep}>zh.ch</A>).</li>
+            <li>{tr("• Your Indian licence must still be valid; if it has expired, renew it in India first (")}<A href={SRC.ge}>{tr("Geneva")}</A>).</li>
           </ul>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-sky-500/20">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Already living here?</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Past 12 months and still on an Indian licence? You may not drive. In Geneva you can still apply while the foreign licence is valid (<A href={SRC.ge}>ge.ch</A>).</li>
-            <li>• In Basel-Stadt, after five years in Switzerland you also need a driving-record extract from India (<A href={SRC.bsFaq}>MFK</A>).</li>
-            <li>• Turning 75? Expect an invitation for a medical check every two years (<A href={SRC.zh75}>Zurich</A>, <A href={SRC.bs75}>Basel-Stadt</A>).</li>
+            <li>{tr("• Past 12 months and still on an Indian licence? You may not drive. In Geneva you can still apply while the foreign licence is valid (")}<A href={SRC.ge}>ge.ch</A>).</li>
+            <li>{tr("• In Basel-Stadt, after five years in Switzerland you also need a driving-record extract from India (")}<A href={SRC.bsFaq}>{tr("MFK")}</A>).</li>
+            <li>{tr("• Turning 75? Expect an invitation for a medical check every two years (")}<A href={SRC.zh75}>{tr("Zurich")}</A>, <A href={SRC.bs75}>{tr("Basel-Stadt")}</A>).</li>
           </ul>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-red-500/20">
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>Common mistakes to avoid</h2>
+          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Common mistakes to avoid")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>• Driving after the 12 months without having exchanged the licence.</li>
-            <li>• Taking the control drive unprepared: one attempt only.</li>
-            <li>• Bringing an old eye test (Zurich: max. 2 years; Geneva: max. 24 months).</li>
+            <li>{tr("• Driving after the 12 months without having exchanged the licence.")}</li>
+            <li>{tr("• Taking the control drive unprepared: one attempt only.")}</li>
+            <li>{tr("• Bringing an old eye test (Zurich: max. 2 years; Geneva: max. 24 months).")}</li>
           </ul>
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>Useful resources</h2>
+          <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
           <div className="space-y-4">
             {resources.map((g) => (
               <div key={g.group} className="glass rounded-2xl p-5">
-                <h3 className="font-semibold text-blue-400 mb-3">{g.group}</h3>
+                <h3 className="font-semibold text-blue-400 mb-3">{tr(g.group)}</h3>
                 <ul className="space-y-2">
-                  {g.items.map((r) => (<li key={r.url} style={{ color: "var(--text-2)" }}><A href={r.url}>{r.name}</A> — {r.what}</li>))}
+                  {g.items.map((r) => (<li key={r.url} style={{ color: "var(--text-2)" }}><A href={r.url}>{tr(r.name)}</A> — {tr(r.what)}</li>))}
                 </ul>
               </div>
             ))}
@@ -203,10 +209,10 @@ export default function DrivingLicensePage() {
         </section>
       </div>
 
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <p className="mt-3">Related: <Link href="/living/permits" style={{ color: "var(--in)" }}>Permits</Link> · <Link href="/living/insurance" style={{ color: "var(--in)" }}>Insurance</Link> · <Link href="/living/first-30-days" style={{ color: "var(--in)" }}>First 30 days</Link></p>
+        <p className="mt-3">{tr("Related:")}{" "}<Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("Permits")}</Link> · <Link href={tr.href("/living/insurance")} style={{ color: "var(--in)" }}>{tr("Insurance")}</Link> · <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("First 30 days")}</Link></p>
       </div>
     </div>
   );

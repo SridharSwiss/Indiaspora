@@ -6,17 +6,21 @@ import {
   Plane, Home, Heart, GraduationCap, Building2, Train, Scale, Languages, ClipboardCheck, ShieldCheck,
   Baby, Users, Receipt, PiggyBank, BookUser, Car, Recycle, Stethoscope, type LucideIcon,
 } from "lucide-react";
+import { getTr } from "@/lib/i18n/server";
 
-export const metadata: Metadata = {
-  title: "Moving to Switzerland from India: Complete Living Guide",
-  description: "Step-by-step guide for Indians moving to Switzerland: permits, first 30 days, finding an apartment, health and household insurance, kids and schools, banking, taxes and pensions.",
-  keywords: ["moving to Switzerland from India", "living in Switzerland guide", "Indian expat Switzerland", "find apartment Switzerland", "health insurance Switzerland", "household insurance Switzerland", "schools in Switzerland for expats", "first steps Switzerland"],
-  alternates: { canonical: "https://indiaspora.ch/living" },
-  openGraph: {
-    title: "Moving to Switzerland from India: Living Guide",
-    description: "Permits, housing, insurance, family and schools, banking, taxes: every step of moving to Switzerland.",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Moving to Switzerland from India: Complete Living Guide"),
+    description: tr("Step-by-step guide for Indians moving to Switzerland: permits, first 30 days, finding an apartment, health and household insurance, kids and schools, banking, taxes and pensions."),
+    keywords: ["moving to Switzerland from India", "living in Switzerland guide", "Indian expat Switzerland", "find apartment Switzerland", "health insurance Switzerland", "household insurance Switzerland", "schools in Switzerland for expats", "first steps Switzerland"],
+    alternates: { canonical: "https://indiaspora.ch/living" },
+    openGraph: {
+      title: tr("Moving to Switzerland from India: Living Guide"),
+      description: tr("Permits, housing, insurance, family and schools, banking, taxes: every step of moving to Switzerland."),
+    },
+  };
+}
 
 type Guide = { icon: LucideIcon; label: string; href: string; desc: string; isNew?: boolean };
 
@@ -101,27 +105,28 @@ const PAGE_FAQS: Faq[] = [
   { q: "Can my parents visit me in Switzerland?", a: "Yes, with a Schengen visa. Our Parents Visiting guide covers invitation letters, insurance and practical tips.", links: [{ label: "Parents visiting", href: "/living/parents-visiting" }] },
 ];
 
-export default function LivingPage() {
+export default async function LivingPage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Moving to Switzerland: your step-by-step guide"
-        subtitle="Everything an Indian moving to Switzerland needs, in the order you'll need it: from permits and your first apartment to schools, insurance, taxes and pensions."
-        badge="Living guide"
+        title={tr("Moving to Switzerland: your step-by-step guide")}
+        subtitle={tr("Everything an Indian moving to Switzerland needs, in the order you'll need it: from permits and your first apartment to schools, insurance, taxes and pensions.")}
+        badge={tr("Living guide")}
         gradient="from-blue-500 to-indigo-600"
         heroImage="/images/cities/gallery/bern-4.webp"
-        heroImageAlt="Rooftops of Bern old town"
+        heroImageAlt={tr("Rooftops of Bern old town")}
         heroImagePosition="center 45%"
-        breadcrumbs={[{ label: "Living in Switzerland" }]}
+        breadcrumbs={[{ label: tr("Living in Switzerland") }]}
       />
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
         {/* Jump bar */}
-        <nav aria-label="Moving journey" className="flex flex-wrap gap-2 mb-10">
+        <nav aria-label={tr("Moving journey")} className="flex flex-wrap gap-2 mb-10">
           {STAGES.map(s => (
             <a key={s.step} href={`#stage-${s.step}`} className="px-4 py-2 rounded-full text-xs font-bold"
               style={{ border: "1px solid var(--border-2)", color: "var(--text)", textDecoration: "none" }}>
-              <span style={{ color: "var(--in)" }}>{s.step}</span> · {s.title}
+              <span style={{ color: "var(--in)" }}>{s.step}</span> · {tr(s.title)}
             </a>
           ))}
         </nav>
@@ -132,23 +137,23 @@ export default function LivingPage() {
               <div className="flex items-baseline gap-4 mb-5">
                 <span aria-hidden style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "2.6rem", lineHeight: 1, fontWeight: 800, color: "var(--in)" }}>{s.step}</span>
                 <div>
-                  <h2 className="text-2xl font-bold" style={{ color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>{s.title}</h2>
-                  <p className="text-xs uppercase tracking-widest mt-1" style={{ color: "var(--text-3)" }}>{s.when}</p>
+                  <h2 className="text-2xl font-bold" style={{ color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>{tr(s.title)}</h2>
+                  <p className="text-xs uppercase tracking-widest mt-1" style={{ color: "var(--text-3)" }}>{tr(s.when)}</p>
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {s.guides.map(g => (
-                  <Link key={g.href} href={g.href} className="glass rounded-2xl p-5 card-hover group block" style={{ textDecoration: "none" }}>
+                  <Link key={g.href} href={tr.href(g.href)} className="glass rounded-2xl p-5 card-hover group block" style={{ textDecoration: "none" }}>
                     {IMG[g.href] && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={IMG[g.href]} alt="" width={640} height={420} loading="lazy" decoding="async" className="w-full object-cover rounded-xl mb-4" style={{ height: 140 }} />
                     )}
                     <div className="flex items-center justify-between mb-3">
                       <g.icon size={22} style={{ color: "var(--in)" }} aria-hidden />
-                      {g.isNew && <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: "var(--in)", color: "var(--on-in)" }}>New</span>}
+                      {g.isNew && <span className="text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full" style={{ background: "var(--in)", color: "var(--on-in)" }}>{tr("New")}</span>}
                     </div>
-                    <h3 className="font-bold text-base mb-1 group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{g.label}</h3>
-                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>{g.desc}</p>
+                    <h3 className="font-bold text-base mb-1 group-hover:text-orange-400 transition-colors" style={{ color: "var(--text)" }}>{tr(g.label)}</h3>
+                    <p className="text-sm leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(g.desc)}</p>
                   </Link>
                 ))}
               </div>
@@ -157,14 +162,12 @@ export default function LivingPage() {
         </ol>
 
         <div className="glass rounded-2xl p-6 sm:p-8 mt-16">
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>Stuck on something?</h2>
-          <p className="text-sm" style={{ color: "var(--text-2)" }}>
-            Ask people who have already made the move. <Link href="/advice" style={{ color: "var(--in)", fontWeight: 700 }}>Seek advice from the community →</Link>
-            {" "}The official Swiss portal <a href="https://www.ch.ch/en/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 700 }}>ch.ch</a> also answers most questions about authorities, in English.
-          </p>
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Stuck on something?")}</h2>
+          <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("Ask people who have already made the move.")}{" "}<Link href={tr.href("/advice")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Seek advice from the community →")}</Link>
+            {" "}{tr("The official Swiss portal")}{" "}<a href="https://www.ch.ch/en/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 700 }}>ch.ch</a>{" "}{tr("also answers most questions about authorities, in English.")}</p>
         </div>
       </section>
-      <FaqSection faqs={PAGE_FAQS} />
+      <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
     </div>
   );
 }

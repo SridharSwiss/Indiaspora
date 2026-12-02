@@ -3,6 +3,7 @@
 import { Quote } from "lucide-react";
 import { TESTIMONIALS } from "@/lib/data";
 import AnimateIn from "@/components/ui/AnimateIn";
+import { useTr } from "@/lib/i18n/client";
 
 const CARD_ACCENT = [
   { accent: "rgba(201,169,110,0.14)", border: "rgba(201,169,110,0.22)", quote: "rgba(201,169,110,0.35)" },
@@ -11,6 +12,7 @@ const CARD_ACCENT = [
 ];
 
 export default function Testimonials() {
+  const { tr } = useTr();
   return (
     <section
       style={{
@@ -33,15 +35,15 @@ export default function Testimonials() {
         {/* Header */}
         <div className="text-center" style={{ marginBottom: 64 }}>
           <AnimateIn from="up">
-            <span className="tag" style={{ marginBottom: 20, display: "inline-flex" }}>Community Voices</span>
+            <span className="tag" style={{ marginBottom: 20, display: "inline-flex" }}>{tr("Community Voices")}</span>
             <h2 style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: "clamp(2rem, 4vw, 3rem)",
               fontWeight: 700, lineHeight: 1.1,
               color: "var(--text)", margin: "0 0 16px",
             }}>
-              Indians Thriving in{" "}
-              <em className="gradient-text" style={{ fontStyle: "italic" }}>Switzerland</em>
+              {tr("Indians Thriving in")}{" "}
+              <em className="gradient-text" style={{ fontStyle: "italic" }}>{tr("Switzerland")}</em>
             </h2>
           </AnimateIn>
           <AnimateIn from="up" delay={80}>
@@ -50,7 +52,7 @@ export default function Testimonials() {
               maxWidth: 480, margin: "0 auto",
               fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
             }}>
-              What community members say who&apos;ve built their lives in Switzerland
+              {tr("What community members say who've built their lives in Switzerland")}
             </p>
           </AnimateIn>
         </div>
@@ -104,7 +106,7 @@ export default function Testimonials() {
                     fontStyle: "italic",
                     position: "relative",
                   }}>
-                    &ldquo;{t.quote}&rdquo;
+                    &ldquo;{tr(t.quote)}&rdquo;
                   </p>
 
                   {/* Author */}
@@ -133,7 +135,7 @@ export default function Testimonials() {
                         {t.name}
                       </div>
                       <div style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                        {t.role}
+                        {tr(t.role)}
                       </div>
                       <div style={{ fontSize: 10, color: "var(--text-3)", marginTop: 1, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", opacity: 0.7 }}>
                         {t.origin} · {t.years}

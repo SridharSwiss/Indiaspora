@@ -5,9 +5,11 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Mail, Lock, Loader2, Eye, EyeOff } from "lucide-react";
+import { useTr } from "@/lib/i18n/client";
 const LockIcon = Lock;
 
 function LoginForm() {
+  const { tr, href } = useTr();
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirect = searchParams.get("redirect") || "/";
@@ -23,9 +25,9 @@ function LoginForm() {
 
   const validate = () => {
     const errs: { email?: string; password?: string } = {};
-    if (!email.trim()) errs.email = "Please enter your email.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = "Please enter a valid email address, e.g. you@example.com.";
-    if (mode === "login" && !password) errs.password = "Please enter your password.";
+    if (!email.trim()) errs.email = tr("Please enter your email.");
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) errs.email = tr("Please enter a valid email address, e.g. you@example.com.");
+    if (mode === "login" && !password) errs.password = tr("Please enter your password.");
     return errs;
   };
 
@@ -49,7 +51,7 @@ function LoginForm() {
       });
       if (error) throw error;
     } catch (e: unknown) {
-      setError((e as { message?: string })?.message || "Google sign-in failed");
+      setError((e as { message?: string })?.message || tr("Google sign-in failed"));
       setLoading(false);
     }
   };
@@ -70,7 +72,7 @@ function LoginForm() {
           options: { emailRedirectTo: `${location.origin}/api/auth/callback?next=${redirect}` },
         });
         if (error) throw error;
-        setSuccess(`Check your inbox. We sent a sign-in link to ${email}. It may take a minute to arrive.`);
+        setSuccess(tr("Check your inbox. We sent a sign-in link to {email}. It may take a minute to arrive.", { email }));
         return;
       }
       const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -81,9 +83,9 @@ function LoginForm() {
       const msg = (e as { message?: string })?.message || String(e);
       console.error("Auth error:", e);
       if (msg.includes("fetch") || msg.includes("network") || msg.includes("Failed")) {
-        setError("Cannot connect to authentication service. Please check that Supabase env vars are set in Vercel and redeploy.");
+        setError(tr("Cannot connect to authentication service. Please check that Supabase env vars are set in Vercel and redeploy."));
       } else {
-        setError(msg || "Something went wrong");
+        setError(msg || tr("Something went wrong"));
       }
     } finally {
       setLoading(false);
@@ -108,15 +110,15 @@ function LoginForm() {
           background: "linear-gradient(135deg,var(--sf),var(--in))",
           padding: "36px 36px 28px", textAlign: "center",
         }}>
-          <Link href="/" aria-label="Indiaspora home" style={{ fontSize: 32, textDecoration: "none" }}>🪔</Link>
+          <Link href={href("/")} aria-label={tr("Indiaspora home")} style={{ fontSize: 32, textDecoration: "none" }}>🪔</Link>
           <h1 style={{ margin: "12px 0 4px", color: "#1A1410", fontSize: 22, fontWeight: 800, fontFamily: "'Playfair Display',Georgia,serif" }}>
-            {isGated ? "Members only" : mode === "login" ? "Welcome back" : "Magic link"}
+            {isGated ? tr("Members only") : mode === "login" ? tr("Welcome back") : tr("Magic link")}
           </h1>
           <p style={{ margin: "0 0 20px", color: "rgba(26,20,16,0.85)", fontSize: 13 }}>
-            {isGated ? "Sign in to access the full Indiaspora platform" : "Indiaspora · Switzerland's Indian Community Hub"}
+            {isGated ? tr("Sign in to access the full Indiaspora platform") : tr("Indiaspora · Switzerland's Indian Community Hub")}
           </p>
           {!isGated && (
-            <Link href="/join" style={{
+            <Link href={href("/join")} style={{
               display: "inline-flex", alignItems: "center", gap: 6,
               padding: "9px 22px", borderRadius: 999,
               background: "rgba(255,255,255,0.35)", backdropFilter: "blur(8px)",
@@ -124,7 +126,7 @@ function LoginForm() {
               color: "#1A1410", fontSize: 13, fontWeight: 700, textDecoration: "none",
               transition: "background 0.2s",
             }}>
-              New here? Join free →
+              {tr("New here? Join free →")}
             </Link>
           )}
         </div>
@@ -134,8 +136,8 @@ function LoginForm() {
           <div style={{ margin: "20px 24px 0", padding: "12px 16px", borderRadius: 12, background: "rgba(249,115,22,0.07)", border: "1px solid rgba(249,115,22,0.2)", display: "flex", alignItems: "center", gap: 10 }}>
             <LockIcon size={14} aria-hidden style={{ color: "var(--text-2)", flexShrink: 0 }} />
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)", lineHeight: 1.5 }}>
-              This page is available to Indiaspora members. Sign in or use a magic link to continue.
-              Don&apos;t have an account? <Link href="/join" style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>Join free →</Link>
+              {tr("This page is available to Indiaspora members. Sign in or use a magic link to continue.")}{" "}
+              {tr("Don't have an account?")} <Link href={href("/join")} style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>{tr("Join free →")}</Link>
             </p>
           </div>
         )}
@@ -159,13 +161,13 @@ function LoginForm() {
               <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05"/>
               <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
             </svg>
-            Continue with Google
+            {tr("Continue with Google")}
           </button>
 
           {/* Divider */}
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
             <div style={{ flex: 1, height: 1, background: "var(--border-2)" }} />
-            <span style={{ fontSize: 12, color: "var(--text-2)", whiteSpace: "nowrap" }}>or sign in with email</span>
+            <span style={{ fontSize: 12, color: "var(--text-2)", whiteSpace: "nowrap" }}>{tr("or sign in with email")}</span>
             <div style={{ flex: 1, height: 1, background: "var(--border-2)" }} />
           </div>
 
@@ -185,7 +187,7 @@ function LoginForm() {
                   boxShadow: mode === m ? "0 1px 4px rgba(0,0,0,0.08)" : "none",
                 }}
               >
-                {m === "login" ? "Sign In" : "Magic Link"}
+                {m === "login" ? tr("Sign In") : tr("Magic Link")}
               </button>
             ))}
           </div>
@@ -193,7 +195,7 @@ function LoginForm() {
           <form noValidate onSubmit={e => { e.preventDefault(); handle(); }} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
             {/* Email */}
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <label htmlFor="login-email" style={labelStyle}>Email</label>
+              <label htmlFor="login-email" style={labelStyle}>{tr("Email")}</label>
               <div style={{ position: "relative" }}>
                 <Mail size={15} aria-hidden style={iconStyle} />
                 <input
@@ -210,18 +212,18 @@ function LoginForm() {
             {/* Password (not for magic link) */}
             {mode !== "magic" && (
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                <label htmlFor="login-password" style={labelStyle}>Password</label>
+                <label htmlFor="login-password" style={labelStyle}>{tr("Password")}</label>
                 <div style={{ position: "relative" }}>
                   <Lock size={15} aria-hidden style={iconStyle} />
                   <input
                     id="login-password" type={showPw ? "text" : "password"} autoComplete="current-password" value={password}
                     onChange={e => { setPassword(e.target.value); if (fieldErrors.password) setFieldErrors(f => ({ ...f, password: undefined })); }}
                     aria-invalid={!!fieldErrors.password} aria-describedby={fieldErrors.password ? "login-password-err" : undefined}
-                    placeholder="Your password"
+                    placeholder={tr("Your password")}
                     style={{ ...inputBase, padding: "12px 40px 12px 40px", ...(fieldErrors.password ? errBorder : {}) }}
                   />
                   <button
-                    type="button" onClick={() => setShowPw(v => !v)} aria-label={showPw ? "Hide password" : "Show password"}
+                    type="button" onClick={() => setShowPw(v => !v)} aria-label={showPw ? tr("Hide password") : tr("Show password")}
                     style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", background: "none", border: "none", cursor: "pointer", color: "var(--text-2)" }}
                   >
                     {showPw ? <EyeOff size={15} /> : <Eye size={15} />}
@@ -254,20 +256,20 @@ function LoginForm() {
               }}
             >
               {loading && <Loader2 size={16} style={{ animation: "spin 1s linear infinite" }} />}
-              {loading ? "Please wait…" : mode === "login" ? "Sign in" : "Send magic link"}
+              {loading ? tr("Please wait…") : mode === "login" ? tr("Sign in") : tr("Send magic link")}
             </button>
           </form>
         </div>
 
         <div style={{ padding: "0 32px 28px", textAlign: "center", display: "flex", flexDirection: "column", gap: 10 }}>
           <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)" }}>
-            Don&apos;t have an account?{" "}
-            <Link href="/join" style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline" }}>
-              Join free
+            {tr("Don't have an account?")}{" "}
+            <Link href={href("/join")} style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline" }}>
+              {tr("Join free")}
             </Link>
           </p>
-          <Link href="/" style={{ fontSize: 13, color: "var(--text-2)", textDecoration: "underline" }}>
-            ← Back to Indiaspora
+          <Link href={href("/")} style={{ fontSize: 13, color: "var(--text-2)", textDecoration: "underline" }}>
+            {tr("← Back to Indiaspora")}
           </Link>
         </div>
       </div>

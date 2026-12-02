@@ -1,6 +1,7 @@
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
+import { getTr } from "@/lib/i18n/server";
 
 const festivals = [
   { name: "IAGZ Diwali Gala", date: "November 2026", location: "Mattenhofsaal, Zurich", desc: "Annual Diwali gala with cultural performances, dinner, and community awards — the biggest Indian event in Switzerland", organiser: "IAGZ", url: "https://www.iagz.ch" },
@@ -33,25 +34,26 @@ const musicGroups = [
   { name: "Sufi Nights Switzerland", genre: "Sufi / Qawwali", city: "Geneva", desc: "Quarterly Sufi music evenings, open to all", url: "https://www.google.com/search?q=sufi%20nights%20switzerland" },
 ];
 
-export default function CulturePage() {
+export default async function CulturePage() {
+  const tr = await getTr();
   return (
     <div>
       <PageHeader
-        title="Indian Culture & Arts in Switzerland"
-        subtitle="Celebrate India's rich cultural tapestry — classical dance, Bollywood, music, festivals, fashion, and cinema across Switzerland."
-        badge="100+ Events/Year"
+        title={tr("Indian Culture & Arts in Switzerland")}
+        subtitle={tr("Celebrate India's rich cultural tapestry — classical dance, Bollywood, music, festivals, fashion, and cinema across Switzerland.")}
+        badge={tr("100+ Events/Year")}
         gradient="from-rose-500 to-pink-600"
         heroImage="/images/heroes/culture-festivals.webp"
-        heroImageAlt="Indian culture and arts Switzerland"
+        heroImageAlt={tr("Indian culture and arts Switzerland")}
         heroImagePosition="center 25%"
-        breadcrumbs={[{ label: "Culture & Arts" }]}
+        breadcrumbs={[{ label: tr("Culture & Arts") }]}
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         {/* Festivals */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Festivals & Major Events 2026</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>India's biggest festivals celebrated with the Swiss-Indian community</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Festivals & Major Events 2026")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("India's biggest festivals celebrated with the Swiss-Indian community")}</p>
           <div className="grid md:grid-cols-2 gap-5">
             {festivals.map((f) => (
               <a key={f.name} href={f.url} target="_blank" rel="noopener noreferrer"
@@ -60,11 +62,11 @@ export default function CulturePage() {
                   <div>
                     <OrgLogo name={f.name} />
                     <h3 className="font-semibold group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{f.name}</h3>
-                    <p className="text-xs text-rose-400">{f.date} · {f.location}</p>
+                    <p className="text-xs text-rose-400">{tr(f.date)} · {tr(f.location)}</p>
                   </div>
                   <span className="text-xs px-2 py-1 rounded-full ml-2 shrink-0" style={{ background: "var(--surface)", color: "var(--text-2)" }}>{f.organiser}</span>
                 </div>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{f.desc}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(f.desc)}</p>
               </a>
             ))}
           </div>
@@ -72,8 +74,8 @@ export default function CulturePage() {
 
         {/* Dance */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Dance Schools & Classes</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>Classical and contemporary Indian dance across Switzerland — with schools established as far back as 1976</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Dance Schools & Classes")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Classical and contemporary Indian dance across Switzerland — with schools established as far back as 1976")}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {danceSchools.map((d) => (
               <a key={d.name} href={d.url} target="_blank" rel="noopener noreferrer"
@@ -81,11 +83,11 @@ export default function CulturePage() {
                 <div className="flex justify-between items-start mb-2">
                   <OrgLogo name={d.name} />
                   <h3 className="font-semibold text-sm group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{d.name}</h3>
-                  <span className="text-xs bg-rose-500/20 text-rose-400 px-2 py-1 rounded-full ml-2 shrink-0">{d.city}</span>
+                  <span className="text-xs bg-rose-500/20 text-rose-400 px-2 py-1 rounded-full ml-2 shrink-0">{tr(d.city)}</span>
                 </div>
-                <p className="text-xs mb-1" style={{ color: "var(--text-2)" }}>{d.style}</p>
-                {d.since !== "–" && <p className="text-xs text-rose-400/70 mb-2">Est. {d.since}</p>}
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{d.desc}</p>
+                <p className="text-xs mb-1" style={{ color: "var(--text-2)" }}>{tr(d.style)}</p>
+                {d.since !== "–" && <p className="text-xs text-rose-400/70 mb-2">{tr("Est. {year}", { year: d.since })}</p>}
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(d.desc)}</p>
               </a>
             ))}
           </div>
@@ -93,8 +95,8 @@ export default function CulturePage() {
 
         {/* Music */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>Music Groups & Academies</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>From Carnatic classical to Bollywood live bands</p>
+          <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Music Groups & Academies")}</h2>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("From Carnatic classical to Bollywood live bands")}</p>
           <div className="grid md:grid-cols-2 gap-5">
             {musicGroups.map((m) => (
               <a key={m.name} href={m.url} target="_blank" rel="noopener noreferrer"
@@ -102,10 +104,10 @@ export default function CulturePage() {
                 <div className="flex justify-between items-start mb-2">
                   <OrgLogo name={m.name} />
                   <h3 className="font-semibold group-hover:text-rose-400 transition-colors" style={{ color: "var(--text)" }}>{m.name}</h3>
-                  <span className="text-xs" style={{ color: "var(--text-2)" }}>{m.city}</span>
+                  <span className="text-xs" style={{ color: "var(--text-2)" }}>{tr(m.city)}</span>
                 </div>
-                <p className="text-xs text-rose-400 mb-2">{m.genre}</p>
-                <p className="text-sm" style={{ color: "var(--text-2)" }}>{m.desc}</p>
+                <p className="text-xs text-rose-400 mb-2">{tr(m.genre)}</p>
+                <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(m.desc)}</p>
               </a>
             ))}
           </div>
@@ -114,25 +116,25 @@ export default function CulturePage() {
         {/* Fashion */}
         <section className="mb-16">
           <div className="glass rounded-2xl p-8">
-            <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="👗" size={17} /></span>Indian Fashion & Boutiques</h2>
-            <p className="mb-6" style={{ color: "var(--text-2)" }}>Find Indian ethnic wear, sarees, lehengas, and jewellery in Switzerland</p>
+            <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="👗" size={17} /></span>{tr("Indian Fashion & Boutiques")}</h2>
+            <p className="mb-6" style={{ color: "var(--text-2)" }}>{tr("Find Indian ethnic wear, sarees, lehengas, and jewellery in Switzerland")}</p>
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h3 className="font-semibold text-rose-400 mb-3">Physical Boutiques</h3>
+                <h3 className="font-semibold text-rose-400 mb-3">{tr("Physical Boutiques")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• <a href="https://rukkumani.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">Rukkumani</a> (near Basel) — Sarees, salwar kameez, lehengas, sherwanis for festivals</li>
-                  <li>• <a href="https://www.google.com/search?q=rang%20de%20zurich%20indian%20wear" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">Rang De</a> (Zurich) — Sarees, salwars, designer wear</li>
-                  <li>• <a href="https://www.google.com/search?q=desi%20closet%20geneva%20indian%20wear" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">Desi Closet</a> (Geneva) — Bridal and party wear</li>
-                  <li>• <a href="https://www.google.com/search?q=silk%20india%20basel" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">Silk India</a> (Basel) — Pure silk sarees imported from India</li>
+                  <li>• <a href="https://rukkumani.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Rukkumani")}</a> {tr("(near Basel) — Sarees, salwar kameez, lehengas, sherwanis for festivals")}</li>
+                  <li>• <a href="https://www.google.com/search?q=rang%20de%20zurich%20indian%20wear" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Rang De")}</a> {tr("(Zurich) — Sarees, salwars, designer wear")}</li>
+                  <li>• <a href="https://www.google.com/search?q=desi%20closet%20geneva%20indian%20wear" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Desi Closet")}</a> {tr("(Geneva) — Bridal and party wear")}</li>
+                  <li>• <a href="https://www.google.com/search?q=silk%20india%20basel" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Silk India")}</a> {tr("(Basel) — Pure silk sarees imported from India")}</li>
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-rose-400 mb-3">Online & Custom Orders</h3>
+                <h3 className="font-semibold text-rose-400 mb-3">{tr("Online & Custom Orders")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• WhatsApp boutiques via "Desi Moms Switzerland" group</li>
-                  <li>• Custom tailoring orders via community recommendations</li>
-                  <li>• Pre-loved Indian wear via Facebook: "Indian Wardrobe Switzerland"</li>
-                  <li>• Import via DHL from India — check customs duties at <a href="https://www.ezv.admin.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">ezv.admin.ch</a></li>
+                  <li>{tr("• WhatsApp boutiques via \"Desi Moms Switzerland\" group")}</li>
+                  <li>{tr("• Custom tailoring orders via community recommendations")}</li>
+                  <li>{tr("• Pre-loved Indian wear via Facebook: \"Indian Wardrobe Switzerland\"")}</li>
+                  <li>{tr("• Import via DHL from India — check customs duties at")} <a href="https://www.ezv.admin.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">ezv.admin.ch</a></li>
                 </ul>
               </div>
             </div>
