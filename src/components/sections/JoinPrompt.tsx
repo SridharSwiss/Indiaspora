@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTr } from "@/lib/i18n/client";
 import { ArrowRight, CalendarDays, ShoppingBasket, Compass, BookOpen, CheckCircle2 } from "lucide-react";
 
+import { rich } from "@/lib/i18n/rich";
 const TOP_LINKS = [
   { href: "/events", label: "Upcoming events", desc: "Festivals, cultural evenings and meetups", icon: CalendarDays },
   { href: "/food/grocery", label: "Indian grocery stores", desc: "Shops by city, plus online delivery", icon: ShoppingBasket },
@@ -104,8 +105,7 @@ export default function JoinPrompt() {
               </form>
             )}
             <p style={{ fontSize: 13, color: "var(--text-2)", marginTop: 18 }}>
-              {tr("Want a free account too?")}{" "}
-              <Link href={lhref("/join")} style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>{tr("Join free")}</Link>
+              {rich(tr("Want a free account too? <link>Join free</link>"), { link: (chunk) => <Link href={lhref("/join")} style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>{chunk}</Link> })}
             </p>
           </div>
 

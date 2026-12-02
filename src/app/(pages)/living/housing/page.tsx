@@ -4,6 +4,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 // Sources (all checked 28 Nov 2026):
 //  BFS vacancy count 2026 (press release 10 Sep 2026): https://www.bfs.admin.ch/de/newnsb/kgvqAd91MYZr
 //  City of Zurich vacancy count 2026: https://www.stadt-zuerich.ch/web/de/aktuell/medienmitteilungen/2026/08/leichter-anstieg-252-leerwohnungen-in-zuerich.html
@@ -85,14 +86,14 @@ type Tr = Awaited<ReturnType<typeof getTr>>;
 const getPlan = (tr: Tr): { t: string; d: React.ReactNode }[] => [
   { t: "Book temporary housing first", d: <>{tr("With a national vacancy rate below 1%, plan a furnished or serviced stay for your first weeks so you can search without pressure. Ask your employer whether relocation support is part of your contract.")}</> },
   { t: "Fix your budget", d: <>{tr("Rent is quoted net plus accessory charges (Nebenkosten). Accessory charges are payable only if specifically agreed in the lease (CO art. 257a). Compare the gross amount.")}</> },
-  { t: "Choose 2–3 target areas", d: <>{tr("Check the commute on the")}{" "}<A href={SBB}>{tr("SBB timetable")}</A>{tr(", compare income tax between communes with the")}{" "}<A href={ESTV_CALC}>{tr("ESTV tax calculator")}</A>{tr(", and look at schools (")}<Link href={tr.href("/living/education")} style={linkStyle}>{tr("education guide")}</Link>{tr("), Indian groceries (")}<Link href={tr.href("/food/grocery")} style={linkStyle}>{tr("grocery list")}</Link>{tr(") and temples (")}<Link href={tr.href("/community/spiritual")} style={linkStyle}>{tr("spiritual centres")}</Link>).</> },
+  { t: "Choose 2–3 target areas", d: <>{rich(tr("Check the commute on the <link>SBB timetable</link>, compare income tax between communes with the <link2>ESTV tax calculator</link2>, and look at schools (<link3>education guide</link3>), Indian groceries (<link4>grocery list</link4>) and temples (<link5>spiritual centres</link5>)."), { link: (chunk) => <A href={SBB}>{chunk}</A>, link2: (chunk) => <A href={ESTV_CALC}>{chunk}</A>, link3: (chunk) => <Link href={tr.href("/living/education")} style={linkStyle}>{chunk}</Link>, link4: (chunk) => <Link href={tr.href("/food/grocery")} style={linkStyle}>{chunk}</Link>, link5: (chunk) => <Link href={tr.href("/community/spiritual")} style={linkStyle}>{chunk}</Link> })}</> },
   { t: "Prepare your dossier before searching", d: <>{tr("Permit copy, salary proof, a recent debt-collection extract, a short cover letter. See the checklist below.")}</> },
   { t: "Order your Betreibungsauszug", d: <>{tr("From the debt-collection office (Betreibungsamt) of your commune, online or at the counter. As a new arrival you will have no entries, which is what landlords want to see.")}</> },
   { t: "Set up search alerts", d: <>{tr("Save searches on several portals and on cooperative websites so you hear about new listings the same day.")}</> },
   { t: "View and apply on the spot", d: <>{tr("Bring printed dossiers to viewings; many landlords accept the application form there or online the same day.")}</> },
   { t: "Check the lease before signing", d: <>{tr("Notice period, termination dates, rent, accessory charges, and the deposit (max. three months' rent, CO art. 257e).")}</> },
   { t: "Pay the deposit into a blocked account", d: <>{tr("The landlord must deposit cash security in a bank account in your name (CO art. 257e). Never wire money to a private account before you have seen the flat and signed.")}</> },
-  { t: "Move in: protocol, register, insure", d: <>{tr("Insist on a written handover protocol, photograph everything, register with your new commune (in canton Zurich within two weeks of moving in), and consider household contents and liability insurance (")}<Link href={tr.href("/living/insurance")} style={linkStyle}>{tr("insurance guide")}</Link>).</> },
+  { t: "Move in: protocol, register, insure", d: <>{rich(tr("Insist on a written handover protocol, photograph everything, register with your new commune (in canton Zurich within two weeks of moving in), and consider household contents and liability insurance (<link>insurance guide</link>)."), { link: (chunk) => <Link href={tr.href("/living/insurance")} style={linkStyle}>{chunk}</Link> })}</> },
 ];
 
 const DOSSIER: string[] = [
@@ -127,9 +128,9 @@ const getCities = (tr: Tr): { name: string; facts: React.ReactNode[]; href: stri
     href: ZH_NEW,
     label: "Canton of Zurich: housing for newcomers",
     facts: [
-      <>{tr("On 1 June 2026 the city had 252 empty flats, 0.11% of its housing stock (")}<A href={ZH_CITY_VAC}>{tr("Stadt Zürich")}</A>).</>,
+      <>{rich(tr("On 1 June 2026 the city had 252 empty flats, 0.11% of its housing stock (<link>Stadt Zürich</link>)."), { link: (chunk) => <A href={ZH_CITY_VAC}>{chunk}</A> })}</>,
       <>{tr("The canton advises that applications usually need a cover letter, a current debt-collection extract, references or payslips, and that you must register with your new commune within two weeks of moving in.")}</>,
-      <>{tr("Non-profit (gemeinnützige) flats with lower rents exist alongside the regular market. City-owned flats have occupancy and income rules, e.g. rooms minus one = minimum number of occupants (")}<A href={ZH_CITY_FLATS}>{tr("rules for municipal flats")}</A>).</>,
+      <>{rich(tr("Non-profit (gemeinnützige) flats with lower rents exist alongside the regular market. City-owned flats have occupancy and income rules, e.g. rooms minus one = minimum number of occupants (<link>rules for municipal flats</link>)."), { link: (chunk) => <A href={ZH_CITY_FLATS}>{chunk}</A> })}</>,
     ],
   },
   {
@@ -166,7 +167,7 @@ const getCities = (tr: Tr): { name: string; facts: React.ReactNode[]; href: stri
     label: "Canton of Vaud: housing",
     facts: [
       <>{tr("The canton's housing portal covers tenancy law in Vaud (droit du bail), housing aids, public-utility housing (LUP) and support for housing cooperatives.")}</>,
-      <>{tr("Tenant advice in French-speaking Switzerland:")}{" "}<A href={ASLOCA}>{tr("ASLOCA")}</A>.</>,
+      <>{rich(tr("Tenant advice in French-speaking Switzerland: <link>ASLOCA</link>."), { link: (chunk) => <A href={ASLOCA}>{chunk}</A> })}</>,
     ],
   },
 ];
@@ -265,12 +266,12 @@ export default async function HousingPage() {
         <section className={card} aria-labelledby="short">
           <h2 id="short" className={h2} style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="list-disc pl-5 space-y-2">
-            <li>{tr("Flats are scarce: the national vacancy rate on 1 June 2026 was")}{" "}<strong>0.93%</strong> (<A href={BFS}>{tr("BFS")}</A>{tr("). Start in temporary housing.")}</li>
-            <li>{tr("Landlords expect a")}{" "}<strong>{tr("dossier")}</strong>{tr(": permit, salary proof, a recent")}{" "}<strong>{tr("debt-collection extract")}</strong>{" "}{tr("(Betreibungsauszug) and a cover letter.")}</li>
-            <li>{tr("The deposit is capped at")}{" "}<strong>{tr("three months' rent")}</strong>{" "}{tr("and goes into a")}{" "}<strong>{tr("bank account in your name")}</strong> (<A href={CO}>{tr("CO art. 257e")}</A>).</li>
-            <li>{tr("Standard notice is")}{" "}<strong>{tr("three months")}</strong>{" "}{tr("to a local termination date, in writing (CO arts. 266c, 266l).")}</li>
-            <li><strong>{tr("Never pay")}</strong>{" "}{tr("before you have seen the flat and signed a lease.")}</li>
-            <li>{tr("Disputes go to the free cantonal")}{" "}<strong>{tr("conciliation authority")}</strong>{tr("; tenants' associations give advice.")}</li>
+            <li>{rich(tr("Flats are scarce: the national vacancy rate on 1 June 2026 was <b/> (<link>BFS</link>). Start in temporary housing."), { b: () => <strong>0.93%</strong>, link: (chunk) => <A href={BFS}>{chunk}</A> })}</li>
+            <li>{rich(tr("Landlords expect a <b>dossier</b>: permit, salary proof, a recent <b>debt-collection extract</b> (Betreibungsauszug) and a cover letter."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("The deposit is capped at <b>three months' rent</b> and goes into a <b>bank account in your name</b> (<link>CO art. 257e</link>)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={CO}>{chunk}</A> })}</li>
+            <li>{rich(tr("Standard notice is <b>three months</b> to a local termination date, in writing (CO arts. 266c, 266l)."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("<b>Never pay</b> before you have seen the flat and signed a lease."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("Disputes go to the free cantonal <b>conciliation authority</b>; tenants' associations give advice."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           </ul>
         </section>
 
@@ -278,9 +279,9 @@ export default async function HousingPage() {
         <section aria-labelledby="market">
           <h2 id="market" className={h2} style={{ color: "var(--text)" }}>{tr("How the Swiss rental market works")}</h2>
           <div className={card + " space-y-3"}>
-            <p>{tr("The Federal Statistical Office counted")}{" "}<strong>{tr("45,493 empty dwellings")}</strong>{" "}{tr("on 1 June 2026, a vacancy rate of")}{" "}<strong>0.93%</strong>{" "}{tr("— below 1% (")}<A href={BFS}>{tr("BFS, 10 Sep 2026")}</A>{tr("). In the city of Zurich the rate was")}{" "}<strong>0.11%</strong>{" "}{tr("(252 flats) (")}<A href={ZH_CITY_VAC}>{tr("Stadt Zürich")}</A>).</p>
+            <p>{rich(tr("The Federal Statistical Office counted <b>45,493 empty dwellings</b> on 1 June 2026, a vacancy rate of <b2/> — below 1% (<link>BFS, 10 Sep 2026</link>). In the city of Zurich the rate was <b3/> (252 flats) (<link2>Stadt Zürich</link2>)."), { b: (chunk) => <strong>{chunk}</strong>, b2: () => <strong>0.93%</strong>, link: (chunk) => <A href={BFS}>{chunk}</A>, b3: () => <strong>0.11%</strong>, link2: (chunk) => <A href={ZH_CITY_VAC}>{chunk}</A> })}</p>
             <p>{tr("In practice this means many applicants per flat, and landlords or property managers (Verwaltung / régie) pick the most complete, reliable dossier. Plan for a furnished, temporary stay for your first weeks, and check whether your employer offers relocation support.")}</p>
-            <p>{tr("Besides private landlords, there are")}{" "}<strong>{tr("housing cooperatives")}</strong>{" "}{tr("(Wohnbaugenossenschaften) and non-profit housing with lower, cost-based rents. Their umbrella body")}{" "}<A href={WBG}>{tr("Wohnbaugenossenschaften Schweiz")}</A>{" "}{tr("has almost 1,300 member organisations with over 174,000 flats. See the B permit caveat in the FAQ.")}</p>
+            <p>{rich(tr("Besides private landlords, there are <b>housing cooperatives</b> (Wohnbaugenossenschaften) and non-profit housing with lower, cost-based rents. Their umbrella body <link>Wohnbaugenossenschaften Schweiz</link> has almost 1,300 member organisations with over 174,000 flats. See the B permit caveat in the FAQ."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={WBG}>{chunk}</A> })}</p>
           </div>
         </section>
 
@@ -304,11 +305,11 @@ export default async function HousingPage() {
         <section aria-labelledby="where">
           <h2 id="where" className={h2} style={{ color: "var(--text)" }}>{tr("Where to look")}</h2>
           <div className={card + " space-y-3"}>
-            <p><strong>{tr("Listing portals")}</strong>{" "}{tr("(tools, in no order):")}{" "}<A href="https://www.homegate.ch/en">{tr("Homegate")}</A>, <A href="https://www.immoscout24.ch/en">{tr("ImmoScout24")}</A>, <A href="https://flatfox.ch/en/">{tr("Flatfox")}</A>, <A href="https://en.comparis.ch/immobilien/default">{tr("Comparis")}</A>, <A href="https://www.newhome.ch/en">{tr("Newhome")}</A>{tr("; rooms in shared flats on")}{" "}<A href="https://www.wgzimmer.ch/en/">{tr("WGZimmer")}</A>{tr(". Many listings appear on several portals.")}</p>
-            <p><strong>{tr("Cooperatives and non-profit housing:")}</strong>{" "}{tr("apply directly on each cooperative's site; start from")}{" "}<A href={WBG}>{tr("Wohnbaugenossenschaften Schweiz")}</A>{tr(". Cities such as")}{" "}<A href={ZH_CITY_FLATS}>{tr("Zurich")}</A>{" "}{tr("and")}{" "}<A href={BE_CITY}>{tr("Bern")}</A>{" "}{tr("rent out their own flats.")}</p>
-            <p><strong>{tr("Newspapers and agencies:")}</strong>{" "}{tr("the canton of Zurich notes that offers are found mainly online, in (local) newspapers or through agencies (")}<A href={ZH_NEW}>zh.ch</A>{tr("); Geneva lists agencies, régies and newspaper property supplements (")}<A href={GE_NEW}>ge.ch</A>).</p>
-            <p><strong>{tr("Temporary / furnished:")}</strong>{" "}{tr("serviced apartments, furnished lets and room rentals bridge the first weeks. Note that furnished rooms can be terminated with only two weeks' notice to the end of a one-month period (CO art. 266e).")}</p>
-            <p><strong>{tr("Employer relocation services:")}</strong>{" "}{tr("if your contract includes them, they can help with viewings and paperwork.")}</p>
+            <p>{rich(tr("<b>Listing portals</b> (tools, in no order): <link>Homegate</link>, <link2>ImmoScout24</link2>, <link3>Flatfox</link3>, <link4>Comparis</link4>, <link5>Newhome</link5>; rooms in shared flats on <link6>WGZimmer</link6>. Many listings appear on several portals."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href="https://www.homegate.ch/en">{chunk}</A>, link2: (chunk) => <A href="https://www.immoscout24.ch/en">{chunk}</A>, link3: (chunk) => <A href="https://flatfox.ch/en/">{chunk}</A>, link4: (chunk) => <A href="https://en.comparis.ch/immobilien/default">{chunk}</A>, link5: (chunk) => <A href="https://www.newhome.ch/en">{chunk}</A>, link6: (chunk) => <A href="https://www.wgzimmer.ch/en/">{chunk}</A> })}</p>
+            <p>{rich(tr("<b>Cooperatives and non-profit housing:</b> apply directly on each cooperative's site; start from <link>Wohnbaugenossenschaften Schweiz</link>. Cities such as <link2>Zurich</link2> and <link3>Bern</link3> rent out their own flats."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={WBG}>{chunk}</A>, link2: (chunk) => <A href={ZH_CITY_FLATS}>{chunk}</A>, link3: (chunk) => <A href={BE_CITY}>{chunk}</A> })}</p>
+            <p>{rich(tr("<b>Newspapers and agencies:</b> the canton of Zurich notes that offers are found mainly online, in (local) newspapers or through agencies (<link/>); Geneva lists agencies, régies and newspaper property supplements (<link2/>)."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <A href={ZH_NEW}>zh.ch</A>, link2: () => <A href={GE_NEW}>ge.ch</A> })}</p>
+            <p>{rich(tr("<b>Temporary / furnished:</b> serviced apartments, furnished lets and room rentals bridge the first weeks. Note that furnished rooms can be terminated with only two weeks' notice to the end of a one-month period (CO art. 266e)."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
+            <p>{rich(tr("<b>Employer relocation services:</b> if your contract includes them, they can help with viewings and paperwork."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
           </div>
         </section>
 
@@ -316,10 +317,10 @@ export default async function HousingPage() {
         <section aria-labelledby="choose">
           <h2 id="choose" className={h2} style={{ color: "var(--text)" }}>{tr("Choosing where to live")}</h2>
           <div className="grid sm:grid-cols-2 gap-4">
-            <div className={card}><p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Commute")}</p><p>{tr("Check door-to-door times on the")}{" "}<A href={SBB}>{tr("SBB timetable")}</A>{tr(". A suburb on a fast train line can beat a central flat on price.")}</p></div>
-            <div className={card}><p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Tax")}</p><p>{tr("Income tax differs between communes and cantons. Compare with the official")}{" "}<A href={ESTV_CALC}>{tr("ESTV tax calculator")}</A>{tr("; see also our")}{" "}<Link href={tr.href("/living/taxes")} style={linkStyle}>{tr("tax guide")}</Link>.</p></div>
-            <div className={card}><p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Schools")}</p><p>{tr("Your address determines your commune and its schools. See the")}{" "}<Link href={tr.href("/living/education")} style={linkStyle}>{tr("education guide")}</Link>.</p></div>
-            <div className={card}><p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Community")}</p><p>{tr("Find")}{" "}<Link href={tr.href("/food/grocery")} style={linkStyle}>{tr("Indian groceries")}</Link>{" "}{tr("and")}{" "}<Link href={tr.href("/community/spiritual")} style={linkStyle}>{tr("temples and spiritual centres")}</Link>{" "}{tr("near your shortlist.")}</p></div>
+            <div className={card}><p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Commute")}</p><p>{rich(tr("Check door-to-door times on the <link>SBB timetable</link>. A suburb on a fast train line can beat a central flat on price."), { link: (chunk) => <A href={SBB}>{chunk}</A> })}</p></div>
+            <div className={card}><p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Tax")}</p><p>{rich(tr("Income tax differs between communes and cantons. Compare with the official <link>ESTV tax calculator</link>; see also our <link2>tax guide</link2>."), { link: (chunk) => <A href={ESTV_CALC}>{chunk}</A>, link2: (chunk) => <Link href={tr.href("/living/taxes")} style={linkStyle}>{chunk}</Link> })}</p></div>
+            <div className={card}><p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Schools")}</p><p>{rich(tr("Your address determines your commune and its schools. See the <link>education guide</link>."), { link: (chunk) => <Link href={tr.href("/living/education")} style={linkStyle}>{chunk}</Link> })}</p></div>
+            <div className={card}><p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Community")}</p><p>{rich(tr("Find <link>Indian groceries</link> and <link2>temples and spiritual centres</link2> near your shortlist."), { link: (chunk) => <Link href={tr.href("/food/grocery")} style={linkStyle}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/community/spiritual")} style={linkStyle}>{chunk}</Link> })}</p></div>
           </div>
         </section>
 
@@ -332,9 +333,9 @@ export default async function HousingPage() {
                 <li key={d} className="flex gap-3"><span aria-hidden style={{ color: "var(--in)" }}>☐</span>{tr(d)}</li>
               ))}
             </ul>
-            <p><strong>{tr("About the Betreibungsauszug:")}</strong>{" "}{tr("it shows all debt collections against you in the last five years and any loss certificates. Order it from the Betreibungsamt of the commune where you live — at the counter or online. Example: Basel-Stadt charges CHF 17 (CHF 18 with delivery) (")}<A href={BS_EXTRACT}>bs.ch</A>{tr("). The federal")}{" "}<A href={EASYGOV}>{tr("EasyGov")}</A>{" "}{tr("e-service also lets private individuals request debt-collection information online. Fees differ by canton.")}</p>
-            <p><strong>{tr("Insurance:")}</strong>{" "}{tr("household contents and private liability insurance are not compulsory in canton Zurich but recommended (")}<A href={ZH_NEW}>zh.ch</A>{tr("); Geneva lists liability / household insurance among the documents for getting a flat (")}<A href={GE_NEW}>ge.ch</A>{tr("). See our")}{" "}<Link href={tr.href("/living/insurance")} style={linkStyle}>{tr("insurance guide")}</Link>.</p>
-            <p><strong>{tr("Apply fast:")}</strong>{" "}{tr("keep a PDF of the full dossier on your phone, and printed copies for viewings.")}</p>
+            <p>{rich(tr("<b>About the Betreibungsauszug:</b> it shows all debt collections against you in the last five years and any loss certificates. Order it from the Betreibungsamt of the commune where you live — at the counter or online. Example: Basel-Stadt charges CHF 17 (CHF 18 with delivery) (<link/>). The federal <link2>EasyGov</link2> e-service also lets private individuals request debt-collection information online. Fees differ by canton."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <A href={BS_EXTRACT}>bs.ch</A>, link2: (chunk) => <A href={EASYGOV}>{chunk}</A> })}</p>
+            <p>{rich(tr("<b>Insurance:</b> household contents and private liability insurance are not compulsory in canton Zurich but recommended (<link/>); Geneva lists liability / household insurance among the documents for getting a flat (<link2/>). See our <link3>insurance guide</link3>."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <A href={ZH_NEW}>zh.ch</A>, link2: () => <A href={GE_NEW}>ge.ch</A>, link3: (chunk) => <Link href={tr.href("/living/insurance")} style={linkStyle}>{chunk}</Link> })}</p>
+            <p>{rich(tr("<b>Apply fast:</b> keep a PDF of the full dossier on your phone, and printed copies for viewings."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
           </div>
         </section>
 
@@ -366,9 +367,9 @@ export default async function HousingPage() {
         <section aria-labelledby="handover">
           <h2 id="handover" className={h2} style={{ color: "var(--text)" }}>{tr("Handover protocol, reference rate and utilities")}</h2>
           <div className={card + " space-y-3"}>
-            <p><strong>{tr("Handover protocol (Übergabeprotokoll / état des lieux):")}</strong>{" "}{tr("at move-in, list every existing defect in writing and photograph each room. You can ask to see the previous tenant's move-out report (CO art. 256a). At move-out the landlord must inspect and immediately report defects you are liable for (art. 267a).")}</p>
-            <p><strong>{tr("Reference interest rate:")}</strong>{" "}{tr("rent changes in a running lease are linked to the mortgage reference rate published by the Federal Office for Housing. It is")}{" "}<strong>1.25%</strong>{" "}{tr("(valid since 2 Sep 2025, unchanged on 2 Sep 2026); the next publication is on")}{" "}<strong>{tr("1 December 2026")}</strong>{tr(". A 0.25-point rise allows a rent increase of up to 3% (")}<A href={BWO_RATE}>{tr("BWO")}</A>{tr("). The reference rate your rent is based on is often stated in the lease.")}</p>
-            <p><strong>{tr("Accessory charges (Nebenkosten / charges):")}</strong>{" "}{tr("only payable if agreed; they cover actual costs like heating, hot water and operating costs, and you may inspect the bills (CO arts. 257a–257b). In Geneva, water and heating are usually in the charges, while electricity and gas are paid directly to SIG (")}<A href={GE_NEW}>ge.ch</A>).</p>
+            <p>{rich(tr("<b>Handover protocol (Übergabeprotokoll / état des lieux):</b> at move-in, list every existing defect in writing and photograph each room. You can ask to see the previous tenant's move-out report (CO art. 256a). At move-out the landlord must inspect and immediately report defects you are liable for (art. 267a)."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
+            <p>{rich(tr("<b>Reference interest rate:</b> rent changes in a running lease are linked to the mortgage reference rate published by the Federal Office for Housing. It is <b2/> (valid since 2 Sep 2025, unchanged on 2 Sep 2026); the next publication is on <b>1 December 2026</b>. A 0.25-point rise allows a rent increase of up to 3% (<link>BWO</link>). The reference rate your rent is based on is often stated in the lease."), { b: (chunk) => <strong>{chunk}</strong>, b2: () => <strong>1.25%</strong>, link: (chunk) => <A href={BWO_RATE}>{chunk}</A> })}</p>
+            <p>{rich(tr("<b>Accessory charges (Nebenkosten / charges):</b> only payable if agreed; they cover actual costs like heating, hot water and operating costs, and you may inspect the bills (CO arts. 257a–257b). In Geneva, water and heating are usually in the charges, while electricity and gas are paid directly to SIG (<link/>)."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <A href={GE_NEW}>ge.ch</A> })}</p>
           </div>
         </section>
 
@@ -376,7 +377,7 @@ export default async function HousingPage() {
         <section aria-labelledby="scams">
           <h2 id="scams" className={h2} style={{ color: "var(--text)" }}>{tr("Rental scams: warning signs")}</h2>
           <div className={card + " space-y-2"}>
-            <p>{tr("The Fribourg cantonal police warns of fake rental adverts using photos from real listings, often with a very attractive rent and a story such as the owner leaving Switzerland (")}<A href={FR_POLICE}>{tr("Kantonspolizei Freiburg")}</A>{tr("). Their warning signs:")}</p>
+            <p>{rich(tr("The Fribourg cantonal police warns of fake rental adverts using photos from real listings, often with a very attractive rent and a story such as the owner leaving Switzerland (<link>Kantonspolizei Freiburg</link>). Their warning signs:"), { link: (chunk) => <A href={FR_POLICE}>{chunk}</A> })}</p>
             <ul className="list-disc pl-5 space-y-1">
               <li>{tr("The rent is too good to be true.")}</li>
               <li>{tr("You are asked to pay without having seen the flat.")}</li>
@@ -391,8 +392,8 @@ export default async function HousingPage() {
         <section aria-labelledby="help">
           <h2 id="help" className={h2} style={{ color: "var(--text)" }}>{tr("Where tenants get help")}</h2>
           <div className={card + " space-y-3"}>
-            <p><strong>{tr("Conciliation authority (Schlichtungsbehörde / commission de conciliation):")}</strong>{" "}{tr("before a rental dispute goes to court, a conciliation attempt takes place. For residential leases the authority has an independent chair plus tenant and landlord representatives (")}<A href={BWO_SCHLICHTUNG}>{tr("BWO")}</A>{tr(", which also publishes the address list of all authorities). Deadlines are short — usually 30 days (see the table).")}</p>
-            <p><strong>{tr("Tenants' associations:")}</strong> <A href={MV}>{tr("Mieterinnen- und Mieterverband")}</A>{" "}{tr("(German-speaking Switzerland) and")}{" "}<A href={ASLOCA}>{tr("ASLOCA")}</A>{" "}{tr("(French-speaking Switzerland) advise members. See also our")}{" "}<Link href={tr.href("/living/legal")} style={linkStyle}>{tr("legal help guide")}</Link>.</p>
+            <p>{rich(tr("<b>Conciliation authority (Schlichtungsbehörde / commission de conciliation):</b> before a rental dispute goes to court, a conciliation attempt takes place. For residential leases the authority has an independent chair plus tenant and landlord representatives (<link>BWO</link>, which also publishes the address list of all authorities). Deadlines are short — usually 30 days (see the table)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={BWO_SCHLICHTUNG}>{chunk}</A> })}</p>
+            <p>{rich(tr("<b>Tenants' associations:</b> <link>Mieterinnen- und Mieterverband</link> (German-speaking Switzerland) and <link2>ASLOCA</link2> (French-speaking Switzerland) advise members. See also our <link3>legal help guide</link3>."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={MV}>{chunk}</A>, link2: (chunk) => <A href={ASLOCA}>{chunk}</A>, link3: (chunk) => <Link href={tr.href("/living/legal")} style={linkStyle}>{chunk}</Link> })}</p>
           </div>
         </section>
 
@@ -416,7 +417,7 @@ export default async function HousingPage() {
           <div className="space-y-4">
             <div className={card}>
               <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Rent reduction when the reference rate falls")}</p>
-              <p>{tr("Check which reference rate your rent is based on (often in the lease). If the current rate is lower, send a written request, best by registered mail. The landlord must respond within 30 days; if he refuses or does not answer, you can apply to the conciliation authority within 30 days (")}<A href={BWO_RATE}>{tr("BWO")}</A>, <A href={CO}>{tr("CO art. 270a")}</A>).</p>
+              <p>{rich(tr("Check which reference rate your rent is based on (often in the lease). If the current rate is lower, send a written request, best by registered mail. The landlord must respond within 30 days; if he refuses or does not answer, you can apply to the conciliation authority within 30 days (<link>BWO</link>, <link2>CO art. 270a</link2>)."), { link: (chunk) => <A href={BWO_RATE}>{chunk}</A>, link2: (chunk) => <A href={CO}>{chunk}</A> })}</p>
             </div>
             <div className={card}>
               <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Rent increase received?")}</p>
@@ -428,7 +429,7 @@ export default async function HousingPage() {
             </div>
             <div className={card}>
               <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Moving to another commune")}</p>
-              <p>{tr("Deregister at your old commune and register at the new one. In canton Zurich you have two weeks after moving in to register (")}<A href={ZH_NEW}>zh.ch</A>{tr("). Your tax commune and school may change too. See")}{" "}<Link href={tr.href("/living/first-30-days")} style={linkStyle}>{tr("first 30 days")}</Link>{" "}{tr("and")}{" "}<Link href={tr.href("/living/permits")} style={linkStyle}>{tr("permits")}</Link>.</p>
+              <p>{rich(tr("Deregister at your old commune and register at the new one. In canton Zurich you have two weeks after moving in to register (<link/>). Your tax commune and school may change too. See <link2>first 30 days</link2> and <link3>permits</link3>."), { link: () => <A href={ZH_NEW}>zh.ch</A>, link2: (chunk) => <Link href={tr.href("/living/first-30-days")} style={linkStyle}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/permits")} style={linkStyle}>{chunk}</Link> })}</p>
             </div>
             <div className={card}>
               <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Buying property as an Indian national (Lex Koller)")}</p>
@@ -443,15 +444,15 @@ export default async function HousingPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-2 text-xs">{tr("Source:")}{" "}<A href={LEX_KOLLER}>{tr("Federal Office of Justice, Lex Koller FAQ")}</A>{tr(". Owning property does not give a right to a residence permit.")}</p>
+              <p className="mt-2 text-xs">{rich(tr("Source: <link>Federal Office of Justice, Lex Koller FAQ</link>. Owning property does not give a right to a residence permit."), { link: (chunk) => <A href={LEX_KOLLER}>{chunk}</A> })}</p>
             </div>
             <div className={card}>
               <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Mortgage basics")}</p>
-              <p>{tr("Swiss Bankers Association guidelines, recognised by FINMA as a minimum standard (2023 version): at least")}{" "}<strong>10%</strong>{" "}{tr("of the lending value must be own funds")}{" "}<strong>{tr("not from the 2nd pillar")}</strong>{" "}{tr("(pension fund withdrawal or pledge); any gap between a higher price and a lower lending value must also be paid from non-pension own funds; the mortgage must be")}{" "}<strong>{tr("amortised to two thirds")}</strong>{" "}{tr("of the lending value within")}{" "}<strong>{tr("15 years")}</strong>{tr(", linearly (")}<A href={SBVG}>{tr("SBVg guidelines")}</A>{tr("). Banks can set stricter conditions.")}</p>
+              <p>{rich(tr("Swiss Bankers Association guidelines, recognised by FINMA as a minimum standard (2023 version): at least <b/> of the lending value must be own funds <b2>not from the 2nd pillar</b2> (pension fund withdrawal or pledge); any gap between a higher price and a lower lending value must also be paid from non-pension own funds; the mortgage must be <b2>amortised to two thirds</b2> of the lending value within <b2>15 years</b2>, linearly (<link>SBVg guidelines</link>). Banks can set stricter conditions."), { b: () => <strong>10%</strong>, b2: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SBVG}>{chunk}</A> })}</p>
             </div>
             <div className={card}>
               <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("Imputed rental value (Eigenmietwert)")}</p>
-              <p>{tr("On 28 September 2025 voters accepted the reform of home-ownership taxation (57.7% yes), which abolishes the imputed rental value and limits related deductions. The Federal Council decides the date of entry into force (")}<A href={ESTV_EMW}>{tr("ESTV")}</A>{tr("). Until then, owner-occupiers continue to be taxed under current rules — check the ESTV page for the latest status.")}</p>
+              <p>{rich(tr("On 28 September 2025 voters accepted the reform of home-ownership taxation (57.7% yes), which abolishes the imputed rental value and limits related deductions. The Federal Council decides the date of entry into force (<link>ESTV</link>). Until then, owner-occupiers continue to be taxed under current rules — check the ESTV page for the latest status."), { link: (chunk) => <A href={ESTV_EMW}>{chunk}</A> })}</p>
             </div>
           </div>
         </section>

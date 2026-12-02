@@ -7,6 +7,7 @@ import { Plane, Heart, Home, GraduationCap, ArrowRight, ExternalLink } from "luc
 import { LIVING_GUIDE } from "@/lib/data";
 import AnimateIn from "@/components/ui/AnimateIn";
 
+import { rich } from "@/lib/i18n/rich";
 const ICON_MAP: Record<string, React.ReactNode> = {
   Plane:        <Plane className="w-5 h-5" />,
   Heart:        <Heart className="w-5 h-5" />,
@@ -62,8 +63,7 @@ export default function LivingGuide() {
               fontWeight: 700, lineHeight: 1.1,
               color: "var(--text)", margin: "0 0 16px",
             }}>
-              {tr("Living in")}{" "}
-              <em className="gradient-text" style={{ fontStyle: "italic" }}>{tr("Switzerland")}</em>
+              {rich(tr("Living in <em>Switzerland</em>"), { em: (chunk) => <em className="gradient-text" style={{ fontStyle: "italic" }}>{chunk}</em> })}
             </h2>
           </AnimateIn>
           <AnimateIn from="up" delay={80}>

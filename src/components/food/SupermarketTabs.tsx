@@ -296,8 +296,7 @@ export default function SupermarketTabs({ chains, substitutes, dairy, flours, sp
                 className="shrink-0 text-xs font-bold px-4 py-2 rounded-lg"
                 style={{ background: "var(--sf)", color: "var(--on-sf)", textDecoration: "none" }}
               >
-                {tr("Indian Grocery Stores")} →
-              </Link>
+                {tr("Indian Grocery Stores →")}</Link>
             </div>
           </>
         )}

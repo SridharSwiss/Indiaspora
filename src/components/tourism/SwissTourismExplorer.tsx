@@ -470,7 +470,7 @@ export default function SwissTourismExplorer() {
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-2">
                   <span className="rounded-md bg-orange-500/15 px-2.5 py-1 text-xs font-bold text-orange-400">
-                    {tr("From {hub}", { hub: plan.hub })} · {tr(plan.travelTimeFromHub)}
+                    {tr("From {hub} · {time}", { hub: plan.hub, time: tr(plan.travelTimeFromHub) })}
                   </span>
                   <span className={`rounded-md px-2.5 py-1 text-xs font-bold ${durationColors[plan.duration] ?? ""}`}>
                     ⏱️ {tr(plan.duration)}

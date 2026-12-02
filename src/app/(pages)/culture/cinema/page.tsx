@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -103,8 +104,7 @@ export default async function CinemaPage() {
             ))}
           </div>
           <p className="text-xs mt-4" style={{ color: "var(--text-3)" }}>
-            {tr("Note: Switzerland has a long cinematic connection with India — an estimated 200+ Indian films have been partially shot on Swiss locations. See")}{" "}
-            <a href="https://en.wikipedia.org/wiki/Indian_cinema_and_Switzerland" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Wikipedia: Indian cinema and Switzerland")}</a> {tr("for background.")}
+            {rich(tr("Note: Switzerland has a long cinematic connection with India — an estimated 200+ Indian films have been partially shot on Swiss locations. See <link>Wikipedia: Indian cinema and Switzerland</link> for background."), { link: (chunk) => <a href="https://en.wikipedia.org/wiki/Indian_cinema_and_Switzerland" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{chunk}</a> })}
           </p>
         </section>
 

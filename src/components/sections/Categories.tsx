@@ -7,6 +7,7 @@ import { FEATURED_CATEGORIES, UPCOMING_EVENTS } from "@/lib/data";
 import { STORES, ONLINE } from "@/lib/grocery";
 import AnimateIn from "@/components/ui/AnimateIn";
 
+import { rich } from "@/lib/i18n/rich";
 const CAT_META: Record<string, {
   emoji: string;
   img?: string;
@@ -91,8 +92,7 @@ export default function Categories() {
               fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.08,
               color: "var(--text)", margin: 0,
             }}>
-              {tr("Everything for")}<br />
-              <em className="gradient-text" style={{ fontStyle: "italic" }}>{tr("Swiss Indians")}</em>
+              {rich(tr("Everything for<br/><em>Swiss Indians</em>"), { br: () => <br />, em: (chunk) => <em className="gradient-text" style={{ fontStyle: "italic" }}>{chunk}</em> })}
             </h2>
           </AnimateIn>
           <AnimateIn from="right">

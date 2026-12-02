@@ -7,6 +7,7 @@ import SeekAdviceForm from "@/components/ui/SeekAdviceForm";
 import { ExternalLink, ChevronRight } from "lucide-react";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 const TABS = [
   { id: "overview", label: "🗺️ Overview", sublabel: "Strategic Map" },
   { id: "compulsory", label: "🏫 Phase 1", sublabel: "Ages 4–15" },
@@ -82,18 +83,18 @@ function OverviewTab() {
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <SCard style={{ borderLeft: `3px solid ${BLUE}`, background: `rgba(${BLUE_RGB},0.04)` }}>
         <SH>{tr("Executive Summary")}</SH>
-        <Body>{tr("The Canton of Zurich's education system is a global benchmark defined by three core pillars:")}{" "}<strong style={{ color: "var(--text)" }}>{tr("uncompromising quality")}</strong>, a <strong style={{ color: "var(--text)" }}>{tr("powerful dual-track (VET/Academic) structure")}</strong>{tr(", and the hallmark principle of")}{" "}<strong style={{ color: "var(--text)" }}>{tr("permeability (Durchlässigkeit)")}</strong>{" "}{tr("— no educational choice is a dead end. Governed by the cantonal Bildungsdirektion within a federal SERI framework, the system is 95% public and exceptionally well-funded (5.7% of GDP).")}</Body>
+        <Body>{rich(tr("The Canton of Zurich's education system is a global benchmark defined by three core pillars: <b>uncompromising quality</b>, a <b>powerful dual-track (VET/Academic) structure</b>, and the hallmark principle of <b>permeability (Durchlässigkeit)</b> — no educational choice is a dead end. Governed by the cantonal Bildungsdirektion within a federal SERI framework, the system is 95% public and exceptionally well-funded (5.7% of GDP)."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</Body>
         <Insight>{tr("The key to navigating this system is not to find the single \"best\" path, but to leverage its flexibility to find the optimal path for each individual's talents and ambitions.")}</Insight>
       </SCard>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
         <SCard>
           <SH>{tr("Governance & Funding")}</SH>
-          <Body>{tr("Governed by the cantonal")}{" "}<strong style={{ color: "var(--text)" }}>{tr("Bildungsdirektion")}</strong>{" "}{tr("within a national SERI framework. Cantons and municipalities finance ~90% of public education, making public schools free and of extremely high quality. Nearly 95% of Swiss residents choose public schools.")}</Body>
+          <Body>{rich(tr("Governed by the cantonal <b>Bildungsdirektion</b> within a national SERI framework. Cantons and municipalities finance ~90% of public education, making public schools free and of extremely high quality. Nearly 95% of Swiss residents choose public schools."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</Body>
         </SCard>
         <SCard>
           <SH>{tr("Curriculum: Lehrplan 21")}</SH>
-          <Body>{tr("Zurich follows the")}{" "}<strong style={{ color: "var(--text)" }}>{tr("Lehrplan 21")}</strong>{tr(", a competency-based curriculum defining knowledge, skills, and attitudes students should possess at each stage — a modern, skills-oriented approach emphasising both academic and practical competence.")}</Body>
+          <Body>{rich(tr("Zurich follows the <b>Lehrplan 21</b>, a competency-based curriculum defining knowledge, skills, and attitudes students should possess at each stage — a modern, skills-oriented approach emphasising both academic and practical competence."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</Body>
         </SCard>
       </div>
 
@@ -180,7 +181,7 @@ function CompulsoryTab() {
         <Body>{tr("Around age 12, after 6th grade, students face their first major educational fork. The decision is based on academic performance, teacher recommendations, and — for the direct academic track — a competitive entrance exam.")}</Body>
 
         <div style={{ marginBottom: 20 }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 8, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("Option A: Early Academic Route —")}{" "}<span style={{ color: GOLD }}>{tr("Langgymnasium")}</span>
+          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 8, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{rich(tr("Option A: Early Academic Route — <span>Langgymnasium</span>"), { span: (chunk) => <span style={{ color: GOLD }}>{chunk}</span> })}
           </div>
           <Body>{tr("A 6-year academic high school starting after 6th grade, leading directly to the Matura (university entrance). Admission is highly competitive — requires passing the Central Entrance Exam (ZAP).")}</Body>
           <ProCon
@@ -190,7 +191,7 @@ function CompulsoryTab() {
         </div>
 
         <div>
-          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 8, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("Option B: Standard Route —")}{" "}<span style={{ color: GREEN }}>{tr("Sekundarschule")}</span>
+          <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 8, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{rich(tr("Option B: Standard Route — <span>Sekundarschule</span>"), { span: (chunk) => <span style={{ color: GREEN }}>{chunk}</span> })}
           </div>
           <Body>{tr("Most students attend a 3-year Sekundarschule, streamed by ability (Abteilung A/B). Keeps more options open and includes vocational orientation before the next decision at age 15.")}</Body>
           <ProCon
@@ -202,7 +203,7 @@ function CompulsoryTab() {
 
       <SCard>
         <SH>{tr("The Second Chance: Kurzgymnasium")}</SH>
-        <Body>{tr("Students who attend the standard Sekundarschule have another opportunity to enter a Gymnasium after the 2nd or 3rd year of secondary school — the")}{" "}<strong style={{ color: "var(--text)" }}>{tr("Kurzgymnasium")}</strong>{tr(". Entry requires passing the same rigorous ZAP, tailored to the higher age level. A crucial second entry point for students who mature academically later.")}</Body>
+        <Body>{rich(tr("Students who attend the standard Sekundarschule have another opportunity to enter a Gymnasium after the 2nd or 3rd year of secondary school — the <b>Kurzgymnasium</b>. Entry requires passing the same rigorous ZAP, tailored to the higher age level. A crucial second entry point for students who mature academically later."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</Body>
         <Insight>{tr("The system's permeability begins here. The ZAP entrance exam can be taken in the 2nd or 3rd year of Sekundarschule, giving students two bites at the academic track.")}</Insight>
       </SCard>
 
@@ -373,7 +374,7 @@ function TertiaryTab() {
       {/* PhD */}
       <SCard>
         <SH>{tr("Doctoral Studies (PhD)")}</SH>
-        <Body>{tr("A doctorate is the highest academic degree. In Zurich, candidates are almost always")}{" "}<strong style={{ color: "var(--text)" }}>{tr("employed as salaried research or teaching assistants")}</strong>{" "}{tr("— not simply fee-paying students.")}</Body>
+        <Body>{rich(tr("A doctorate is the highest academic degree. In Zurich, candidates are almost always <b>employed as salaried research or teaching assistants</b> — not simply fee-paying students."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</Body>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
           {[
             {

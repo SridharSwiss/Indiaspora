@@ -4,6 +4,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 // Sources (checked 28 Nov 2026):
 //  BSV family allowances, benefits and conditions: https://www.bsv.admin.ch/en/family-allowances-benefits-and-conditions
 //  BSV income compensation for parents (maternity, other-parent, adoption leave): https://www.bsv.admin.ch/en/income-compensation-parents
@@ -108,11 +109,11 @@ export default async function FamilyPage() {
           <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("In short")}</p>
           <ul className="mt-2 space-y-1">
             <li>{tr("• Register your children at the commune together with yourself when you arrive. The commune also tells you about school and childcare.")}</li>
-            <li>{tr("• Insure every child for basic health insurance")}{" "}<strong>{tr("within 3 months")}</strong>{" "}{tr("of arrival (or of birth).")}</li>
-            <li>{tr("• Claim")}{" "}<strong>{tr("family allowances")}</strong>{" "}{tr("via your employer: at least")}{" "}<strong>{tr("CHF 215")}</strong>{tr("/month per child,")}{" "}<strong>{tr("CHF 268")}</strong>{tr("/month in post-compulsory education.")}</li>
-            <li>{tr("• Maternity leave:")}{" "}<strong>{tr("14 weeks")}</strong>{" "}{tr("at 80% (max CHF 220/day). Other parent:")}{" "}<strong>{tr("2 weeks")}</strong>.</li>
+            <li>{rich(tr("• Insure every child for basic health insurance <b>within 3 months</b> of arrival (or of birth)."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("• Claim <b>family allowances</b> via your employer: at least <b>CHF 215</b>/month per child, <b>CHF 268</b>/month in post-compulsory education."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("• Maternity leave: <b>14 weeks</b> at 80% (max CHF 220/day). Other parent: <b>2 weeks</b>."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
             <li>{tr("• Childcare (Kita / crèche) is not free; costs and subsidies depend on your canton and commune.")}</li>
-            <li>{tr("• School starts at about age")}{" "}<strong>4</strong>{" "}{tr("with two years of Kindergarten in most cantons.")}</li>
+            <li>{rich(tr("• School starts at about age <b/> with two years of Kindergarten in most cantons."), { b: () => <strong>4</strong> })}</li>
           </ul>
         </div>
 
@@ -122,7 +123,7 @@ export default async function FamilyPage() {
             <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
               <thead><tr style={{ color: "var(--text)" }}><th className="py-2 pr-4">{tr("When")}</th><th className="py-2">{tr("What to do")}</th></tr></thead>
               <tbody>
-                <tr><td className="py-2 pr-4 align-top font-semibold">{tr("Before you move")}</td><td className="py-2">{tr("Check the family members on your permit application (see")}{" "}<Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("permits")}</Link>{tr("). Collect birth and marriage certificates, school reports and vaccination records. Put Kita waiting lists in motion if you know your commune.")}</td></tr>
+                <tr><td className="py-2 pr-4 align-top font-semibold">{tr("Before you move")}</td><td className="py-2">{rich(tr("Check the family members on your permit application (see <link>permits</link>). Collect birth and marriage certificates, school reports and vaccination records. Put Kita waiting lists in motion if you know your commune."), { link: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</td></tr>
                 <tr><td className="py-2 pr-4 align-top font-semibold">{tr("First week")}</td><td className="py-2">{tr("Register the whole family at the commune. Ask about the school your child is assigned to and language support.")}</td></tr>
                 <tr><td className="py-2 pr-4 align-top font-semibold">{tr("First month")}</td><td className="py-2">{tr("Give your employer the documents for family allowances. Choose a health insurer for each child (deadline: 3 months). Find a paediatrician.")}</td></tr>
                 <tr><td className="py-2 pr-4 align-top font-semibold">{tr("First year")}</td><td className="py-2">{tr("Keep vaccinations on the Swiss schedule. If a baby is born here, register the birth with the Indian mission (within one year) and apply for the passport.")}</td></tr>
@@ -134,12 +135,12 @@ export default async function FamilyPage() {
         <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Step by step")}</h2>
           <ol className="list-decimal pl-5 space-y-2">
-            <li><strong>{tr("Register at the commune.")}</strong>{" "}{tr("Children are registered with you. See our")}{" "}<Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("first 30 days guide")}</Link>.</li>
-            <li><strong>{tr("Health insurance.")}</strong>{" "}{tr("Children must be insured within three months of arrival or birth. On time, cover starts from arrival/birth; late, it only starts on enrolment and a surcharge can apply (")}{a(S.kvg, "BAG")}{tr("). Compare in our")}{" "}<Link href={tr.href("/living/krankenkasse")} style={{ color: "var(--in)" }}>{tr("Krankenkasse guide")}</Link>.</li>
-            <li><strong>{tr("Family allowances.")}</strong>{" "}{tr("Employees claim through the employer or its family allowances fund; self-employed through their fund; people not working usually through the cantonal fund (")}{a(S.famz, "BSV")}{tr("). Employees qualify if they earn at least CHF 630/month subject to AHV contributions.")}</li>
-            <li><strong>{tr("School.")}</strong>{" "}{tr("Your commune assigns a public school. Details in our")}{" "}<Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{tr("education guide")}</Link>.</li>
+            <li>{rich(tr("<b>Register at the commune.</b> Children are registered with you. See our <link>first 30 days guide</link>."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</li>
+            <li>{rich(tr("<b>Health insurance.</b> Children must be insured within three months of arrival or birth. On time, cover starts from arrival/birth; late, it only starts on enrolment and a surcharge can apply (<link/>). Compare in our <link2>Krankenkasse guide</link2>."), { b: (chunk) => <strong>{chunk}</strong>, link: () => a(S.kvg, "BAG"), link2: (chunk) => <Link href={tr.href("/living/krankenkasse")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</li>
+            <li>{rich(tr("<b>Family allowances.</b> Employees claim through the employer or its family allowances fund; self-employed through their fund; people not working usually through the cantonal fund (<link/>). Employees qualify if they earn at least CHF 630/month subject to AHV contributions."), { b: (chunk) => <strong>{chunk}</strong>, link: () => a(S.famz, "BSV") })}</li>
+            <li>{rich(tr("<b>School.</b> Your commune assigns a public school. Details in our <link>education guide</link>."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</li>
             <li><strong>{tr("Childcare.")}</strong>{" "}{tr("Contact your commune for Kitas, day families (Tagesfamilien / accueil familial de jour) and after-school care (Hort / accueil parascolaire).")}</li>
-            <li><strong>{tr("Paediatrician and vaccinations.")}</strong>{" "}{tr("Bring your child's Indian vaccination card; the doctor will compare it with the Swiss schedule from the")}{" "}{a(S.vacc, "BAG")}.</li>
+            <li>{rich(tr("<b>Paediatrician and vaccinations.</b> Bring your child's Indian vaccination card; the doctor will compare it with the Swiss schedule from the <link/>."), { b: (chunk) => <strong>{chunk}</strong>, link: () => a(S.vacc, "BAG") })}</li>
           </ol>
         </section>
 
@@ -165,15 +166,15 @@ export default async function FamilyPage() {
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Childcare")}</h2>
           <p>{tr("Options are Kitas (crèches), day families (Tagesfamilien / Tagesmutter) and after-school care (Hort, Tagesschule, accueil parascolaire). Fees and subsidies are set locally, so there is no single Swiss price. Examples:")}</p>
           <ul className="mt-2 space-y-1">
-            <li>• <strong>{tr("City of Zurich:")}</strong>{" "}{tr("subsidises places at contracted Kitas; see the")}{" "}{a(S.zhKita, "Stadt Zürich childcare FAQ")}.</li>
-            <li>• <strong>{tr("Basel-Stadt:")}</strong>{" "}{tr("income-based Betreuungsbeiträge for children living in the canton at participating Kitas; see")}{" "}{a(S.bsKita, "bs.ch")}.</li>
-            <li>• <strong>{tr("Geneva, Bern, Vaud and other cantons:")}</strong>{" "}{tr("ask your commune; we found no single official cantonal overview to link yet.")}</li>
+            <li>{rich(tr("• <b>City of Zurich:</b> subsidises places at contracted Kitas; see the <link/>."), { b: (chunk) => <strong>{chunk}</strong>, link: () => a(S.zhKita, "Stadt Zürich childcare FAQ") })}</li>
+            <li>{rich(tr("• <b>Basel-Stadt:</b> income-based Betreuungsbeiträge for children living in the canton at participating Kitas; see <link/>."), { b: (chunk) => <strong>{chunk}</strong>, link: () => a(S.bsKita, "bs.ch") })}</li>
+            <li>{rich(tr("• <b>Geneva, Bern, Vaud and other cantons:</b> ask your commune; we found no single official cantonal overview to link yet."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           </ul>
         </section>
 
         <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Baby born in Switzerland: Indian paperwork")}</h2>
-          <p>{tr("The Swiss civil registry records the birth. For Indian citizenship and a passport, the birth must be registered with the Indian mission. The Embassy of India in Berne states the application should be made within one year of birth, and the child qualifies by descent if a parent is Indian at the time of birth. Birth registration is done together with the first passport application. See")}{" "}{a(S.vfsBirth, "VFS Global checklist (Berne)")}, {a(S.berne, "Embassy of India Berne")}{" "}{tr("and")}{" "}{a(S.geneva, "Consulate General Geneva")}{tr(". Renewals later:")}{" "}<Link href={tr.href("/living/indian-passport-renewal-switzerland")} style={{ color: "var(--in)" }}>{tr("passport renewal guide")}</Link>.</p>
+          <p>{rich(tr("The Swiss civil registry records the birth. For Indian citizenship and a passport, the birth must be registered with the Indian mission. The Embassy of India in Berne states the application should be made within one year of birth, and the child qualifies by descent if a parent is Indian at the time of birth. Birth registration is done together with the first passport application. See <link/>, <link2/> and <link3/>. Renewals later: <link4>passport renewal guide</link4>."), { link: () => a(S.vfsBirth, "VFS Global checklist (Berne)"), link2: () => a(S.berne, "Embassy of India Berne"), link3: () => a(S.geneva, "Consulate General Geneva"), link4: (chunk) => <Link href={tr.href("/living/indian-passport-renewal-switzerland")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
         </section>
 
         <section>
@@ -191,12 +192,12 @@ export default async function FamilyPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-3">{tr("School transitions (Sek I tracks, Gymnasium, apprenticeship) are explained in our")}{" "}<Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{tr("education guide")}</Link>.</p>
+          <p className="mt-3">{rich(tr("School transitions (Sek I tracks, Gymnasium, apprenticeship) are explained in our <link>education guide</link>."), { link: (chunk) => <Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
         </section>
 
         <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Family reunification")}</h2>
-          <p>{tr("Whether your spouse and children can join you depends on your permit type. See")}{" "}<Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("permits")}</Link>{" "}{tr("and")}{" "}<Link href={tr.href("/living/legal")} style={{ color: "var(--in)" }}>{tr("legal help")}</Link>.</p>
+          <p>{rich(tr("Whether your spouse and children can join you depends on your permit type. See <link>permits</link> and <link2>legal help</link2>."), { link: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/legal")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
         </section>
 
         <div className={card}>
@@ -204,8 +205,8 @@ export default async function FamilyPage() {
           <ul className="mt-2 space-y-1">
             <li>{tr("• Unlike in India, children are not covered by a parent's health policy: each child needs their own policy.")}</li>
             <li>{tr("• Family allowances are paid via payroll, not a government portal; tell HR as soon as you join.")}</li>
-            <li>{tr("• Only one allowance is paid per child, even if both parents work (")}{a(S.famz, "BSV")}).</li>
-            <li>{tr("• School starts around age 4, earlier than many parents expect (")}{a(S.school, "About Switzerland")}).</li>
+            <li>{rich(tr("• Only one allowance is paid per child, even if both parents work (<link/>)."), { link: () => a(S.famz, "BSV") })}</li>
+            <li>{rich(tr("• School starts around age 4, earlier than many parents expect (<link/>)."), { link: () => a(S.school, "About Switzerland") })}</li>
           </ul>
         </div>
 
@@ -237,7 +238,7 @@ export default async function FamilyPage() {
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-6 text-sm" style={{ color: "var(--text-2)" }}>
-        <p>{tr("Related:")}{" "}<Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{tr("Education")}</Link> · <Link href={tr.href("/living/krankenkasse")} style={{ color: "var(--in)" }}>{tr("Krankenkasse")}</Link> · <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("Permits")}</Link> · <Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{tr("Housing")}</Link> · <Link href={tr.href("/living/taxes")} style={{ color: "var(--in)" }}>{tr("Taxes")}</Link> · <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("First 30 days")}</Link></p>
+        <p>{rich(tr("Related: <link>Education</link> · <link2>Krankenkasse</link2> · <link3>Permits</link3> · <link4>Housing</link4> · <link5>Taxes</link5> · <link6>First 30 days</link6>"), { link: (chunk) => <Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/krankenkasse")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link4: (chunk) => <Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{chunk}</Link>, link5: (chunk) => <Link href={tr.href("/living/taxes")} style={{ color: "var(--in)" }}>{chunk}</Link>, link6: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
       </div>
     </div>
   );

@@ -5,6 +5,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 // Sources (checked 28 Nov 2026):
 //  About Switzerland (FDFA), compulsory education: https://www.aboutswitzerland.eda.admin.ch/en/compulsory-education
 //  Federal Constitution Art. 19 & 62 (free basic education): https://www.fedlex.admin.ch/eli/cc/1999/404/en
@@ -155,22 +156,22 @@ export default async function EducationPage() {
         <div className="glass rounded-2xl p-6">
           <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("In short")}</p>
           <ul className="mt-2 space-y-1">
-            <li>{tr("• School is compulsory for")}{" "}<strong>{tr("11 years")}</strong>{tr(", starting at about")}{" "}<strong>{tr("age 4")}</strong>{" "}{tr("with (usually)")}{" "}<strong>{tr("2 years of Kindergarten")}</strong> ({lnk(SRC.about, "About Switzerland")}{tr("). The HarmoS agreement between cantons harmonises these basics.")}</li>
-            <li>{tr("• Public school is")}{" "}<strong>{tr("free")}</strong> ({lnk(SRC.const, "Constitution Art. 19")}{tr(") and taught in the local language (German, French or Italian).")}</li>
-            <li>{tr("• Your")}{" "}<strong>{tr("commune")}</strong>{" "}{tr("assigns the school based on your address.")}</li>
-            <li>{tr("• Newcomers get language support, e.g.")}{" "}<strong>{tr("DaZ")}</strong>{" "}{tr("in Canton Zurich (")}{lnk(SRC.zhDaz, "zh.ch")}).</li>
-            <li>{tr("• After primary: Sek I (about 3 years), then")}{" "}<strong>{tr("apprenticeship (VET)")}</strong>{" "}{tr("or")}{" "}<strong>{tr("Gymnasium → Matura")}</strong>.</li>
+            <li>{rich(tr("• School is compulsory for <b>11 years</b>, starting at about <b>age 4</b> with (usually) <b>2 years of Kindergarten</b> (<link/>). The HarmoS agreement between cantons harmonises these basics."), { b: (chunk) => <strong>{chunk}</strong>, link: () => lnk(SRC.about, "About Switzerland") })}</li>
+            <li>{rich(tr("• Public school is <b>free</b> (<link/>) and taught in the local language (German, French or Italian)."), { b: (chunk) => <strong>{chunk}</strong>, link: () => lnk(SRC.const, "Constitution Art. 19") })}</li>
+            <li>{rich(tr("• Your <b>commune</b> assigns the school based on your address."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("• Newcomers get language support, e.g. <b>DaZ</b> in Canton Zurich (<link/>)."), { b: (chunk) => <strong>{chunk}</strong>, link: () => lnk(SRC.zhDaz, "zh.ch") })}</li>
+            <li>{rich(tr("• After primary: Sek I (about 3 years), then <b>apprenticeship (VET)</b> or <b>Gymnasium → Matura</b>."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           </ul>
         </div>
 
         <section>
           <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Step by step for new arrivals")}</h2>
           <ol className="list-decimal pl-5 space-y-2">
-            <li>{tr("Register at your commune (see")}{" "}<Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("first 30 days")}</Link>{tr(") and contact its school office.")}</li>
-            <li>{tr("The school holds a first meeting with you. In Canton Zurich, newly arrived school-age children are admitted to the public school straight away, regardless of residence status (")}{lnk(SRC.zhNew, "zh.ch")}).</li>
+            <li>{rich(tr("Register at your commune (see <link>first 30 days</link>) and contact its school office."), { link: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</li>
+            <li>{rich(tr("The school holds a first meeting with you. In Canton Zurich, newly arrived school-age children are admitted to the public school straight away, regardless of residence status (<link/>)."), { link: () => lnk(SRC.zhNew, "zh.ch") })}</li>
             <li>{tr("Bring previous school reports so the school can place your child.")}</li>
-            <li>{tr("Ask about language support: DaZ lessons, and in some communes a reception class (Aufnahmeklasse) (")}{lnk(SRC.zhDaz, "zh.ch DaZ")}).</li>
-            <li>{tr("Ask about after-school care (Hort / Tagesschule); see our")}{" "}<Link href={tr.href("/living/family")} style={{ color: "var(--in)" }}>{tr("family guide")}</Link>.</li>
+            <li>{rich(tr("Ask about language support: DaZ lessons, and in some communes a reception class (Aufnahmeklasse) (<link/>)."), { link: () => lnk(SRC.zhDaz, "zh.ch DaZ") })}</li>
+            <li>{rich(tr("Ask about after-school care (Hort / Tagesschule); see our <link>family guide</link>."), { link: (chunk) => <Link href={tr.href("/living/family")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</li>
           </ol>
         </section>
 
@@ -180,21 +181,21 @@ export default async function EducationPage() {
             <table className="w-full text-left" style={{ fontVariantNumeric: "tabular-nums" }}>
               <thead><tr style={{ color: "var(--text)" }}><th className="py-2 pr-4">{tr("Stage")}</th><th className="py-2 pr-4">{tr("Approx. age")}</th><th className="py-2">{tr("Key points")}</th></tr></thead>
               <tbody>
-                <tr><td className="py-2 pr-4">{tr("Kindergarten")}</td><td className="py-2 pr-4">4–6</td><td className="py-2">{tr("Part of compulsory school, usually 2 years (")}{lnk(SRC.about, "source")}).</td></tr>
-                <tr><td className="py-2 pr-4">{tr("Primary")}</td><td className="py-2 pr-4">6–12</td><td className="py-2">{tr("A second national language and English are taught (")}{lnk(SRC.about, "source")}).</td></tr>
-                <tr><td className="py-2 pr-4">{tr("Lower secondary (Sek I)")}</td><td className="py-2 pr-4">12–15</td><td className="py-2">{tr("Usually 3 years, after an assessment around age 12. In Zurich: no exam; tracks A (most demanding) and B, some communes also C (")}{lnk(SRC.zhSek, "zh.ch")}).</td></tr>
-                <tr><td className="py-2 pr-4">{tr("Langgymnasium (Zurich)")}</td><td className="py-2 pr-4">{tr("from ~12")}</td><td className="py-2">{tr("6 years after 6th grade; central entrance exam (ZAP) in early March; 6-month probation (")}{lnk(SRC.zhLang, "zh.ch")}).</td></tr>
-                <tr><td className="py-2 pr-4">{tr("Kurzgymnasium (Zurich)")}</td><td className="py-2 pr-4">{tr("from ~14–15")}</td><td className="py-2">{tr("4 years, entry from 2nd or 3rd year of Sek via ZAP (")}{lnk(SRC.zhKurz, "zh.ch")}).</td></tr>
-                <tr><td className="py-2 pr-4">{tr("Upper secondary")}</td><td className="py-2 pr-4">~15+</td><td className="py-2">{tr("Choice between vocational education and training (apprenticeship) and the general academic route (Gymnasium/Matura) (")}{lnk(SRC.about, "source")}).</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Kindergarten")}</td><td className="py-2 pr-4">4–6</td><td className="py-2">{rich(tr("Part of compulsory school, usually 2 years (<link/>)."), { link: () => lnk(SRC.about, "source") })}</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Primary")}</td><td className="py-2 pr-4">6–12</td><td className="py-2">{rich(tr("A second national language and English are taught (<link/>)."), { link: () => lnk(SRC.about, "source") })}</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Lower secondary (Sek I)")}</td><td className="py-2 pr-4">12–15</td><td className="py-2">{rich(tr("Usually 3 years, after an assessment around age 12. In Zurich: no exam; tracks A (most demanding) and B, some communes also C (<link/>)."), { link: () => lnk(SRC.zhSek, "zh.ch") })}</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Langgymnasium (Zurich)")}</td><td className="py-2 pr-4">{tr("from ~12")}</td><td className="py-2">{rich(tr("6 years after 6th grade; central entrance exam (ZAP) in early March; 6-month probation (<link/>)."), { link: () => lnk(SRC.zhLang, "zh.ch") })}</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Kurzgymnasium (Zurich)")}</td><td className="py-2 pr-4">{tr("from ~14–15")}</td><td className="py-2">{rich(tr("4 years, entry from 2nd or 3rd year of Sek via ZAP (<link/>)."), { link: () => lnk(SRC.zhKurz, "zh.ch") })}</td></tr>
+                <tr><td className="py-2 pr-4">{tr("Upper secondary")}</td><td className="py-2 pr-4">~15+</td><td className="py-2">{rich(tr("Choice between vocational education and training (apprenticeship) and the general academic route (Gymnasium/Matura) (<link/>)."), { link: () => lnk(SRC.about, "source") })}</td></tr>
               </tbody>
             </table>
           </div>
-          <p className="mt-3">{tr("Other cantons have their own Gymnasium rules; ask your cantonal education department. Moving commune or canton? Register at the new commune, which organises schooling and assigns the new school. Education allowance (min. CHF 268/month) is paid from 15 at the earliest while your child is in post-compulsory training, up to 25 (")}{lnk(SRC.famz, "BSV")}).</p>
+          <p className="mt-3">{rich(tr("Other cantons have their own Gymnasium rules; ask your cantonal education department. Moving commune or canton? Register at the new commune, which organises schooling and assigns the new school. Education allowance (min. CHF 268/month) is paid from 15 at the earliest while your child is in post-compulsory training, up to 25 (<link/>)."), { link: () => lnk(SRC.famz, "BSV") })}</p>
         </section>
 
         <section>
           <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("University admission with an Indian degree (ETH example)")}</h2>
-          <p>{tr("ETH Zurich admits Master's applicants with a foreign Bachelor's from a recognised university covering at least 3 years / 180 ECTS, equivalent in content to the ETH Bachelor, with good to very good grades (")}{lnk(SRC.ethPre, "ETH prerequisites")}{tr("). Foreign-degree applicants use the international window: for autumn 2027 it is 1–30 November 2026 (")}{lnk(SRC.ethDates, "ETH dates")}{tr("). For other universities, check their own admission pages linked below.")}</p>
+          <p>{rich(tr("ETH Zurich admits Master's applicants with a foreign Bachelor's from a recognised university covering at least 3 years / 180 ECTS, equivalent in content to the ETH Bachelor, with good to very good grades (<link/>). Foreign-degree applicants use the international window: for autumn 2027 it is 1–30 November 2026 (<link2/>). For other universities, check their own admission pages linked below."), { link: () => lnk(SRC.ethPre, "ETH prerequisites"), link2: () => lnk(SRC.ethDates, "ETH dates") })}</p>
         </section>
 
         <div className="glass rounded-2xl p-6">
@@ -311,7 +312,7 @@ export default async function EducationPage() {
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-6 text-sm" style={{ color: "var(--text-2)" }}>
-        <p>{tr("Related:")}{" "}<Link href={tr.href("/living/family")} style={{ color: "var(--in)" }}>{tr("Family")}</Link> · <Link href={tr.href("/living/language")} style={{ color: "var(--in)" }}>{tr("Language")}</Link> · <Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{tr("Housing")}</Link> · <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("Permits")}</Link> · <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("First 30 days")}</Link></p>
+        <p>{rich(tr("Related: <link>Family</link> · <link2>Language</link2> · <link3>Housing</link3> · <link4>Permits</link4> · <link5>First 30 days</link5>"), { link: (chunk) => <Link href={tr.href("/living/family")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/language")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{chunk}</Link>, link4: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link5: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
       </div>
     </div>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import DeleteAccount from "./DeleteAccount";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -25,7 +26,7 @@ export default async function DeleteAccountPage() {
         <li>{tr("your login history and any listings you created")}</li>
       </ul>
       <p style={{ color: "var(--text-2)", lineHeight: 1.7, marginBottom: 24 }}>
-        {tr("Website usage statistics are kept without any link to you.")} {tr("Messages you sent through our forms (advice, contact, event submissions) are kept for up to 2 years as described in our")} <a href={tr.href("/privacy")} style={{ color: "var(--in)" }}>{tr("privacy policy")}</a>; {tr("ask us via the")} <a href={tr.href("/contact")} style={{ color: "var(--in)" }}>{tr("contact form")}</a> {tr("to remove them sooner.")}
+        {rich(tr("Website usage statistics are kept without any link to you. Messages you sent through our forms (advice, contact, event submissions) are kept for up to 2 years as described in our <link>privacy policy</link>; ask us via the <link2>contact form</link2> to remove them sooner."), { link: (chunk) => <a href={tr.href("/privacy")} style={{ color: "var(--in)" }}>{chunk}</a>, link2: (chunk) => <a href={tr.href("/contact")} style={{ color: "var(--in)" }}>{chunk}</a> })}
       </p>
       <DeleteAccount />
     </section>

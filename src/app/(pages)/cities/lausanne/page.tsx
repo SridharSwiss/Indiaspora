@@ -6,6 +6,7 @@ import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -393,17 +394,12 @@ export default async function LausannePage() {
                 {tr("Registration — Contrôle des habitants")}
               </h3>
               <p style={{ fontSize: 14, color: "var(--text-2)", marginBottom: 12 }}>
-                <strong>{tr("Office:")}</strong>{" "}
-                <a
+                {rich(tr("<b>Office:</b> <link>Contrôle des habitants de Lausanne</link> · <b>Deadline:</b> Within 8 days of arrival (Vaud canton — stricter than most cantons)"), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <a
                   href="https://www.lausanne.ch/vie-pratique/population/arriver-a-lausanne.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ color: "#f97316" }}
-                >
-                  {tr("Contrôle des habitants de Lausanne")}
-                </a>
-                {"  "}·{"  "}
-                <strong>{tr("Deadline:")}</strong> {tr("Within 8 days of arrival (Vaud canton — stricter than most cantons)")}
+                >{chunk}</a> })}
               </p>
               <div
                 style={{

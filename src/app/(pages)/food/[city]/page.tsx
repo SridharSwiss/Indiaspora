@@ -6,6 +6,7 @@ import { getTr } from "@/lib/i18n/server";
 import { CITIES, ONLINE, storesIn, type CityKey } from "@/lib/grocery";
 import { CityStores, UpdatedNote, GroceryJsonLd } from "@/components/food/GroceryDirectory";
 
+import { rich } from "@/lib/i18n/rich";
 const KEYS = Object.keys(CITIES) as CityKey[];
 export const dynamicParams = false;
 export function generateStaticParams() { return KEYS.map(city => ({ city })); }
@@ -62,8 +63,8 @@ export default async function CityGroceryPage({ params }: Props) {
             {others.map(o => <Link key={o} href={tr.href(`/food/${o}`)} className="px-3 py-1 rounded-full text-xs font-semibold" style={{ border: "1px solid var(--border-2)", color: "var(--text)" }}>{tr("Indian grocery {city}", { city: CITIES[o].en })}</Link>)}
             <Link href={tr.href("/food/grocery")} className="px-3 py-1 rounded-full text-xs font-semibold" style={{ border: "1px solid var(--border-2)", color: "var(--text)" }}>{tr("All of Switzerland")}</Link>
           </p>
-          {key === "zurich" && <p className="mt-4">{tr("New in Zurich? See our")} <Link href={tr.href("/cities/zurich")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("guide for Indians in Zurich")}</Link>.</p>}
-          <p className="mt-4">{tr("Missing a shop or spotted an error?")} <Link href={tr.href("/get-verified")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Tell us")}</Link>.</p>
+          {key === "zurich" && <p className="mt-4">{rich(tr("New in Zurich? See our <link>guide for Indians in Zurich</link>."), { link: (chunk) => <Link href={tr.href("/cities/zurich")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link> })}</p>}
+          <p className="mt-4">{rich(tr("Missing a shop or spotted an error? <link>Tell us</link>."), { link: (chunk) => <Link href={tr.href("/get-verified")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link> })}</p>
         </section>
       </div>
     </div>

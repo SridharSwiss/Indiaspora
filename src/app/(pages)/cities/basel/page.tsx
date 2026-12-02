@@ -6,6 +6,7 @@ import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -261,7 +262,7 @@ export default async function BaselPage() {
               <div style={cardBase}>
                 <p style={{ ...dt, marginBottom: 6 }}>{tr("Electricity, Gas & Water")}</p>
                 <p style={{ ...dd, marginBottom: 4 }}>
-                  <strong style={{ color: "var(--text)" }}>{tr("IWB")}</strong> {tr("— Industrielle Werke Basel is the single provider for electricity, gas, water, and district heating in Basel-Stadt.")}
+                  {rich(tr("<b>IWB</b> — Industrielle Werke Basel is the single provider for electricity, gas, water, and district heating in Basel-Stadt."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}
                 </p>
                 <a
                   href="https://www.iwb.ch"
@@ -275,17 +276,14 @@ export default async function BaselPage() {
               <div style={cardBase}>
                 <p style={{ ...dt, marginBottom: 6 }}>{tr("Internet Providers")}</p>
                 <p style={{ ...dd, marginBottom: 4 }}>
-                  {tr("Swisscom · Sunrise · Salt · UPC. Compare plans at")}{" "}
-                  <a
+                  {rich(tr("Swisscom · Sunrise · Salt · UPC. Compare plans at <link/>."), { link: () => <a
                     href="https://www.comparis.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "#f97316", textDecoration: "none" }}
                   >
                     comparis.ch
-                  </a>
-                  .
-                </p>
+                  </a> })}</p>
               </div>
             </div>
 
@@ -295,30 +293,24 @@ export default async function BaselPage() {
               <dl style={{ margin: 0 }}>
                 <dt style={dt}>{tr("Within Basel City")}</dt>
                 <dd style={dd}>
-                  <strong style={{ color: "var(--text)" }}>{tr("BVB")}</strong> {tr("— Basler Verkehrs-Betriebe (")}
-                  <a
+                  {rich(tr("<b>BVB</b> — Basler Verkehrs-Betriebe (<link/>) — Trams and buses within Basel city"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a
                     href="https://www.bvb.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "#f97316", textDecoration: "none" }}
                   >
                     bvb.ch
-                  </a>
-                  ) — Trams and buses within Basel city
-                </dd>
+                  </a> })}</dd>
                 <dt style={dt}>{tr("Regional Connections")}</dt>
                 <dd style={dd}>
-                  <strong style={{ color: "var(--text)" }}>{tr("BLT")}</strong> {tr("— Baselland Transport (")}
-                  <a
+                  {rich(tr("<b>BLT</b> — Baselland Transport (<link/>) — Regional connections to Basel-Landschaft"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a
                     href="https://www.blt.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "#f97316", textDecoration: "none" }}
                   >
                     blt.ch
-                  </a>
-                  ) — Regional connections to Basel-Landschaft
-                </dd>
+                  </a> })}</dd>
                 <dt style={dt}>{tr("TNW Pass")}</dt>
                 <dd style={dd}>
                   {tr("Covers BVB + BLT + regional buses. Buy via BVB App or SBB App. Basel is very walkable; the old town (Altstadt) is compact and tram-connected.")}
@@ -388,16 +380,16 @@ export default async function BaselPage() {
             <div style={cardBase}>
               <ul style={{ margin: 0, paddingLeft: 18, color: "var(--text-2)", fontSize: "0.9rem", lineHeight: 1.8 }}>
                 <li>
-                  <strong style={{ color: "var(--text)" }}>{tr("Indian Community Basel")}</strong> {tr("— informal networks through pharma companies (Novartis, Roche)")}
+                  {rich(tr("<b>Indian Community Basel</b> — informal networks through pharma companies (Novartis, Roche)"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}
                 </li>
                 <li>
-                  <strong style={{ color: "var(--text)" }}>{tr("InBa")}</strong> {tr("— India Basel festival community (annual Indian cultural festival at Theater Basel)")}
+                  {rich(tr("<b>InBa</b> — India Basel festival community (annual Indian cultural festival at Theater Basel)"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}
                 </li>
                 <li>
-                  <strong style={{ color: "var(--text)" }}>{tr("InterNations Basel")}</strong> {tr("— expat networking and social events")}
+                  {rich(tr("<b>InterNations Basel</b> — expat networking and social events"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}
                 </li>
                 <li>
-                  <strong style={{ color: "var(--text)" }}>{tr("Rotary / Lions clubs")}</strong> {tr("— professional networking for newcomers")}
+                  {rich(tr("<b>Rotary / Lions clubs</b> — professional networking for newcomers"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}
                 </li>
               </ul>
             </div>
@@ -475,15 +467,14 @@ export default async function BaselPage() {
               <dl style={{ margin: 0 }}>
                 <dt style={dt}>{tr("Canton Portal")}</dt>
                 <dd style={dd}>
-                  <a
+                  {rich(tr("<link/> — Canton Basel-Stadt main portal; all official services"), { link: () => <a
                     href="https://www.bs.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "#10b981", textDecoration: "none" }}
                   >
                     bs.ch
-                  </a>{" "}
-                  {tr("— Canton Basel-Stadt main portal; all official services")}
+                  </a> })}
                 </dd>
                 <dt style={dt}>{tr("City Hall (Rathaus)")}</dt>
                 <dd style={dd}>
@@ -502,27 +493,22 @@ export default async function BaselPage() {
               <ul style={{ margin: 0, paddingLeft: 18, color: "var(--text-2)", fontSize: "0.9rem", lineHeight: 1.8 }}>
                 <li>{tr("Neighbourhood associations by district (Wohnviertel)")}</li>
                 <li>
-                  {tr("Volunteer:")}{" "}
-                  <a
+                  {rich(tr("Volunteer: <link>Caritas Basel</link> and Sozialhilfe Basel"), { link: (chunk) => <a
                     href="https://www.caritas-bl-so.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "#10b981", textDecoration: "none" }}
-                  >
-                    {tr("Caritas Basel")}
-                  </a>{" "}
-                  {tr("and Sozialhilfe Basel")}
+                  >{chunk}</a> })}
                 </li>
                 <li>
-                  {tr("Grossrat (cantonal parliament) public sessions — schedule at")}{" "}
-                  <a
+                  {rich(tr("Grossrat (cantonal parliament) public sessions — schedule at <link/>"), { link: () => <a
                     href="https://www.grosserrat.bs.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "#10b981", textDecoration: "none" }}
                   >
                     grosserrat.bs.ch
-                  </a>
+                  </a> })}
                 </li>
               </ul>
             </div>
@@ -572,49 +558,33 @@ export default async function BaselPage() {
               <p style={{ ...dt, marginBottom: 12 }}>{tr("Health & Safety")}</p>
               <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 10 }}>
                 <li>
-                  <a
+                  {rich(tr("<link>Universitätsspital Basel (USB)</link><span>Main university hospital, 24/7 ER — Petersgraben 4, 4031 Basel</span>"), { link: (chunk) => <a
                     href="https://www.usb.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)", textDecoration: "none" }}
-                  >
-                    {tr("Universitätsspital Basel (USB)")}
-                  </a>
-                  <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>
-                    {tr("Main university hospital, 24/7 ER — Petersgraben 4, 4031 Basel")}
-                  </span>
+                  >{chunk}</a>, span: (chunk) => <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>{chunk}</span> })}
                 </li>
                 <li>
-                  <a
+                  {rich(tr("<link>Kantonsspital Baselland (KSBL)</link><span>Regional hospital serving Basel-Landschaft</span>"), { link: (chunk) => <a
                     href="https://www.ksbl.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)", textDecoration: "none" }}
-                  >
-                    {tr("Kantonsspital Baselland (KSBL)")}
-                  </a>
-                  <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>
-                    {tr("Regional hospital serving Basel-Landschaft")}
-                  </span>
+                  >{chunk}</a>, span: (chunk) => <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>{chunk}</span> })}
                 </li>
                 <li>
-                  <span style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)" }}>{tr("Late-Night Pharmacy")}</span>
-                  <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>
-                    {tr("Basel SBB station and Aeschenvorstadt area")}
-                  </span>
+                  {rich(tr("<span>Late-Night Pharmacy</span><span2>Basel SBB station and Aeschenvorstadt area</span2>"), { span: (chunk) => <span style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)" }}>{chunk}</span>, span2: (chunk) => <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block", lineHeight: 1.5 }}>{chunk}</span> })}
                 </li>
                 <li>
-                  <a
+                  {rich(tr("<link>Kantonspolizei Basel-Stadt</link><span/>"), { link: (chunk) => <a
                     href="https://www.polizei.bs.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ fontWeight: 600, fontSize: "0.88rem", color: "var(--text)", textDecoration: "none" }}
-                  >
-                    {tr("Kantonspolizei Basel-Stadt")}
-                  </a>
-                  <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block" }}>
+                  >{chunk}</a>, span: () => <span style={{ fontSize: "0.82rem", color: "var(--text-2)", display: "block" }}>
                     polizei.bs.ch
-                  </span>
+                  </span> })}
                 </li>
               </ul>
             </div>
@@ -765,31 +735,25 @@ export default async function BaselPage() {
                 </dd>
                 <dt style={dt}>{tr("Rathaus Basel")}</dt>
                 <dd style={dd}>
-                  {tr("Marktplatz 9, 4001 Basel —")}{" "}
-                  <a
+                  {rich(tr("Marktplatz 9, 4001 Basel — <link/>"), { link: () => <a
                     href="https://www.bs.ch"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "var(--text-2)", textDecoration: "none" }}
                   >
                     bs.ch
-                  </a>
+                  </a> })}
                 </dd>
                 <dt style={dt}>{tr("Indian Embassy Berne")}</dt>
                 <dd style={dd}>
-                  {tr("Kirchenfeldstrasse 28, 3005 Bern —")}{" "}
-                  <a
+                  {rich(tr("Kirchenfeldstrasse 28, 3005 Bern — <link/><br/><span>Handles consular services (OCI, passport renewal) for all Basel residents</span>"), { link: () => <a
                     href="https://www.indembassybern.gov.in"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "var(--text-2)", textDecoration: "none" }}
                   >
                     indembassybern.gov.in
-                  </a>
-                  <br />
-                  <span style={{ fontSize: "0.8rem", color: "var(--text-3)" }}>
-                    {tr("Handles consular services (OCI, passport renewal) for all Basel residents")}
-                  </span>
+                  </a>, br: () => <br />, span: (chunk) => <span style={{ fontSize: "0.8rem", color: "var(--text-3)" }}>{chunk}</span> })}
                 </dd>
               </dl>
             </div>

@@ -3,6 +3,7 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 const resources = [
   {
     category: "Official Swiss Government",
@@ -114,7 +115,7 @@ export default async function ResourcesPage() {
         {/* Tip */}
         <div className="mt-12 glass rounded-2xl p-6 border border-blue-500/20">
           <p className="text-sm" style={{ color: "var(--text-2)" }}>
-            <span className="text-blue-400 font-semibold"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>{tr("Bookmark tip:")}</span> {tr("Save")} <a href="https://www.ch.ch/en/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">ch.ch</a> {tr("and")} <a href="https://www.sem.admin.ch/en" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">sem.admin.ch</a> {tr("— they answer 90% of government questions for Indians in Switzerland.")}
+            {rich(tr("<span><span2/>Bookmark tip:</span> Save <link/> and <link2/> — they answer 90% of government questions for Indians in Switzerland."), { span: (chunk) => <span className="text-blue-400 font-semibold">{chunk}</span>, span2: () => <span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>, link: () => <a href="https://www.ch.ch/en/" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">ch.ch</a>, link2: () => <a href="https://www.sem.admin.ch/en" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300 underline">sem.admin.ch</a> })}
           </p>
         </div>
       </div>

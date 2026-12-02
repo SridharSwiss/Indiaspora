@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTr } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -112,7 +113,7 @@ export default async function StartupsPage() {
                   </div>
                 </div>
                 <p className="text-sm/60 mb-2" style={{ color: "var(--text)" }}><span className="text-[color:var(--text-3)]">{tr("Strengths:")} </span>{tr(h.strengths)}</p>
-                <p className="text-sm/60 mb-2" style={{ color: "var(--text)" }}><span className="text-[color:var(--text-3)]">{tr("Spaces:")} </span>{h.space}</p>
+                <p className="text-sm/60 mb-2" style={{ color: "var(--text)" }}>{rich(tr("<span>Spaces: </span>{space}", { space: h.space }), { span: (chunk) => <span className="text-[color:var(--text-3)]">{chunk}</span> })}</p>
                 <p className="text-sm/70" style={{ color: "var(--text)" }}>{tr(h.note)}</p>
               </div>
             ))}
@@ -131,7 +132,7 @@ export default async function StartupsPage() {
             ))}
           </div>
           <div className="mt-4 p-4 rounded-xl bg-teal-500/10 border border-teal-500/20">
-            <p className="text-sm text-teal-300">{tr("Startup permit rules vary by canton. Consult a Swiss immigration lawyer before applying.")} SICC (<a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">sicc.ch</a>) {tr("and")} TiE Zurich (<a href="https://zurich.tie.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">zurich.tie.org</a>) {tr("can refer you to experienced advisors with Indian-founder experience.")}</p>
+            <p className="text-sm text-teal-300">{rich(tr("Startup permit rules vary by canton. Consult a Swiss immigration lawyer before applying. SICC (<link/>) and TiE Zurich (<link2/>) can refer you to experienced advisors with Indian-founder experience."), { link: () => <a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">sicc.ch</a>, link2: () => <a href="https://zurich.tie.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">zurich.tie.org</a> })}</p>
           </div>
         </section>
       </div>

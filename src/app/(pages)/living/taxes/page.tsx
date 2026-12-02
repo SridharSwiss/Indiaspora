@@ -14,6 +14,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -121,18 +122,18 @@ export default async function TaxesPage() {
         <section className="glass rounded-2xl p-6">
           <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="list-disc pl-5 space-y-1" style={{ color: "var(--text-2)" }}>
-            <li>{tr("B or L permit: your employer deducts")}{" "}<strong>{tr("tax at source")}</strong>{" "}{tr("each month.")}</li>
-            <li>{tr("A gross salary of at least")}{" "}<strong>{tr("CHF 120,000")}</strong>{" "}{tr("means a mandatory ordinary assessment (NOV). It is also mandatory if you have wealth or other income above your canton's limits.")}</li>
-            <li>{tr("You may also apply for a NOV voluntarily to claim pillar 3a and other real costs. The deadline is")}{" "}<strong>{tr("31 March")}</strong>{" "}{tr("of the following year.")}</li>
+            <li>{rich(tr("B or L permit: your employer deducts <b>tax at source</b> each month."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("A gross salary of at least <b>CHF 120,000</b> means a mandatory ordinary assessment (NOV). It is also mandatory if you have wealth or other income above your canton's limits."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("You may also apply for a NOV voluntarily to claim pillar 3a and other real costs. The deadline is <b>31 March</b> of the following year."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
             <li>{tr("C permit: no tax at source; you file a normal tax return each year.")}</li>
             <li>{tr("Declare your Indian income and assets. The DTA decides which country taxes what.")}</li>
-            <li>{tr("Pillar 3a maximum:")}{" "}<strong>{tr("CHF 7,258")}</strong> (2026), <strong>{tr("CHF 7,373")}</strong>{" "}{tr("(2027), if you have a pension fund.")}</li>
+            <li>{rich(tr("Pillar 3a maximum: <b>CHF 7,258</b> (2026), <b>CHF 7,373</b> (2027), if you have a pension fund."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           </ul>
         </section>
 
         <div className="rounded-xl border-2 border-red-500/40 bg-red-500/5 p-5">
           <div className="font-bold text-red-400 mb-2 text-sm"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="⚠️" size={17} /></span>{tr("Declare your Indian assets")}</div>
-          <p className="text-sm" style={{ color: "var(--text)" }}>{tr("In an ordinary assessment you declare your worldwide income and wealth, including Indian bank accounts, funds and property (")}<a href="https://www.ch.ch/en/taxes-and-finances/tax-return/" target="_blank" rel="noopener noreferrer" className={L}>ch.ch</a>{tr("). Even when a DTA exempts Indian income, Switzerland may use it to set your tax rate.")}</p>
+          <p className="text-sm" style={{ color: "var(--text)" }}>{rich(tr("In an ordinary assessment you declare your worldwide income and wealth, including Indian bank accounts, funds and property (<link/>). Even when a DTA exempts Indian income, Switzerland may use it to set your tax rate."), { link: () => <a href="https://www.ch.ch/en/taxes-and-finances/tax-return/" target="_blank" rel="noopener noreferrer" className={L}>ch.ch</a> })}</p>
         </div>
 
         <section>
@@ -152,12 +153,12 @@ export default async function TaxesPage() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Sources:")}{" "}<a href={ZH_QS} target="_blank" rel="noopener noreferrer" className={L}>{tr("Canton Zurich, tax at source")}</a>, <a href={ZH_NOV} target="_blank" rel="noopener noreferrer" className={L}>{tr("Canton Zurich, NOV")}</a>, <a href="https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung" target="_blank" rel="noopener noreferrer" className={L}>{tr("Canton Thurgau StP 113 Nr. 3")}</a>{tr(". In Geneva the NOV is called TOU (taxation ordinaire ultérieure).")}</p>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Sources: <link>Canton Zurich, tax at source</link>, <link2>Canton Zurich, NOV</link2>, <link3>Canton Thurgau StP 113 Nr. 3</link3>. In Geneva the NOV is called TOU (taxation ordinaire ultérieure)."), { link: (chunk) => <a href={ZH_QS} target="_blank" rel="noopener noreferrer" className={L}>{chunk}</a>, link2: (chunk) => <a href={ZH_NOV} target="_blank" rel="noopener noreferrer" className={L}>{chunk}</a>, link3: (chunk) => <a href="https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung" target="_blank" rel="noopener noreferrer" className={L}>{chunk}</a> })}</p>
         </section>
 
         <section>
           <h2 className="text-xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("India–Switzerland DTA, income by income")}</h2>
-          <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>{tr("Agreement of 2 November 1994, amended by protocols of 2000 and 2010 (")}<a href={DTA} target="_blank" rel="noopener noreferrer" className={L}>{tr("SR 0.672.942.31")}</a>; <a href="https://www.estv.admin.ch/en/india-en" target="_blank" rel="noopener noreferrer" className={L}>{tr("ESTV India page")}</a>{tr("). The table covers someone who is tax resident in Switzerland.")}</p>
+          <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>{rich(tr("Agreement of 2 November 1994, amended by protocols of 2000 and 2010 (<link>SR 0.672.942.31</link>; <link2>ESTV India page</link2>). The table covers someone who is tax resident in Switzerland."), { link: (chunk) => <a href={DTA} target="_blank" rel="noopener noreferrer" className={L}>{chunk}</a>, link2: (chunk) => <a href="https://www.estv.admin.ch/en/india-en" target="_blank" rel="noopener noreferrer" className={L}>{chunk}</a> })}</p>
           <div style={{ overflowX: "auto" }}>
             <table className="w-full text-xs border-collapse" style={{ fontVariantNumeric: "tabular-nums" }}>
               <thead><tr style={{ borderBottom: "2px solid var(--border)" }}>
@@ -193,9 +194,9 @@ export default async function TaxesPage() {
           <ul className="list-disc pl-5 space-y-1 mt-3 text-xs" style={{ color: "var(--text-2)" }}>
             <li>{tr("Contributions are deductible. If you are taxed at source, you claim the deduction only through a NOV.")}</li>
             <li>{tr("From the 2026 tax year, you can make up missed contributions for up to ten years back (first for 2025). You need AHV-liable income in Switzerland in both years, and you must have paid the full regular amount for the current year.")}</li>
-            <li>{tr("Early withdrawal is allowed if you leave Switzerland for good. See")}{" "}<a href={tr.href("/living/pension")} className={L}>{tr("Pension")}</a>.</li>
+            <li>{rich(tr("Early withdrawal is allowed if you leave Switzerland for good. See <link>Pension</link>."), { link: (chunk) => <a href={tr.href("/living/pension")} className={L}>{chunk}</a> })}</li>
           </ul>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" className={L}>{tr("FSIO, pillar 3a")}</a>; <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" className={L}>{tr("FSIO, 2 October 2026")}</a>.</p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Source: <link>FSIO, pillar 3a</link>; <link2>FSIO, 2 October 2026</link2>."), { link: (chunk) => <a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" className={L}>{chunk}</a>, link2: (chunk) => <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" className={L}>{chunk}</a> })}</p>
         </section>
 
         <section className="glass rounded-2xl p-6">

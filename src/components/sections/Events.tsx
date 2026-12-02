@@ -4,6 +4,7 @@ import { getHomeEvents } from "@/lib/homeEvents";
 import AnimateIn from "@/components/ui/AnimateIn";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export default async function Events() {
   const shown = await getHomeEvents(3);
   const tr = await getTr();
@@ -22,7 +23,7 @@ export default async function Events() {
               </span>
             </div>
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 700, lineHeight: 1.1, color: "var(--text)", margin: 0 }}>
-              {tr("Upcoming")} <em style={{ fontStyle: "italic" }}>{tr("Events")}</em>
+              {rich(tr("Upcoming <em>Events</em>"), { em: (chunk) => <em style={{ fontStyle: "italic" }}>{chunk}</em> })}
             </h2>
           </AnimateIn>
           <AnimateIn from="right">

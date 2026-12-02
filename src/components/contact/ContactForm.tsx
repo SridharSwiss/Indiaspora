@@ -5,6 +5,7 @@ import { Send, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { useTr } from "@/lib/i18n/client";
 import { CONTACT_TOPICS, CONTACT_ROLES, CONTACT_CITIES, CONTACT_METHODS } from "@/lib/contact";
 
+import { rich } from "@/lib/i18n/rich";
 const TOPIC_PRESETS: Record<string, string> = {
   takedown: "Takedown request (image or logo)",
   advertise: "Advertising and partnerships",
@@ -58,7 +59,7 @@ export default function ContactForm() {
         <CheckCircle2 size={44} style={{ color: "var(--acc-green)", margin: "0 auto 12px" }} />
         <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.6rem", fontWeight: 700, color: "var(--text)", marginBottom: 8 }}>{tr("Thank you, {name}", { name: f.name.split(" ")[0] })}</h2>
         <p style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: 440, margin: "0 auto 18px" }}>
-          {tr("Your message has reached the Indiaspora team. We will reply to")} <strong>{f.email}</strong>{tr(", usually within two working days. A confirmation is on its way to your inbox.")}
+          {rich(tr("Your message has reached the Indiaspora team. We will reply to <b/>, usually within two working days. A confirmation is on its way to your inbox."), { b: () => <strong>{f.email}</strong> })}
         </p>
         <button type="button" onClick={() => { setF({ name: "", email: "", phone: "", city: "", role: "", topic: "", subject: "", message: "", preferred_contact: "Email", best_time: "", website: "" }); setConsent(false); setState("idle"); }}
           style={{ padding: "10px 22px", borderRadius: 999, border: "1px solid var(--border-2)", background: "transparent", color: "var(--text)", fontWeight: 600, cursor: "pointer" }}>
@@ -97,7 +98,7 @@ export default function ContactForm() {
 
       <label style={{ display: "flex", gap: 10, alignItems: "flex-start", margin: "22px 0 6px", fontSize: 13, lineHeight: 1.6, color: "var(--text-2)", cursor: "pointer" }}>
         <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: 4, width: 16, height: 16 }} />
-        <span>{tr("I agree that Indiaspora stores my details and uses them to reply to this message. See the")} <a href={href("/privacy")} style={{ textDecoration: "underline" }}>{tr("Privacy Policy")}</a>. *</span>
+        <span>{rich(tr("I agree that Indiaspora stores my details and uses them to reply to this message. See the <link>Privacy Policy</link>. *"), { link: (chunk) => <a href={href("/privacy")} style={{ textDecoration: "underline" }}>{chunk}</a> })}</span>
       </label>
       <p id="contact-note" style={{ fontSize: 12, color: "var(--text-3)", display: "flex", gap: 6, alignItems: "center", margin: "0 0 18px" }}>
         <ShieldCheck size={14} /> {tr("Stored securely in Switzerland-operated systems. We never sell your data.")}

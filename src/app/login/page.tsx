@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Mail, Lock, Loader2, Eye, EyeOff } from "lucide-react";
 import { useTr } from "@/lib/i18n/client";
+import { rich } from "@/lib/i18n/rich";
 const LockIcon = Lock;
 
 function LoginForm() {
@@ -136,8 +137,7 @@ function LoginForm() {
           <div style={{ margin: "20px 24px 0", padding: "12px 16px", borderRadius: 12, background: "rgba(249,115,22,0.07)", border: "1px solid rgba(249,115,22,0.2)", display: "flex", alignItems: "center", gap: 10 }}>
             <LockIcon size={14} aria-hidden style={{ color: "var(--text-2)", flexShrink: 0 }} />
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)", lineHeight: 1.5 }}>
-              {tr("This page is available to Indiaspora members. Sign in or use a magic link to continue.")}{" "}
-              {tr("Don't have an account?")} <Link href={href("/join")} style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>{tr("Join free →")}</Link>
+              {rich(tr("This page is available to Indiaspora members. Sign in or use a magic link to continue. Don't have an account? <link>Join free →</link>"), { link: (chunk) => <Link href={href("/join")} style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>{chunk}</Link> })}
             </p>
           </div>
         )}
@@ -263,10 +263,7 @@ function LoginForm() {
 
         <div style={{ padding: "0 32px 28px", textAlign: "center", display: "flex", flexDirection: "column", gap: 10 }}>
           <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)" }}>
-            {tr("Don't have an account?")}{" "}
-            <Link href={href("/join")} style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline" }}>
-              {tr("Join free")}
-            </Link>
+            {rich(tr("Don't have an account? <link>Join free</link>"), { link: (chunk) => <Link href={href("/join")} style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline" }}>{chunk}</Link> })}
           </p>
           <Link href={href("/")} style={{ fontSize: 13, color: "var(--text-2)", textDecoration: "underline" }}>
             {tr("← Back to Indiaspora")}

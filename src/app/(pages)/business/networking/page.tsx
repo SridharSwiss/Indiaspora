@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTr } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -97,8 +98,7 @@ export default async function NetworkingPage() {
                   <span className="text-xs bg-teal-500/20 text-teal-400 px-2 py-1 rounded-full shrink-0">{tr(c.tag)}</span>
                 </div>
                 <div className="flex gap-4 mb-3">
-                  <span className="text-xs " style={{ color: "var(--text-2)" }}>{tr("Est. {year}", { year: tr(c.founded) })}</span>
-                  <span className="text-xs " style={{ color: "var(--text-2)" }}>{tr(c.members)}</span>
+                  {rich(tr("<span>Est. {year}</span><span2/>", { year: tr(c.founded) }), { span: (chunk) => <span className="text-xs " style={{ color: "var(--text-2)" }}>{chunk}</span>, span2: () => <span className="text-xs " style={{ color: "var(--text-2)" }}>{tr(c.members)}</span> })}
                 </div>
                 <p className="text-sm " style={{ color: "var(--text-2)" }}>{tr(c.desc)}</p>
               </a>
@@ -147,7 +147,7 @@ export default async function NetworkingPage() {
 
         <div className="glass rounded-2xl p-6 border border-teal-500/20">
           <h3 className="text-base font-semibold text-teal-400 mb-2">{tr("Tip: How to join SICC")}</h3>
-          <p className="text-sm " style={{ color: "var(--text-2)" }}>{tr("Annual SICC membership starts at CHF 200 for individuals. Members get access to 50+ events per year, the member directory, trade mission invitations, and the SICC newsletter. The 2024 EFTA–India Trade Agreement creates new opportunities for member companies.")} {tr("Apply at")} <a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sicc.ch</a>.</p>
+          <p className="text-sm " style={{ color: "var(--text-2)" }}>{rich(tr("Annual SICC membership starts at CHF 200 for individuals. Members get access to 50+ events per year, the member directory, trade mission invitations, and the SICC newsletter. The 2024 EFTA–India Trade Agreement creates new opportunities for member companies. Apply at <link/>."), { link: () => <a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sicc.ch</a> })}</p>
         </div>
       </div>
     </div>

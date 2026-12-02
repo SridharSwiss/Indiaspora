@@ -16,6 +16,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -96,11 +97,11 @@ export default async function LegalPage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <Box title={tr("In short")}>
           <ul className="list-disc pl-5 space-y-1">
-            <li>{tr("Swiss citizenship:")}{" "}<strong>{tr("10 years")}</strong>{" "}{tr("of residence and a")}{" "}<strong>{tr("C permit")}</strong>{tr(". Language")}{" "}<strong>{tr("B1 oral / A2 written")}</strong>{" "}{tr("(fide).")}</li>
+            <li>{rich(tr("Swiss citizenship: <b>10 years</b> of residence and a <b>C permit</b>. Language <b>B1 oral / A2 written</b> (fide)."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
             <li>{tr("Cantons and communes run the procedure. SEM issues the federal naturalisation permit.")}</li>
-            <li>{tr("India has no dual citizenship: after naturalising, surrender your Indian passport through the Embassy in Bern / VFS, then apply for")}{" "}<strong>{tr("OCI")}</strong>.</li>
+            <li>{rich(tr("India has no dual citizenship: after naturalising, surrender your Indian passport through the Embassy in Bern / VFS, then apply for <b>OCI</b>."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
             <li>{tr("Tenancy and job disputes go first to a conciliation authority. It charges no court costs for housing disputes, or for job disputes up to CHF 30,000 (CPC Art. 113).")}</li>
-            <li>{tr("For permits (L/B/C), see")}{" "}<a href={tr.href("/living/permits")} className={A}>{tr("our permits guide")}</a>.</li>
+            <li>{rich(tr("For permits (L/B/C), see <link>our permits guide</link>."), { link: (chunk) => <a href={tr.href("/living/permits")} className={A}>{chunk}</a> })}</li>
           </ul>
         </Box>
 
@@ -131,20 +132,20 @@ export default async function LegalPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<a href="https://www.sem.admin.ch/en/ordinary-naturalisation" target="_blank" rel="noopener noreferrer" className={A}>{tr("SEM, ordinary naturalisation")}</a>.</p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Source: <link>SEM, ordinary naturalisation</link>."), { link: (chunk) => <a href="https://www.sem.admin.ch/en/ordinary-naturalisation" target="_blank" rel="noopener noreferrer" className={A}>{chunk}</a> })}</p>
         </section>
 
         <Box title={tr("Indian passport surrender and OCI")}>
-          <p>{tr("The Embassy of India in Bern says OCI applications for naturalised former Indians need: your Swiss or foreign passport, the")}{" "}<strong>{tr("cancelled/surrendered Indian passport")}</strong>{" "}{tr("with the")}{" "}<strong>{tr("surrender certificate")}</strong>{tr(", the renunciation certificate, and your naturalisation certificate (Einbürgerungsurkunde / Bürgerrechtsnachweis). You fill in the form at")}{" "}<a href="https://ociservices.gov.in" target="_blank" rel="noopener noreferrer" className={A}>ociservices.gov.in</a>{" "}{tr("and submit it to VFS Global, Weststrasse 2, 3005 Bern. OCI payments go only through the VFS bank account. If you hold an Indian Voter ID or ration card, you must surrender it and give an undertaking with the application.")}</p>
-          <p>{tr("For")}{" "}<strong>{tr("minors")}</strong>{tr(", both parents must sign the application and give consent. Attach the parents' passports, residence permits and marriage certificate.")}</p>
-          <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr("Fees and processing times change. Check the")}{" "}<a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" className={A}>{tr("Embassy")}</a>{" "}{tr("and the")}{" "}<a href="https://www.vfsglobal.com/one-pager/india/switzerland/consular-services/pdf/Print-Surrender-of-Indian-Passport-Renunciation-of-Indian-Nationality-Checklist-July-2025.pdf" target="_blank" rel="noopener noreferrer" className={A}>{tr("VFS surrender checklist")}</a>{" "}{tr("before you apply.")}</p>
+          <p>{rich(tr("The Embassy of India in Bern says OCI applications for naturalised former Indians need: your Swiss or foreign passport, the <b>cancelled/surrendered Indian passport</b> with the <b>surrender certificate</b>, the renunciation certificate, and your naturalisation certificate (Einbürgerungsurkunde / Bürgerrechtsnachweis). You fill in the form at <link/> and submit it to VFS Global, Weststrasse 2, 3005 Bern. OCI payments go only through the VFS bank account. If you hold an Indian Voter ID or ration card, you must surrender it and give an undertaking with the application."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <a href="https://ociservices.gov.in" target="_blank" rel="noopener noreferrer" className={A}>ociservices.gov.in</a> })}</p>
+          <p>{rich(tr("For <b>minors</b>, both parents must sign the application and give consent. Attach the parents' passports, residence permits and marriage certificate."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
+          <p className="text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Fees and processing times change. Check the <link>Embassy</link> and the <link2>VFS surrender checklist</link2> before you apply."), { link: (chunk) => <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" className={A}>{chunk}</a>, link2: (chunk) => <a href="https://www.vfsglobal.com/one-pager/india/switzerland/consular-services/pdf/Print-Surrender-of-Indian-Passport-Renunciation-of-Indian-Nationality-Checklist-July-2025.pdf" target="_blank" rel="noopener noreferrer" className={A}>{chunk}</a> })}</p>
         </Box>
 
         <Box title={tr("Low-cost help with disputes")}>
           <ul className="list-disc pl-5 space-y-2">
-            <li><strong>{tr("Rent:")}</strong>{" "}{tr("contact your commune's conciliation authority (Schlichtungsbehörde / autorité de conciliation). To contest a termination, you have 30 days (")}<a href="https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>{tr("). The Swiss Tenants' Association advises its members.")}</li>
-            <li><strong>{tr("Work:")}</strong>{" "}{tr("raise the problem with your employer in writing first. If that fails, you normally go first to the conciliation authority (CPC Art. 197), then to the labour court (")}<a href="https://www.ch.ch/en/labour-disputes" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>).</li>
-            <li><strong>{tr("Costs:")}</strong>{" "}{tr("no court costs at conciliation for housing disputes, or for job disputes up to CHF 30,000. If you cannot afford a lawyer, ask about cantonal legal aid (CPC Art. 117 ff.).")}</li>
+            <li>{rich(tr("<b>Rent:</b> contact your commune's conciliation authority (Schlichtungsbehörde / autorité de conciliation). To contest a termination, you have 30 days (<link/>). The Swiss Tenants' Association advises its members."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <a href="https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a> })}</li>
+            <li>{rich(tr("<b>Work:</b> raise the problem with your employer in writing first. If that fails, you normally go first to the conciliation authority (CPC Art. 197), then to the labour court (<link/>)."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <a href="https://www.ch.ch/en/labour-disputes" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a> })}</li>
+            <li>{rich(tr("<b>Costs:</b> no court costs at conciliation for housing disputes, or for job disputes up to CHF 30,000. If you cannot afford a lawyer, ask about cantonal legal aid (CPC Art. 117 ff.)."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           </ul>
         </Box>
 

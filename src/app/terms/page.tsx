@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -41,7 +42,7 @@ export default async function TermsPage() {
       </Section>
 
       <Section title={tr("2. Community Advice Disclaimer")}>
-        <p>{tr("The “Seek Advice” feature provides")} <strong>{tr("community peer guidance only")}</strong> {tr("— not professional legal, financial, medical, immigration, or tax advice. Always consult a licensed professional for important decisions. Indiaspora accepts no liability for actions taken based on community responses.")}</p>
+        <p>{rich(tr("The “Seek Advice” feature provides <b>community peer guidance only</b> — not professional legal, financial, medical, immigration, or tax advice. Always consult a licensed professional for important decisions. Indiaspora accepts no liability for actions taken based on community responses."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
       </Section>
 
       <Section title={tr("3. Content Accuracy")}>
@@ -70,18 +71,18 @@ export default async function TermsPage() {
 
       <Section title={tr("5A. Images, Logos & Takedown Requests")}>
         <p>
-          {tr("Photographs on indiaspora.ch come from royalty-free libraries (mainly Pixabay, under the Pixabay Content License) or are original to Indiaspora. Credits are listed on our")} <a href={tr.href("/credits")} style={{ color: GOLD, textDecoration: "underline" }}>{tr("Image credits")}</a> {tr("page. Pixabay does not guarantee that model or property releases exist for every photo, and Indiaspora gives no warranty about third-party rights in any image.")}
+          {rich(tr("Photographs on indiaspora.ch come from royalty-free libraries (mainly Pixabay, under the Pixabay Content License) or are original to Indiaspora. Credits are listed on our <link>Image credits</link> page. Pixabay does not guarantee that model or property releases exist for every photo, and Indiaspora gives no warranty about third-party rights in any image."), { link: (chunk) => <a href={tr.href("/credits")} style={{ color: GOLD, textDecoration: "underline" }}>{chunk}</a> })}
         </p>
         <p style={{ marginTop: 10 }}>
           {tr("Photos are illustrative only. They do not show, and are not meant to suggest, an endorsement by or a connection with any person, brand, organisation or event they may depict. Organisation, business and event names and logos belong to their respective owners and are shown only to identify them; their use does not imply affiliation or endorsement.")}
         </p>
         <p style={{ marginTop: 10 }}>
-          {tr("If you are pictured in, or own rights in, an image or logo on this site and want it removed or corrected, submit a")} <a href={tr.href("/advice?topic=takedown#ask")} style={{ color: GOLD, textDecoration: "underline" }}>{tr("takedown request through Seek Advice")}</a> {tr("(topic “Takedown request”) with the page address and a short description. Requests are stored in our database and reviewed by the team, and we will remove or replace the content promptly. Indiaspora is a community platform and does not accept liability for payment, fees or damages arising from the use of images or logos supplied by third parties; our remedy is removal.")}
+          {rich(tr("If you are pictured in, or own rights in, an image or logo on this site and want it removed or corrected, submit a <link>takedown request through Seek Advice</link> (topic “Takedown request”) with the page address and a short description. Requests are stored in our database and reviewed by the team, and we will remove or replace the content promptly. Indiaspora is a community platform and does not accept liability for payment, fees or damages arising from the use of images or logos supplied by third parties; our remedy is removal."), { link: (chunk) => <a href={tr.href("/advice?topic=takedown#ask")} style={{ color: GOLD, textDecoration: "underline" }}>{chunk}</a> })}
         </p>
       </Section>
 
       <Section title={tr("6. Advertising")}>
-        <p>{tr("Sponsored or promoted content will be clearly labelled. Indiaspora is not responsible for advertisers' products, services, or claims. Advertising enquiries:")} <a href={tr.href("/advertise")} style={{ color: GOLD }}>{tr("Advertise With Us")}</a>.</p>
+        <p>{rich(tr("Sponsored or promoted content will be clearly labelled. Indiaspora is not responsible for advertisers' products, services, or claims. Advertising enquiries: <link>Advertise With Us</link>."), { link: (chunk) => <a href={tr.href("/advertise")} style={{ color: GOLD }}>{chunk}</a> })}</p>
       </Section>
 
       <Section title={tr("7. External Links")}>
@@ -101,7 +102,7 @@ export default async function TermsPage() {
       </Section>
 
       <Section title={tr("11. Contact")}>
-        <p>{tr("Questions about these terms: ask us through")} <a href={tr.href("/advice#ask")} style={{ color: GOLD, textDecoration: "underline" }}>{tr("Seek Advice")}</a>.</p>
+        <p>{rich(tr("Questions about these terms: ask us through <link>Seek Advice</link>."), { link: (chunk) => <a href={tr.href("/advice#ask")} style={{ color: GOLD, textDecoration: "underline" }}>{chunk}</a> })}</p>
       </Section>
     </main>
   );

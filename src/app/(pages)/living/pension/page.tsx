@@ -14,6 +14,7 @@ import { ExternalLink, Shield, Lightbulb, AlertTriangle } from "lucide-react";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 const TABS = [
   { id: "pillar1", label: "🏛️ Pillar 1", sublabel: "State (AHV/OASI)" },
   { id: "pillar2", label: "🏢 Pillar 2", sublabel: "Occupational (BVG)" },
@@ -121,7 +122,7 @@ function Pillar1() {
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
         <SectionCard>
           <h3 style={H3}>{tr("What is it?")}</h3>
-          <p style={P}>{tr("Pillar 1 is the state")}{" "}<strong style={{ color: "var(--text)" }}>{tr("Old-Age and Survivors' Insurance (OASI/AHV/AVS)")}</strong>{tr(", together with disability insurance (IV/AI) and income compensation (EO/APG). It is meant to cover basic living costs in retirement.")}</p>
+          <p style={P}>{rich(tr("Pillar 1 is the state <b>Old-Age and Survivors' Insurance (OASI/AHV/AVS)</b>, together with disability insurance (IV/AI) and income compensation (EO/APG). It is meant to cover basic living costs in retirement."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
           <KVList rows={[
             [tr("Who pays"), tr("Employees from 1 January after their 17th birthday (AHV-IV leaflet 2.01).")],
             [tr("How"), tr("Your employer deducts your share from your salary and pays it with the employer's share to the compensation office.")],
@@ -144,7 +145,7 @@ function Pillar1() {
               </div>
             ))}
           </div>
-          <SrcLine>{tr("Source:")}{" "}<a href="https://www.ahv-iv.ch/p/2.01.e" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("AHV-IV leaflet 2.01, salary contributions")}</a>{tr(". Unemployment insurance (ALV) is deducted separately.")}</SrcLine>
+          <SrcLine>{rich(tr("Source: <link>AHV-IV leaflet 2.01, salary contributions</link>. Unemployment insurance (ALV) is deducted separately."), { link: (chunk) => <a href="https://www.ahv-iv.ch/p/2.01.e" target="_blank" rel="noopener noreferrer" style={LNK}>{chunk}</a> })}</SrcLine>
         </SectionCard>
       </div>
 
@@ -156,7 +157,7 @@ function Pillar1() {
           [tr("Maximum full pension"), "2,520", "2,560", true],
           [tr("Minimum contribution, self-employed / non-employed (CHF per year)"), "530", "541"],
         ]} />
-        <SrcLine>{tr("Source:")}{" "}<a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("Federal Council / FSIO, 2 October 2026: pensions rise by about 1.59% from 1 January 2027")}</a>.</SrcLine>
+        <SrcLine>{rich(tr("Source: <link>Federal Council / FSIO, 2 October 2026: pensions rise by about 1.59% from 1 January 2027</link>."), { link: (chunk) => <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>{chunk}</a> })}</SrcLine>
       </SectionCard>
 
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 14 }}>
@@ -196,7 +197,7 @@ function Pillar2() {
             [tr("Coordination deduction"), tr("CHF 26,460 (2026) / CHF 26,880 (2027). This is subtracted from your salary to give the insured salary.")],
             [tr("Your numbers"), tr("Your yearly pension fund certificate shows your savings, contributions, risk cover and any possible buy-in.")],
           ]} />
-          <SrcLine>{tr("Source:")}{" "}<a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO, 2 October 2026")}</a>.</SrcLine>
+          <SrcLine>{rich(tr("Source: <link>FSIO, 2 October 2026</link>."), { link: (chunk) => <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>{chunk}</a> })}</SrcLine>
         </SectionCard>
 
         <SectionCard>
@@ -217,7 +218,7 @@ function Pillar2() {
           [tr("Where to apply"), tr("Apply to your pension fund, or to the vested benefits institution (bank or insurer) that holds your money.")],
           [tr("Lost track of an old account?"), tr("The 2nd pillar Central Office (sfbvg.ch) helps you find unclaimed vested benefits.")],
         ]} />
-        <SrcLine>{tr("Sources:")}{" "}<a href="https://faq.bsv.admin.ch/en/node/469" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO FAQ: withdrawing LPP capital when leaving Switzerland")}</a> · <a href="https://sfbvg.ch/en/tasks/cash-payment-on-departure-abroad" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("LOB Guarantee Fund")}</a>.</SrcLine>
+        <SrcLine>{rich(tr("Sources: <link>FSIO FAQ: withdrawing LPP capital when leaving Switzerland</link> · <link2>LOB Guarantee Fund</link2>."), { link: (chunk) => <a href="https://faq.bsv.admin.ch/en/node/469" target="_blank" rel="noopener noreferrer" style={LNK}>{chunk}</a>, link2: (chunk) => <a href="https://sfbvg.ch/en/tasks/cash-payment-on-departure-abroad" target="_blank" rel="noopener noreferrer" style={LNK}>{chunk}</a> })}</SrcLine>
         <Callout icon={<AlertTriangle size={16} />} title={tr("Tax on the payout")}>{tr("A capital payout is taxed. Before you leave, ask your pension fund or vested benefits institution, and the cantonal tax office, how much tax will be deducted.")}</Callout>
       </SectionCard>
     </div>
@@ -233,6 +234,7 @@ function Pillar3() {
           <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 14, padding: "4px 12px", borderRadius: 999, background: `${GOLD}0.12)`, border: `1px solid ${GOLD}0.22)`, fontSize: 10, fontWeight: 700, color: ACCENT, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: F }}>
             <span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="👑" size={17} /></span>{tr("Pillar 3a: tied pension savings")}</div>
           <FigTable head={[tr("Maximum deduction"), "2026", "2027"]} rows={[
+            // 2025 & 2026: CHF 7,258 — https://www.bsv.admin.ch/de/die-dritte-saeule ; 2027: CHF 7,373 — https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB
             [tr("With a pension fund (2nd pillar)"), tr("CHF 7,258"), tr("CHF 7,373"), true],
             [tr("Without a pension fund (20% of earned income, max.)"), tr("CHF 36,288"), tr("CHF 36,864")],
           ]} />
@@ -241,7 +243,7 @@ function Pillar3() {
             [tr("Back-payments (new)"), tr("From the 2026 tax year, you can make up missed years for up to ten years back (first for 2025). Conditions: AHV-liable income in Switzerland in both years, and the full regular contribution paid for the current year.")],
             [tr("Withdrawal"), tr("From five years before to five years after the AHV reference age. Earlier if you leave Switzerland for good, start self-employment, buy a home you will live in, or buy into your pension fund.")],
           ]} />
-          <SrcLine>{tr("Sources:")}{" "}<a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO: Die dritte Säule")}</a> · <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO: 2027 amounts")}</a>.</SrcLine>
+          <SrcLine>{rich(tr("Sources: <link>FSIO: Die dritte Säule</link> · <link2>FSIO: 2027 amounts</link2>."), { link: (chunk) => <a href="https://www.bsv.admin.ch/de/die-dritte-saeule" target="_blank" rel="noopener noreferrer" style={LNK}>{chunk}</a>, link2: (chunk) => <a href="https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" target="_blank" rel="noopener noreferrer" style={LNK}>{chunk}</a> })}</SrcLine>
         </SectionCard>
 
         <SectionCard>
@@ -318,9 +320,9 @@ export default function PensionPage() {
           <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13, color: "var(--text-2)", lineHeight: 1.7 }}>
             <li><strong style={{ color: "var(--text)" }}>{tr("AHV/IV/EO:")}</strong>{" "}{tr("10.6% of salary, half paid by you, half by your employer.")}</li>
             <li><strong style={{ color: "var(--text)" }}>{tr("AHV pension:")}</strong>{" "}{tr("CHF 1,260 to 2,520 a month in 2026; CHF 1,280 to 2,560 from 2027.")}</li>
-            <li><strong style={{ color: "var(--text)" }}>{tr("BVG:")}</strong>{" "}{tr("compulsory from CHF 22,680 salary (2026) / CHF 23,040 (2027).")}</li>
-            <li><strong style={{ color: "var(--text)" }}>{tr("Pillar 3a:")}</strong>{" "}{tr("up to CHF 7,258 (2026) / CHF 7,373 (2027) with a pension fund.")}</li>
-            <li><strong style={{ color: "var(--text)" }}>{tr("India:")}</strong>{" "}{tr("a social security agreement has been in force since 2011. Indian nationals can, under conditions, get an AHV refund when they leave for good, and can take 2nd-pillar and 3a savings in cash.")}</li>
+            <li>{rich(tr("<b>BVG:</b> compulsory from CHF 22,680 salary (2026) / CHF 23,040 (2027)."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+            <li>{rich(tr("<b>Pillar 3a:</b> up to CHF 7,258 (2026) / CHF 7,373 (2027) with a pension fund."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+            <li>{rich(tr("<b>India:</b> a social security agreement has been in force since 2011. Indian nationals can, under conditions, get an AHV refund when they leave for good, and can take 2nd-pillar and 3a savings in cash."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
           </ul>
         </div>
 
@@ -390,7 +392,7 @@ export default function PensionPage() {
               [tr("AHV refund"), tr("Indian nationals can, under conditions, get their AHV contributions refunded (ZAS). You need at least one year of contributions, and you and your family must have left Switzerland for good. The refund is at most 8.7% of insured income, is paid once you have settled abroad, and is taxed at source.")],
               [tr("Before you choose"), tr("A refund replaces your future AHV pension. Ask ZAS for a refund estimate and about your pension rights under the agreement first.")],
             ]} />
-            <SrcLine><a href="https://www.zas.admin.ch/en/reimbursement-of-contributions" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("ZAS: refund of contributions")}</a> · <a href="https://www.bsv.admin.ch/dam/en/sd-web/OxwRjwKRe289/kurzuebersicht-abkommen.pdf" target="_blank" rel="noopener noreferrer" style={LNK}>{tr("FSIO: overview of agreements")}</a></SrcLine>
+            <SrcLine>{rich(tr("<link>ZAS: refund of contributions</link> · <link2>FSIO: overview of agreements</link2>"), { link: (chunk) => <a href="https://www.zas.admin.ch/en/reimbursement-of-contributions" target="_blank" rel="noopener noreferrer" style={LNK}>{chunk}</a>, link2: (chunk) => <a href="https://www.bsv.admin.ch/dam/en/sd-web/OxwRjwKRe289/kurzuebersicht-abkommen.pdf" target="_blank" rel="noopener noreferrer" style={LNK}>{chunk}</a> })}</SrcLine>
           </SectionCard>
           <SectionCard>
             <h3 style={H3}>{tr("Already living here for years?")}</h3>

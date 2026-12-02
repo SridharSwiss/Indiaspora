@@ -5,6 +5,7 @@ import SectionTabs from "@/components/ui/SectionTabs";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 type Tr = Awaited<ReturnType<typeof getTr>>;
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -235,9 +236,7 @@ export default async function AssociationsPage() {
             {students.map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
           </div>
           <p className="text-xs mt-4" style={{ color: "var(--text-3)" }}>
-            {tr("For a full guide to Indian students in Switzerland including scholarships and visa information, see the")}{" "}
-            <a href={tr.href("/community/students")} className="text-orange-400 hover:text-orange-300">{tr("Students page")}</a>.
-          </p>
+            {rich(tr("For a full guide to Indian students in Switzerland including scholarships and visa information, see the <link>Students page</link>."), { link: (chunk) => <a href={tr.href("/community/students")} className="text-orange-400 hover:text-orange-300">{chunk}</a> })}</p>
         </section>
 
         {/* Sikh */}
@@ -266,9 +265,7 @@ export default async function AssociationsPage() {
             {cultural.map((o) => <OrgCard tr={tr} key={o.name} org={o} />)}
           </div>
           <p className="text-xs mt-4" style={{ color: "var(--text-3)" }}>
-            {tr("For temples, ISKCON, Sathya Sai, and yoga centres see the")}{" "}
-            <a href={tr.href("/community/spiritual")} className="text-orange-400 hover:text-orange-300">{tr("Temples & Spiritual page")}</a>.
-          </p>
+            {rich(tr("For temples, ISKCON, Sathya Sai, and yoga centres see the <link>Temples & Spiritual page</link>."), { link: (chunk) => <a href={tr.href("/community/spiritual")} className="text-orange-400 hover:text-orange-300">{chunk}</a> })}</p>
         </section>
 
         {/* Civil Society */}
@@ -282,11 +279,7 @@ export default async function AssociationsPage() {
 
         <div className="glass rounded-2xl p-6 border border-orange-500/20">
           <p className="text-sm" style={{ color: "var(--text-2)" }}>
-            <span className="text-orange-400 font-semibold">{tr("Source:")}</span> {tr("This directory combines the")}{" "}
-            <a href="https://www.indembassybern.gov.in/page/indian-associations-in-switzerland-and-liechtenstein/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">{tr("Embassy of India Bern's official registered list")}</a>{" "}
-            {tr("with independently verified websites. Know of an association not listed here?")}{" "}
-            <a href={tr.href("/events/submit")} className="text-orange-400 hover:text-orange-300">{tr("Let us know")}</a>.
-          </p>
+            {rich(tr("<span>Source:</span> This directory combines the <link>Embassy of India Bern's official registered list</link> with independently verified websites. Know of an association not listed here? <link2>Let us know</link2>."), { span: (chunk) => <span className="text-orange-400 font-semibold">{chunk}</span>, link: (chunk) => <a href="https://www.indembassybern.gov.in/page/indian-associations-in-switzerland-and-liechtenstein/" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">{chunk}</a>, link2: (chunk) => <a href={tr.href("/events/submit")} className="text-orange-400 hover:text-orange-300">{chunk}</a> })}</p>
         </div>
       </div>
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />

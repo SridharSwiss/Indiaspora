@@ -5,6 +5,7 @@ import { TESTIMONIALS } from "@/lib/data";
 import AnimateIn from "@/components/ui/AnimateIn";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 const CARD_ACCENT = [
   { accent: "rgba(201,169,110,0.14)", border: "rgba(201,169,110,0.22)", quote: "rgba(201,169,110,0.35)" },
   { accent: "rgba(176,128,112,0.14)", border: "rgba(176,128,112,0.22)", quote: "rgba(176,128,112,0.35)" },
@@ -42,8 +43,7 @@ export default function Testimonials() {
               fontWeight: 700, lineHeight: 1.1,
               color: "var(--text)", margin: "0 0 16px",
             }}>
-              {tr("Indians Thriving in")}{" "}
-              <em className="gradient-text" style={{ fontStyle: "italic" }}>{tr("Switzerland")}</em>
+              {rich(tr("Indians Thriving in <em>Switzerland</em>"), { em: (chunk) => <em className="gradient-text" style={{ fontStyle: "italic" }}>{chunk}</em> })}
             </h2>
           </AnimateIn>
           <AnimateIn from="up" delay={80}>

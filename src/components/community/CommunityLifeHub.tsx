@@ -4,6 +4,7 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import React, { useState, useMemo } from "react";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 type Canton =
   | "ALL" | "ZH" | "BS" | "GE" | "VD" | "ZG" | "BE" | "AG" | "LU"
   | "SG" | "TI" | "NE" | "FR" | "SO" | "SH" | "GR" | "VS" | "BL"
@@ -170,7 +171,8 @@ const ERRANDS_DATA: ErrandItem[] = [
     id: "pillar3a",
     emoji: "💰",
     title: "Pillar 3a — Tax-Efficient Retirement Savings",
-    summary: "Contribute up to CHF 7,056/year (employed, 2025) into Pillar 3a and deduct the full amount from taxable income. VIAC and Finpension invest in global equities — better returns than bank accounts. Withdraw within 3 years of C permit or Swiss citizenship.",
+    // 3a max with pension fund: CHF 7,258 in 2025 and 2026 — source: https://www.bsv.admin.ch/de/die-dritte-saeule
+    summary: "Contribute up to CHF 7,258/year (employed with a pension fund, 2026) into Pillar 3a and deduct the full amount from taxable income. VIAC and Finpension invest in global equities — better returns than bank accounts. Withdraw within 3 years of C permit or Swiss citizenship.",
     cantons: ["ALL", "ZH", "BS", "GE", "VD", "ZG", "BE", "LU", "AG", "SG"],
     lifeStages: ["Settled (1–8y)", "New Arrival (0–12m)"],
     microTip: "On Quellensteuer (B permit), submit a Nachtragsformular (Form DA-1) to your canton tax office to claim the Pillar 3a deduction retroactively — employers don't do this automatically.",
@@ -390,8 +392,7 @@ export default function CommunityLifeHub() {
               <div className="font-semibold mb-0.5" style={{ color: "var(--text)" }}>{languageCommunity.association}</div>
               <div className="mb-1">{tr(languageCommunity.cities)}</div>
               <a href={languageCommunity.url} target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:underline">
-                {tr("Visit website")} ↗
-              </a>
+                {tr("Visit website ↗")}</a>
             </div>
           )}
         </div>
@@ -400,7 +401,7 @@ export default function CommunityLifeHub() {
       {/* ── Results count ── */}
       <p className="text-sm mb-5" style={{ color: "var(--text-3)" }}>
         {filteredErrands.length === 1 ? tr("Showing 1 guide") : tr("Showing {n} guides", { n: filteredErrands.length })}
-        {selectedCanton !== "ALL" && <span> · {tr("Canton")} <strong style={{ color: "var(--text)" }}>{selectedCanton}</strong></span>}
+        {selectedCanton !== "ALL" && <span> {rich(tr("· Canton <b/>"), { b: () => <strong style={{ color: "var(--text)" }}>{selectedCanton}</strong> })}</span>}
         {selectedStage !== "ALL" && <span> · <strong style={{ color: "var(--text)" }}>{tr(selectedStage)}</strong></span>}
         {selectedLanguage !== "ALL" && <span> · <strong style={{ color: "var(--text)" }}>{tr(selectedLanguage)}</strong></span>}
       </p>
@@ -468,8 +469,7 @@ export default function CommunityLifeHub() {
           </p>
         </div>
         <span className="text-sm font-semibold text-teal-400 opacity-70 group-hover:opacity-100 transition-opacity shrink-0 ml-4">
-          {tr("Open guide")} →
-        </span>
+          {tr("Open guide →")}</span>
       </a>
     </section>
   );

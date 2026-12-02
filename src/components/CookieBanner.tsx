@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTr } from "@/lib/i18n/client";
 import { Shield, ChevronDown, ChevronUp } from "lucide-react";
 
+import { rich } from "@/lib/i18n/rich";
 const CONSENT_KEY = "indiaspora_cookie_consent";
 
 export type ConsentState = "all" | "necessary" | null;
@@ -71,11 +72,7 @@ export default function CookieBanner() {
           <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 10 }}>
             <Shield className="cookie-banner-icon" size={18} aria-hidden style={{ color: "var(--sf)", flexShrink: 0, marginTop: 2 }} />
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)", lineHeight: 1.5 }}>
-              <strong style={{ color: "var(--text)" }}>{tr("We use cookies")}</strong> {tr("for essential site functions and, with your consent, anonymous analytics. See our")}{" "}
-              <Link href={href("/privacy")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{tr("Privacy Policy")}</Link>
-              {" "}{tr("and")}{" "}
-              <Link href={href("/privacy#cookies")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{tr("Cookie Policy")}</Link>.
-            </p>
+              {rich(tr("<b>We use cookies</b> for essential site functions and, with your consent, anonymous analytics. See our <link>Privacy Policy</link> and <link2>Cookie Policy</link2>."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <Link href={href("/privacy")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{chunk}</Link>, link2: (chunk) => <Link href={href("/privacy#cookies")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{chunk}</Link> })}</p>
           </div>
 
           <button onClick={() => setExpanded(v => !v)} aria-expanded={expanded} style={{

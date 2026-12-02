@@ -13,6 +13,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -140,7 +141,7 @@ export default async function BankingPage() {
           <ol className="glass rounded-2xl p-6 space-y-2 text-sm list-decimal list-inside" style={{ color: "var(--text-2)" }}>
             {STEPS.map((s) => <li key={s}>{tr(s)}</li>)}
           </ol>
-          <p className="text-sm mt-3" style={{ color: "var(--text-2)" }}>{tr("See also")}{" "}<Link href={tr.href("/living/first-30-days")} className={linkCls}>{tr("First 30 days")}</Link>.</p>
+          <p className="text-sm mt-3" style={{ color: "var(--text-2)" }}>{rich(tr("See also <link>First 30 days</link>."), { link: (chunk) => <Link href={tr.href("/living/first-30-days")} className={linkCls}>{chunk}</Link> })}</p>
         </section>
 
         <section>
@@ -204,20 +205,20 @@ export default async function BankingPage() {
           </div>
           <div className="glass rounded-2xl p-6 text-sm space-y-3 mt-4" style={{ color: "var(--text-2)" }}>
             <p>{tr("You can pay into 3a if you have AHV-liable earned income. Contributions are deductible from taxable income.")}</p>
-            <p><strong style={{ color: "var(--text)" }}>{tr("Early withdrawal")}</strong>{" "}{tr("is allowed, among other reasons, if you leave Switzerland permanently, buy owner-occupied property, or start self-employment.")}</p>
-            <p><strong style={{ color: "var(--text)" }}>{tr("Catch-up:")}</strong>{" "}{tr("retroactive purchases are possible for up to ten years back (limited to the small contribution amount of the purchase year).")}</p>
-            <p>{tr("Pensions in general (1st and 2nd pillar, leaving Switzerland): see")}{" "}<Link href={tr.href("/living/pension")} className={linkCls}>{tr("Pension guide")}</Link>.</p>
+            <p>{rich(tr("<b>Early withdrawal</b> is allowed, among other reasons, if you leave Switzerland permanently, buy owner-occupied property, or start self-employment."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
+            <p>{rich(tr("<b>Catch-up:</b> retroactive purchases are possible for up to ten years back (limited to the small contribution amount of the purchase year)."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
+            <p>{rich(tr("Pensions in general (1st and 2nd pillar, leaving Switzerland): see <link>Pension guide</link>."), { link: (chunk) => <Link href={tr.href("/living/pension")} className={linkCls}>{chunk}</Link> })}</p>
           </div>
         </section>
 
         <section>
           <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Already living here? Yearly money check")}</h2>
           <ul className="glass rounded-2xl p-6 space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-            <li>• <strong style={{ color: "var(--text)" }}>{tr("Pillar 3a for this tax year:")}</strong>{" "}{tr("the 2026 maximum is CHF 7,258; plan for CHF 7,373 in 2027. Consider retroactive purchases for missed years.")}</li>
-            <li>• <strong style={{ color: "var(--text)" }}>{tr("Review account and card fees")}</strong>{" "}{tr("against your bank's current price list; switch if you pay for services you don't use.")}</li>
-            <li>• <strong style={{ color: "var(--text)" }}>{tr("Spread savings")}</strong>{" "}{tr("if you hold more than CHF 100,000 at one bank — depositor protection is per client and bank.")}</li>
-            <li>• <strong style={{ color: "var(--text)" }}>{tr("Remittances:")}</strong>{" "}{tr("re-compare providers regularly rather than staying with one by habit.")}</li>
-            <li>• <strong style={{ color: "var(--text)" }}>{tr("Insurance:")}</strong>{" "}{tr("household and liability cover — see")}{" "}<Link href={tr.href("/living/insurance")} className={linkCls}>{tr("Insurance")}</Link>{tr(". Family allowances — see")}{" "}<Link href={tr.href("/living/family")} className={linkCls}>{tr("Family")}</Link>.</li>
+            <li>{rich(tr("• <b>Pillar 3a for this tax year:</b> the 2026 maximum is CHF 7,258; plan for CHF 7,373 in 2027. Consider retroactive purchases for missed years."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+            <li>{rich(tr("• <b>Review account and card fees</b> against your bank's current price list; switch if you pay for services you don't use."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+            <li>{rich(tr("• <b>Spread savings</b> if you hold more than CHF 100,000 at one bank — depositor protection is per client and bank."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+            <li>{rich(tr("• <b>Remittances:</b> re-compare providers regularly rather than staying with one by habit."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+            <li>{rich(tr("• <b>Insurance:</b> household and liability cover — see <link>Insurance</link>. Family allowances — see <link2>Family</link2>."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <Link href={tr.href("/living/insurance")} className={linkCls}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/family")} className={linkCls}>{chunk}</Link> })}</li>
           </ul>
         </section>
 

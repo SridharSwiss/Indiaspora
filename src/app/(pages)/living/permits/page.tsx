@@ -16,6 +16,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -137,10 +138,10 @@ export default async function PermitsPage() {
         <Box title={tr("In short")}>
           <ul className="list-disc pl-5 space-y-1">
             <li>{tr("Indians are third-country nationals: your employer must show no suitable Swiss/EU/EFTA candidate was found before you get a work permit (SEM).")}</li>
-            <li><strong>L</strong>{" "}{tr("= up to 1 year;")}{" "}<strong>B</strong>{" "}{tr("= more than 1 year, renewable;")}{" "}<strong>C</strong>{" "}{tr("= settlement, unlimited.")}</li>
-            <li>{tr("C permit: after")}{" "}<strong>{tr("10 years")}</strong>{" "}{tr("(A2 oral / A1 written), or after")}{" "}<strong>{tr("5 years")}</strong>{" "}{tr("on B with good language skills (B1 oral / A1 written).")}</li>
+            <li>{rich(tr("<b/> = up to 1 year; <b2/> = more than 1 year, renewable; <b3/> = settlement, unlimited."), { b: () => <strong>L</strong>, b2: () => <strong>B</strong>, b3: () => <strong>C</strong> })}</li>
+            <li>{rich(tr("C permit: after <b>10 years</b> (A2 oral / A1 written), or after <b>5 years</b> on B with good language skills (B1 oral / A1 written)."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
             <li>{tr("On a B permit you can change employer without extra authorisation. To change canton, you must get a permit from the new canton first.")}</li>
-            <li>{tr("Leaving for more than")}{" "}<strong>{tr("6 months")}</strong>{" "}{tr("without deregistering ends a B or C permit.")}</li>
+            <li>{rich(tr("Leaving for more than <b>6 months</b> without deregistering ends a B or C permit."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           </ul>
         </Box>
 
@@ -171,7 +172,7 @@ export default async function PermitsPage() {
             <li>{tr("Bring your family: apply within five years, or within 12 months for children over 12 (Art. 47).")}</li>
             <li>{tr("Start learning the local language early. Get a recognised certificate (for example fide) for the level you will need.")}</li>
             <li>{tr("After 5 years on B (early C, B1 oral) or 10 years in total (A2 oral), apply for the C permit at your cantonal migration office.")}</li>
-            <li>{tr("After 10 years with a C permit you can apply for naturalisation. See")}{" "}<a href={tr.href("/living/legal")} className={A}>{tr("Legal & citizenship")}</a>.</li>
+            <li>{rich(tr("After 10 years with a C permit you can apply for naturalisation. See <link>Legal & citizenship</link>."), { link: (chunk) => <a href={tr.href("/living/legal")} className={A}>{chunk}</a> })}</li>
           </ol>
         </Box>
 
@@ -195,16 +196,16 @@ export default async function PermitsPage() {
               </tbody>
             </table>
           </div>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<a href="https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf" target="_blank" rel="noopener noreferrer" className={A}>{tr("fide language skills overview")}</a>{tr(". The language is the national language spoken where you live. Integration criteria (Art. 58a FNIA): public safety and order, respect for the Constitution's values, language skills, and participation in working life or education.")}</p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Source: <link>fide language skills overview</link>. The language is the national language spoken where you live. Integration criteria (Art. 58a FNIA): public safety and order, respect for the Constitution's values, language skills, and participation in working life or education."), { link: (chunk) => <a href="https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf" target="_blank" rel="noopener noreferrer" className={A}>{chunk}</a> })}</p>
         </section>
 
         <Box title={tr("Already living here? Key rules for long-term residents")}>
           <ul className="list-disc pl-5 space-y-2">
-            <li><strong>{tr("Long trips to India:")}</strong>{" "}{tr("if you leave without deregistering, a B or C permit expires after six months. If you plan a long stay abroad on a C permit, ask your canton")}{" "}<em>{tr("before")}</em>{" "}{tr("leaving to keep it for up to four more years (Art. 61).")}</li>
-            <li><strong>{tr("Spouse on a C permit:")}</strong>{" "}{tr("after five uninterrupted, law-abiding years, a spouse of a C holder can get a C permit if the integration criteria are met (Art. 43 para. 5).")}</li>
-            <li><strong>{tr("Moving canton:")}</strong>{" "}{tr("on a C permit you may move if there are no grounds for revocation. On a B permit you need to be employed or not unemployed. Apply to the new canton first (Art. 37).")}</li>
-            <li><strong>{tr("Divorce or death of the main permit holder:")}</strong>{" "}{tr("a family member's permit does not end automatically. See")}{" "}<a href="https://www.ch.ch/en/right-to-reside-in-switzerland-after-death-or-divorce" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>.</li>
-            <li><strong>{tr("Job loss:")}</strong>{" "}{tr("register with the RAV/ORP at once (")}<a href="https://www.ch.ch/en/insurance/unemployment-insurance/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a>{tr(") and tell your migration office if they ask you to.")}</li>
+            <li>{rich(tr("<b>Long trips to India:</b> if you leave without deregistering, a B or C permit expires after six months. If you plan a long stay abroad on a C permit, ask your canton <em>before</em> leaving to keep it for up to four more years (Art. 61)."), { b: (chunk) => <strong>{chunk}</strong>, em: (chunk) => <em>{chunk}</em> })}</li>
+            <li>{rich(tr("<b>Spouse on a C permit:</b> after five uninterrupted, law-abiding years, a spouse of a C holder can get a C permit if the integration criteria are met (Art. 43 para. 5)."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("<b>Moving canton:</b> on a C permit you may move if there are no grounds for revocation. On a B permit you need to be employed or not unemployed. Apply to the new canton first (Art. 37)."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("<b>Divorce or death of the main permit holder:</b> a family member's permit does not end automatically. See <link/>."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <a href="https://www.ch.ch/en/right-to-reside-in-switzerland-after-death-or-divorce" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a> })}</li>
+            <li>{rich(tr("<b>Job loss:</b> register with the RAV/ORP at once (<link/>) and tell your migration office if they ask you to."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <a href="https://www.ch.ch/en/insurance/unemployment-insurance/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a> })}</li>
           </ul>
         </Box>
 

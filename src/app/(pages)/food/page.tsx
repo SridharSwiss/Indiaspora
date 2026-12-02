@@ -19,6 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const GROCERY_CITIES: CityKey[] = ["zurich", "geneva", "basel", "bern", "lausanne"];
 import { UtensilsCrossed, ShoppingCart, ChefHat, Flame } from "lucide-react";
 
+import { rich } from "@/lib/i18n/rich";
 const restaurants = [
   { name: "Bairavi Restaurant", city: "Zurich", cuisine: "South Indian", address: "Langstrasse 149, 8004 Zürich", note: "Authentic dosas and curries", url: "https://www.google.com/maps/search/?api=1&query=Bairavi+Restaurant+Zurich" },
   { name: "Rajasthan Restaurant", city: "Zurich", cuisine: "North Indian", address: "Stauffacherstr. 50, 8004 Zürich", note: "Popular for thalis and tandoor", url: "https://www.google.com/maps/search/?api=1&query=Rajasthan+Restaurant+Zurich" },
@@ -100,7 +101,7 @@ export default async function FoodPage() {
         {/* Grocery */}
         <section className="mb-16">
           <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Indian Grocery Stores Near You")}</h2>
-          <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Indian spices, dals, flours, fresh vegetables, frozen foods and pooja items, city by city.")} <Link href={tr.href("/food/grocery")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("See all Indian grocery stores in Switzerland →")}</Link></p>
+          <p className="mb-8" style={{ color: "var(--text-2)" }}>{rich(tr("Indian spices, dals, flours, fresh vegetables, frozen foods and pooja items, city by city. <link>See all Indian grocery stores in Switzerland →</link>"), { link: (chunk) => <Link href={tr.href("/food/grocery")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link> })}</p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {GROCERY_CITIES.map(c => (
               <Link key={c} href={tr.href(`/food/${c}`)} className="glass rounded-2xl p-5 card-hover block" style={{ textDecoration: "none" }}>
@@ -121,19 +122,19 @@ export default async function FoodPage() {
               <div>
                 <h3 className="font-semibold text-orange-400 mb-3">{tr("Zurich Tiffin Services")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• {tr("Desi Tiffin Zurich — Monthly subscriptions, veg/non-veg")}</li>
-                  <li>• {tr("Maa ki Rasoi — Home-style Punjabi meals, Whatsapp orders")}</li>
-                  <li>• {tr("South Indian Kitchen Zurich — Thali delivery, vegan options")}</li>
-                  <li>• {tr("Gujarat Dabba — Authentic Gujarati thali weekly")}</li>
+                  <li>{tr("• Desi Tiffin Zurich — Monthly subscriptions, veg/non-veg")}</li>
+                  <li>{tr("• Maa ki Rasoi — Home-style Punjabi meals, Whatsapp orders")}</li>
+                  <li>{tr("• South Indian Kitchen Zurich — Thali delivery, vegan options")}</li>
+                  <li>{tr("• Gujarat Dabba — Authentic Gujarati thali weekly")}</li>
                 </ul>
               </div>
               <div>
                 <h3 className="font-semibold text-orange-400 mb-3">{tr("Geneva & Basel")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• {tr("Indian Home Kitchen Geneva — Event catering & daily tiffin")}</li>
-                  <li>• {tr("Spice Affairs Basel — Corporate catering and tiffin")}</li>
-                  <li>• {tr("Bern Tiffin Network — Community-run meal sharing group")}</li>
-                  <li>• {tr("Lausanne Indian Meals — Student-focused affordable tiffin")}</li>
+                  <li>{tr("• Indian Home Kitchen Geneva — Event catering & daily tiffin")}</li>
+                  <li>{tr("• Spice Affairs Basel — Corporate catering and tiffin")}</li>
+                  <li>{tr("• Bern Tiffin Network — Community-run meal sharing group")}</li>
+                  <li>{tr("• Lausanne Indian Meals — Student-focused affordable tiffin")}</li>
                 </ul>
               </div>
             </div>

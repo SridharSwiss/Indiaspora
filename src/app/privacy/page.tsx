@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -43,18 +44,18 @@ export default async function PrivacyPage() {
       </div>
 
       <Section title={tr("1. Who We Are")}>
-        <p>{tr("Indiaspora Community Hub (“Indiaspora”, “we”, “us”) operates")} <strong>indiaspora.ch</strong>{tr(", a community platform for Indians living in or relocating to Switzerland. Contact:")} <a href="mailto:hello@indiaspora.ch" style={{ color: GOLD }}>hello@indiaspora.ch</a></p>
+        <p>{rich(tr("Indiaspora Community Hub (“Indiaspora”, “we”, “us”) operates <b/>, a community platform for Indians living in or relocating to Switzerland. Contact: <link/>"), { b: () => <strong>indiaspora.ch</strong>, link: () => <a href="mailto:hello@indiaspora.ch" style={{ color: GOLD }}>hello@indiaspora.ch</a> })}</p>
       </Section>
 
       <Section title={tr("2. Data We Collect")}>
         <p style={{ marginBottom: 10 }}>{tr("We collect personal data only when you voluntarily provide it:")}</p>
         <ul style={{ paddingLeft: 20, margin: 0 }}>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Seek Advice form:")}</strong> {tr("name, email, phone (optional), city/canton, topic, and your query.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Contact form:")}</strong> {tr("name, email, phone (optional), city, who you are writing as, topic, subject, your message, preferred contact method and time, the page you sent it from and your browser type (to prevent abuse). We store it and email it to the Indiaspora team so we can reply; we keep contact messages for up to 24 months unless a longer period is needed to resolve your request.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Advertise With Us form:")}</strong> {tr("name, email, phone, company name, website, campaign details.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Event submission:")}</strong> {tr("event details and your contact information.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Newsletter sign-up:")}</strong> {tr("email address only.")}</li>
-          <li><strong>{tr("Usage data:")}</strong> {tr("anonymised analytics (page views, referral source). We do not use invasive tracking or advertising cookies.")}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Seek Advice form:</b> name, email, phone (optional), city/canton, topic, and your query."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Contact form:</b> name, email, phone (optional), city, who you are writing as, topic, subject, your message, preferred contact method and time, the page you sent it from and your browser type (to prevent abuse). We store it and email it to the Indiaspora team so we can reply; we keep contact messages for up to 24 months unless a longer period is needed to resolve your request."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Advertise With Us form:</b> name, email, phone, company name, website, campaign details."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Event submission:</b> event details and your contact information."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Newsletter sign-up:</b> email address only."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li>{rich(tr("<b>Usage data:</b> anonymised analytics (page views, referral source). We do not use invasive tracking or advertising cookies."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
         </ul>
       </Section>
 
@@ -65,14 +66,14 @@ export default async function PrivacyPage() {
           <li style={{ marginBottom: 5 }}>{tr("To review and publish community event submissions.")}</li>
           <li>{tr("To improve the platform using anonymised analytics.")}</li>
         </ul>
-        <p style={{ marginTop: 10 }}>{tr("We do")} <strong>{tr("not")}</strong> {tr("sell, rent, or share your personal data with third parties for marketing purposes. We do not use it for automated profiling or decision-making.")}</p>
+        <p style={{ marginTop: 10 }}>{rich(tr("We do <b>not</b> sell, rent, or share your personal data with third parties for marketing purposes. We do not use it for automated profiling or decision-making."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
       </Section>
 
       <Section title={tr("4. Legal Basis for Processing")}>
         <ul style={{ paddingLeft: 20, margin: 0 }}>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Your consent")}</strong> {tr("— provided via the checkbox on our forms. You may withdraw consent at any time.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Legitimate interest")}</strong> {tr("— to operate the community platform and respond to enquiries.")}</li>
-          <li><strong>{tr("Contractual necessity")}</strong> {tr("— for advertising engagements.")}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Your consent</b> — provided via the checkbox on our forms. You may withdraw consent at any time."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Legitimate interest</b> — to operate the community platform and respond to enquiries."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li>{rich(tr("<b>Contractual necessity</b> — for advertising engagements."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
         </ul>
       </Section>
 
@@ -87,14 +88,14 @@ export default async function PrivacyPage() {
       <Section title={tr("7. Your Rights")}>
         <p style={{ marginBottom: 10 }}>{tr("Under Swiss nDSG and EU GDPR, you have the right to:")}</p>
         <ul style={{ paddingLeft: 20, margin: 0 }}>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Access")}</strong> {tr("the personal data we hold about you.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Rectify")}</strong> {tr("inaccurate or incomplete data.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Erasure")}</strong> {tr("(“right to be forgotten”) — request deletion of your data.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Data portability")}</strong> {tr("— receive your data in a machine-readable format.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Object")}</strong> {tr("to processing based on legitimate interest.")}</li>
-          <li><strong>{tr("Withdraw consent")}</strong> {tr("at any time without affecting prior lawful processing.")}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Access</b> the personal data we hold about you."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Rectify</b> inaccurate or incomplete data."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Erasure</b> (“right to be forgotten”) — request deletion of your data."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Data portability</b> — receive your data in a machine-readable format."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Object</b> to processing based on legitimate interest."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li>{rich(tr("<b>Withdraw consent</b> at any time without affecting prior lawful processing."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
         </ul>
-        <p style={{ marginTop: 10 }}>{tr("To exercise any right, email")} <a href="mailto:hello@indiaspora.ch" style={{ color: GOLD }}>hello@indiaspora.ch</a>{tr(". We respond within 30 days.")}</p>
+        <p style={{ marginTop: 10 }}>{rich(tr("To exercise any right, email <link/>. We respond within 30 days."), { link: () => <a href="mailto:hello@indiaspora.ch" style={{ color: GOLD }}>hello@indiaspora.ch</a> })}</p>
       </Section>
 
       <Section title={tr("8. Cookies")} id="cookies">
@@ -103,28 +104,28 @@ export default async function PrivacyPage() {
 
       <Section title={tr("9. Third-Party Services")}>
         <ul style={{ paddingLeft: 20, margin: 0 }}>
-          <li style={{ marginBottom: 5 }}><strong>Supabase</strong> {tr("— database (EU-hosted).")} <a href="https://supabase.com/privacy" style={{ color: GOLD }}>{tr("Privacy policy")}</a></li>
-          <li style={{ marginBottom: 5 }}><strong>Vercel</strong> {tr("— website hosting (edge network, EU/US).")} <a href="https://vercel.com/legal/privacy-policy" style={{ color: GOLD }}>{tr("Privacy policy")}</a></li>
-          <li><strong>Google Fonts</strong> {tr("— typeface delivery (may log IP).")} <a href="https://policies.google.com/privacy" style={{ color: GOLD }}>{tr("Privacy policy")}</a></li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b/> — database (EU-hosted). <link>Privacy policy</link>"), { b: () => <strong>Supabase</strong>, link: (chunk) => <a href="https://supabase.com/privacy" style={{ color: GOLD }}>{chunk}</a> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b/> — website hosting (edge network, EU/US). <link>Privacy policy</link>"), { b: () => <strong>Vercel</strong>, link: (chunk) => <a href="https://vercel.com/legal/privacy-policy" style={{ color: GOLD }}>{chunk}</a> })}</li>
+          <li>{rich(tr("<b/> — typeface delivery (may log IP). <link>Privacy policy</link>"), { b: () => <strong>Google Fonts</strong>, link: (chunk) => <a href="https://policies.google.com/privacy" style={{ color: GOLD }}>{chunk}</a> })}</li>
         </ul>
       </Section>
 
       <Section title={tr("10. Indiaspora Android App")} id="app">
         <p>{tr("The Indiaspora app for Android uses the same account and data as this website. In addition, the app processes:")}</p>
         <ul style={{ paddingLeft: 20, margin: "8px 0" }}>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Push notification token")}</strong> {tr("(Google Firebase Cloud Messaging): a device identifier used only to send the notifications you choose (for example new events in your city). We do not link it to your name. You can turn notifications off in the app or in Android settings.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Notification preferences")}</strong> {tr("(cities and event categories): stored on your device and used to subscribe to matching notification topics.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("App analytics")}</strong> {tr("(Google Analytics for Firebase): which screens are used and actions such as viewing or sharing an event, with an app-instance ID and approximate country. Collected only after you agree in the app; you can withdraw at any time in the Me tab.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Crash reports")}</strong> {tr("(Firebase Crashlytics): device model, Android version, app version and the technical details of a crash, so we can fix bugs. No content you entered is included.")}</li>
-          <li style={{ marginBottom: 5 }}><strong>{tr("Saved events")}</strong>{tr(": stored only on your device.")}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Push notification token</b> (Google Firebase Cloud Messaging): a device identifier used only to send the notifications you choose (for example new events in your city). We do not link it to your name. You can turn notifications off in the app or in Android settings."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Notification preferences</b> (cities and event categories): stored on your device and used to subscribe to matching notification topics."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>App analytics</b> (Google Analytics for Firebase): which screens are used and actions such as viewing or sharing an event, with an app-instance ID and approximate country. Collected only after you agree in the app; you can withdraw at any time in the Me tab."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Crash reports</b> (Firebase Crashlytics): device model, Android version, app version and the technical details of a crash, so we can fix bugs. No content you entered is included."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Saved events</b>: stored only on your device."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
         </ul>
         <p>{tr("Firebase is provided by Google; data may be processed in the EU and the US under the EU-US / Swiss-US Data Privacy Framework and standard contractual clauses. Analytics data is kept for 14 months, crash reports for 90 days. We do not sell your data or use it for advertising.")}</p>
-        <p style={{ marginTop: 8 }}><strong>{tr("Delete your account:")}</strong> {tr("in the app (Me tab → Delete my account) or on the web at")} <a href={tr.href("/account/delete")} style={{ color: GOLD }}>indiaspora.ch/account/delete</a>{tr(". This removes your login, member profile and newsletter subscription immediately.")}</p>
+        <p style={{ marginTop: 8 }}>{rich(tr("<b>Delete your account:</b> in the app (Me tab → Delete my account) or on the web at <link/>. This removes your login, member profile and newsletter subscription immediately."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <a href={tr.href("/account/delete")} style={{ color: GOLD }}>indiaspora.ch/account/delete</a> })}</p>
       </Section>
 
       <Section title={tr("11. Contact & Complaints")}>
         <p>{tr("Privacy questions or to exercise your rights:")} <a href="mailto:hello@indiaspora.ch" style={{ color: GOLD }}>hello@indiaspora.ch</a></p>
-        <p style={{ marginTop: 8 }}>{tr("If you believe your rights have not been respected, you may lodge a complaint with the Swiss Federal Data Protection and Information Commissioner (FDPIC) at")} <strong>edoeb.admin.ch</strong>.</p>
+        <p style={{ marginTop: 8 }}>{rich(tr("If you believe your rights have not been respected, you may lodge a complaint with the Swiss Federal Data Protection and Information Commissioner (FDPIC) at <b/>."), { b: () => <strong>edoeb.admin.ch</strong> })}</p>
       </Section>
     </main>
   );

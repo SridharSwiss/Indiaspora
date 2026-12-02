@@ -7,6 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Mail, Lock, User, Eye, EyeOff, Loader2, CheckCircle2 } from "lucide-react";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 const SWISS_CITIES = ["Zurich", "Geneva", "Basel", "Bern", "Lausanne", "Lucerne", "St. Gallen", "Winterthur", "Zug", "Other"];
 
 function JoinForm() {
@@ -307,8 +308,7 @@ function JoinForm() {
                   {tr("Account created. One step left.")}
                 </h2>
                 <p style={{ margin: 0, fontSize: 14, color: "var(--text-2)", lineHeight: 1.6 }}>
-                  {tr("We've sent a confirmation link to")} <strong style={{ color: "var(--text)" }}>{email}</strong>.{" "}
-                  {tr("Click it to activate your account. If you don't see it within a few minutes, check your spam folder.")}
+                  {rich(tr("We've sent a confirmation link to <b/>. Click it to activate your account. If you don't see it within a few minutes, check your spam folder."), { b: () => <strong style={{ color: "var(--text)" }}>{email}</strong> })}
                 </p>
               </div>
               <Link href={href("/")} style={{
@@ -327,10 +327,7 @@ function JoinForm() {
         {step === "account" && (
           <div style={{ padding: "0 32px 28px", textAlign: "center" }}>
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)" }}>
-              {tr("Already have an account?")}{" "}
-              <Link href={href("/login")} style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline" }}>
-                {tr("Sign in")}
-              </Link>
+              {rich(tr("Already have an account? <link>Sign in</link>"), { link: (chunk) => <Link href={href("/login")} style={{ color: "var(--text)", fontWeight: 700, textDecoration: "underline" }}>{chunk}</Link> })}
             </p>
           </div>
         )}

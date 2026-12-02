@@ -12,6 +12,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -169,17 +170,17 @@ export default async function TransportPage() {
 
         <div className="glass rounded-2xl p-6 border border-sky-500/20">
           <h3 className="text-base font-semibold text-sky-400 mb-2">{tr("Driving in Switzerland with an Indian Licence")}</h3>
-          <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>{tr("If you live in Switzerland, you may drive with your foreign licence for")}{" "}<strong style={{ color: "var(--text)" }}>{tr("12 months")}</strong>{" "}{tr("after moving here. Then you must exchange it for a Swiss licence at your cantonal road traffic office.")}</p>
-          <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("For most non-EU/EEA licences, including Indian ones, you must pass a driving test; everyone must bring the original licence and take an eye test. Late exchange is possible but may cost a fine. Details:")}{" "}<a href="https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/" target="_blank" rel="noopener noreferrer" className={linkCls}>ch.ch</a> · <Link href={tr.href("/living/driving-license")} className={linkCls}>{tr("our driving licence guide")}</Link>.</p>
+          <p className="text-sm mb-3" style={{ color: "var(--text-2)" }}>{rich(tr("If you live in Switzerland, you may drive with your foreign licence for <b>12 months</b> after moving here. Then you must exchange it for a Swiss licence at your cantonal road traffic office."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
+          <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("For most non-EU/EEA licences, including Indian ones, you must pass a driving test; everyone must bring the original licence and take an eye test. Late exchange is possible but may cost a fine. Details: <link/> · <link2>our driving licence guide</link2>."), { link: () => <a href="https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/" target="_blank" rel="noopener noreferrer" className={linkCls}>ch.ch</a>, link2: (chunk) => <Link href={tr.href("/living/driving-license")} className={linkCls}>{chunk}</Link> })}</p>
         </div>
 
         <section>
           <h2 className="text-2xl font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <ul className="glass rounded-2xl p-6 space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-            <li>• <strong style={{ color: "var(--text)" }}>{tr("Renew your Half Fare without a break")}</strong>{" "}{tr("to get the loyalty price (CHF 170, CHF 175 from 13 December 2026) instead of CHF 190/195.")}</li>
+            <li>{rich(tr("• <b>Renew your Half Fare without a break</b> to get the loyalty price (CHF 170, CHF 175 from 13 December 2026) instead of CHF 190/195."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
             <li>• <strong style={{ color: "var(--text)" }}>{tr("Turning 25?")}</strong>{" "}{tr("The youth price (CHF 120) ends; the adult price applies.")}</li>
             <li>• <strong style={{ color: "var(--text)" }}>{tr("Changed job or home?")}</strong>{" "}{tr("Re-check whether a local zone pass, Half Fare or GA fits your new commute.")}</li>
-            <li>• <strong style={{ color: "var(--text)" }}>{tr("Moved commune?")}</strong>{" "}{tr("Update your address (see")}{" "}<Link href={tr.href("/living/first-30-days")} className={linkCls}>{tr("First 30 days")}</Link>).</li>
+            <li>{rich(tr("• <b>Moved commune?</b> Update your address (see <link>First 30 days</link>)."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <Link href={tr.href("/living/first-30-days")} className={linkCls}>{chunk}</Link> })}</li>
           </ul>
         </section>
 

@@ -7,6 +7,7 @@ import { MapPin, ArrowRight, Users } from "lucide-react";
 import { CITIES } from "@/lib/data";
 import AnimateIn from "@/components/ui/AnimateIn";
 
+import { rich } from "@/lib/i18n/rich";
 const CITY_PALETTE = [
   { bg: "rgba(201,169,110,0.14)", accent: "#CEB07A", dot: "#C9A96E", header: "rgba(40,28,10,0.95)" },
   { bg: "rgba(80,120,180,0.14)",  accent: "#80A8D0", dot: "#7AAAD0", header: "rgba(10,18,34,0.95)" },
@@ -48,8 +49,7 @@ export default function Cities() {
               fontWeight: 700, lineHeight: 1.1,
               color: "var(--text)", margin: "0 0 16px",
             }}>
-              {tr("Indians Across")}{" "}
-              <em className="gradient-text" style={{ fontStyle: "italic" }}>{tr("Switzerland")}</em>
+              {rich(tr("Indians Across <em>Switzerland</em>"), { em: (chunk) => <em className="gradient-text" style={{ fontStyle: "italic" }}>{chunk}</em> })}
             </h2>
           </AnimateIn>
           <AnimateIn from="up" delay={80}>
@@ -160,7 +160,7 @@ export default function Cities() {
                 </div>
 
                 <div style={{ display: "flex", gap: 10 }}>
-                  <Link href={href(`/cities/${city.slug}`)} style={{
+                  {rich(tr("<link/><link2>Events in {city}</link2>", { city: city.name }), { link: () => <Link href={href(`/cities/${city.slug}`)} style={{
                     display: "inline-flex", alignItems: "center", gap: 8,
                     padding: "11px 22px", borderRadius: 999,
                     background: pal.accent, color: "#1A1410",
@@ -173,8 +173,7 @@ export default function Cities() {
                     onMouseLeave={e => (e.currentTarget.style.opacity = "1")}
                   >
                     {tr("{city} Guide", { city: city.name })} <ArrowRight style={{ width: 12, height: 12 }} />
-                  </Link>
-                  <Link href={href(`/events?city=${city.slug}`)} style={{
+                  </Link>, link2: (chunk) => <Link href={href(`/events?city=${city.slug}`)} style={{
                     display: "inline-flex", alignItems: "center", gap: 8,
                     padding: "11px 22px", borderRadius: 999,
                     background: "var(--surface-2)",
@@ -183,9 +182,7 @@ export default function Cities() {
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                     border: "1px solid var(--border-2)", textDecoration: "none",
                     transition: "border-color 0.2s, color 0.2s",
-                  }}>
-                    {tr("Events in {city}", { city: city.name })}
-                  </Link>
+                  }}>{chunk}</Link> })}
                 </div>
               </div>
             </div>

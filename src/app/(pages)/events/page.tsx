@@ -236,7 +236,7 @@ export default async function EventsPage() {
             <div className="flex items-center gap-3 mb-2">
               <h2 className="text-2xl font-bold" style={{ color: "var(--text)" }}>{tr("Community Events")}</h2>
               <span className="text-xs font-bold px-2.5 py-1 rounded-full" style={{ background: "rgba(124,58,237,0.12)", color: "var(--text)", border: "1px solid rgba(124,58,237,0.35)" }}>
-                ✓ {tr("Submitted & Approved")}
+                {tr("✓ Submitted & Approved")}
               </span>
             </div>
             <p className="mb-8" style={{ color: "var(--text-2)" }}>{tr("Events submitted directly by the Swiss-Indian community and verified by Indiaspora")}</p>

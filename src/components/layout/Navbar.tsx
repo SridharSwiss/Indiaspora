@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/client";
 import JoinModal from "@/components/JoinModal";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 type Theme = "light" | "dark" | "system";
 
 function getStoredTheme(): Theme {
@@ -550,7 +551,7 @@ export default function Navbar() {
               </div>
             ) : (
               <>
-                <Link
+                {rich(tr("<link>Sign in</link><link2/>"), { link: (chunk) => <Link
                   href={href("/login")}
                   className="hidden lg:inline-flex items-center gap-1.5 nav-icon-btn"
                   style={{
@@ -566,10 +567,7 @@ export default function Navbar() {
                   }}
                   onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.color = lightNav ? "rgba(245,237,224,1)" : "var(--text)"; (e.currentTarget as HTMLElement).style.borderColor = lightNav ? "rgba(245,237,224,0.92)" : "var(--text)"; }}
                   onMouseLeave={(e) => { (e.currentTarget as HTMLElement).style.color = lightNav ? "rgba(245,237,224,0.92)" : "var(--text-2)"; (e.currentTarget as HTMLElement).style.borderColor = lightNav ? "rgba(245,237,224,0.3)" : "var(--border-hi)"; }}
-                >
-                  {tr("Sign in")}
-                </Link>
-                <Link
+                >{chunk}</Link>, link2: () => <Link
                   href={href("/join")}
                   className="hidden lg:inline-flex items-center"
                   style={{
@@ -586,7 +584,7 @@ export default function Navbar() {
                 >
                   <UserPlus style={{ width: 11, height: 11, marginRight: 5 }} />
                   {tr("Join")}
-                </Link>
+                </Link> })}
               </>
             )}
 

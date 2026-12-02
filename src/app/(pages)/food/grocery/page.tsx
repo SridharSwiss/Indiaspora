@@ -5,6 +5,7 @@ import Link from "next/link";
 import { CITIES, ONLINE, type CityKey } from "@/lib/grocery";
 import { CityStores, UpdatedNote, GroceryJsonLd } from "@/components/food/GroceryDirectory";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -74,7 +75,7 @@ export default async function GroceryPage() {
 
         <section>
           <h2 className="text-2xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Run an Indian grocery store?")}</h2>
-          <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("Get your shop listed or corrected and receive a “Listed on Indiaspora” badge for your website.")} <Link href={tr.href("/get-verified")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Get your listing verified →")}</Link></p>
+          <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("Get your shop listed or corrected and receive a “Listed on Indiaspora” badge for your website. <link>Get your listing verified →</link>"), { link: (chunk) => <Link href={tr.href("/get-verified")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link> })}</p>
         </section>
 
         <section>

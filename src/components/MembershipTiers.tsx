@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { TIERS } from "@/lib/tiers";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 /** Membership tiers with payment — shown only to visitors who are not signed in. */
 export default function MembershipTiers() {
   const { tr, href } = useTr();
@@ -66,10 +67,9 @@ export default function MembershipTiers() {
           </div>
         ))}
       </div>
-      {msg && <p role="status" className="mt-4 text-sm" style={{ color: "var(--text-2)" }}>{msg} <Link href={href("/join")} style={{ textDecoration: "underline" }}>{tr("Create account")}</Link></p>}
+      {msg && <p role="status" className="mt-4 text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("{msg} <link>Create account</link>", { msg }), { link: (chunk) => <Link href={href("/join")} style={{ textDecoration: "underline" }}>{chunk}</Link> })}</p>}
       <p className="mt-4 text-xs" style={{ color: "var(--text-3)" }}>
-        {tr("Membership fees, tiers and benefits can change; Indiaspora reserves that right (see")} <Link href={href("/terms")} style={{ textDecoration: "underline" }}>{tr("Terms, section 5B")}</Link>).
-      </p>
+        {rich(tr("Membership fees, tiers and benefits can change; Indiaspora reserves that right (see <link>Terms, section 5B</link>)."), { link: (chunk) => <Link href={href("/terms")} style={{ textDecoration: "underline" }}>{chunk}</Link> })}</p>
     </section>
   );
 }

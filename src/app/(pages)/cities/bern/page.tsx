@@ -6,6 +6,7 @@ import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -166,7 +167,7 @@ export default async function BernPage() {
               </h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <strong style={{ color: "var(--text)" }}>{tr("Office:")}</strong> {tr("Einwohnerdienste Bern, Predigergasse 5, 3000 Bern 7")}
+                  {rich(tr("<b>Office:</b> Einwohnerdienste Bern, Predigergasse 5, 3000 Bern 7"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
                   <strong style={{ color: "var(--text)" }}>{tr("Website:")}</strong>{" "}
@@ -175,10 +176,10 @@ export default async function BernPage() {
                   </a>
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <strong style={{ color: "var(--text)" }}>{tr("Deadline:")}</strong> {tr("Within 14 days of moving in")}
+                  {rich(tr("<b>Deadline:</b> Within 14 days of moving in"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <strong style={{ color: "var(--text)" }}>{tr("Documents required:")}</strong> {tr("Valid passport/ID, signed rental contract or landlord confirmation, residence permit (L/B/C/G), birth/marriage certificates for families, Abmeldung from previous Swiss municipality")}
+                  {rich(tr("<b>Documents required:</b> Valid passport/ID, signed rental contract or landlord confirmation, residence permit (L/B/C/G), birth/marriage certificates for families, Abmeldung from previous Swiss municipality"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}
                 </p>
               </div>
             </div>
@@ -188,17 +189,10 @@ export default async function BernPage() {
               <h3 style={{ color: "var(--text)", fontWeight: 700, fontSize: 16, marginBottom: 8 }}>{tr("Utilities")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <strong style={{ color: "var(--text)" }}>{tr("Electricity, gas, water & heating:")}</strong>{" "}
-                  <a href="https://www.ewb.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>ewb.ch</a>
-                  {" "}{tr("— ewb (Energie Wasser Bern) is the municipal utility providing all services in Bern city")}
+                  {rich(tr("<b>Electricity, gas, water & heating:</b> <link/> — ewb (Energie Wasser Bern) is the municipal utility providing all services in Bern city"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.ewb.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>ewb.ch</a> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <strong style={{ color: "var(--text)" }}>{tr("Internet providers:")}</strong>{" "}
-                  <a href="https://www.swisscom.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>{tr("Swisscom")}</a>,{" "}
-                  <a href="https://www.sunrise.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>{tr("Sunrise")}</a>,{" "}
-                  <a href="https://www.salt.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>{tr("Salt")}</a>{" "}
-                  {tr("— compare plans at")}{" "}
-                  <a href="https://www.comparis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>comparis.ch</a>
+                  {rich(tr("<b>Internet providers:</b> <link>Swisscom</link>, <link2>Sunrise</link2>, <link3>Salt</link3> — compare plans at <link4/>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <a href="https://www.swisscom.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>{chunk}</a>, link2: (chunk) => <a href="https://www.sunrise.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>{chunk}</a>, link3: (chunk) => <a href="https://www.salt.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>{chunk}</a>, link4: () => <a href="https://www.comparis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>comparis.ch</a> })}
                 </p>
               </div>
             </div>
@@ -208,12 +202,10 @@ export default async function BernPage() {
               <h3 style={{ color: "var(--text)", fontWeight: 700, fontSize: 16, marginBottom: 8 }}>{tr("Public Transport")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <a href="https://www.bernmobil.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{tr("BERNMOBIL")}</a>
-                  {" "}{tr("— Trams and buses within Bern city; app available for tickets and real-time timetables")}
+                  {rich(tr("<link>BERNMOBIL</link> — Trams and buses within Bern city; app available for tickets and real-time timetables"), { link: (chunk) => <a href="https://www.bernmobil.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{chunk}</a> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <a href="https://www.rbs.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{tr("RBS — Regionalverkehr Bern-Solothurn")}</a>
-                  {" "}{tr("— Regional rail connections beyond the city")}
+                  {rich(tr("<link>RBS — Regionalverkehr Bern-Solothurn</link> — Regional rail connections beyond the city"), { link: (chunk) => <a href="https://www.rbs.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{chunk}</a> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
                   <strong style={{ color: "var(--text)" }}>{tr("SBB — Bern Hauptbahnhof:")}</strong> {tr("Direct trains to Zurich (57 min), Basel (55 min), Geneva (1h40), Lausanne (65 min), Interlaken (50 min)")}
@@ -226,16 +218,13 @@ export default async function BernPage() {
               <h3 style={{ color: "var(--text)", fontWeight: 700, fontSize: 16, marginBottom: 8 }}>{tr("Education & Universities")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <a href="https://www.unibe.ch/index_eng.html" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{tr("University of Bern (Universität Bern)")}</a>
-                  {" "}{tr("— ~20,000 students; strong medicine, law, veterinary medicine, and natural sciences; located in Länggasse quarter")}
+                  {rich(tr("<link>University of Bern (Universität Bern)</link> — ~20,000 students; strong medicine, law, veterinary medicine, and natural sciences; located in Länggasse quarter"), { link: (chunk) => <a href="https://www.unibe.ch/index_eng.html" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{chunk}</a> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <a href="https://www.bfh.ch/en/" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{tr("Bern University of Applied Sciences (BFH)")}</a>
-                  {" "}{tr("— Engineering, business, health, architecture; ~6,000 students")}
+                  {rich(tr("<link>Bern University of Applied Sciences (BFH)</link> — Engineering, business, health, architecture; ~6,000 students"), { link: (chunk) => <a href="https://www.bfh.ch/en/" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{chunk}</a> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <a href="https://www.isberne.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{tr("International School Berne")}</a>
-                  {" "}{tr("— IB curriculum for expat families")}
+                  {rich(tr("<link>International School Berne</link> — IB curriculum for expat families"), { link: (chunk) => <a href="https://www.isberne.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316", fontWeight: 600 }}>{chunk}</a> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
                   {tr("City school enrollment via Schulamt Bern — see bern.ch/schulamt")}
@@ -306,12 +295,10 @@ export default async function BernPage() {
               <h3 style={{ color: "var(--text)", fontWeight: 700, fontSize: 16, marginBottom: 8 }}>{tr("City Resources")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <a href="https://www.bern.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", fontWeight: 600 }}>bern.ch</a>
-                  {" "}{tr("— City of Bern official portal")}
+                  {rich(tr("<link/> — City of Bern official portal"), { link: () => <a href="https://www.bern.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", fontWeight: 600 }}>bern.ch</a> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  <a href="https://www.be.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", fontWeight: 600 }}>be.ch</a>
-                  {" "}{tr("— Canton Bern portal; taxes, permits, official cantonal services")}
+                  {rich(tr("<link/> — Canton Bern portal; taxes, permits, official cantonal services"), { link: () => <a href="https://www.be.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981", fontWeight: 600 }}>be.ch</a> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
                   {tr("Bern is Switzerland's federal capital and seat of the Federal Council and Parliament (Bundesrat)")}
@@ -325,13 +312,10 @@ export default async function BernPage() {
               <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>{tr("Stadtrat (city council) — public sessions; schedule at bern.ch")}</p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  {tr("Volunteer:")}{" "}
-                  <a href="https://www.caritas-bern.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981" }}>{tr("Caritas Bern")}</a>,{" "}
-                  {tr("Benevol Bern")}
+                  {rich(tr("Volunteer: <link>Caritas Bern</link>, Benevol Bern"), { link: (chunk) => <a href="https://www.caritas-bern.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981" }}>{chunk}</a> })}
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
-                  {tr("Federal Parliament tours when not in session — free;")}{" "}
-                  <a href="https://www.parl.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981" }}>parl.ch</a>
+                  {rich(tr("Federal Parliament tours when not in session — free; <link/>"), { link: () => <a href="https://www.parl.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981" }}>parl.ch</a> })}
                 </p>
               </div>
             </div>
@@ -388,8 +372,7 @@ export default async function BernPage() {
                 <div>
                   <p style={{ color: "var(--text)", fontWeight: 600, fontSize: 14 }}>{tr("Police")}</p>
                   <p style={{ color: "var(--text-2)", fontSize: 13 }}>
-                    {tr("Stadtpolizei Bern and Kantonspolizei Bern —")}{" "}
-                    <a href="https://www.police.be.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981" }}>police.be.ch</a>
+                    {rich(tr("Stadtpolizei Bern and Kantonspolizei Bern — <link/>"), { link: () => <a href="https://www.police.be.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#10b981" }}>police.be.ch</a> })}
                   </p>
                 </div>
               </div>

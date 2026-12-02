@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -240,12 +241,7 @@ export default async function FestivalsPage() {
 
         <div className="mt-10 glass rounded-2xl p-6 border border-rose-500/20">
           <p className="text-sm" style={{ color: "var(--text-2)" }}>
-            <span className="text-rose-400 font-semibold">{tr("Stay updated:")}</span> {tr("Most festival announcements come through")}{" "}
-            <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">{tr("IAGZ (iagz.ch)")}</a>,{" "}
-            <a href="https://indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">{tr("Indian Association Geneva")}</a>{" "}
-            {tr("(est. 1947, 500+ members), and the")}{" "}
-            <a href="https://www.indembassybern.gov.in/page/diaspora-events/" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">{tr("Embassy of India diaspora events page")}</a>.
-            {" "}{tr("The Embassy of India Berne also maintains a diaspora events calendar at indembassybern.gov.in.")}
+            {rich(tr("<span>Stay updated:</span> Most festival announcements come through <link>IAGZ (iagz.ch)</link>, <link2>Indian Association Geneva</link2> (est. 1947, 500+ members), and the <link3>Embassy of India diaspora events page</link3>. The Embassy of India Berne also maintains a diaspora events calendar at indembassybern.gov.in."), { span: (chunk) => <span className="text-rose-400 font-semibold">{chunk}</span>, link: (chunk) => <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">{chunk}</a>, link2: (chunk) => <a href="https://indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">{chunk}</a>, link3: (chunk) => <a href="https://www.indembassybern.gov.in/page/diaspora-events/" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300 underline">{chunk}</a> })}
           </p>
         </div>
       </div>

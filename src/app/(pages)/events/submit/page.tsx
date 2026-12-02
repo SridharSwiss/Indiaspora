@@ -242,7 +242,7 @@ export default function SubmitEventPage() {
                     type="button" onClick={clearImage}
                     className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/60 text-white flex items-center justify-center text-sm hover:bg-black/80 transition-colors"
                   >✕</button>
-                  <div className="absolute bottom-2 left-2 text-xs px-2 py-0.5 rounded-full bg-green-500/80 text-white">✓ {tr("Uploaded")}</div>
+                  <div className="absolute bottom-2 left-2 text-xs px-2 py-0.5 rounded-full bg-green-500/80 text-white">{tr("✓ Uploaded")}</div>
                 </div>
               ) : (
                 <div

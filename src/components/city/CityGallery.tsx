@@ -1,6 +1,7 @@
 import { CITY_GALLERY } from "@/lib/city-gallery";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export default async function CityGallery({ slug, name }: { slug: string; name: string }) {
   const imgs = CITY_GALLERY[slug];
   if (!imgs?.length) return null;
@@ -17,7 +18,7 @@ export default async function CityGallery({ slug, name }: { slug: string; name: 
         ))}
       </div>
       <p style={{ fontSize: 11, color: "var(--text-3)", marginTop: 8 }}>
-        {tr("Photos: Pixabay contributors")} — <a href={tr.href("/credits")} style={{ textDecoration: "underline" }}>{tr("credits")}</a>
+        {rich(tr("Photos: Pixabay contributors — <link>credits</link>"), { link: (chunk) => <a href={tr.href("/credits")} style={{ textDecoration: "underline" }}>{chunk}</a> })}
       </p>
       <style>{`
         .city-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; grid-auto-rows: 170px; width: 100%; max-width: 100%; min-width: 0; }

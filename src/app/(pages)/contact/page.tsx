@@ -5,6 +5,7 @@ import ContactForm from "@/components/contact/ContactForm";
 import { getTr } from "@/lib/i18n/server";
 import { Mail, MapPin, Clock, Users, CalendarPlus, HelpCircle, Megaphone, FileX } from "lucide-react";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -49,10 +50,10 @@ export default async function ContactPage() {
             <div className="glass rounded-2xl p-6">
               <h3 className="font-bold mb-4" style={{ color: "var(--text)" }}>{tr("Other ways to reach us")}</h3>
               <ul className="space-y-4 text-sm" style={{ color: "var(--text-2)", listStyle: "none", padding: 0 }}>
-                <li className="flex gap-3"><Mail size={18} style={{ flexShrink: 0, color: "var(--sf)" }} /><span>{tr("Email")}<br /><a href="mailto:hello@indiaspora.ch" style={{ color: "var(--text)", fontWeight: 600, wordBreak: "break-all", textDecoration: "underline" }}>hello@indiaspora.ch</a></span></li>
-                <li className="flex gap-3"><MapPin size={18} style={{ flexShrink: 0, color: "var(--sf)" }} /><span>{tr("Based in")}<br /><strong style={{ color: "var(--text)" }}>{tr("Zurich, Switzerland")}</strong>, {tr("serving all 26 cantons")}</span></li>
-                <li className="flex gap-3"><Clock size={18} style={{ flexShrink: 0, color: "var(--sf)" }} /><span>{tr("Response time")}<br /><strong style={{ color: "var(--text)" }}>{tr("Within 2 working days")}</strong></span></li>
-                <li className="flex gap-3"><Users size={18} style={{ flexShrink: 0, color: "var(--sf)" }} /><span>{tr("Follow us")}<br /><a href="https://www.linkedin.com/company/swiss-indiaspora/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>{tr("Swiss Indiaspora on LinkedIn")}</a><br /><a href="https://www.instagram.com/indiaspora.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>{tr("@indiaspora.ch on Instagram")}</a></span></li>
+                <li className="flex gap-3"><Mail size={18} style={{ flexShrink: 0, color: "var(--sf)" }} /><span>{rich(tr("Email<br/><link/>"), { br: () => <br />, link: () => <a href="mailto:hello@indiaspora.ch" style={{ color: "var(--text)", fontWeight: 600, wordBreak: "break-all", textDecoration: "underline" }}>hello@indiaspora.ch</a> })}</span></li>
+                <li className="flex gap-3"><MapPin size={18} style={{ flexShrink: 0, color: "var(--sf)" }} /><span>{rich(tr("Based in<br/><b>Zurich, Switzerland</b>, serving all 26 cantons"), { br: () => <br />, b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</span></li>
+                <li className="flex gap-3"><Clock size={18} style={{ flexShrink: 0, color: "var(--sf)" }} /><span>{rich(tr("Response time<br/><b>Within 2 working days</b>"), { br: () => <br />, b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</span></li>
+                <li className="flex gap-3"><Users size={18} style={{ flexShrink: 0, color: "var(--sf)" }} /><span>{rich(tr("Follow us<br/><link>Swiss Indiaspora on LinkedIn</link><br/><link2>@indiaspora.ch on Instagram</link2>"), { br: () => <br />, link: (chunk) => <a href="https://www.linkedin.com/company/swiss-indiaspora/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>{chunk}</a>, link2: (chunk) => <a href="https://www.instagram.com/indiaspora.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--text)", fontWeight: 600, textDecoration: "underline" }}>{chunk}</a> })}</span></li>
               </ul>
             </div>
 

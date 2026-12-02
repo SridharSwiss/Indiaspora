@@ -6,6 +6,7 @@ import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -151,8 +152,8 @@ export default async function GenevaPage() {
           <div style={{ marginBottom: 24 }}>
             <p style={subLabel}>{tr("Registration — OCPM")}</p>
             <div style={{ ...card, marginTop: 8 }}>
-              <p style={bodyText}><strong style={{ color: "var(--text)" }}>{tr("Office:")}</strong> {tr("Office cantonal de la population et des migrations (OCPM) —")} <a href="https://www.ge.ch/population" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>ge.ch/population</a></p>
-              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("Deadline:")}</strong> {tr("Within")} <strong style={{ color: "#f97316" }}>{tr("8 days of arrival")}</strong> {tr("— stricter than most Swiss cantons.")}</p>
+              <p style={bodyText}>{rich(tr("<b>Office:</b> Office cantonal de la population et des migrations (OCPM) — <link/>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.ge.ch/population" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>ge.ch/population</a> })}</p>
+              <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>Deadline:</b> Within <b2>8 days of arrival</b2> — stricter than most Swiss cantons."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, b2: (chunk) => <strong style={{ color: "#f97316" }}>{chunk}</strong> })}</p>
               <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("Online form:")}</strong> <a href="https://www.ge.ch/s-annoncer-dans-commune-genevoise" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>ge.ch/s-annoncer-dans-commune-genevoise</a></p>
               <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("Documents needed:")}</strong> {tr("Valid passport/ID, signed lease or accommodation proof, residence permit (L/B/C/G/F), passport photos, birth/marriage certificates for families.")}</p>
             </div>
@@ -162,8 +163,8 @@ export default async function GenevaPage() {
           <div style={{ marginBottom: 24 }}>
             <p style={subLabel}>{tr("Utilities")}</p>
             <div style={{ ...card, marginTop: 8 }}>
-              <p style={bodyText}><strong style={{ color: "var(--text)" }}>{tr("SIG —")} <a href="https://www.sig-ge.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>sig-ge.ch</a></strong> {tr("— Services Industriels de Genève handles electricity, water, gas, and heating for all of Geneva. One-stop setup.")}</p>
-              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("Internet:")}</strong> <a href="https://www.swisscom.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>{tr("Swisscom")}</a>, <a href="https://www.sunrise.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>{tr("Sunrise")}</a>, <a href="https://www.salt.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>{tr("Salt")}</a> {tr("— compare at")} <a href="https://www.comparis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>comparis.ch</a>.</p>
+              <p style={bodyText}>{rich(tr("<b>SIG — <link/></b> — Services Industriels de Genève handles electricity, water, gas, and heating for all of Geneva. One-stop setup."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.sig-ge.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>sig-ge.ch</a> })}</p>
+              <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>Internet:</b> <link>Swisscom</link>, <link2>Sunrise</link2>, <link3>Salt</link3> — compare at <link4/>."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <a href="https://www.swisscom.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>{chunk}</a>, link2: (chunk) => <a href="https://www.sunrise.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>{chunk}</a>, link3: (chunk) => <a href="https://www.salt.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>{chunk}</a>, link4: () => <a href="https://www.comparis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>comparis.ch</a> })}</p>
             </div>
           </div>
 
@@ -171,8 +172,8 @@ export default async function GenevaPage() {
           <div style={{ marginBottom: 24 }}>
             <p style={subLabel}>{tr("Public Transport")}</p>
             <div style={{ ...card, marginTop: 8 }}>
-              <p style={bodyText}><strong style={{ color: "var(--text)" }}>{tr("TPG —")} <a href="https://www.tpg.ch/en" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>tpg.ch</a></strong> {tr("— Transports Publics Genevois: trams, buses, trolleybuses across Geneva.")}</p>
-              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("unireso —")} <a href="https://www.unireso.com" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>unireso.com</a></strong> {tr("— Regional network covering Geneva and surrounding French territory.")}</p>
+              <p style={bodyText}>{rich(tr("<b>TPG — <link/></b> — Transports Publics Genevois: trams, buses, trolleybuses across Geneva."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.tpg.ch/en" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>tpg.ch</a> })}</p>
+              <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>unireso — <link/></b> — Regional network covering Geneva and surrounding French territory."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.unireso.com" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>unireso.com</a> })}</p>
               <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("TPG App:")}</strong> {tr("Tickets, journey planner, real-time departures.")}</p>
               <p style={{ ...bodyText, marginTop: 6 }}>{tr("Geneva is very walkable; many enjoy the free electric Mouettes boat taxis on Lake Geneva.")}</p>
             </div>
@@ -200,9 +201,9 @@ export default async function GenevaPage() {
           <div>
             <p style={subLabel}>{tr("Making Friends & Expat Groups")}</p>
             <div style={{ ...card, marginTop: 8 }}>
-              <p style={bodyText}><strong style={{ color: "var(--text)" }}>{tr("Indian Association Geneva (IAG) —")} <a href="https://www.indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>indianassociationgeneva.com</a></strong> {tr("— Cultural events, Diwali, Holi, festivals year-round.")}</p>
-              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("InterNations Geneva")}</strong> {tr("— Large expat meetup community with regular events.")}</p>
-              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("UN / CERN / WHO staff networks")}</strong> {tr("— Many Indians work at UN Geneva, CERN, WHO, and WTO; professional networking via LinkedIn is common.")}</p>
+              <p style={bodyText}>{rich(tr("<b>Indian Association Geneva (IAG) — <link/></b> — Cultural events, Diwali, Holi, festivals year-round."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>indianassociationgeneva.com</a> })}</p>
+              <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>InterNations Geneva</b> — Large expat meetup community with regular events."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
+              <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>UN / CERN / WHO staff networks</b> — Many Indians work at UN Geneva, CERN, WHO, and WTO; professional networking via LinkedIn is common."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
             </div>
           </div>
         </section>
@@ -228,8 +229,8 @@ export default async function GenevaPage() {
           <div style={{ marginBottom: 24 }}>
             <p style={subLabel}>{tr("Indian Community")}</p>
             <div style={{ ...card, marginTop: 8 }}>
-              <p style={bodyText}><strong style={{ color: "var(--text)" }}>{tr("Indian Consulate General Geneva —")} <a href="https://www.cgigeneva.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>cgigeneva.gov.in</a></strong> — Handles OCI, passport, visa, and attestation for Western Switzerland (Romandy + Ticino); appointment-based.</p>
-              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("Indian Association Geneva (IAG) —")} <a href="https://www.indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>indianassociationgeneva.com</a></strong> {tr("— Festivals, cultural programs, and community networking.")}</p>
+              <p style={bodyText}>{rich(tr("<b>Indian Consulate General Geneva — <link/></b> — Handles OCI, passport, visa, and attestation for Western Switzerland (Romandy + Ticino); appointment-based."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.cgigeneva.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>cgigeneva.gov.in</a> })}</p>
+              <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>Indian Association Geneva (IAG) — <link/></b> — Festivals, cultural programs, and community networking."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>indianassociationgeneva.com</a> })}</p>
               <p style={{ ...bodyText, marginTop: 6 }}>{tr("Many Indians are employed at CERN, WHO, WTO, UN Geneva, and international NGOs, making Geneva one of the most professionally connected Indian communities in Europe.")}</p>
             </div>
           </div>
@@ -255,9 +256,9 @@ export default async function GenevaPage() {
           <div>
             <p style={subLabel}>{tr("Civic Engagement")}</p>
             <div style={{ ...card, marginTop: 8 }}>
-              <p style={bodyText}><strong style={{ color: "var(--text)" }}>{tr("Neighbourhood councils (Conseils municipaux de quartier)")}</strong> {tr("— Geneva has 8 districts; residents can participate in local decision-making.")}</p>
-              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("Volunteering:")}</strong> <a href="https://www.caritas-geneve.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>{tr("Caritas Genève")}</a>{tr(", CICR volunteers, and Croix-Rouge Geneva all welcome volunteers.")}</p>
-              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("City council meetings (Conseil Municipal):")}</strong> {tr("Public; schedule at")} <a href="https://www.geneve.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>geneve.ch</a>.</p>
+              <p style={bodyText}>{rich(tr("<b>Neighbourhood councils (Conseils municipaux de quartier)</b> — Geneva has 8 districts; residents can participate in local decision-making."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
+              <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>Volunteering:</b> <link>Caritas Genève</link>, CICR volunteers, and Croix-Rouge Geneva all welcome volunteers."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <a href="https://www.caritas-geneve.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>{chunk}</a> })}</p>
+              <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>City council meetings (Conseil Municipal):</b> Public; schedule at <link/>."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.geneve.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>geneve.ch</a> })}</p>
             </div>
           </div>
         </section>

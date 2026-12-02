@@ -5,6 +5,7 @@ import { Send, CheckCircle, Shield } from "lucide-react";
 import Link from "next/link";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 const GOLD = "#CEB07A";
 
 const TOPICS = [
@@ -122,7 +123,7 @@ export default function SeekAdviceForm({ defaultTopic, accent = GOLD, accentRgb 
           {tr("Thank you, your question was sent")}
         </div>
         <p style={{ fontSize: 14, color: "var(--text-2)", margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-          {tr("We will reply to")} <strong style={{ color: "var(--text)" }}>{form.email}</strong>{tr(", usually within 48 hours.")}
+          {rich(tr("We will reply to <b/>, usually within 48 hours."), { b: () => <strong style={{ color: "var(--text)" }}>{form.email}</strong> })}
         </p>
       </div>
     );
@@ -193,17 +194,11 @@ export default function SeekAdviceForm({ defaultTopic, accent = GOLD, accentRgb 
           />
           <div style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             <label htmlFor="adv-consent" style={{ cursor: "pointer", color: "var(--text)" }}>
-              {tr("I agree to the")}{" "}
-              <Link href={href("/privacy")} style={{ color: "var(--text)", textDecoration: "underline" }}>{tr("Privacy Policy")}</Link>
-              {" "}{tr("and")}{" "}
-              <Link href={href("/terms")} style={{ color: "var(--text)", textDecoration: "underline" }}>{tr("Terms of Use")}</Link>. *
-            </label>
+              {rich(tr("I agree to the <link>Privacy Policy</link> and <link2>Terms of Use</link2>. *"), { link: (chunk) => <Link href={href("/privacy")} style={{ color: "var(--text)", textDecoration: "underline" }}>{chunk}</Link>, link2: (chunk) => <Link href={href("/terms")} style={{ color: "var(--text)", textDecoration: "underline" }}>{chunk}</Link> })}</label>
             <details id="adv-consent-details" style={{ marginTop: 4 }}>
               <summary style={{ cursor: "pointer", fontSize: 12, color: "var(--text-2)", textDecoration: "underline" }}>{tr("Details")}</summary>
               <p style={{ margin: "6px 0 0", fontSize: 12 }}>
-                {tr("Indiaspora processes your name, email, phone and location only to respond to your enquiry. Your data is not sold to third parties, and you can ask for deletion at any time by emailing")}{" "}
-                <a href="mailto:hello@indiaspora.ch" style={{ color: "var(--text)", textDecoration: "underline" }}>hello@indiaspora.ch</a>.
-                {" "}{tr("This service is operated from Switzerland and data is stored securely in the EU/EEA.")}
+                {rich(tr("Indiaspora processes your name, email, phone and location only to respond to your enquiry. Your data is not sold to third parties, and you can ask for deletion at any time by emailing <link/>. This service is operated from Switzerland and data is stored securely in the EU/EEA."), { link: () => <a href="mailto:hello@indiaspora.ch" style={{ color: "var(--text)", textDecoration: "underline" }}>hello@indiaspora.ch</a> })}
               </p>
             </details>
             <ErrMsg k="consent" id="adv-consent" />

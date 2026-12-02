@@ -15,6 +15,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -171,7 +172,7 @@ export default async function WelcomePage() {
                     {s.icon}
                   </div>
                   <div>
-                    <p className="text-xs text-green-400 font-medium mb-1">{tr("Step")}{" "}{s.step}</p>
+                    <p className="text-xs text-green-400 font-medium mb-1">{tr("Step {step}", { step: s.step })}</p>
                     <h3 className="text-base font-semibold mb-2 group-hover:text-green-400 transition-colors" style={{ color: "var(--text)" }}>{tr(s.title)}</h3>
                     <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(s.description)}</p>
                   </div>
@@ -185,12 +186,12 @@ export default async function WelcomePage() {
           <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Next steps for settling in")}</h2>
           <div className="glass rounded-2xl p-6">
             <ul className="space-y-3 text-sm" style={{ color: "var(--text)" }}>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Day-by-day checklist:")}{" "}<Link href={tr.href("/living/first-30-days")} className={linkCls}>{tr("First 30 days")}</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Finding a flat and your rights as a tenant:")}{" "}<Link href={tr.href("/living/housing")} className={linkCls}>{tr("Housing")}</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Household contents and liability insurance:")}{" "}<Link href={tr.href("/living/insurance")} className={linkCls}>{tr("Insurance")}</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Moving with children (school, childcare, allowances):")}{" "}<Link href={tr.href("/living/family")} className={linkCls}>{tr("Family")}</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Permits and renewals:")}{" "}<Link href={tr.href("/living/permits")} className={linkCls}>{tr("Permits")}</Link>{" "}{tr("· Taxes:")}{" "}<Link href={tr.href("/living/taxes")} className={linkCls}>{tr("Taxes")}</Link></span></li>
-              <li className="flex gap-3"><span className="text-green-400">✓</span><span>{tr("Waste and recycling rules in your commune:")}{" "}<Link href={tr.href("/living/recycling")} className={linkCls}>{tr("Recycling")}</Link></span></li>
+              <li className="flex gap-3">{rich(tr("<span/><span2>Day-by-day checklist: <link>First 30 days</link></span2>"), { span: () => <span className="text-green-400">✓</span>, span2: (chunk) => <span>{chunk}</span>, link: (chunk) => <Link href={tr.href("/living/first-30-days")} className={linkCls}>{chunk}</Link> })}</li>
+              <li className="flex gap-3">{rich(tr("<span/><span2>Finding a flat and your rights as a tenant: <link>Housing</link></span2>"), { span: () => <span className="text-green-400">✓</span>, span2: (chunk) => <span>{chunk}</span>, link: (chunk) => <Link href={tr.href("/living/housing")} className={linkCls}>{chunk}</Link> })}</li>
+              <li className="flex gap-3">{rich(tr("<span/><span2>Household contents and liability insurance: <link>Insurance</link></span2>"), { span: () => <span className="text-green-400">✓</span>, span2: (chunk) => <span>{chunk}</span>, link: (chunk) => <Link href={tr.href("/living/insurance")} className={linkCls}>{chunk}</Link> })}</li>
+              <li className="flex gap-3">{rich(tr("<span/><span2>Moving with children (school, childcare, allowances): <link>Family</link></span2>"), { span: () => <span className="text-green-400">✓</span>, span2: (chunk) => <span>{chunk}</span>, link: (chunk) => <Link href={tr.href("/living/family")} className={linkCls}>{chunk}</Link> })}</li>
+              <li className="flex gap-3">{rich(tr("<span/><span2>Permits and renewals: <link>Permits</link> · Taxes: <link2>Taxes</link2></span2>"), { span: () => <span className="text-green-400">✓</span>, span2: (chunk) => <span>{chunk}</span>, link: (chunk) => <Link href={tr.href("/living/permits")} className={linkCls}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/taxes")} className={linkCls}>{chunk}</Link> })}</li>
+              <li className="flex gap-3">{rich(tr("<span/><span2>Waste and recycling rules in your commune: <link>Recycling</link></span2>"), { span: () => <span className="text-green-400">✓</span>, span2: (chunk) => <span>{chunk}</span>, link: (chunk) => <Link href={tr.href("/living/recycling")} className={linkCls}>{chunk}</Link> })}</li>
             </ul>
           </div>
         </section>

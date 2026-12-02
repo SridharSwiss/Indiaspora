@@ -21,6 +21,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -120,11 +121,11 @@ export default async function DrivingLicensePage() {
         <section className="glass rounded-2xl p-6 border border-red-500/30">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>{tr("• You have")}{" "}<strong>{tr("12 months")}</strong>{" "}{tr("from entry to exchange your Indian licence (")}<A href={SRC.zh}>{tr("Zurich")}</A>, <A href={SRC.ge}>{tr("Geneva")}</A>, <A href={SRC.vd}>{tr("Vaud")}</A>).</li>
-            <li>{tr("• Licences from countries without an agreement can require a")}{" "}<strong>{tr("control drive")}</strong>{" "}{tr("and/or theory test.")}</li>
-            <li>{tr("• The control drive can be taken")}{" "}<strong>{tr("only once")}</strong>{tr("; fail it and you need a full Swiss licence (")}<A href={SRC.zh}>{tr("Zurich")}</A>).</li>
+            <li>{rich(tr("• You have <b>12 months</b> from entry to exchange your Indian licence (<link>Zurich</link>, <link2>Geneva</link2>, <link3>Vaud</link3>)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SRC.zh}>{chunk}</A>, link2: (chunk) => <A href={SRC.ge}>{chunk}</A>, link3: (chunk) => <A href={SRC.vd}>{chunk}</A> })}</li>
+            <li>{rich(tr("• Licences from countries without an agreement can require a <b>control drive</b> and/or theory test."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("• The control drive can be taken <b>only once</b>; fail it and you need a full Swiss licence (<link>Zurich</link>)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SRC.zh}>{chunk}</A> })}</li>
             <li>{tr("• You need an eye test, a photo, your original licence and ID; non-Latin-script licences need a translation.")}</li>
-            <li>{tr("• From age 75: medical check every two years (")}<A href={SRC.zh75}>{tr("Zurich")}</A>).</li>
+            <li>{rich(tr("• From age 75: medical check every two years (<link>Zurich</link>)."), { link: (chunk) => <A href={SRC.zh75}>{chunk}</A> })}</li>
           </ul>
         </section>
 
@@ -146,7 +147,7 @@ export default async function DrivingLicensePage() {
               </li>
             ))}
           </ol>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<A href={SRC.zh}>{tr("Strassenverkehrsamt Zurich")}</A>.</p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Source: <link>Strassenverkehrsamt Zurich</link>."), { link: (chunk) => <A href={SRC.zh}>{chunk}</A> })}</p>
         </section>
 
         <section>
@@ -171,17 +172,17 @@ export default async function DrivingLicensePage() {
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Tips for Indians")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
             <li>{tr("• Start early: the control drive is a real driving test, and there is no second try.")}</li>
-            <li>{tr("• Take lessons with a Swiss driving school to learn local rules such as priority from the right and roundabouts; Zurich recommends preparing with a driving school (")}<A href={SRC.zhPrep}>zh.ch</A>).</li>
-            <li>{tr("• Your Indian licence must still be valid; if it has expired, renew it in India first (")}<A href={SRC.ge}>{tr("Geneva")}</A>).</li>
+            <li>{rich(tr("• Take lessons with a Swiss driving school to learn local rules such as priority from the right and roundabouts; Zurich recommends preparing with a driving school (<link/>)."), { link: () => <A href={SRC.zhPrep}>zh.ch</A> })}</li>
+            <li>{rich(tr("• Your Indian licence must still be valid; if it has expired, renew it in India first (<link>Geneva</link>)."), { link: (chunk) => <A href={SRC.ge}>{chunk}</A> })}</li>
           </ul>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-sky-500/20">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>{tr("• Past 12 months and still on an Indian licence? You may not drive. In Geneva you can still apply while the foreign licence is valid (")}<A href={SRC.ge}>ge.ch</A>).</li>
-            <li>{tr("• In Basel-Stadt, after five years in Switzerland you also need a driving-record extract from India (")}<A href={SRC.bsFaq}>{tr("MFK")}</A>).</li>
-            <li>{tr("• Turning 75? Expect an invitation for a medical check every two years (")}<A href={SRC.zh75}>{tr("Zurich")}</A>, <A href={SRC.bs75}>{tr("Basel-Stadt")}</A>).</li>
+            <li>{rich(tr("• Past 12 months and still on an Indian licence? You may not drive. In Geneva you can still apply while the foreign licence is valid (<link/>)."), { link: () => <A href={SRC.ge}>ge.ch</A> })}</li>
+            <li>{rich(tr("• In Basel-Stadt, after five years in Switzerland you also need a driving-record extract from India (<link>MFK</link>)."), { link: (chunk) => <A href={SRC.bsFaq}>{chunk}</A> })}</li>
+            <li>{rich(tr("• Turning 75? Expect an invitation for a medical check every two years (<link>Zurich</link>, <link2>Basel-Stadt</link2>)."), { link: (chunk) => <A href={SRC.zh75}>{chunk}</A>, link2: (chunk) => <A href={SRC.bs75}>{chunk}</A> })}</li>
           </ul>
         </section>
 
@@ -212,7 +213,7 @@ export default async function DrivingLicensePage() {
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <p className="mt-3">{tr("Related:")}{" "}<Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("Permits")}</Link> · <Link href={tr.href("/living/insurance")} style={{ color: "var(--in)" }}>{tr("Insurance")}</Link> · <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("First 30 days")}</Link></p>
+        <p className="mt-3">{rich(tr("Related: <link>Permits</link> · <link2>Insurance</link2> · <link3>First 30 days</link3>"), { link: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/insurance")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
       </div>
     </div>
   );

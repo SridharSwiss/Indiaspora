@@ -4,6 +4,7 @@ import { RESOURCES } from "@/lib/data";
 import AnimateIn from "@/components/ui/AnimateIn";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 const CATEGORY_STYLE: Record<string, { bg: string; color: string; border: string }> = {
   Official:  { bg: "rgba(128,168,208,0.14)", color: "#80A8D0", border: "rgba(128,168,208,0.28)" },
   Living:    { bg: "rgba(112,188,146,0.14)", color: "#70BC92", border: "rgba(112,188,146,0.28)" },
@@ -24,7 +25,7 @@ export default async function Resources() {
           <AnimateIn from="left">
             <span className="tag mb-4">{tr("Essential Links")}</span>
             <h2 className="text-4xl lg:text-5xl font-bold mt-3" style={{ color: "var(--text)" }}>
-              {tr("Key")} <span className="gradient-text">{tr("Resources")}</span>
+              {rich(tr("Key <span>Resources</span>"), { span: (chunk) => <span className="gradient-text">{chunk}</span> })}
             </h2>
           </AnimateIn>
           <AnimateIn from="right" delay={100}>
@@ -32,10 +33,7 @@ export default async function Resources() {
               {tr("Curated links to official, community, and lifestyle resources every Indian in Switzerland needs")}
             </p>
             <p className="mt-4 text-sm flex flex-wrap justify-center gap-x-5 gap-y-2" style={{ color: "var(--text-2)" }}>
-              <span>{tr("Popular guides:")}</span>
-              <Link href={tr.href("/living/indian-passport-renewal-switzerland")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Indian passport renewal in Switzerland")}</Link>
-              <Link href={tr.href("/food/grocery")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Indian grocery stores near you")}</Link>
-              <Link href={tr.href("/cities/zurich")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Indians in Zurich")}</Link>
+              {rich(tr("<span>Popular guides:</span><link>Indian passport renewal in Switzerland</link><link2>Indian grocery stores near you</link2><link3>Indians in Zurich</link3>"), { span: (chunk) => <span>{chunk}</span>, link: (chunk) => <Link href={tr.href("/living/indian-passport-renewal-switzerland")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/food/grocery")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/cities/zurich")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link> })}
             </p>
           </AnimateIn>
         </div>
@@ -95,13 +93,10 @@ export default async function Resources() {
               {tr("Help grow the most comprehensive Indian community directory in Switzerland.")}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href={tr.href("/resources")} className="btn btn-primary">
+              {rich(tr("<link/><link2>Suggest a Link</link2>"), { link: () => <Link href={tr.href("/resources")} className="btn btn-primary">
                 {tr("Browse All Resources")}
                 <ArrowRight className="w-4 h-4" />
-              </Link>
-              <a href="mailto:hello@indiaspora.ch?subject=Resource%20Suggestion" className="btn btn-outline">
-                {tr("Suggest a Link")}
-              </a>
+              </Link>, link2: (chunk) => <a href="mailto:hello@indiaspora.ch?subject=Resource%20Suggestion" className="btn btn-outline">{chunk}</a> })}
             </div>
           </div>
         </div>

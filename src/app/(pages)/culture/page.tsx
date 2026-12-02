@@ -3,6 +3,7 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 const festivals = [
   { name: "IAGZ Diwali Gala", date: "November 2026", location: "Mattenhofsaal, Zurich", desc: "Annual Diwali gala with cultural performances, dinner, and community awards — the biggest Indian event in Switzerland", organiser: "IAGZ", url: "https://www.iagz.ch" },
   { name: "Holi Zuri Openair", date: "March 2026", location: "Zurich", desc: "Open-air Holi celebration with organic colours, live music and DJs. One of the largest in Switzerland.", organiser: "holizuri.ch", url: "https://holizuri.ch" },
@@ -122,10 +123,10 @@ export default async function CulturePage() {
               <div>
                 <h3 className="font-semibold text-rose-400 mb-3">{tr("Physical Boutiques")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• <a href="https://rukkumani.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Rukkumani")}</a> {tr("(near Basel) — Sarees, salwar kameez, lehengas, sherwanis for festivals")}</li>
-                  <li>• <a href="https://www.google.com/search?q=rang%20de%20zurich%20indian%20wear" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Rang De")}</a> {tr("(Zurich) — Sarees, salwars, designer wear")}</li>
-                  <li>• <a href="https://www.google.com/search?q=desi%20closet%20geneva%20indian%20wear" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Desi Closet")}</a> {tr("(Geneva) — Bridal and party wear")}</li>
-                  <li>• <a href="https://www.google.com/search?q=silk%20india%20basel" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{tr("Silk India")}</a> {tr("(Basel) — Pure silk sarees imported from India")}</li>
+                  <li>{rich(tr("• <link>Rukkumani</link> (near Basel) — Sarees, salwar kameez, lehengas, sherwanis for festivals"), { link: (chunk) => <a href="https://rukkumani.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{chunk}</a> })}</li>
+                  <li>{rich(tr("• <link>Rang De</link> (Zurich) — Sarees, salwars, designer wear"), { link: (chunk) => <a href="https://www.google.com/search?q=rang%20de%20zurich%20indian%20wear" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{chunk}</a> })}</li>
+                  <li>{rich(tr("• <link>Desi Closet</link> (Geneva) — Bridal and party wear"), { link: (chunk) => <a href="https://www.google.com/search?q=desi%20closet%20geneva%20indian%20wear" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{chunk}</a> })}</li>
+                  <li>{rich(tr("• <link>Silk India</link> (Basel) — Pure silk sarees imported from India"), { link: (chunk) => <a href="https://www.google.com/search?q=silk%20india%20basel" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">{chunk}</a> })}</li>
                 </ul>
               </div>
               <div>
@@ -134,7 +135,7 @@ export default async function CulturePage() {
                   <li>{tr("• WhatsApp boutiques via \"Desi Moms Switzerland\" group")}</li>
                   <li>{tr("• Custom tailoring orders via community recommendations")}</li>
                   <li>{tr("• Pre-loved Indian wear via Facebook: \"Indian Wardrobe Switzerland\"")}</li>
-                  <li>{tr("• Import via DHL from India — check customs duties at")} <a href="https://www.ezv.admin.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">ezv.admin.ch</a></li>
+                  <li>{rich(tr("• Import via DHL from India — check customs duties at <link/>"), { link: () => <a href="https://www.ezv.admin.ch" target="_blank" rel="noopener noreferrer" className="text-rose-400 hover:text-rose-300">ezv.admin.ch</a> })}</li>
                 </ul>
               </div>
             </div>

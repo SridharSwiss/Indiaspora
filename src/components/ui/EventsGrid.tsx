@@ -4,6 +4,7 @@ import { useTr } from "@/lib/i18n/client";
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import { useState, useEffect, useCallback } from "react";
 
+import { rich } from "@/lib/i18n/rich";
 export type EventItem = {
   title: string;
   date: string;
@@ -244,8 +245,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
                 )}
                 {event.organiser && (
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    <span style={{ fontSize: 16 }}>🏛️</span>
-                    <span style={{ fontSize: 13, color: "var(--text-2)" }}>{tr("by {org}", { org: event.organiser.replace(/^by[:\s]+/i, "").trim() })}</span>
+                    {rich(tr("<span/><span2>by {org}</span2>", { org: event.organiser.replace(/^by[:\s]+/i, "").trim() }), { span: () => <span style={{ fontSize: 16 }}>🏛️</span>, span2: (chunk) => <span style={{ fontSize: 13, color: "var(--text-2)" }}>{chunk}</span> })}
                   </div>
                 )}
               </div>
@@ -283,7 +283,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
               )}
 
               <p style={{ margin: "4px 0 0", fontSize: 11, color: "var(--text-3)" }}>
-                {tr("Press")} <kbd style={{ padding: "1px 5px", borderRadius: 4, border: "1px solid var(--border-2)", fontSize: 10, fontFamily: "monospace" }}>Esc</kbd> {tr("or tap outside to close")}
+                {rich(tr("Press <kbd/> or tap outside to close"), { kbd: () => <kbd style={{ padding: "1px 5px", borderRadius: 4, border: "1px solid var(--border-2)", fontSize: 10, fontFamily: "monospace" }}>Esc</kbd> })}
               </p>
             </div>
           </div>

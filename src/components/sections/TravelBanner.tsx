@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 export default function TravelBanner() {
   const { tr, href } = useTr();
   return (
@@ -66,8 +67,7 @@ export default function TravelBanner() {
             color: "rgba(245,237,220,0.96)",
             marginBottom: 14,
           }}>
-            {tr("Switzerland to India —")}<br />
-            <span style={{ color: "#CEB07A", fontStyle: "italic" }}>{tr("and Back")}</span>
+            {rich(tr("Switzerland to India —<br/><span>and Back</span>"), { br: () => <br />, span: (chunk) => <span style={{ color: "#CEB07A", fontStyle: "italic" }}>{chunk}</span> })}
           </h2>
 
           <p style={{

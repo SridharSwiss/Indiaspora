@@ -91,16 +91,24 @@ export default function Hero() {
               color: "rgba(245,240,230,0.97)", marginBottom: 28,
             }}
           >
-            {tr("Your Swiss Indian")}
-            <br />
-            <span style={{ fontStyle: "italic" }}>
-              <span
-                key={wordIndex}
-                style={{ display: "inline-block", color: "#D4B47A", animation: "word-in 0.45s cubic-bezier(0.16,1,0.3,1) both" }}
-              >
-                {tr(ACCENT_WORDS[wordIndex])}
-              </span>{" "}{tr("Hub")}
-            </span>
+            {(() => {
+              // One whole-sentence key; the rotating word sits wherever the language puts {word}.
+              const [before, after = ""] = tr("Your Swiss Indian {word} Hub").split("{word}");
+              return (
+                <>
+                  {before.trim()}
+                  <br />
+                  <span style={{ fontStyle: "italic" }}>
+                    <span
+                      key={wordIndex}
+                      style={{ display: "inline-block", color: "#D4B47A", animation: "word-in 0.45s cubic-bezier(0.16,1,0.3,1) both" }}
+                    >
+                      {tr(ACCENT_WORDS[wordIndex])}
+                    </span>{after.trim() ? " " + after.trim() : ""}
+                  </span>
+                </>
+              );
+            })()}
           </h1>
 
           <p style={{ fontSize: "clamp(0.95rem, 1.6vw, 1.1rem)", color: "rgba(225,215,198,0.92)", lineHeight: 1.7, maxWidth: 520, marginBottom: 36, fontFamily: SANS }}>

@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 const NAV_COLS = [
   {
     heading: "Community",
@@ -260,10 +261,7 @@ export default function Footer() {
         {views !== null && (
           <div className="flex justify-center mb-6">
             <div className="visit-counter">
-              <span className="visit-dot" aria-hidden />
-              <span className="visit-label">{tr("Live")}</span>
-              <span className="visit-num" aria-live="polite">{shown.toLocaleString("en-US")}</span>
-              <span className="visit-label">{tr("page views in 2026")}</span>
+              {rich(tr("<span/><span2>Live</span2><span3/><span2>page views in 2026</span2>"), { span: () => <span className="visit-dot" aria-hidden />, span2: (chunk) => <span className="visit-label">{chunk}</span>, span3: () => <span className="visit-num" aria-live="polite">{shown.toLocaleString("en-US")}</span> })}
             </div>
             <style>{`
               .visit-counter{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;

@@ -7,6 +7,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import { Send, CheckCircle, Megaphone, Users, BarChart2, Globe, Shield } from "lucide-react";
 import { useTr } from "@/lib/i18n/client";
 
+import { rich } from "@/lib/i18n/rich";
 const GOLD = "#CEB07A";
 const GOLD_RGB = "201,169,110";
 
@@ -114,8 +115,7 @@ export default function AdvertisePage() {
         {/* Why advertise */}
         <section>
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "clamp(1.6rem, 3vw, 2.2rem)", fontWeight: 700, color: "var(--text)", marginBottom: 8, marginTop: 0 }}>
-            {tr("Why Advertise on")} <em className="gradient-text" style={{ fontStyle: "italic" }}>Indiaspora</em>?
-          </h2>
+            {rich(tr("Why Advertise on <em/>?"), { em: () => <em className="gradient-text" style={{ fontStyle: "italic" }}>Indiaspora</em> })}</h2>
           <p style={{ fontSize: 14, color: "var(--text-2)", lineHeight: 1.7, maxWidth: 600, marginBottom: 32, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             {tr("Indiaspora is an independent directory for Indians in Switzerland, covering living guides, events, food, community and business. Your brand appears next to practical content that people look up when they need it. Ask us for current visitor and subscriber numbers before you book.")}
           </p>
@@ -247,14 +247,7 @@ export default function AdvertisePage() {
                       style={{ marginTop: 2, accentColor: GOLD, width: 16, height: 16, flexShrink: 0, cursor: "pointer" }}
                     />
                     <span style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-                      {tr("I agree to the")}{" "}
-                      <Link href={href("/privacy")} style={{ color: "var(--in)", textDecoration: "underline" }}>{tr("Privacy Policy")}</Link>
-                      {" "}{tr("and")}{" "}
-                      <Link href={href("/terms")} style={{ color: "var(--in)", textDecoration: "underline" }}>{tr("Terms of Use")}</Link>.{" "}
-                      {tr("I consent to Indiaspora storing and processing my contact details and campaign information to prepare a proposal.")}{" "}
-                      {tr("My data will not be sold to third parties. I may request deletion at any time by contacting")}{" "}
-                      <a href="mailto:hello@indiaspora.ch" style={{ color: "var(--in)", textDecoration: "underline" }}>hello@indiaspora.ch</a>.
-                    </span>
+                      {rich(tr("I agree to the <link>Privacy Policy</link> and <link2>Terms of Use</link2>. I consent to Indiaspora storing and processing my contact details and campaign information to prepare a proposal. My data will not be sold to third parties. I may request deletion at any time by contacting <link3/>."), { link: (chunk) => <Link href={href("/privacy")} style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</Link>, link2: (chunk) => <Link href={href("/terms")} style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</Link>, link3: () => <a href="mailto:hello@indiaspora.ch" style={{ color: "var(--in)", textDecoration: "underline" }}>hello@indiaspora.ch</a> })}</span>
                   </label>
                 </div>
 

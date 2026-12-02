@@ -22,6 +22,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -123,10 +124,10 @@ export default async function LanguagePage() {
         <section className="glass rounded-2xl p-6 border border-teal-500/30">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>{tr("• Family reunification, B/C permits and naturalisation require proof of a national language (")}<A href={SRC.semLang}>{tr("SEM")}</A>).</li>
-            <li>{tr("• C permit: at least")}{" "}<strong>{tr("A2 spoken, A1 written")}</strong>{" "}{tr("(Canton of Zurich,")}{" "}<A href={SRC.zhC}>zh.ch</A>).</li>
-            <li>{tr("• Swiss citizenship: at least")}{" "}<strong>{tr("B1 spoken, A2 written")}</strong> (<A href={SRC.semNat}>{tr("SEM")}</A>{tr("); cantons may ask for more.")}</li>
-            <li>{tr("• The")}{" "}<strong>{tr("fide test")}</strong>{" "}{tr("covers A1–B1 and costs CHF 250 for both parts (")}<A href={SRC.fideTest}>{tr("fide")}</A>).</li>
+            <li>{rich(tr("• Family reunification, B/C permits and naturalisation require proof of a national language (<link>SEM</link>)."), { link: (chunk) => <A href={SRC.semLang}>{chunk}</A> })}</li>
+            <li>{rich(tr("• C permit: at least <b>A2 spoken, A1 written</b> (Canton of Zurich, <link/>)."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <A href={SRC.zhC}>zh.ch</A> })}</li>
+            <li>{rich(tr("• Swiss citizenship: at least <b>B1 spoken, A2 written</b> (<link>SEM</link>); cantons may ask for more."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SRC.semNat}>{chunk}</A> })}</li>
+            <li>{rich(tr("• The <b>fide test</b> covers A1–B1 and costs CHF 250 for both parts (<link>fide</link>)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SRC.fideTest}>{chunk}</A> })}</li>
             <li>{tr("• Cantons and cities subsidise German and French courses; start at your canton's integration office.")}</li>
           </ul>
         </section>
@@ -174,7 +175,7 @@ export default async function LanguagePage() {
                 <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3">{tr("Written only (reading & writing)")}</td><td className="p-3">{tr("CHF 120")}</td><td className="p-3">{tr("60 min")}</td></tr>
               </tbody>
             </table>
-            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Source:")}{" "}<A href={SRC.fideTest}>fide-service.ch</A>{tr(". Results arrive by post after about four weeks.")}</p>
+            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Source: <link/>. Results arrive by post after about four weeks."), { link: () => <A href={SRC.fideTest}>fide-service.ch</A> })}</p>
           </div>
         </section>
 
@@ -191,9 +192,9 @@ export default async function LanguagePage() {
         <section className="glass rounded-2xl p-6 border border-sky-500/20">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>{tr("• Planning a C permit or citizenship? Get your certificate before you apply, since naturalisation needs proof at the time of application (")}<A href={SRC.semNat}>{tr("SEM")}</A>).</li>
-            <li>{tr("• Already at B1 or higher? fide points you to the fide dossier instead of the test (")}<A href={SRC.fideTest}>{tr("fide")}</A>).</li>
-            <li>{tr("• A degree completed in German, or at least three years of Swiss compulsory school, can count as proof in Zurich (")}<A href={SRC.zhC}>zh.ch</A>).</li>
+            <li>{rich(tr("• Planning a C permit or citizenship? Get your certificate before you apply, since naturalisation needs proof at the time of application (<link>SEM</link>)."), { link: (chunk) => <A href={SRC.semNat}>{chunk}</A> })}</li>
+            <li>{rich(tr("• Already at B1 or higher? fide points you to the fide dossier instead of the test (<link>fide</link>)."), { link: (chunk) => <A href={SRC.fideTest}>{chunk}</A> })}</li>
+            <li>{rich(tr("• A degree completed in German, or at least three years of Swiss compulsory school, can count as proof in Zurich (<link/>)."), { link: () => <A href={SRC.zhC}>zh.ch</A> })}</li>
           </ul>
         </section>
 
@@ -226,7 +227,7 @@ export default async function LanguagePage() {
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <p className="mt-3">{tr("Related:")}{" "}<Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("Permits L, B, C")}</Link> · <Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{tr("Education")}</Link> · <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("First 30 days")}</Link></p>
+        <p className="mt-3">{rich(tr("Related: <link>Permits L, B, C</link> · <link2>Education</link2> · <link3>First 30 days</link3>"), { link: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
       </div>
     </div>
   );

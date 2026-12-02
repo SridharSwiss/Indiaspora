@@ -18,6 +18,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -107,9 +108,9 @@ export default async function RecyclingPage() {
         <section className="glass rounded-2xl p-6 border border-emerald-500/30">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>{tr("• Household waste goes in your commune's")}{" "}<strong>{tr("official fee bag")}</strong>{tr("; the bag price includes disposal (")}<A href={SRC.bs}>{tr("Basel")}</A>, <A href={SRC.zhSack}>{tr("Zurich")}</A>).</li>
-            <li>{tr("• Recyclables (glass, PET, aluminium, paper, batteries…) stay")}{" "}<strong>{tr("out of the bag")}</strong> (<A href={SRC.geCity}>{tr("Geneva")}</A>).</li>
-            <li>{tr("• PET bottles go to a PET collection point (")}<A href={SRC.pet}>{tr("PET-Recycling")}</A>).</li>
+            <li>{rich(tr("• Household waste goes in your commune's <b>official fee bag</b>; the bag price includes disposal (<link>Basel</link>, <link2>Zurich</link2>)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SRC.bs}>{chunk}</A>, link2: (chunk) => <A href={SRC.zhSack}>{chunk}</A> })}</li>
+            <li>{rich(tr("• Recyclables (glass, PET, aluminium, paper, batteries…) stay <b>out of the bag</b> (<link>Geneva</link>)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SRC.geCity}>{chunk}</A> })}</li>
+            <li>{rich(tr("• PET bottles go to a PET collection point (<link>PET-Recycling</link>)."), { link: (chunk) => <A href={SRC.pet}>{chunk}</A> })}</li>
             <li>{tr("• Every city has its own days and apps: Dräggwägg (Basel), Déchets Genève (Geneva).")}</li>
             <li>{tr("• Fee bags are local: buy the bags of the commune you live in.")}</li>
           </ul>
@@ -169,7 +170,7 @@ export default async function RecyclingPage() {
                 ))}
               </tbody>
             </table>
-            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Sources:")}{" "}<A href={SRC.bs}>{tr("bs.ch waste collection")}</A>, <A href={SRC.bsRec}>{tr("bs.ch recycling stations")}</A>.</p>
+            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Sources: <link>bs.ch waste collection</link>, <link2>bs.ch recycling stations</link2>."), { link: (chunk) => <A href={SRC.bs}>{chunk}</A>, link2: (chunk) => <A href={SRC.bsRec}>{chunk}</A> })}</p>
           </div>
         </section>
 
@@ -177,7 +178,7 @@ export default async function RecyclingPage() {
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Tips for Indians")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
             <li>{tr("• There is no informal kabadiwala: sorting is done by you, and the fee is in the bag.")}</li>
-            <li>{tr("• Sorting well saves money: fewer fee bags. Geneva has made sorting compulsory (")}<A href={SRC.geCanton}>ge.ch</A>).</li>
+            <li>{rich(tr("• Sorting well saves money: fewer fee bags. Geneva has made sorting compulsory (<link/>)."), { link: () => <A href={SRC.geCanton}>ge.ch</A> })}</li>
             <li>{tr("• Ask your building manager where the containers and the paper collection point are.")}</li>
           </ul>
         </section>
@@ -185,9 +186,9 @@ export default async function RecyclingPage() {
         <section className="glass rounded-2xl p-6 border border-sky-500/20">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Already living here?")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>{tr("• Basel prices rose on 1 January 2026; old Bebbi sacks remain valid (")}<A href={SRC.bs}>bs.ch</A>).</li>
-            <li>{tr("• Lausanne reduced its fixed déchèteries to four from 1 July 2025 (")}<A href={SRC.ls}>lausanne.ch</A>).</li>
-            <li>{tr("• Basel's Quartierentsorgungspunkt Kannenfeld closed on 28 July 2026 (")}<A href={SRC.bsRec}>bs.ch</A>).</li>
+            <li>{rich(tr("• Basel prices rose on 1 January 2026; old Bebbi sacks remain valid (<link/>)."), { link: () => <A href={SRC.bs}>bs.ch</A> })}</li>
+            <li>{rich(tr("• Lausanne reduced its fixed déchèteries to four from 1 July 2025 (<link/>)."), { link: () => <A href={SRC.ls}>lausanne.ch</A> })}</li>
+            <li>{rich(tr("• Basel's Quartierentsorgungspunkt Kannenfeld closed on 28 July 2026 (<link/>)."), { link: () => <A href={SRC.bsRec}>bs.ch</A> })}</li>
           </ul>
         </section>
 
@@ -219,7 +220,7 @@ export default async function RecyclingPage() {
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <p className="mt-3">{tr("Related:")}{" "}<Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{tr("Housing")}</Link> · <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{tr("First 30 days")}</Link></p>
+        <p className="mt-3">{rich(tr("Related: <link>Housing</link> · <link2>First 30 days</link2>"), { link: (chunk) => <Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
       </div>
     </div>
   );

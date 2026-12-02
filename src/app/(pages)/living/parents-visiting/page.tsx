@@ -15,6 +15,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -97,11 +98,11 @@ export default async function ParentsVisitingPage() {
         <section className="glass rounded-2xl p-6 border border-rose-500/30">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>{tr("• Indian parents need a")}{" "}<strong>{tr("Schengen visa")}</strong>{tr(": max.")}{" "}<strong>{tr("90 days in any 180")}</strong> (<A href={SRC.zhVE}>{tr("City of Zurich")}</A>).</li>
-            <li>{tr("• They apply via")}{" "}<strong>{tr("VFS")}</strong>{" "}{tr("in India, not earlier than 6 months before travel; processing 10–15 working days (")}<A href={SRC.eda}>{tr("Swiss Embassy")}</A>).</li>
-            <li>{tr("• If the mission asks, you sign a")}{" "}<strong>{tr("Verpflichtungserklärung")}</strong>{" "}{tr("(Zurich: CHF 30,000 guarantee, CHF 60 fee).")}</li>
-            <li>{tr("• Travel insurance: at least")}{" "}<strong>{tr("EUR 30,000")}</strong>{" "}{tr("for illness and accident, whole stay (")}<A href={SRC.beVE}>{tr("City of Bern")}</A>).</li>
-            <li>{tr("• Extensions only for force majeure, humanitarian or serious personal reasons (")}<A href={SRC.geExt}>{tr("Geneva")}</A>).</li>
+            <li>{rich(tr("• Indian parents need a <b>Schengen visa</b>: max. <b>90 days in any 180</b> (<link>City of Zurich</link>)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SRC.zhVE}>{chunk}</A> })}</li>
+            <li>{rich(tr("• They apply via <b>VFS</b> in India, not earlier than 6 months before travel; processing 10–15 working days (<link>Swiss Embassy</link>)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SRC.eda}>{chunk}</A> })}</li>
+            <li>{rich(tr("• If the mission asks, you sign a <b>Verpflichtungserklärung</b> (Zurich: CHF 30,000 guarantee, CHF 60 fee)."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("• Travel insurance: at least <b>EUR 30,000</b> for illness and accident, whole stay (<link>City of Bern</link>)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <A href={SRC.beVE}>{chunk}</A> })}</li>
+            <li>{rich(tr("• Extensions only for force majeure, humanitarian or serious personal reasons (<link>Geneva</link>)."), { link: (chunk) => <A href={SRC.geExt}>{chunk}</A> })}</li>
           </ul>
         </section>
 
@@ -123,7 +124,7 @@ export default async function ParentsVisitingPage() {
               </li>
             ))}
           </ol>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{tr("Sources:")}{" "}<A href={SRC.eda}>{tr("Swiss Embassy in India")}</A>, <A href={SRC.zhVE}>{tr("City of Zurich")}</A>, <A href={SRC.beVE}>{tr("City of Bern")}</A>.</p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Sources: <link>Swiss Embassy in India</link>, <link2>City of Zurich</link2>, <link3>City of Bern</link3>."), { link: (chunk) => <A href={SRC.eda}>{chunk}</A>, link2: (chunk) => <A href={SRC.zhVE}>{chunk}</A>, link3: (chunk) => <A href={SRC.beVE}>{chunk}</A> })}</p>
         </section>
 
         <section>
@@ -140,14 +141,14 @@ export default async function ParentsVisitingPage() {
                 <tr className="border-t" style={{ borderColor: "var(--border)" }}><td className="p-3 font-medium">{tr("Where")}</td><td className="p-3">{tr("Personenmeldeamt Zürich Süd (Stadthaus), no appointment")}</td><td className="p-3">{tr("Service-Center Stadt Bern")}</td></tr>
               </tbody>
             </table>
-            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Sources:")}{" "}<A href={SRC.zhVE}>stadt-zuerich.ch</A>, <A href={SRC.beVE}>bern.ch</A>{tr(". Other communes have their own rules: ask your Gemeinde.")}</p>
+            <p className="p-3 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Sources: <link/>, <link2/>. Other communes have their own rules: ask your Gemeinde."), { link: () => <A href={SRC.zhVE}>stadt-zuerich.ch</A>, link2: () => <A href={SRC.beVE}>bern.ch</A> })}</p>
           </div>
         </section>
 
         <section className="glass rounded-2xl p-6 border border-amber-500/20">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Health care for visiting parents")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
-            <li>{tr("• Travel insurance must cover illness and accident for the whole stay (")}<A href={SRC.beVE}>{tr("Bern")}</A>{tr("). Declare pre-existing conditions when buying it and check exclusions.")}</li>
+            <li>{rich(tr("• Travel insurance must cover illness and accident for the whole stay (<link>Bern</link>). Declare pre-existing conditions when buying it and check exclusions."), { link: (chunk) => <A href={SRC.beVE}>{chunk}</A> })}</li>
             <li>{tr("• Bring enough regular medicines and the prescriptions, with generic names.")}</li>
           </ul>
         </section>
@@ -157,7 +158,7 @@ export default async function ParentsVisitingPage() {
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
             <li>{tr("• Track the 90/180 days from earlier trips before booking the next one.")}</li>
             <li>{tr("• Each new Verpflichtungserklärung needs fresh documents (debt extract max. 1 month old in Zurich).")}</li>
-            <li>{tr("• If a parent becomes ill and cannot fly, apply for an extension at the cantonal migration office before the visa expires (")}<A href={SRC.geExt}>{tr("Geneva example")}</A>).</li>
+            <li>{rich(tr("• If a parent becomes ill and cannot fly, apply for an extension at the cantonal migration office before the visa expires (<link>Geneva example</link>)."), { link: (chunk) => <A href={SRC.geExt}>{chunk}</A> })}</li>
           </ul>
         </section>
 
@@ -173,7 +174,7 @@ export default async function ParentsVisitingPage() {
 
         <section className="glass rounded-2xl p-6 border border-orange-500/20" style={{ color: "var(--text-2)" }}>
           <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Keeping parents connected")}</h2>
-          <p>{tr("Weekdays can feel long while you work. Community associations such as")}{" "}<A href="https://iagz.ch">{tr("IAGZ")}</A>{" "}{tr("run events, and temples and cultural centres welcome visitors. See")}{" "}<Link href={tr.href("/community/associations")} style={{ color: "var(--in)" }}>{tr("associations")}</Link>{" "}{tr("and")}{" "}<Link href={tr.href("/community/spiritual")} style={{ color: "var(--in)" }}>{tr("temples & spiritual centres")}</Link>.</p>
+          <p>{rich(tr("Weekdays can feel long while you work. Community associations such as <link>IAGZ</link> run events, and temples and cultural centres welcome visitors. See <link2>associations</link2> and <link3>temples & spiritual centres</link3>."), { link: (chunk) => <A href="https://iagz.ch">{chunk}</A>, link2: (chunk) => <Link href={tr.href("/community/associations")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/community/spiritual")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
         </section>
 
         <section>
@@ -194,7 +195,7 @@ export default async function ParentsVisitingPage() {
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <p className="mt-3">{tr("Related:")}{" "}<Link href={tr.href("/living/family")} style={{ color: "var(--in)" }}>{tr("Family")}</Link> · <Link href={tr.href("/living/insurance")} style={{ color: "var(--in)" }}>{tr("Insurance")}</Link> · <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("Permits")}</Link></p>
+        <p className="mt-3">{rich(tr("Related: <link>Family</link> · <link2>Insurance</link2> · <link3>Permits</link3>"), { link: (chunk) => <Link href={tr.href("/living/family")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/insurance")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
       </div>
     </div>
   );

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { getTr } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -105,7 +106,7 @@ export default async function ServicesPage() {
 
         <div className="glass rounded-2xl p-6 border border-teal-500/20">
           <h3 className="text-base font-semibold text-teal-400 mb-2">{tr("Community Referrals")}</h3>
-          <p className="text-sm " style={{ color: "var(--text-2)" }}>{tr("The best professional referrals often come from the community. Ask in the IAGZ member network")} (<a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">iagz.ch</a>), {tr("the SICC member directory")} (<a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sicc.ch</a>), {tr("or the Swiss India Professional Network")} (<a href="https://sipn.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sipn.ch</a>) {tr("for tried-and-tested advisors who understand the Indian context.")}</p>
+          <p className="text-sm " style={{ color: "var(--text-2)" }}>{rich(tr("The best professional referrals often come from the community. Ask in the IAGZ member network (<link/>), the SICC member directory (<link2/>), or the Swiss India Professional Network (<link3/>) for tried-and-tested advisors who understand the Indian context."), { link: () => <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">iagz.ch</a>, link2: () => <a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sicc.ch</a>, link3: () => <a href="https://sipn.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">sipn.ch</a> })}</p>
         </div>
       </div>
     </div>

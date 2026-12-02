@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -163,8 +164,7 @@ export default async function LivingPage() {
 
         <div className="glass rounded-2xl p-6 sm:p-8 mt-16">
           <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Stuck on something?")}</h2>
-          <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("Ask people who have already made the move.")}{" "}<Link href={tr.href("/advice")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("Seek advice from the community →")}</Link>
-            {" "}{tr("The official Swiss portal")}{" "}<a href="https://www.ch.ch/en/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 700 }}>ch.ch</a>{" "}{tr("also answers most questions about authorities, in English.")}</p>
+          <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("Ask people who have already made the move. <link>Seek advice from the community →</link> The official Swiss portal <link2/> also answers most questions about authorities, in English."), { link: (chunk) => <Link href={tr.href("/advice")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link>, link2: () => <a href="https://www.ch.ch/en/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 700 }}>ch.ch</a> })}</p>
         </div>
       </section>
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />

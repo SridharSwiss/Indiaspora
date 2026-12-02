@@ -5,6 +5,7 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
 
+import { rich } from "@/lib/i18n/rich";
 const networks = [
   { name: "Swiss Indian Chamber of Commerce (SICC)", url: "https://sicc.ch", desc: "Business network connecting Indian and Swiss businesses. Events, trade missions, member directory.", tag: "Chamber" },
   { name: "TiE Zurich – The Indus Entrepreneurs", url: "https://tie.org/chapter/tie-zurich/", desc: "The Indus Entrepreneurs — mentorship, funding connections, startup events. Strong chapter in Zurich.", tag: "Startups" },
@@ -75,15 +76,15 @@ export default async function BusinessPage() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
             <div>
               <div className="text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">{tr("India-EFTA TEPA")}</div>
-              <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("The India-EFTA Trade and Economic Partnership Agreement entered into force in")} <strong style={{ color: "var(--text)" }}>{tr("October 2025")}</strong> {tr("— opening major new opportunities for Swiss-Indian business.")}</p>
+              <p className="text-xs" style={{ color: "var(--text-2)" }}>{rich(tr("The India-EFTA Trade and Economic Partnership Agreement entered into force in <b>October 2025</b> — opening major new opportunities for Swiss-Indian business."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
             </div>
             <div>
               <div className="text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">{tr("Bilateral Trade (2024)")}</div>
-              <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("India-Switzerland total trade reached")} <strong style={{ color: "var(--text)" }}>{tr("CHF 22.4 billion")}</strong> {tr("in 2024, spanning pharma, machinery, watches, chemicals, and IT services.")}</p>
+              <p className="text-xs" style={{ color: "var(--text-2)" }}>{rich(tr("India-Switzerland total trade reached <b>CHF 22.4 billion</b> in 2024, spanning pharma, machinery, watches, chemicals, and IT services."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
             </div>
             <div>
               <div className="text-teal-400 font-semibold text-xs uppercase tracking-wider mb-1">{tr("Startup Ecosystem")}</div>
-              <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("Switzerland ranks")} <strong style={{ color: "var(--text)" }}>{tr("#8 globally")}</strong> {tr("in startup ecosystems. CHF 1.47bn raised in H1 2025. Infosys expanding at The Circle, Zurich Airport.")}</p>
+              <p className="text-xs" style={{ color: "var(--text-2)" }}>{rich(tr("Switzerland ranks <b>#8 globally</b> in startup ecosystems. CHF 1.47bn raised in H1 2025. Infosys expanding at The Circle, Zurich Airport."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</p>
             </div>
           </div>
         </div>
@@ -156,7 +157,7 @@ export default async function BusinessPage() {
             ))}
           </div>
           <div className="mt-4 p-4 rounded-xl bg-teal-500/10 border border-teal-500/20">
-            <p className="text-sm text-teal-300"><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span><strong>{tr("India-EFTA TEPA (Oct 2025):")}</strong> {tr("The new trade agreement creates favourable conditions for Indian professionals. Your employer sponsors the permit.")} {tr("Check current quota status at")} <a href="https://www.sem.admin.ch" target="_blank" rel="noopener noreferrer" className="underline">sem.admin.ch</a></p>
+            <p className="text-sm text-teal-300">{rich(tr("<span/><b>India-EFTA TEPA (Oct 2025):</b> The new trade agreement creates favourable conditions for Indian professionals. Your employer sponsors the permit. Check current quota status at <link/>"), { span: () => <span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="💡" size={17} /></span>, b: (chunk) => <strong>{chunk}</strong>, link: () => <a href="https://www.sem.admin.ch" target="_blank" rel="noopener noreferrer" className="underline">sem.admin.ch</a> })}</p>
           </div>
         </section>
 
@@ -169,21 +170,21 @@ export default async function BusinessPage() {
               <div>
                 <h3 className="font-semibold text-teal-400 mb-3">{tr("Startup Hubs")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• <a href="https://www.innosuisse.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Innosuisse</a> — {tr("Swiss Innovation Agency, funding for R&D")}</li>
-                  <li>• {tr("ETH Zurich's")} <a href="https://entrepreneurclub.ethz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Entrepreneur Club</a></li>
-                  <li>• {tr("EPFL Innovation Park — deep-tech startup campus, Lausanne")}</li>
-                  <li>• {tr("Zug Crypto Valley — blockchain & Web3 startups")}</li>
-                  <li>• <a href="https://venturelab.swiss" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Venturelab</a> — {tr("startup education and acceleration")}</li>
+                  <li>{rich(tr("• <link/> — Swiss Innovation Agency, funding for R&D"), { link: () => <a href="https://www.innosuisse.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Innosuisse</a> })}</li>
+                  <li>{rich(tr("• ETH Zurich's <link/>"), { link: () => <a href="https://entrepreneurclub.ethz.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Entrepreneur Club</a> })}</li>
+                  <li>{tr("• EPFL Innovation Park — deep-tech startup campus, Lausanne")}</li>
+                  <li>{tr("• Zug Crypto Valley — blockchain & Web3 startups")}</li>
+                  <li>{rich(tr("• <link/> — startup education and acceleration"), { link: () => <a href="https://venturelab.swiss" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Venturelab</a> })}</li>
                 </ul>
               </div>
               <div>
                 <h3 className="font-semibold text-teal-400 mb-3">{tr("Resources for Indian Entrepreneurs")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>• {tr("TiE Zurich — angel network, mentorship")} (<a href="https://tie.org/chapter/tie-zurich/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">tie.org</a>)</li>
-                  <li>• {tr("SICC — India-Switzerland trade connections")}</li>
-                  <li>• <a href="https://swissnex.org/india/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Swissnex India</a> — {tr("Swiss-India innovation bridge")}</li>
-                  <li>• <a href="https://startupindia.gov.in/content/sih/en/international/india-swiss_startup_bridge.html" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">India-Swiss Startup Bridge</a> — {tr("bilateral programme")}</li>
-                  <li>• <a href="https://www.uid.admin.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">uid.admin.ch</a> — {tr("Swiss company UID register")}</li>
+                  <li>{rich(tr("• TiE Zurich — angel network, mentorship (<link/>)"), { link: () => <a href="https://tie.org/chapter/tie-zurich/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">tie.org</a> })}</li>
+                  <li>{tr("• SICC — India-Switzerland trade connections")}</li>
+                  <li>{rich(tr("• <link/> — Swiss-India innovation bridge"), { link: () => <a href="https://swissnex.org/india/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Swissnex India</a> })}</li>
+                  <li>{rich(tr("• <link/> — bilateral programme"), { link: () => <a href="https://startupindia.gov.in/content/sih/en/international/india-swiss_startup_bridge.html" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">India-Swiss Startup Bridge</a> })}</li>
+                  <li>{rich(tr("• <link/> — Swiss company UID register"), { link: () => <a href="https://www.uid.admin.ch" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">uid.admin.ch</a> })}</li>
                 </ul>
               </div>
             </div>

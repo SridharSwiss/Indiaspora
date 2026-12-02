@@ -5,6 +5,7 @@ import { useTr } from "@/lib/i18n/client";
 import { useState, useEffect, useCallback } from "react";
 import { X, ChevronRight, CheckCircle2, Loader2, User, Mail, MapPin, Briefcase, ChevronDown } from "lucide-react";
 
+import { rich } from "@/lib/i18n/rich";
 const SWISS_CITIES = ["Zurich", "Geneva", "Basel", "Bern", "Lausanne", "Lugano", "Winterthur", "St. Gallen", "Other"];
 const INTERESTS = [
   "Festivals & Culture", "Food & Dining", "Business Networking",
@@ -256,7 +257,7 @@ export default function JoinModal({ open, onClose }: Props) {
 
             {/* Name */}
             <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{tr("Full Name")} <span style={{ color: "var(--sf)" }}>*</span></span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{rich(tr("Full Name <span/>"), { span: () => <span style={{ color: "var(--sf)" }}>*</span> })}</span>
               <div style={{ position: "relative" }}>
                 <User size={14} style={{ position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)", pointerEvents: "none" }} />
                 <input
@@ -274,7 +275,7 @@ export default function JoinModal({ open, onClose }: Props) {
 
             {/* Email */}
             <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{tr("Email Address")} <span style={{ color: "var(--sf)" }}>*</span></span>
+              <span style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{rich(tr("Email Address <span/>"), { span: () => <span style={{ color: "var(--sf)" }}>*</span> })}</span>
               <div style={{ position: "relative" }}>
                 <Mail size={14} style={{ position: "absolute", left: 13, top: "50%", transform: "translateY(-50%)", color: "var(--text-3)", pointerEvents: "none" }} />
                 <input
@@ -412,7 +413,7 @@ export default function JoinModal({ open, onClose }: Props) {
             </p>
             {successEmail && (
               <p style={{ margin: "0 0 32px", fontSize: 13, color: "var(--text-3)" }}>
-                {tr("A confirmation email has been sent to")} <strong style={{ color: "var(--text-2)" }}>{successEmail}</strong>
+                {rich(tr("A confirmation email has been sent to <b/>"), { b: () => <strong style={{ color: "var(--text-2)" }}>{successEmail}</strong> })}
               </p>
             )}
             <div style={{ display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }}>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -30,7 +31,7 @@ export default async function GetVerifiedPage() {
         <section>
           <h2 className="text-2xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("How verification works")}</h2>
           <ol className="list-decimal pl-5 space-y-2">
-            <li>{tr("Send us your business name, address, website, phone, opening hours and what you sell, through the")} <Link href={tr.href("/contact")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("contact form")}</Link> {tr("(choose “Listing” or mention it in your message).")}</li>
+            <li>{rich(tr("Send us your business name, address, website, phone, opening hours and what you sell, through the <link>contact form</link> (choose “Listing” or mention it in your message)."), { link: (chunk) => <Link href={tr.href("/contact")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link> })}</li>
             <li>{tr("We check the details against your own website or Google Maps listing. We only publish what we can confirm.")}</li>
             <li>{tr("Your listing goes live, marked with the date it was last checked. We re-check listings every quarter.")}</li>
             <li>{tr("Add the free badge below to your website so customers can find you, and other Indian shops near them, on Indiaspora.")}</li>
@@ -48,7 +49,7 @@ export default async function GetVerifiedPage() {
 
         <section>
           <h2 className="text-2xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Correction or removal")}</h2>
-          <p>{tr("Spotted something out of date about your business? Tell us through the")} <Link href={tr.href("/contact")} style={{ color: "var(--in)", fontWeight: 700 }}>{tr("contact form")}</Link> {tr("and we'll fix it, usually within a few days.")}</p>
+          <p>{rich(tr("Spotted something out of date about your business? Tell us through the <link>contact form</link> and we'll fix it, usually within a few days."), { link: (chunk) => <Link href={tr.href("/contact")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link> })}</p>
         </section>
       </div>
     </div>

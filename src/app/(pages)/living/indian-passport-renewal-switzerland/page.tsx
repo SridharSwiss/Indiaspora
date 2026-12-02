@@ -3,6 +3,7 @@ import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 // Sources (checked 24 Nov 2026):
 //  VFS Global, India in Switzerland, passport services: https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/index.html
 //  Consulate General of India Geneva (Permanent Mission of India): https://pmindiaun.gov.in/pages/NTE,
@@ -77,32 +78,32 @@ export default async function PassportRenewalPage() {
         <div className={card}>
           <p className="font-semibold" style={{ color: "var(--text)" }}>{tr("In short")}</p>
           <ul className="mt-2 space-y-1">
-            <li>{tr("• Apply online on the")}{" "}<a href={GPSP} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("Global Passport Seva portal")}</a>{tr(", then submit the signed form and documents.")}</li>
-            <li>{tr("• Adult 36-page renewal:")}{" "}<strong>{tr("CHF 118")}</strong>{" "}{tr("in total. Processing:")}{" "}<strong>{tr("5–7 weeks")}</strong>.</li>
-            <li>{tr("• Submit to")}{" "}<strong>{tr("VFS Global in Bern")}</strong>{" "}{tr("(Embassy of India) or the")}{" "}<strong>{tr("Consulate General of India in Geneva")}</strong>{tr(", depending on where you live.")}</li>
+            <li>{rich(tr("• Apply online on the <link>Global Passport Seva portal</link>, then submit the signed form and documents."), { link: (chunk) => <a href={GPSP} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</li>
+            <li>{rich(tr("• Adult 36-page renewal: <b>CHF 118</b> in total. Processing: <b>5–7 weeks</b>."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+            <li>{rich(tr("• Submit to <b>VFS Global in Bern</b> (Embassy of India) or the <b>Consulate General of India in Geneva</b>, depending on where you live."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
             <li>{tr("• Tatkal is not available in Switzerland. You can renew up to a year before expiry.")}</li>
           </ul>
-          <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>{tr("Information checked")}{" "}{CHECKED}{" "}{tr("against the official VFS Global and Consulate General of India Geneva pages. Fees and rules change: always confirm on the official pages linked below before applying.")}</p>
+          <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>{tr("Information checked {CHECKED} against the official VFS Global and Consulate General of India Geneva pages. Fees and rules change: always confirm on the official pages linked below before applying.", { CHECKED })}</p>
         </div>
 
         <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Who handles Indian passport renewal in Switzerland?")}</h2>
-          <p><strong>{tr("Embassy of India, Bern:")}</strong>{" "}{tr("passport applications are processed through")}{" "}<a href={VFS} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("VFS Global (India Visa Application Centre)")}</a>{tr(". The embassy decides on each application; VFS collects documents and fees.")}</p>
-          <p className="mt-3"><strong>{tr("Consulate General of India, Geneva:")}</strong>{" "}{tr("handles passport services for its jurisdictional area. Address: Appia 21, 1292 Chambésy. Phone +41 22 717 0600 (general) or +41 22 717 0672 (visa and consular). Open 9:00–17:30, closed weekends and public holidays.")}{" "}<a href={GENEVA} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("Official page")}</a>.</p>
-          <p className="mt-3">{tr("Not sure which office covers your canton? Check the")}{" "}<a href={EMBASSY} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("Embassy of India Bern website")}</a>{" "}{tr("or ask the Geneva consulate before you apply.")}</p>
+          <p>{rich(tr("<b>Embassy of India, Bern:</b> passport applications are processed through <link>VFS Global (India Visa Application Centre)</link>. The embassy decides on each application; VFS collects documents and fees."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <a href={VFS} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
+          <p className="mt-3">{rich(tr("<b>Consulate General of India, Geneva:</b> handles passport services for its jurisdictional area. Address: Appia 21, 1292 Chambésy. Phone +41 22 717 0600 (general) or +41 22 717 0672 (visa and consular). Open 9:00–17:30, closed weekends and public holidays. <link>Official page</link>."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <a href={GENEVA} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
+          <p className="mt-3">{rich(tr("Not sure which office covers your canton? Check the <link>Embassy of India Bern website</link> or ask the Geneva consulate before you apply."), { link: (chunk) => <a href={EMBASSY} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
         </section>
 
         <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Step by step (Bern / VFS Global)")}</h2>
           <ol className="space-y-2 list-decimal pl-5">
-            <li>{tr("Fill in the re-issue form online on the")}{" "}<a href={GPSP} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("Global Passport Seva portal")}</a>.</li>
+            <li>{rich(tr("Fill in the re-issue form online on the <link>Global Passport Seva portal</link>."), { link: (chunk) => <a href={GPSP} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</li>
             <li>{tr("Print the completed form and sign it. Incomplete applications are not accepted.")}</li>
             <li>{tr("Gather the documents listed below.")}</li>
             <li>{tr("Pay the fee (card except American Express, cash, or bank transfer to VF Services (UK) Limited) and submit the form, documents and proof of payment to VFS Global.")}</li>
             <li>{tr("Track your application on the passport portal.")}</li>
           </ol>
-          <p className="mt-3"><strong>{tr("Geneva:")}</strong>{" "}{tr("apply on the mission portal (Europe → Switzerland → Geneva), then submit the printed form in person with the original documents. The applicant must be present.")}</p>
-          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Appointment booking, postal submission and how the new passport is returned: check the current instructions on the")}{" "}<a href={VFS} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("VFS Global page")}</a>.</p>
+          <p className="mt-3">{rich(tr("<b>Geneva:</b> apply on the mission portal (Europe → Switzerland → Geneva), then submit the printed form in person with the original documents. The applicant must be present."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Appointment booking, postal submission and how the new passport is returned: check the current instructions on the <link>VFS Global page</link>."), { link: (chunk) => <a href={VFS} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
         </section>
 
         <section>
@@ -118,8 +119,8 @@ export default async function PassportRenewalPage() {
               "Proof of payment"].map(d => <li key={d}>• {tr(d)}</li>)}
           </ul>
           <p className="mt-3"><strong>{tr("Minors:")}</strong>{" "}{tr("Annexure D (parental consent), parents' consent or a statutory declaration, and self-attested copies of both parents' passports and residence permits.")}</p>
-          <p className="mt-2"><strong>{tr("Change of name or address:")}</strong>{" "}{tr("add a signed covering letter with supporting documents.")}</p>
-          <p className="mt-2"><strong>{tr("Geneva")}</strong>{" "}{tr("additionally asks for one extra photo, copies of your residence card or CDL, and copies of the front and back of the old passport.")}</p>
+          <p className="mt-2">{rich(tr("<b>Change of name or address:</b> add a signed covering letter with supporting documents."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
+          <p className="mt-2">{rich(tr("<b>Geneva</b> additionally asks for one extra photo, copies of your residence card or CDL, and copies of the front and back of the old passport."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
         </section>
 
         <section>
@@ -133,12 +134,12 @@ export default async function PassportRenewalPage() {
               ))}</tbody>
             </table>
           </div>
-          <p className="text-xs mt-2" style={{ color: "var(--text-3)" }}>{tr("*Total = mission fee + CHF 2 consular surcharge + CHF 18 VFS service fee, as published by")}{" "}<a href={VFS} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("VFS Global")}</a>{tr(". Fees are non-refundable. Courier or return-postage charges may apply. Geneva consulate fees may differ.")}</p>
+          <p className="text-xs mt-2" style={{ color: "var(--text-3)" }}>{rich(tr("*Total = mission fee + CHF 2 consular surcharge + CHF 18 VFS service fee, as published by <link>VFS Global</link>. Fees are non-refundable. Courier or return-postage charges may apply. Geneva consulate fees may differ."), { link: (chunk) => <a href={VFS} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
         </section>
 
         <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Processing time")}</h2>
-          <p>{tr("VFS Global states")}{" "}<strong>{tr("5 to 7 weeks")}</strong>{" "}{tr("from receipt of all documents (at least one month). Timelines are decided by the embassy and are not guaranteed, so apply well before you travel. There is no Tatkal (express) service in Switzerland.")}</p>
+          <p>{rich(tr("VFS Global states <b>5 to 7 weeks</b> from receipt of all documents (at least one month). Timelines are decided by the embassy and are not guaranteed, so apply well before you travel. There is no Tatkal (express) service in Switzerland."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
         </section>
 
         <section>
@@ -148,7 +149,7 @@ export default async function PassportRenewalPage() {
           </div>
         </section>
 
-        <p className="mt-3">{tr("Related:")}{" "}<Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{tr("Swiss permits L → B → C")}</Link> · <Link href={tr.href("/living/legal")} style={{ color: "var(--in)" }}>{tr("Legal & immigration")}</Link> · <Link href={tr.href("/advice")} style={{ color: "var(--in)" }}>{tr("Ask the community")}</Link></p>
+        <p className="mt-3">{rich(tr("Related: <link>Swiss permits L → B → C</link> · <link2>Legal & immigration</link2> · <link3>Ask the community</link3>"), { link: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/legal")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/advice")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
       </div>
     </div>
   );

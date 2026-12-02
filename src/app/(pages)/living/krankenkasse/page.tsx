@@ -12,6 +12,7 @@ import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr } from "@/lib/i18n/server";
 
+import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -141,16 +142,16 @@ export default async function KrankenkassePage() {
 
           <div className="rounded-xl border-2 border-red-500/40 bg-red-500/5 p-5">
             <div className="font-bold text-red-400 mb-2 text-sm">{tr("⏰ Newcomer deadline")}</div>
-            <p className="text-sm" style={{ color: "var(--text)" }}>{tr("Take out basic insurance within")}{" "}<strong>{tr("3 months of arrival")}</strong>{" "}{tr("— for each family member individually. On time, cover is backdated to your arrival date. Late, cover only starts on enrolment and you pay a surcharge.")}</p>
+            <p className="text-sm" style={{ color: "var(--text)" }}>{rich(tr("Take out basic insurance within <b>3 months of arrival</b> — for each family member individually. On time, cover is backdated to your arrival date. Late, cover only starts on enrolment and you pay a surcharge."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
           </div>
 
           <section>
             <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Step by step for newcomers")}</h2>
             <ol className="glass rounded-xl p-5 space-y-2 text-sm list-decimal list-inside" style={{ color: "var(--text-2)" }}>
-              <li>{tr("Register at your commune (see")}{" "}<Link href={tr.href("/living/first-30-days")} className={linkCls}>{tr("First 30 days")}</Link>).</li>
+              <li>{rich(tr("Register at your commune (see <link>First 30 days</link>)."), { link: (chunk) => <Link href={tr.href("/living/first-30-days")} className={linkCls}>{chunk}</Link> })}</li>
               <li>{tr("Pick a deductible: adults CHF 300–2,500. Higher deductible = lower premium, more paid out of pocket.")}</li>
               <li>{tr("Pick a model: standard (free choice of doctor) or an alternative model with a fixed first contact.")}</li>
-              <li>{tr("Compare all insurers for your postcode on")}{" "}<a href="https://www.priminfo.admin.ch/en/praemien" target="_blank" rel="noopener noreferrer" className={linkCls}>priminfo.ch</a>.</li>
+              <li>{rich(tr("Compare all insurers for your postcode on <link/>."), { link: () => <a href="https://www.priminfo.admin.ch/en/praemien" target="_blank" rel="noopener noreferrer" className={linkCls}>priminfo.ch</a> })}</li>
               <li>{tr("Apply directly to the insurer. If your employer covers accidents, ask to exclude accident cover.")}</li>
             </ol>
           </section>
@@ -226,11 +227,11 @@ export default async function KrankenkassePage() {
             <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Already living here? Review every autumn")}</h2>
             <div className="glass rounded-xl p-5 border border-blue-500/20">
               <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                <li>📅 <strong style={{ color: "var(--text)" }}>{tr("30 November:")}</strong>{" "}{tr("your cancellation must")}{" "}<em>{tr("arrive")}</em>{" "}{tr("at your insurer by this date to switch from 1 January. Send it by mid-November, registered or A-Post Plus, and keep proof.")}</li>
-                <li>📅 <strong style={{ color: "var(--text)" }}>{tr("Mid-year:")}</strong>{" "}{tr("only with the standard model and CHF 300 deductible — letter must arrive by 31 March, switch takes effect after end of June.")}</li>
-                <li>🔁 <strong style={{ color: "var(--text)" }}>{tr("Change deductible or model")}</strong>{" "}{tr("when you compare each autumn on priminfo.ch.")}</li>
-                <li>💰 <strong style={{ color: "var(--text)" }}>{tr("Premium reduction:")}</strong>{" "}{tr("on modest incomes your canton may reduce premiums — automatically in some cantons, by application in others.")}</li>
-                <li>👶 <strong style={{ color: "var(--text)" }}>{tr("New baby:")}</strong>{" "}{tr("insure the child within 3 months of birth; on time, cover runs from birth. See")}{" "}<Link href={tr.href("/living/family")} className={linkCls}>{tr("Family")}</Link>.</li>
+                <li>{rich(tr("📅 <b>30 November:</b> your cancellation must <em>arrive</em> at your insurer by this date to switch from 1 January. Send it by mid-November, registered or A-Post Plus, and keep proof."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, em: (chunk) => <em>{chunk}</em> })}</li>
+                <li>{rich(tr("📅 <b>Mid-year:</b> only with the standard model and CHF 300 deductible — letter must arrive by 31 March, switch takes effect after end of June."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li>{rich(tr("🔁 <b>Change deductible or model</b> when you compare each autumn on priminfo.ch."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li>{rich(tr("💰 <b>Premium reduction:</b> on modest incomes your canton may reduce premiums — automatically in some cantons, by application in others."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li>{rich(tr("👶 <b>New baby:</b> insure the child within 3 months of birth; on time, cover runs from birth. See <link>Family</link>."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <Link href={tr.href("/living/family")} className={linkCls}>{chunk}</Link> })}</li>
               </ul>
             </div>
           </section>
@@ -239,9 +240,9 @@ export default async function KrankenkassePage() {
             <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Common mistakes to avoid")}</h2>
             <ul className="glass rounded-xl p-5 space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
               <li>{tr("• Waiting past 3 months — you pay a surcharge and have no cover for the gap.")}</li>
-              <li>{tr("• Posting the cancellation on 30 November — it must")}{" "}<em>{tr("arrive")}</em>{" "}{tr("by then.")}</li>
+              <li>{rich(tr("• Posting the cancellation on 30 November — it must <em>arrive</em> by then."), { em: (chunk) => <em>{chunk}</em> })}</li>
               <li>{tr("• Paying for accident cover twice when your employer already covers you.")}</li>
-              <li>{tr("• Confusing basic insurance with supplementary insurance (dental, private room) — see")}{" "}<Link href={tr.href("/living/insurance")} className={linkCls}>{tr("Insurance")}</Link>.</li>
+              <li>{rich(tr("• Confusing basic insurance with supplementary insurance (dental, private room) — see <link>Insurance</link>."), { link: (chunk) => <Link href={tr.href("/living/insurance")} className={linkCls}>{chunk}</Link> })}</li>
             </ul>
           </section>
 
@@ -264,7 +265,7 @@ export default async function KrankenkassePage() {
             </div>
           </section>
 
-          <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("Related:")}{" "}<Link href={tr.href("/living/healthcare")} className={linkCls}>{tr("Healthcare")}</Link> · <Link href={tr.href("/living/insurance")} className={linkCls}>{tr("Insurance")}</Link> · <Link href={tr.href("/living/family")} className={linkCls}>{tr("Family")}</Link> · <Link href={tr.href("/living/first-30-days")} className={linkCls}>{tr("First 30 days")}</Link>
+          <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("Related: <link>Healthcare</link> · <link2>Insurance</link2> · <link3>Family</link3> · <link4>First 30 days</link4>"), { link: (chunk) => <Link href={tr.href("/living/healthcare")} className={linkCls}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/insurance")} className={linkCls}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/family")} className={linkCls}>{chunk}</Link>, link4: (chunk) => <Link href={tr.href("/living/first-30-days")} className={linkCls}>{chunk}</Link> })}
           </p>
         </div>
 
