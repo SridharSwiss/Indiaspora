@@ -4,10 +4,11 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, CalendarDays, ShoppingBasket, Compass, BookOpen } from "lucide-react";
 import JoinModal from "@/components/JoinModal";
+import IntroVideoPopup from "@/components/ui/IntroVideoPopup";
 
 // Neutral, unbranded royalty-free photos (no staged "Indiaspora" events or signage)
 const BG_IMAGE = "/images/cities/gallery/zurich-3.webp";
-const SIDE_IMAGE = "/images/cities/gallery/zurich-1.webp";
+const SIDE_IMAGE = "/hero-community.webp";
 
 // Small rotating accent under the stable headline
 const ACCENT_WORDS = ["events", "grocery stores", "temples", "associations", "practical guides"];
@@ -24,19 +25,6 @@ const SANS = "'Plus Jakarta Sans', system-ui, sans-serif";
 export default function Hero() {
   const [wordIndex, setWordIndex] = useState(0);
   const [joinOpen, setJoinOpen] = useState(false);
-  // The 4 MB intro video only loads on wide screens, without reduced motion, after first paint.
-  const [showVideo, setShowVideo] = useState(false);
-
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const desktop = window.matchMedia("(min-width: 1024px)").matches;
-    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (!reduce && desktop && !conn?.saveData) {
-      const id = window.setTimeout(() => setShowVideo(true), 2500);
-      return () => window.clearTimeout(id);
-    }
-  }, []);
-
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setWordIndex((p) => (p + 1) % ACCENT_WORDS.length), 3200);
@@ -59,24 +47,7 @@ export default function Hero() {
         }}
       />
 
-      {showVideo && (
-        <video
-          aria-hidden
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="none"
-          poster={BG_IMAGE}
-          style={{
-            position: "absolute", inset: 0, width: "100%", height: "100%",
-            objectFit: "cover", objectPosition: "center 30%",
-            opacity: 0.22, filter: "saturate(0.6) brightness(0.9)",
-          }}
-        >
-          <source src="/intro.mp4" type="video/mp4" />
-        </video>
-      )}
+      <IntroVideoPopup />
 
       {/* Dark overlay for legibility */}
       <div
@@ -196,7 +167,7 @@ export default function Hero() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={SIDE_IMAGE}
-                alt="Zurich old town and the Grossmünster across the Limmat"
+                alt="Indian community in a Swiss old town street with Swiss and Indian flags"
                 loading="lazy"
                 decoding="async"
                 style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center" }}

@@ -33,6 +33,7 @@ export default function CookieBanner() {
 
   const accept = (level: "all" | "necessary") => {
     try { localStorage.setItem(CONSENT_KEY, level); } catch {}
+    window.dispatchEvent(new Event("indiaspora:consent"));
     setClosing(true);
     setTimeout(() => setVisible(false), 350);
   };
