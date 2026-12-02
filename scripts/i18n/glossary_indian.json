@@ -1,0 +1,2664 @@
+{
+ "passport": {
+  "hi": {
+   "term": "पासपोर्ट",
+   "use_on_site": "पासपोर्ट",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%95%e0%a5%87%e0%a4%a8%e0%a5%8d%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a5%80%e0%a4%af-%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%ae%e0%a4%82%e0%a4%a1%e0%a4%b2-%e0%a4%a8%e0%a5%87-140/"
+  },
+  "ta": {
+   "term": "கடவுச்சீட்டு",
+   "use_on_site": "கடவுச்சீட்டு",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%aa%e0%af%81%e0%ae%a4%e0%af%81%e0%ae%a4%e0%ae%bf%e0%ae%b2%e0%af%8d%e0%ae%b2%e0%ae%bf-%e0%ae%aa%e0%ae%be%e0%ae%b0%e0%ae%a4%e0%af%8d-%e0%ae%ae%e0%ae%a3%e0%af%8d%e0%ae%9f%e0%ae%aa%e0%ae%a4-3/"
+  },
+  "te": {
+   "term": "పాస్‌పోర్ట్",
+   "use_on_site": "పాస్‌పోర్ట్",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%a4%e0%b0%aa%e0%b0%be%e0%b0%b2%e0%b0%be-%e0%b0%b6%e0%b0%be%e0%b0%96%e0%b0%95%e0%b1%81-%e0%b0%b8%e0%b0%82%e0%b0%ac%e0%b0%82%e0%b0%a7%e0%b0%bf%e0%b0%82%e0%b0%9a%e0%b0%bf%e0%b0%a8-%e0%b0%86/"
+  },
+  "ml": {
+   "term": "പാസ്‌പോർട്ട്",
+   "use_on_site": "പാസ്‌പോർട്ട്",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/1491-%e0%b4%95%e0%b5%8b%e0%b4%9f%e0%b4%bf-%e0%b4%b0%e0%b5%82%e0%b4%aa-%e0%b4%85%e0%b4%9f%e0%b4%99%e0%b5%8d%e0%b4%95%e0%b4%b2%e0%b5%8b%e0%b4%9f%e0%b5%86-%e0%b4%a4%e0%b4%aa%e0%b4%be%e0%b5%bd-%e0%b4%b5/",
+   "previous_suggestion": "പാസ്പോർട്ട്"
+  },
+  "bn": {
+   "term": "পাসপোর্ট",
+   "use_on_site": "পাসপোর্ট",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%a1%e0%a6%be%e0%a6%95-%e0%a6%ac%e0%a6%bf%e0%a6%ad%e0%a6%be%e0%a6%97%e0%a7%87%e0%a6%b0-%e0%a7%a7%e0%a7%aa%e0%a7%af%e0%a7%a7-%e0%a6%95%e0%a7%8b%e0%a6%9f%e0%a6%bf-%e0%a6%9f%e0%a6%be%e0%a6%95/"
+  },
+  "gu": {
+   "term": "પાસપોર્ટ",
+   "use_on_site": "પાસપોર્ટ",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%95%e0%ab%87%e0%aa%ac%e0%aa%bf%e0%aa%a8%e0%ab%87%e0%aa%9f%e0%ab%87-%e0%aa%b0%e0%ab%82-1491-%e0%aa%95%e0%aa%b0%e0%ab%8b%e0%aa%a1%e0%aa%a8%e0%aa%be-%e0%aa%96%e0%aa%b0%e0%ab%8d%e0%aa%9a-%e0%aa%b8/"
+  },
+  "mr": {
+   "term": "पासपोर्ट",
+   "use_on_site": "पासपोर्ट",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%9f%e0%a4%aa%e0%a4%be%e0%a4%b2-%e0%a4%b5%e0%a4%bf%e0%a4%ad%e0%a4%be%e0%a4%97%e0%a4%be%e0%a4%9a%e0%a5%8d%e0%a4%af%e0%a4%be-%e0%a4%87%e0%a4%b8%e0%a5%8d%e0%a4%9f%e0%a5%87%e0%a4%9f%e0%a5%8d%e0%a4%b8/",
+   "previous_suggestion": "पारपत्र"
+  },
+  "kn": {
+   "term": "ಪಾಸ್‌ಪೋರ್ಟ್",
+   "use_on_site": "ಪಾಸ್‌ಪೋರ್ಟ್",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e2%82%b91491-%e0%b2%95%e0%b3%8b%e0%b2%9f%e0%b2%bf-%e0%b2%b5%e0%b3%86%e0%b2%9a%e0%b3%8d%e0%b2%9a%e0%b2%a6%e0%b3%8a%e0%b2%82%e0%b2%a6%e0%b2%bf%e0%b2%97%e0%b3%86-%e0%b2%85%e0%b2%82%e0%b2%9a%e0%b3%86/"
+  },
+  "pa": {
+   "term": "ਪਾਸਪੋਰਟ",
+   "use_on_site": "ਪਾਸਪੋਰਟ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%95%e0%a9%87%e0%a8%82%e0%a8%a6%e0%a8%b0%e0%a9%80-%e0%a8%95%e0%a9%88%e0%a8%ac%e0%a8%a8%e0%a8%bf%e0%a8%9f-%e0%a8%a8%e0%a9%87-%e0%a8%a1%e0%a8%be%e0%a8%95-%e0%a8%b5%e0%a8%bf%e0%a8%ad%e0%a8%be/"
+  }
+ },
+ "passport renewal/re-issue": {
+  "hi": {
+   "term": "पासपोर्ट का पुनः जारी करना",
+   "use_on_site": "पासपोर्ट का पुनः जारी करना (Re-issue)",
+   "source": null
+  },
+  "ta": {
+   "term": "கடவுச்சீட்டு மறுவழங்கல்",
+   "use_on_site": "கடவுச்சீட்டு மறுவழங்கல் (Re-issue)",
+   "source": null
+  },
+  "te": {
+   "term": "పాస్‌పోర్ట్ పునఃజారీ",
+   "use_on_site": "పాస్‌పోర్ట్ పునఃజారీ (Re-issue)",
+   "source": null
+  },
+  "ml": {
+   "term": "പാസ്പോർട്ട് പുനർവിതരണം",
+   "use_on_site": "പാസ്പോർട്ട് പുനർവിതരണം (Re-issue)",
+   "source": null
+  },
+  "bn": {
+   "term": "পাসপোর্ট পুনঃপ্রদান",
+   "use_on_site": "পাসপোর্ট পুনঃপ্রদান (Re-issue)",
+   "source": null
+  },
+  "gu": {
+   "term": "પાસપોર્ટ પુનઃ જારી",
+   "use_on_site": "પાસપોર્ટ પુનઃ જારી (Re-issue)",
+   "source": null
+  },
+  "mr": {
+   "term": "पारपत्र पुनर्निर्गमन",
+   "use_on_site": "पारपत्र पुनर्निर्गमन (Re-issue)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಪಾಸ್‌ಪೋರ್ಟ್ ಮರುವಿತರಣೆ",
+   "use_on_site": "ಪಾಸ್‌ಪೋರ್ಟ್ ಮರುವಿತರಣೆ (Re-issue)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਪਾਸਪੋਰਟ ਮੁੜ ਜਾਰੀ ਕਰਨਾ",
+   "use_on_site": "ਪਾਸਪੋਰਟ ਮੁੜ ਜਾਰੀ ਕਰਨਾ (Re-issue)",
+   "source": null
+  }
+ },
+ "OCI card": {
+  "hi": {
+   "term": "ओसीआई कार्ड",
+   "use_on_site": "भारत का प्रवासी नागरिक कार्ड – ओसीआई कार्ड (OCI)",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%a8%e0%a5%87-%e0%a4%a8%e0%a5%80%e0%a4%a6%e0%a4%b0%e0%a4%b2%e0%a5%88%e0%a4%82-3/",
+   "previous_suggestion": "भारत का प्रवासी नागरिक कार्ड",
+   "note": "verified string 'ओसीआई' on source"
+  },
+  "ta": {
+   "term": "ஓசிஐ அட்டை",
+   "use_on_site": "இந்தியாவின் வெளிநாட்டுக் குடிமகன் அட்டை – ஓசிஐ அட்டை (OCI)",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%ae%e0%ae%b2%e0%af%87%e0%ae%9a%e0%ae%bf%e0%ae%af%e0%ae%be%e0%ae%b5%e0%ae%bf%e0%ae%b2%e0%af%8d-%e0%ae%89%e0%ae%b3%e0%af%8d%e0%ae%b3-%e0%ae%87%e0%ae%a8%e0%af%8d%e0%ae%a4%e0%ae%bf%e0%ae%af-2/",
+   "previous_suggestion": "இந்தியாவின் வெளிநாட்டுக் குடிமகன் அட்டை",
+   "note": "verified string 'ஓசிஐ' on source"
+  },
+  "te": {
+   "term": "ఓసీఐ కార్డు",
+   "use_on_site": "భారత విదేశీ పౌరసత్వ కార్డు – ఓసీఐ కార్డు (OCI)",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%b8%e0%b1%86%e0%b0%ae%e0%b0%bf%e0%b0%95%e0%b0%be%e0%b0%a8%e0%b1%8d-%e0%b0%87%e0%b0%82%e0%b0%a1%e0%b0%bf%e0%b0%af%e0%b0%be-2026-%e0%b0%aa%e0%b1%8d%e0%b0%b0%e0%b0%be%e0%b0%b0%e0%b0%82%e0%b0%ad/",
+   "previous_suggestion": "భారత విదేశీ పౌరసత్వ కార్డు",
+   "note": "verified string 'ఓసీఐ' on source"
+  },
+  "ml": {
+   "term": "ഒസിഐ കാർഡ്",
+   "use_on_site": "ഓവർസീസ് സിറ്റിസൺ ഓഫ് ഇന്ത്യ കാർഡ് – ഒസിഐ കാർഡ് (OCI)",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%ae%e0%b4%b2%e0%b5%87%e0%b4%b7%e0%b5%8d%e0%b4%af%e0%b4%af%e0%b4%bf%e0%b4%b2%e0%b5%86-%e0%b4%87%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%af%e0%b5%bb-%e0%b4%b8%e0%b4%ae%e0%b5%82%e0%b4%b9%e0%b4%a4/",
+   "previous_suggestion": "ഓവർസീസ് സിറ്റിസൺ ഓഫ് ഇന്ത്യ കാർഡ്",
+   "note": "verified string 'ഒസിഐ' on source"
+  },
+  "bn": {
+   "term": "ওসিআই কার্ড",
+   "use_on_site": "ভারতের প্রবাসী নাগরিক কার্ড – ওসিআই কার্ড (OCI)",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%b8%e0%a7%87%e0%a6%ae%e0%a6%bf%e0%a6%95%e0%a6%a8-%e0%a6%87%e0%a6%a8%e0%a7%8d%e0%a6%a1%e0%a6%bf%e0%a6%af%e0%a6%bc%e0%a6%be-%e0%a7%a8%e0%a7%a6%e0%a7%a8%e0%a7%ac-%e0%a6%8f%e0%a6%b0-%e0%a6%89/",
+   "previous_suggestion": "ভারতের প্রবাসী নাগরিক কার্ড",
+   "note": "verified string 'ওসিআই' on source"
+  },
+  "gu": {
+   "term": "ઓસીઆઈ કાર્ડ",
+   "use_on_site": "ભારતના વિદેશી નાગરિક કાર્ડ – ઓસીઆઈ કાર્ડ (OCI)",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%b6%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%a8%e0%aa%b0%e0%ab%87%e0%aa%a8%e0%ab%8d-469/",
+   "previous_suggestion": "ભારતના વિદેશી નાગરિક કાર્ડ",
+   "note": "verified string 'ઓસીઆઈ' on source"
+  },
+  "mr": {
+   "term": "ओसीआय कार्ड",
+   "use_on_site": "भारताचे परदेशी नागरिक कार्ड – ओसीआय कार्ड (OCI)",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0-%e0%a4%ae%e0%a5%8b%e0%a4%a6%e0%a5%80-%e0%a4%af-1384/",
+   "previous_suggestion": "भारताचे परदेशी नागरिक कार्ड",
+   "note": "verified string 'ओसीआय' on source"
+  },
+  "kn": {
+   "term": "ಒಸಿಐ ಕಾರ್ಡ್",
+   "use_on_site": "ಸಾಗರೋತ್ತರ ಭಾರತೀಯ ನಾಗರಿಕ ಕಾರ್ಡ್ – ಒಸಿಐ ಕಾರ್ಡ್ (OCI)",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%a8%e0%b3%86%e0%b2%a6%e0%b2%b0%e0%b3%8d%e0%b2%b2%e0%b3%8d%e0%b2%af%e0%b2%be%e0%b2%82%e0%b2%a1%e0%b3%8d%e0%b2%b8%e0%b3%8d-%e0%b2%a8%e0%b2%b2%e0%b3%8d%e0%b2%b2%e0%b2%bf%e0%b2%b0%e0%b3%81%e0%b2%b5/",
+   "previous_suggestion": "ಸಾಗರೋತ್ತರ ಭಾರತೀಯ ನಾಗರಿಕ ಕಾರ್ಡ್",
+   "note": "verified string 'ಒಸಿಐ' on source"
+  },
+  "pa": {
+   "term": "ਓਸੀਆਈ ਕਾਰਡ",
+   "use_on_site": "ਭਾਰਤ ਦਾ ਪਰਵਾਸੀ ਨਾਗਰਿਕ ਕਾਰਡ – ਓਸੀਆਈ ਕਾਰਡ (OCI)",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%b8%e0%a9%88%e0%a8%ae%e0%a9%80%e0%a8%95%e0%a9%8c%e0%a8%a8-%e0%a8%87%e0%a9%b0%e0%a8%a1%e0%a9%80%e0%a8%86-2026-%e0%a8%a6%e0%a9%87-%e0%a8%89%e0%a8%a6%e0%a8%98%e0%a8%be%e0%a8%9f%e0%a8%a8-%e0%a8%a6/",
+   "previous_suggestion": "ਭਾਰਤ ਦਾ ਪਰਵਾਸੀ ਨਾਗਰਿਕ ਕਾਰਡ",
+   "note": "verified string 'ਓਸੀਆਈ' on source"
+  }
+ },
+ "embassy": {
+  "hi": {
+   "term": "दूतावास",
+   "use_on_site": "दूतावास",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%a8%e0%a4%88-%e0%a4%a6%e0%a4%bf%e0%a4%b2%e0%a5%8d%e0%a4%b2%e0%a5%80-%e0%a4%ae%e0%a5%87%e0%a4%82-%e0%a4%ac%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%95%e0%a5%8d%e0%a4%b8-%e0%a4%b6%e0%a4%bf%e0%a4%96/"
+  },
+  "ta": {
+   "term": "தூதரகம்",
+   "use_on_site": "தூதரகம்",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%aa%e0%ae%bf%e0%ae%b0%e0%ae%a4%e0%ae%ae%e0%ae%b0%e0%af%8d-%e0%ae%a4%e0%ae%bf%e0%ae%b0%e0%af%81-%e0%ae%a8%e0%ae%b0%e0%af%87%e0%ae%a8%e0%af%8d%e0%ae%a4%e0%ae%bf%e0%ae%b0-%e0%ae%ae%e0%af%8b-267/"
+  },
+  "te": {
+   "term": "రాయబార కార్యాలయం",
+   "use_on_site": "రాయబార కార్యాలయం",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%ac%e0%b1%86%e0%b0%b2%e0%b1%8d%e0%b0%9c%e0%b0%bf%e0%b0%af%e0%b0%82-%e0%b0%aa%e0%b1%8d%e0%b0%b0%e0%b0%a7%e0%b0%be%e0%b0%a8%e0%b0%bf-%e0%b0%ad%e0%b0%be%e0%b0%b0%e0%b0%a4-%e0%b0%aa%e0%b0%b0/"
+  },
+  "ml": {
+   "term": "എംബസി",
+   "use_on_site": "എംബസി",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%ac%e0%b5%bd%e0%b4%9c%e0%b4%bf%e0%b4%af%e0%b4%82-%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%a7%e0%b4%be%e0%b4%a8%e0%b4%ae%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%b0%e0%b4%bf%e0%b4%af%e0%b5%81%e0%b4%9f/"
+  },
+  "bn": {
+   "term": "দূতাবাস",
+   "use_on_site": "দূতাবাস",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a7%a8%e0%a7%a6%e0%a7%a8%e0%a7%ab-%e0%a6%ac%e0%a7%8d%e0%a6%af%e0%a6%be%e0%a6%9a%e0%a7%87%e0%a6%b0-%e0%a6%aa%e0%a7%8d%e0%a6%b0%e0%a6%b6%e0%a6%bf%e0%a6%95%e0%a7%8d%e0%a6%b7%e0%a6%a3%e0%a6%b0%e0%a6%a4/"
+  },
+  "gu": {
+   "term": "દૂતાવાસ",
+   "use_on_site": "દૂતાવાસ",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%ac%e0%ab%87%e0%aa%b2%e0%ab%8d%e0%aa%9c%e0%aa%bf%e0%aa%af%e0%aa%ae%e0%aa%a8%e0%aa%be-%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0-2/"
+  },
+  "mr": {
+   "term": "दूतावास",
+   "use_on_site": "दूतावास",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%a8%e0%a4%b5%e0%a5%80-%e0%a4%a6%e0%a4%bf%e0%a4%b2%e0%a5%8d%e0%a4%b2%e0%a5%80-%e0%a4%af%e0%a5%87%e0%a4%a5%e0%a5%87-%e0%a4%ac%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%95%e0%a5%8d%e0%a4%b8-%e0%a4%b6/"
+  },
+  "kn": {
+   "term": "ರಾಯಭಾರ ಕಚೇರಿ",
+   "use_on_site": "ರಾಯಭಾರ ಕಚೇರಿ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%ac%e0%b3%86%e0%b2%b2%e0%b3%8d%e0%b2%9c%e0%b2%bf%e0%b2%af%e0%b2%82-%e0%b2%aa%e0%b3%8d%e0%b2%b0%e0%b2%a7%e0%b2%be%e0%b2%a8%e0%b2%ae%e0%b2%82%e0%b2%a4%e0%b3%8d%e0%b2%b0%e0%b2%bf-%e0%b2%85%e0%b2%b5/"
+  },
+  "pa": {
+   "term": "ਦੂਤਾਵਾਸ",
+   "use_on_site": "ਦੂਤਾਵਾਸ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%ac%e0%a9%88%e0%a8%b2%e0%a8%9c%e0%a9%80%e0%a8%85%e0%a8%ae-%e0%a8%a6%e0%a9%87-%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%a6/"
+  }
+ },
+ "consulate": {
+  "hi": {
+   "term": "वाणिज्य दूतावास",
+   "use_on_site": "वाणिज्य दूतावास",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%a8%e0%a4%88-%e0%a4%a6%e0%a4%bf%e0%a4%b2%e0%a5%8d%e0%a4%b2%e0%a5%80-%e0%a4%ae%e0%a5%87%e0%a4%82-%e0%a4%ac%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%95%e0%a5%8d%e0%a4%b8-%e0%a4%b6%e0%a4%bf%e0%a4%96/"
+  },
+  "ta": {
+   "term": "துணைத் தூதரகம்",
+   "use_on_site": "துணைத் தூதரகம்",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%aa%e0%ae%bf%e0%ae%b0%e0%ae%a4%e0%ae%ae%e0%ae%b0%e0%af%8d-%e0%ae%a4%e0%ae%bf%e0%ae%b0%e0%af%81-%e0%ae%a8%e0%ae%b0%e0%af%87%e0%ae%a8%e0%af%8d%e0%ae%a4%e0%ae%bf%e0%ae%b0-%e0%ae%ae%e0%af%8b-267/"
+  },
+  "te": {
+   "term": "కాన్సులేట్",
+   "use_on_site": "కాన్సులేట్",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%ac%e0%b1%8d%e0%b0%b0%e0%b0%bf%e0%b0%95%e0%b1%8d%e0%b0%b8%e0%b1%8d-%e0%b0%b8%e0%b0%a6%e0%b0%b8%e0%b1%8d%e0%b0%b8%e0%b1%81%e0%b0%b2%e0%b1%8b-%e0%b0%ad%e0%b0%be%e0%b0%97%e0%b0%82%e0%b0%97-2/"
+  },
+  "ml": {
+   "term": "കോൺസുലേറ്റ്",
+   "use_on_site": "കോൺസുലേറ്റ്",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%a8%e0%b5%8d%e0%b4%af%e0%b5%82%e0%b4%a1%e0%b5%bd%e0%b4%b9%e0%b4%bf%e0%b4%af%e0%b4%bf%e0%b5%bd-%e0%b4%a8%e0%b4%9f%e0%b4%95%e0%b5%8d%e0%b4%95%e0%b5%81%e0%b4%a8%e0%b5%8d%e0%b4%a8-%e0%b4%ac-2/"
+  },
+  "bn": {
+   "term": "কনস্যুলেট",
+   "use_on_site": "কনস্যুলেট",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%a8%e0%a6%a4%e0%a7%81%e0%a6%a8-%e0%a6%a6%e0%a6%bf%e0%a6%b2%e0%a7%8d%e0%a6%b2%e0%a6%bf%e0%a6%a4%e0%a7%87-%e0%a6%ac%e0%a7%8d%e0%a6%b0%e0%a6%bf%e0%a6%95%e0%a6%b8-%e0%a6%b8%e0%a6%ae%e0%a7%8d/"
+  },
+  "gu": {
+   "term": "કોન્સ્યુલેટ",
+   "use_on_site": "કોન્સ્યુલેટ",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%a8%e0%aa%b5%e0%ab%80-%e0%aa%a6%e0%aa%bf%e0%aa%b2%e0%ab%8d%e0%aa%b9%e0%ab%80-8/"
+  },
+  "mr": {
+   "term": "वाणिज्य दूतावास",
+   "use_on_site": "वाणिज्य दूतावास",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%a8%e0%a4%b5%e0%a5%80-%e0%a4%a6%e0%a4%bf%e0%a4%b2%e0%a5%8d%e0%a4%b2%e0%a5%80-%e0%a4%af%e0%a5%87%e0%a4%a5%e0%a5%87-%e0%a4%ac%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%95%e0%a5%8d%e0%a4%b8-%e0%a4%b6/"
+  },
+  "kn": {
+   "term": "ಕಾನ್ಸುಲೇಟ್",
+   "use_on_site": "ಕಾನ್ಸುಲೇಟ್",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%a8%e0%b2%b5%e0%b2%a6%e0%b3%86%e0%b2%b9%e0%b2%b2%e0%b2%bf%e0%b2%af%e0%b2%b2%e0%b3%8d%e0%b2%b2%e0%b2%bf-%e0%b2%a8%e0%b2%a1%e0%b3%86%e0%b2%af%e0%b3%81%e0%b2%a4%e0%b3%8d%e0%b2%a4%e0%b2%bf%e0%b2%b0/"
+  },
+  "pa": {
+   "term": "ਕੌਂਸਲੇਟ",
+   "use_on_site": "ਕੌਂਸਲੇਟ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%a8%e0%a9%87-%e0%a8%a8%e0%a8%b5%e0%a9%80%e0%a8%82-%e0%a8%a6%e0%a8%bf%e0%a9%b1%e0%a8%b2-38/"
+  }
+ },
+ "visa": {
+  "hi": {
+   "term": "वीज़ा",
+   "use_on_site": "वीज़ा",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%a8%e0%a5%87-%e0%a4%ae%e0%a4%a8%e0%a5%80%e0%a4%b2%e0%a4%be-%e0%a4%ae%e0%a5%87/"
+  },
+  "ta": {
+   "term": "விசா",
+   "use_on_site": "விசா",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%aa%e0%ae%bf%e0%ae%b2%e0%ae%bf%e0%ae%aa%e0%af%8d%e0%ae%aa%e0%af%88%e0%ae%a9%e0%af%8d%e0%ae%b8%e0%ae%bf%e0%ae%a9%e0%af%8d-%e0%ae%ae%e0%ae%a3%e0%ae%bf%e0%ae%b2%e0%ae%be%e0%ae%b5%e0%ae%bf%e0%ae%b1/"
+  },
+  "te": {
+   "term": "వీసా",
+   "use_on_site": "వీసా",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%ab%e0%b0%bf%e0%b0%b2%e0%b0%bf%e0%b0%aa%e0%b1%8d%e0%b0%aa%e0%b1%80%e0%b0%a8%e0%b1%8d%e0%b0%b8%e0%b1%8d%e0%b0%b2%e0%b1%8b-%e0%b0%aa%e0%b1%8d%e0%b0%b0%e0%b0%a7%e0%b0%be%e0%b0%a8%e0%b0%ae/"
+  },
+  "ml": {
+   "term": "വിസ",
+   "use_on_site": "വിസ",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%b5%e0%b5%86%e0%b4%a8%e0%b5%80%e0%b4%b8%e0%b5%8d-%e0%b4%86%e0%b5%bc%e0%b4%9f%e0%b5%8d%e0%b4%9f%e0%b5%8d-%e0%b4%ac%e0%b4%bf%e0%b4%a8%e0%b4%be%e0%b4%b2%e0%b5%86%e0%b4%af%e0%b4%bf%e0%b5%bd/"
+  },
+  "bn": {
+   "term": "ভিসা",
+   "use_on_site": "ভিসা",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%aa%e0%a7%8d%e0%a6%b0%e0%a6%a7%e0%a6%be%e0%a6%a8%e0%a6%ae%e0%a6%a8%e0%a7%8d%e0%a6%a4%e0%a7%8d%e0%a6%b0%e0%a7%80%e0%a6%b0-%e0%a6%ab%e0%a6%bf%e0%a6%b2%e0%a6%bf%e0%a6%aa%e0%a6%bf%e0%a6%a8%e0%a7%8d/"
+  },
+  "gu": {
+   "term": "વિઝા",
+   "use_on_site": "વિઝા",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%aa%b0%e0%aa%bf%e0%aa%a3%e0%aa%be%e0%aa%ae%e0%ab%8b%e0%aa%a8%e0%ab%80-%e0%aa%af%e0%aa%be%e0%aa%a6%e0%ab%80-%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82-30/"
+  },
+  "mr": {
+   "term": "व्हिसा",
+   "use_on_site": "व्हिसा",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%ab%e0%a4%b2%e0%a4%a8%e0%a4%bf%e0%a4%b7%e0%a5%8d%e0%a4%aa%e0%a4%a4%e0%a5%8d%e0%a4%a4%e0%a5%80%e0%a4%9a%e0%a5%80-%e0%a4%b8%e0%a5%82%e0%a4%9a%e0%a5%80-%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa-2/"
+  },
+  "kn": {
+   "term": "ವೀಸಾ",
+   "use_on_site": "ವೀಸಾ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%ab%e0%b2%b2%e0%b2%b6%e0%b3%83%e0%b2%a4%e0%b2%bf%e0%b2%97%e0%b2%b3-%e0%b2%aa%e0%b2%9f%e0%b3%8d%e0%b2%9f%e0%b2%bf-%e0%b2%aa%e0%b3%8d%e0%b2%b0%e0%b2%a7%e0%b2%be%e0%b2%a8%e0%b2%ae%e0%b2%82/"
+  },
+  "pa": {
+   "term": "ਵੀਜ਼ਾ",
+   "use_on_site": "ਵੀਜ਼ਾ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%a8%e0%a8%a4%e0%a9%80%e0%a8%9c%e0%a8%bf%e0%a8%86%e0%a8%82-%e0%a8%a6%e0%a9%80-%e0%a8%b8%e0%a9%82%e0%a8%9a%e0%a9%80-%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0-9/"
+  }
+ },
+ "residence permit": {
+  "hi": {
+   "term": "निवास परमिट",
+   "use_on_site": "निवास परमिट (B/C permit)",
+   "source": null
+  },
+  "ta": {
+   "term": "வசிப்பிட அனுமதி",
+   "use_on_site": "வசிப்பிட அனுமதி (B/C permit)",
+   "source": null
+  },
+  "te": {
+   "term": "నివాస అనుమతి",
+   "use_on_site": "నివాస అనుమతి (B/C permit)",
+   "source": null
+  },
+  "ml": {
+   "term": "താമസാനുമതി",
+   "use_on_site": "താമസാനുമതി (B/C permit)",
+   "source": null
+  },
+  "bn": {
+   "term": "বসবাসের অনুমতিপত্র",
+   "use_on_site": "বসবাসের অনুমতিপত্র (B/C permit)",
+   "source": null
+  },
+  "gu": {
+   "term": "રહેઠાણ પરવાનગી",
+   "use_on_site": "રહેઠાણ પરવાનગી (B/C permit)",
+   "source": null
+  },
+  "mr": {
+   "term": "निवास परवाना",
+   "use_on_site": "निवास परवाना (B/C permit)",
+   "source": null
+  },
+  "kn": {
+   "term": "ನಿವಾಸ ಪರವಾನಗಿ",
+   "use_on_site": "ನಿವಾಸ ಪರವಾನಗಿ (B/C permit)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਰਿਹਾਇਸ਼ੀ ਪਰਮਿਟ",
+   "use_on_site": "ਰਿਹਾਇਸ਼ੀ ਪਰਮਿਟ (B/C permit)",
+   "source": null
+  }
+ },
+ "work permit": {
+  "hi": {
+   "term": "कार्य परमिट",
+   "use_on_site": "कार्य परमिट (work permit)",
+   "source": null
+  },
+  "ta": {
+   "term": "பணி அனுமதி",
+   "use_on_site": "பணி அனுமதி (work permit)",
+   "source": null
+  },
+  "te": {
+   "term": "వర్క్ పర్మిట్",
+   "use_on_site": "వర్క్ పర్మిట్ (work permit)",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%b8%e0%b1%8d%e0%b0%b5%e0%b0%bf%e0%b0%b8%e0%b1%8d-%e0%b0%ae%e0%b0%b0%e0%b0%bf%e0%b0%af%e0%b1%81-%e0%b0%ad%e0%b0%be%e0%b0%b0%e0%b0%a4%e0%b0%a6%e0%b1%87%e0%b0%b6-%e0%b0%9c%e0%b0%be%e0%b0%a4/",
+   "previous_suggestion": "పని అనుమతి"
+  },
+  "ml": {
+   "term": "വർക്ക് പെർമിറ്റ്",
+   "use_on_site": "വർക്ക് പെർമിറ്റ് (work permit)",
+   "source": null
+  },
+  "bn": {
+   "term": "কাজের অনুমতিপত্র",
+   "use_on_site": "কাজের অনুমতিপত্র (work permit)",
+   "source": null
+  },
+  "gu": {
+   "term": "કામ પરવાનગી",
+   "use_on_site": "કામ પરવાનગી (work permit)",
+   "source": null
+  },
+  "mr": {
+   "term": "कार्य परवाना",
+   "use_on_site": "कार्य परवाना (work permit)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಕೆಲಸದ ಪರವಾನಗಿ",
+   "use_on_site": "ಕೆಲಸದ ಪರವಾನಗಿ (work permit)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਵਰਕ ਪਰਮਿਟ",
+   "use_on_site": "ਵਰਕ ਪਰਮਿਟ (work permit)",
+   "source": null
+  }
+ },
+ "citizenship": {
+  "hi": {
+   "term": "नागरिकता",
+   "use_on_site": "नागरिकता",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-11-%e0%a4%85%e0%a4%95%e0%a5%8d%e0%a4%9f%e0%a5%82%e0%a4%ac%e0%a4%b0-%e0%a4%95%e0%a5%8b-4/"
+  },
+  "ta": {
+   "term": "குடியுரிமை",
+   "use_on_site": "குடியுரிமை",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%87%e0%ae%a8%e0%af%8d%e0%ae%a4%e0%ae%bf%e0%ae%af%e0%ae%be-%e0%ae%9a%e0%af%81%e0%ae%b5%e0%ae%bf%e0%ae%9f%e0%af%8d%e0%ae%9a%e0%ae%b0%e0%af%8d%e0%ae%b2%e0%ae%be%e0%ae%a8%e0%af%8d%e0%ae%a4/"
+  },
+  "te": {
+   "term": "పౌరసత్వం",
+   "use_on_site": "పౌరసత్వం",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%a8%e0%b0%b5%e0%b1%80-%e0%b0%ae%e0%b1%81%e0%b0%82%e0%b0%ac%e0%b1%88%e0%b0%b2%e0%b1%8b-%e0%b0%9c%e0%b0%b0%e0%b0%bf%e0%b0%97%e0%b0%bf%e0%b0%a8-%e0%b0%b6%e0%b1%8d%e0%b0%b0%e0%b1%80-%e0%b0%97/"
+  },
+  "ml": {
+   "term": "പൗരത്വം",
+   "use_on_site": "പൗരത്വം",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%a7%e0%b4%be%e0%b4%a8%e0%b4%ae%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%b0%e0%b4%bf-%e0%b4%92%e0%b4%95%e0%b5%8d%e0%b4%9f%e0%b5%8b%e0%b4%ac%e0%b5%bc-11-%e0%b4%a8/"
+  },
+  "bn": {
+   "term": "নাগরিকত্ব",
+   "use_on_site": "নাগরিকত্ব",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%9a%e0%a7%87%e0%a6%a8%e0%a7%8d%e0%a6%a8%e0%a6%be%e0%a6%87%e0%a6%af%e0%a6%bc%e0%a7%87-%e0%a7%a7%e0%a7%a9-%e0%a6%b9%e0%a6%be%e0%a6%9c%e0%a6%be%e0%a6%b0-%e0%a6%95%e0%a7%8b%e0%a6%9f%e0%a6%bf/"
+  },
+  "gu": {
+   "term": "નાગરિકતા",
+   "use_on_site": "નાગરિકતા",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%a8%e0%aa%b5%e0%ab%80-%e0%aa%ae%e0%ab%81%e0%aa%82%e0%aa%ac%e0%aa%88%e0%aa%ae%e0%aa%be%e0%aa%82-%e0%aa%b6%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%97%e0%ab%81%e0%aa%b0%e0%ab%81-%e0%aa%a4%e0%ab%87/"
+  },
+  "mr": {
+   "term": "नागरिकत्व",
+   "use_on_site": "नागरिकत्व",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0-%e0%a4%ae%e0%a5%8b%e0%a4%a6%e0%a5%80-%e0%a4%af-1420/"
+  },
+  "kn": {
+   "term": "ಪೌರತ್ವ",
+   "use_on_site": "ಪೌರತ್ವ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%85%e0%b2%95%e0%b3%8d%e0%b2%9f%e0%b3%8b%e0%b2%ac%e0%b2%b0%e0%b3%8d-11-%e0%b2%b0%e0%b2%82%e0%b2%a6%e0%b3%81-%e0%b2%9a%e0%b3%86%e0%b2%a8%e0%b3%8d%e0%b2%a8%e0%b3%88%e0%b2%97%e0%b3%86-%e0%b2%aa/"
+  },
+  "pa": {
+   "term": "ਨਾਗਰਿਕਤਾ",
+   "use_on_site": "ਨਾਗਰਿਕਤਾ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-11-%e0%a8%85%e0%a8%95%e0%a8%a4%e0%a9%82%e0%a8%ac%e0%a8%b0-%e0%a8%a8%e0%a9%82%e0%a9%b0-%e0%a8%9a/"
+  }
+ },
+ "naturalisation": {
+  "hi": {
+   "term": "देशीयकरण",
+   "use_on_site": "देशीयकरण (Einbürgerung)",
+   "source": null
+  },
+  "ta": {
+   "term": "இயல்புக் குடியுரிமை",
+   "use_on_site": "இயல்புக் குடியுரிமை (Einbürgerung)",
+   "source": null
+  },
+  "te": {
+   "term": "సహజీకరణ పౌరసత్వం",
+   "use_on_site": "సహజీకరణ పౌరసత్వం (Einbürgerung)",
+   "source": null
+  },
+  "ml": {
+   "term": "പൗരത്വം നേടൽ",
+   "use_on_site": "പൗരത്വം നേടൽ (Einbürgerung)",
+   "source": null
+  },
+  "bn": {
+   "term": "দেশীয়করণ",
+   "use_on_site": "দেশীয়করণ (Einbürgerung)",
+   "source": null
+  },
+  "gu": {
+   "term": "નાગરિકત્વ પ્રાપ્તિ",
+   "use_on_site": "નાગરિકત્વ પ્રાપ્તિ (Einbürgerung)",
+   "source": null
+  },
+  "mr": {
+   "term": "नैसर्गिकीकरण",
+   "use_on_site": "नैसर्गिकीकरण (Einbürgerung)",
+   "source": null
+  },
+  "kn": {
+   "term": "ದೇಶೀಕರಣ",
+   "use_on_site": "ದೇಶೀಕರಣ (Einbürgerung)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਨਾਗਰਿਕਤਾ ਪ੍ਰਾਪਤੀ",
+   "use_on_site": "ਨਾਗਰਿਕਤਾ ਪ੍ਰਾਪਤੀ (Einbürgerung)",
+   "source": null
+  }
+ },
+ "health insurance": {
+  "hi": {
+   "term": "स्वास्थ्य बीमा",
+   "use_on_site": "स्वास्थ्य बीमा (Krankenkasse)",
+   "source": null
+  },
+  "ta": {
+   "term": "மருத்துவக் காப்பீடு",
+   "use_on_site": "மருத்துவக் காப்பீடு (Krankenkasse)",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%9a%e0%ae%a4%e0%af%8d%e0%ae%a4%e0%af%80%e0%ae%b8%e0%af%8d%e0%ae%95%e0%ae%b0%e0%af%8d-%e0%ae%ae%e0%ae%be%e0%ae%a8%e0%ae%bf%e0%ae%b2%e0%ae%ae%e0%af%8d-%e0%ae%aa%e0%ae%b8%e0%af%8d%e0%ae%a4%e0%ae%b0/"
+  },
+  "te": {
+   "term": "ఆరోగ్య బీమా",
+   "use_on_site": "ఆరోగ్య బీమా (Krankenkasse)",
+   "source": null
+  },
+  "ml": {
+   "term": "ആരോഗ്യ ഇൻഷുറൻസ്",
+   "use_on_site": "ആരോഗ്യ ഇൻഷുറൻസ് (Krankenkasse)",
+   "source": null
+  },
+  "bn": {
+   "term": "স্বাস্থ্য বিমা",
+   "use_on_site": "স্বাস্থ্য বিমা (Krankenkasse)",
+   "source": null
+  },
+  "gu": {
+   "term": "આરોગ્ય વીમો",
+   "use_on_site": "આરોગ્ય વીમો (Krankenkasse)",
+   "source": null
+  },
+  "mr": {
+   "term": "आरोग्य विमा",
+   "use_on_site": "आरोग्य विमा (Krankenkasse)",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0-%e0%a4%ae%e0%a5%8b%e0%a4%a6%e0%a5%80-%e0%a4%af-1521/"
+  },
+  "kn": {
+   "term": "ಆರೋಗ್ಯ ವಿಮೆ",
+   "use_on_site": "ಆರೋಗ್ಯ ವಿಮೆ (Krankenkasse)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਸਿਹਤ ਬੀਮਾ",
+   "use_on_site": "ਸਿਹਤ ਬੀਮਾ (Krankenkasse)",
+   "source": null
+  }
+ },
+ "premium": {
+  "hi": {
+   "term": "प्रीमियम",
+   "use_on_site": "प्रीमियम",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%b6%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%a8%e0%a5%8d-1268/"
+  },
+  "ta": {
+   "term": "பிரீமியம்",
+   "use_on_site": "பிரீமியம்",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%ae%e0%ae%a9%e0%ae%a4%e0%ae%bf%e0%ae%a9%e0%af%8d-%e0%ae%95%e0%af%81%e0%ae%b0%e0%ae%b2%e0%af%8d-%e0%ae%a8%e0%ae%bf%e0%ae%95%e0%ae%b4%e0%af%8d%e0%ae%9a%e0%af%8d%e0%ae%9a%e0%ae%bf%e0%ae%af-33/",
+   "previous_suggestion": "காப்பீட்டுக் கட்டணம்"
+  },
+  "te": {
+   "term": "ప్రీమియం",
+   "use_on_site": "ప్రీమియం",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%92%e0%b0%a1%e0%b0%bf%e0%b0%b6%e0%b0%be%e0%b0%b2%e0%b1%8b%e0%b0%a8%e0%b0%bf-%e0%b0%ad%e0%b1%81%e0%b0%b5%e0%b0%a8%e0%b1%87%e0%b0%b6%e0%b1%8d%e0%b0%b5%e0%b0%b0%e0%b1%8d%e0%b0%b2%e0%b1%8b-2/"
+  },
+  "ml": {
+   "term": "പ്രീമിയം",
+   "use_on_site": "പ്രീമിയം",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%a7%e0%b4%be%e0%b4%a8%e0%b4%ae%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%b0%e0%b4%bf-%e0%b4%92%e0%b4%95%e0%b5%8d%e0%b4%9f%e0%b5%8b%e0%b4%ac%e0%b5%bc-11-%e0%b4%a8/"
+  },
+  "bn": {
+   "term": "প্রিমিয়াম",
+   "use_on_site": "প্রিমিয়াম",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%aa%e0%a7%8d%e0%a6%b0%e0%a6%a7%e0%a6%be%e0%a6%a8%e0%a6%ae%e0%a6%a8%e0%a7%8d%e0%a6%a4%e0%a7%8d%e0%a6%b0%e0%a7%80-%e0%a6%ae%e0%a6%a8-%e0%a6%95%e0%a6%bf-%e0%a6%ac%e0%a6%be%e0%a6%a4-%e0%a6%8f-5/"
+  },
+  "gu": {
+   "term": "પ્રીમિયમ",
+   "use_on_site": "પ્રીમિયમ",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%b6%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%a8%e0%aa%b0%e0%ab%87%e0%aa%a8%e0%ab%8d-835/"
+  },
+  "mr": {
+   "term": "हप्ता",
+   "use_on_site": "हप्ता",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%be%e0%a4%82%e0%a4%9a%e0%a5%8d%e0%a4%af%e0%a4%be-%e0%a4%b9%e0%a4%b8%e0%a5%8d%e0%a4%a4%e0%a5%87-%e0%a4%97-5/"
+  },
+  "kn": {
+   "term": "ಪ್ರೀಮಿಯಂ",
+   "use_on_site": "ಪ್ರೀಮಿಯಂ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%92%e0%b2%a1%e0%b2%bf%e0%b2%b6%e0%b2%be%e0%b2%a6-%e0%b2%ad%e0%b3%81%e0%b2%b5%e0%b2%a8%e0%b3%87%e0%b2%b6%e0%b3%8d%e0%b2%b5%e0%b2%b0%e0%b2%a6%e0%b2%b2%e0%b3%8d%e0%b2%b2%e0%b2%bf-%e0%b2%86%e0%b2%b0/"
+  },
+  "pa": {
+   "term": "ਪ੍ਰੀਮੀਅਮ",
+   "use_on_site": "ਪ੍ਰੀਮੀਅਮ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%b8%e0%a8%bc%e0%a9%8d%e0%a8%b0%e0%a9%80-%e0%a8%a8%e0%a8%b0%e0%a9%87%e0%a8%82%e0%a8%a6-736/"
+  }
+ },
+ "deductible": {
+  "hi": {
+   "term": "कटौती योग्य राशि",
+   "use_on_site": "कटौती योग्य राशि (Franchise)",
+   "source": null
+  },
+  "ta": {
+   "term": "கழிவுத் தொகை",
+   "use_on_site": "கழிவுத் தொகை (Franchise)",
+   "source": null
+  },
+  "te": {
+   "term": "మినహాయింపు మొత్తం",
+   "use_on_site": "మినహాయింపు మొత్తం (Franchise)",
+   "source": null
+  },
+  "ml": {
+   "term": "കിഴിവ് തുക",
+   "use_on_site": "കിഴിവ് തുക (Franchise)",
+   "source": null
+  },
+  "bn": {
+   "term": "ডিডাক্টিবল",
+   "use_on_site": "ডিডাক্টিবল (Franchise)",
+   "source": null
+  },
+  "gu": {
+   "term": "કપાતપાત્ર રકમ",
+   "use_on_site": "કપાતપાત્ર રકમ (Franchise)",
+   "source": null
+  },
+  "mr": {
+   "term": "वजावट रक्कम",
+   "use_on_site": "वजावट रक्कम (Franchise)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಕಡಿತ ಮೊತ್ತ",
+   "use_on_site": "ಕಡಿತ ಮೊತ್ತ (Franchise)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਕਟੌਤੀਯੋਗ ਰਕਮ",
+   "use_on_site": "ਕਟੌਤੀਯੋਗ ਰਕਮ (Franchise)",
+   "source": null
+  }
+ },
+ "insurance policy": {
+  "hi": {
+   "term": "बीमा पॉलिसी",
+   "use_on_site": "बीमा पॉलिसी",
+   "source": null
+  },
+  "ta": {
+   "term": "காப்பீட்டுப் பாலிசி",
+   "use_on_site": "காப்பீட்டுப் பாலிசி",
+   "source": null
+  },
+  "te": {
+   "term": "బీమా పాలసీ",
+   "use_on_site": "బీమా పాలసీ",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%ac%e0%b1%86%e0%b0%82%e0%b0%97%e0%b0%b3%e0%b1%82%e0%b0%b0%e0%b1%81%e0%b0%b2%e0%b1%8b-%e0%b0%b5%e0%b0%bf%e0%b0%b5%e0%b0%bf%e0%b0%a7-%e0%b0%85%e0%b0%ad%e0%b0%bf%e0%b0%b5%e0%b1%83%e0%b0%a6%e0%b1%8d/"
+  },
+  "ml": {
+   "term": "ഇൻഷുറൻസ് പോളിസി",
+   "use_on_site": "ഇൻഷുറൻസ് പോളിസി",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%a7%e0%b4%be%e0%b4%a8%e0%b4%ae%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%b0%e0%b4%bf-%e0%b4%b6%e0%b5%8d%e0%b4%b0%e0%b5%80-%e0%b4%a8%e0%b4%b0%e0%b5%87%e0%b4%a8-442/"
+  },
+  "bn": {
+   "term": "বিমা পলিসি",
+   "use_on_site": "বিমা পলিসি",
+   "source": null
+  },
+  "gu": {
+   "term": "વીમા પૉલિસી",
+   "use_on_site": "વીમા પૉલિસી",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%95%e0%ab%87%e0%aa%ac%e0%aa%bf%e0%aa%a8%e0%ab%87%e0%aa%9f%e0%ab%87-%e0%aa%86%e0%aa%af%e0%ab%81%e0%aa%b7%e0%ab%8d%e0%aa%ae%e0%aa%be%e0%aa%a8-%e0%aa%ad%e0%aa%be%e0%aa%b0%e0%aa%a4-%e0%aa%aa/",
+   "previous_suggestion": "વીમા પોલિસી"
+  },
+  "mr": {
+   "term": "विमा पॉलिसी",
+   "use_on_site": "विमा पॉलिसी",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%ae%e0%a4%bf%e0%a4%9d%e0%a5%8b%e0%a4%b0%e0%a4%be%e0%a4%ae%e0%a4%ae%e0%a4%a7%e0%a5%8d%e0%a4%af%e0%a5%87-%e0%a4%b5%e0%a4%bf%e0%a4%95%e0%a4%be%e0%a4%b8%e0%a4%95%e0%a4%be%e0%a4%b0%e0%a5%8d%e0%a4%af/"
+  },
+  "kn": {
+   "term": "ವಿಮಾ ಪಾಲಿಸಿ",
+   "use_on_site": "ವಿಮಾ ಪಾಲಿಸಿ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਬੀਮਾ ਪਾਲਿਸੀ",
+   "use_on_site": "ਬੀਮਾ ਪਾਲਿਸੀ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%b8%e0%a8%bc%e0%a9%8d%e0%a8%b0%e0%a9%80-%e0%a8%a8%e0%a8%b0%e0%a9%87%e0%a8%82%e0%a8%a6-412/"
+  }
+ },
+ "accident insurance": {
+  "hi": {
+   "term": "दुर्घटना बीमा",
+   "use_on_site": "दुर्घटना बीमा (UVG)",
+   "source": null
+  },
+  "ta": {
+   "term": "விபத்துக் காப்பீடு",
+   "use_on_site": "விபத்துக் காப்பீடு (UVG)",
+   "source": null
+  },
+  "te": {
+   "term": "ప్రమాద బీమా",
+   "use_on_site": "ప్రమాద బీమా (UVG)",
+   "source": null
+  },
+  "ml": {
+   "term": "അപകട ഇൻഷുറൻസ്",
+   "use_on_site": "അപകട ഇൻഷുറൻസ് (UVG)",
+   "source": null
+  },
+  "bn": {
+   "term": "দুর্ঘটনা বিমা",
+   "use_on_site": "দুর্ঘটনা বিমা (UVG)",
+   "source": null
+  },
+  "gu": {
+   "term": "અકસ્માત વીમો",
+   "use_on_site": "અકસ્માત વીમો (UVG)",
+   "source": null
+  },
+  "mr": {
+   "term": "अपघात विमा",
+   "use_on_site": "अपघात विमा (UVG)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಅಪಘಾತ ವಿಮೆ",
+   "use_on_site": "ಅಪಘಾತ ವಿಮೆ (UVG)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਦੁਰਘਟਨਾ ਬੀਮਾ",
+   "use_on_site": "ਦੁਰਘਟਨਾ ਬੀਮਾ (UVG)",
+   "source": null
+  }
+ },
+ "household insurance": {
+  "hi": {
+   "term": "गृह सामग्री बीमा",
+   "use_on_site": "गृह सामग्री बीमा (Hausrat)",
+   "source": null
+  },
+  "ta": {
+   "term": "வீட்டுப் பொருள் காப்பீடு",
+   "use_on_site": "வீட்டுப் பொருள் காப்பீடு (Hausrat)",
+   "source": null
+  },
+  "te": {
+   "term": "గృహోపకరణ బీమా",
+   "use_on_site": "గృహోపకరణ బీమా (Hausrat)",
+   "source": null
+  },
+  "ml": {
+   "term": "വീട്ടുപകരണ ഇൻഷുറൻസ്",
+   "use_on_site": "വീട്ടുപകരണ ഇൻഷുറൻസ് (Hausrat)",
+   "source": null
+  },
+  "bn": {
+   "term": "গৃহসামগ্রী বিমা",
+   "use_on_site": "গৃহসামগ্রী বিমা (Hausrat)",
+   "source": null
+  },
+  "gu": {
+   "term": "ઘરવખરી વીમો",
+   "use_on_site": "ઘરવખરી વીમો (Hausrat)",
+   "source": null
+  },
+  "mr": {
+   "term": "घरगुती सामान विमा",
+   "use_on_site": "घरगुती सामान विमा (Hausrat)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಗೃಹೋಪಯೋಗಿ ವಿಮೆ",
+   "use_on_site": "ಗೃಹೋಪಯೋಗಿ ವಿಮೆ (Hausrat)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਘਰੇਲੂ ਸਮਾਨ ਬੀਮਾ",
+   "use_on_site": "ਘਰੇਲੂ ਸਮਾਨ ਬੀਮਾ (Hausrat)",
+   "source": null
+  }
+ },
+ "liability insurance": {
+  "hi": {
+   "term": "दायित्व बीमा",
+   "use_on_site": "दायित्व बीमा (Haftpflicht)",
+   "source": null
+  },
+  "ta": {
+   "term": "பொறுப்புக் காப்பீடு",
+   "use_on_site": "பொறுப்புக் காப்பீடு (Haftpflicht)",
+   "source": null
+  },
+  "te": {
+   "term": "బాధ్యత బీమా",
+   "use_on_site": "బాధ్యత బీమా (Haftpflicht)",
+   "source": null
+  },
+  "ml": {
+   "term": "ബാധ്യതാ ഇൻഷുറൻസ്",
+   "use_on_site": "ബാധ്യതാ ഇൻഷുറൻസ് (Haftpflicht)",
+   "source": null
+  },
+  "bn": {
+   "term": "দায় বিমা",
+   "use_on_site": "দায় বিমা (Haftpflicht)",
+   "source": null
+  },
+  "gu": {
+   "term": "જવાબદારી વીમો",
+   "use_on_site": "જવાબદારી વીમો (Haftpflicht)",
+   "source": null
+  },
+  "mr": {
+   "term": "दायित्व विमा",
+   "use_on_site": "दायित्व विमा (Haftpflicht)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಹೊಣೆಗಾರಿಕೆ ವಿಮೆ",
+   "use_on_site": "ಹೊಣೆಗಾರಿಕೆ ವಿಮೆ (Haftpflicht)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਦੇਣਦਾਰੀ ਬੀਮਾ",
+   "use_on_site": "ਦੇਣਦਾਰੀ ਬੀਮਾ (Haftpflicht)",
+   "source": null
+  }
+ },
+ "pension": {
+  "hi": {
+   "term": "पेंशन",
+   "use_on_site": "पेंशन (AHV/AVS)",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%95%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a5%80%e0%a4%af-%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%b7%e0%a4%a6-%e0%a4%95%e0%a5%87-2/"
+  },
+  "ta": {
+   "term": "ஓய்வூதியம்",
+   "use_on_site": "ஓய்வூதியம் (AHV/AVS)",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%87%e0%ae%a8%e0%af%8d%e0%ae%a4%e0%ae%bf%e0%ae%af-%e0%ae%a4%e0%af%8a%e0%ae%b4%e0%ae%bf%e0%ae%b2%e0%ae%be%e0%ae%b3%e0%ae%b0%e0%af%8d%e0%ae%95%e0%ae%b3%e0%af%81%e0%ae%95%e0%af%8d%e0%ae%95%e0%ae%be/"
+  },
+  "te": {
+   "term": "పింఛను",
+   "use_on_site": "పింఛను (AHV/AVS)",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%a6%e0%b1%87%e0%b0%b6-%e0%b0%95%e0%b0%be%e0%b0%b0%e0%b1%8d%e0%b0%ae%e0%b0%bf%e0%b0%95-%e0%b0%b5%e0%b0%b0%e0%b1%8d%e0%b0%97%e0%b0%be%e0%b0%a8%e0%b0%bf%e0%b0%95%e0%b0%bf-%e0%b0%b8%e0%b0%be/"
+  },
+  "ml": {
+   "term": "പെൻഷൻ",
+   "use_on_site": "പെൻഷൻ (AHV/AVS)",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%87%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%af%e0%b4%af%e0%b4%bf%e0%b4%b2%e0%b5%86-%e0%b4%a4%e0%b5%8a%e0%b4%b4%e0%b4%bf%e0%b4%b2%e0%b4%be%e0%b4%b3%e0%b4%bf%e0%b4%95%e0%b5%be%e0%b4%95%e0%b5%8d/"
+  },
+  "bn": {
+   "term": "পেনশন",
+   "use_on_site": "পেনশন (AHV/AVS)",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%95%e0%a7%87%e0%a6%a8%e0%a7%8d%e0%a6%a6%e0%a7%8d%e0%a6%b0%e0%a6%bf%e0%a6%af%e0%a6%bc-%e0%a6%ae%e0%a6%a8%e0%a7%8d%e0%a6%a4%e0%a7%8d%e0%a6%b0%e0%a6%bf%e0%a6%b8%e0%a6%ad%e0%a6%be%e0%a6%b0-%e0%a6%ac/"
+  },
+  "gu": {
+   "term": "પેન્શન",
+   "use_on_site": "પેન્શન (AHV/AVS)",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/portfolios-of-the-union-council-of-ministers-3/"
+  },
+  "mr": {
+   "term": "निवृत्तीवेतन",
+   "use_on_site": "निवृत्तीवेतन (AHV/AVS)",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%95%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a5%80%e0%a4%af-%e0%a4%96%e0%a4%be%e0%a4%a4%e0%a5%87%e0%a4%a8%e0%a4%bf%e0%a4%b9%e0%a4%be%e0%a4%af-%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0/"
+  },
+  "kn": {
+   "term": "ಪಿಂಚಣಿ",
+   "use_on_site": "ಪಿಂಚಣಿ (AHV/AVS)",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%95%e0%b3%87%e0%b2%82%e0%b2%a6%e0%b3%8d%e0%b2%b0%e0%b3%80%e0%b2%af-%e0%b2%ae%e0%b2%82%e0%b2%a4%e0%b3%8d%e0%b2%b0%e0%b2%bf-%e0%b2%aa%e0%b2%b0%e0%b2%bf%e0%b2%b7%e0%b2%a6%e0%b3%8d-%e0%b2%b5/"
+  },
+  "pa": {
+   "term": "ਪੈਨਸ਼ਨ",
+   "use_on_site": "ਪੈਨਸ਼ਨ (AHV/AVS)",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%95%e0%a9%87%e0%a8%82%e0%a8%a6%e0%a8%b0%e0%a9%80-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%ae%e0%a9%b0%e0%a8%a1%e0%a8%b2-%e0%a8%a6%e0%a9%87-%e0%a8%b5%e0%a8%bf%e0%a8%ad%e0%a8%be/"
+  }
+ },
+ "provident fund / pension fund": {
+  "hi": {
+   "term": "भविष्य निधि",
+   "use_on_site": "भविष्य निधि (Pensionskasse / BVG)",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%a8%e0%a5%87-%e0%a4%a6%e0%a5%87%e0%a4%b6-%e0%a4%95%e0%a5%87-%e0%a4%95%e0%a4%be-2/"
+  },
+  "ta": {
+   "term": "வருங்கால வைப்பு நிதி",
+   "use_on_site": "வருங்கால வைப்பு நிதி (Pensionskasse / BVG)",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%87%e0%ae%a8%e0%af%8d%e0%ae%a4%e0%ae%bf%e0%ae%af-%e0%ae%a4%e0%af%8a%e0%ae%b4%e0%ae%bf%e0%ae%b2%e0%ae%be%e0%ae%b3%e0%ae%b0%e0%af%8d%e0%ae%95%e0%ae%b3%e0%af%81%e0%ae%95%e0%af%8d%e0%ae%95%e0%ae%be/"
+  },
+  "te": {
+   "term": "భవిష్య నిధి",
+   "use_on_site": "భవిష్య నిధి (Pensionskasse / BVG)",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%a6%e0%b1%87%e0%b0%b6-%e0%b0%95%e0%b0%be%e0%b0%b0%e0%b1%8d%e0%b0%ae%e0%b0%bf%e0%b0%95-%e0%b0%b5%e0%b0%b0%e0%b1%8d%e0%b0%97%e0%b0%be%e0%b0%a8%e0%b0%bf%e0%b0%95%e0%b0%bf-%e0%b0%b8%e0%b0%be/"
+  },
+  "ml": {
+   "term": "പ്രൊവിഡന്റ് ഫണ്ട്",
+   "use_on_site": "പ്രൊവിഡന്റ് ഫണ്ട് (Pensionskasse / BVG)",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%87%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%af%e0%b4%af%e0%b4%bf%e0%b4%b2%e0%b5%86-%e0%b4%a4%e0%b5%8a%e0%b4%b4%e0%b4%bf%e0%b4%b2%e0%b4%be%e0%b4%b3%e0%b4%bf%e0%b4%95%e0%b5%be%e0%b4%95%e0%b5%8d/",
+   "previous_suggestion": "പ്രോവിഡന്റ് ഫണ്ട്"
+  },
+  "bn": {
+   "term": "ভবিষ্যনিধি",
+   "use_on_site": "ভবিষ্যনিধি (Pensionskasse / BVG)",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%95%e0%a7%87%e0%a6%a8%e0%a7%8d%e0%a6%a6%e0%a7%8d%e0%a6%b0%e0%a7%80%e0%a7%9f-%e0%a6%ae%e0%a6%a8%e0%a7%8d%e0%a6%a4%e0%a7%8d%e0%a6%b0%e0%a6%bf%e0%a6%b8%e0%a6%ad%e0%a6%be-%e0%a6%87%e0%a6%aa%e0%a6%bf/"
+  },
+  "gu": {
+   "term": "પ્રોવિડન્ટ ફંડ",
+   "use_on_site": "પ્રોવિડન્ટ ફંડ (Pensionskasse / BVG)",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0%e0%ab%80%e0%aa%8f-%e0%aa%ad%e0%aa%be%e0%aa%b0%e0%aa%a4%e0%aa%a8%e0%aa%be-%e0%aa%95%e0%aa%be%e0%aa%b0/",
+   "previous_suggestion": "ભવિષ્ય નિધિ"
+  },
+  "mr": {
+   "term": "भविष्य निर्वाह निधी",
+   "use_on_site": "भविष्य निर्वाह निधी (Pensionskasse / BVG)",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%be%e0%a4%82%e0%a4%a8%e0%a5%80-%e0%a4%ad%e0%a4%be%e0%a4%b0%e0%a4%a4%e0%a4%be%e0%a4%a4%e0%a5%80%e0%a4%b2/"
+  },
+  "kn": {
+   "term": "ಭವಿಷ್ಯ ನಿಧಿ",
+   "use_on_site": "ಭವಿಷ್ಯ ನಿಧಿ (Pensionskasse / BVG)",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%ad%e0%b2%be%e0%b2%b0%e0%b2%a4%e0%b2%a6-%e0%b2%95%e0%b2%be%e0%b2%b0%e0%b3%8d%e0%b2%af%e0%b2%aa%e0%b2%a1%e0%b3%86%e0%b2%97%e0%b3%86-%e0%b2%b8%e0%b2%be%e0%b2%ae%e0%b2%be%e0%b2%9c%e0%b2%bf%e0%b2%95/"
+  },
+  "pa": {
+   "term": "ਪ੍ਰਾਵੀਡੈਂਟ ਫੰਡ",
+   "use_on_site": "ਪ੍ਰਾਵੀਡੈਂਟ ਫੰਡ (Pensionskasse / BVG)",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%b2%e0%a9%8b%e0%a8%95-%e0%a8%b8%e0%a8%ad%e0%a8%be-%e0%a8%b5%e0%a8%bf%e0%a9%b1%e0%a8%9a-%e0%a8%b0%e0%a8%be%e0%a8%b6%e0%a8%9f%e0%a8%b0%e0%a8%aa%e0%a8%a4%e0%a9%80-%e0%a8%a6%e0%a9%87-%e0%a8%b8/"
+  }
+ },
+ "tax": {
+  "hi": {
+   "term": "कर",
+   "use_on_site": "कर",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%95%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a5%80%e0%a4%af-%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%b0%e0%a4%bf%e0%a4%b7%e0%a4%a6-%e0%a4%95%e0%a5%87-2/"
+  },
+  "ta": {
+   "term": "வரி",
+   "use_on_site": "வரி",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%ae%e0%ae%95%e0%ae%b3%e0%ae%bf%e0%ae%b0%e0%af%8d-%e0%ae%87%e0%ae%9f%e0%ae%92%e0%ae%a4%e0%af%81%e0%ae%95%e0%af%8d%e0%ae%95%e0%af%80%e0%ae%9f%e0%af%8d%e0%ae%9f%e0%af%88-%e0%ae%a8%e0%af%8b%e0%ae%95/"
+  },
+  "te": {
+   "term": "పన్ను",
+   "use_on_site": "పన్ను",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%b8%e0%b1%8d%e0%b0%a5%e0%b0%bf%e0%b0%b0%e0%b0%ae%e0%b1%88%e0%b0%a8-%e0%b0%b8%e0%b0%82%e0%b0%b8%e0%b1%8d%e0%b0%95%e0%b0%b0%e0%b0%a3%e0%b0%b2%e0%b1%81-%e0%b0%aa%e0%b1%86%e0%b0%9f%e0%b1%8d/"
+  },
+  "ml": {
+   "term": "നികുതി",
+   "use_on_site": "നികുതി",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%b8%e0%b5%81%e0%b4%b8%e0%b5%8d%e0%b4%a5%e0%b4%bf%e0%b4%b0%e0%b4%ae%e0%b4%be%e0%b4%af-%e0%b4%aa%e0%b4%b0%e0%b4%bf%e0%b4%b7%e0%b5%8d%e0%b4%95%e0%b4%be%e0%b4%b0%e0%b4%99%e0%b5%8d%e0%b4%99%e0%b4%b3/"
+  },
+  "bn": {
+   "term": "কর",
+   "use_on_site": "কর",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%95%e0%a7%87%e0%a6%a8%e0%a7%8d%e0%a6%a6%e0%a7%8d%e0%a6%b0%e0%a6%bf%e0%a6%af%e0%a6%bc-%e0%a6%ae%e0%a6%a8%e0%a7%8d%e0%a6%a4%e0%a7%8d%e0%a6%b0%e0%a6%bf%e0%a6%b8%e0%a6%ad%e0%a6%be%e0%a6%b0-%e0%a6%ac/"
+  },
+  "gu": {
+   "term": "કર",
+   "use_on_site": "કર",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/portfolios-of-the-union-council-of-ministers-3/"
+  },
+  "mr": {
+   "term": "कर",
+   "use_on_site": "कर",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%95%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a5%80%e0%a4%af-%e0%a4%96%e0%a4%be%e0%a4%a4%e0%a5%87%e0%a4%a8%e0%a4%bf%e0%a4%b9%e0%a4%be%e0%a4%af-%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0/"
+  },
+  "kn": {
+   "term": "ತೆರಿಗೆ",
+   "use_on_site": "ತೆರಿಗೆ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%a8%e0%b2%bf%e0%b2%b0%e0%b2%82%e0%b2%a4%e0%b2%b0-%e0%b2%b8%e0%b3%81%e0%b2%a7%e0%b2%be%e0%b2%b0%e0%b2%a3%e0%b3%86%e0%b2%97%e0%b2%b3%e0%b3%81-%e0%b2%ae%e0%b2%a4%e0%b3%8d%e0%b2%a4%e0%b3%81/"
+  },
+  "pa": {
+   "term": "ਟੈਕਸ",
+   "use_on_site": "ਟੈਕਸ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%a8%e0%a9%87-%e0%a8%a8%e0%a8%bf%e0%a8%b0%e0%a9%b0%e0%a8%a4%e0%a8%b0-%e0%a8%b8%e0%a9%81/"
+  }
+ },
+ "income tax": {
+  "hi": {
+   "term": "आयकर",
+   "use_on_site": "आयकर",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%b6%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%a8%e0%a5%8d-1297/"
+  },
+  "ta": {
+   "term": "வருமானவரி",
+   "use_on_site": "வருமானவரி",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%ae%e0%ae%a4%e0%af%8d%e0%ae%a4%e0%ae%bf%e0%ae%af%e0%ae%aa%e0%af%8d-%e0%ae%aa%e0%ae%bf%e0%ae%b0%e0%ae%a4%e0%af%87%e0%ae%9a-%e0%ae%b5%e0%af%87%e0%ae%b2%e0%af%88%e0%ae%b5%e0%ae%be%e0%ae%af%e0%af%8d/",
+   "previous_suggestion": "வருமான வரி"
+  },
+  "te": {
+   "term": "ఆదాయపు పన్ను",
+   "use_on_site": "ఆదాయపు పన్ను",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%a2%e0%b0%bf%e0%b0%b2%e0%b1%8d%e0%b0%b2%e0%b1%80%e0%b0%b2%e0%b1%8b-%e0%b0%ab%e0%b0%bf%e0%b0%95%e0%b1%8d%e0%b0%95%e0%b1%80-%e0%b0%b5%e0%b0%be%e0%b0%b0%e0%b1%8d%e0%b0%b7%e0%b0%bf%e0%b0%95/"
+  },
+  "ml": {
+   "term": "ആദായനികുതി",
+   "use_on_site": "ആദായനികുതി",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%a7%e0%b4%be%e0%b4%a8%e0%b4%ae%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%b0%e0%b4%bf-%e0%b4%b6%e0%b5%8d%e0%b4%b0%e0%b5%80-%e0%b4%a8%e0%b4%b0%e0%b5%87%e0%b4%a8-442/",
+   "previous_suggestion": "ആദായ നികുതി"
+  },
+  "bn": {
+   "term": "আয়কর",
+   "use_on_site": "আয়কর",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%a6%e0%a6%bf%e0%a6%b2%e0%a7%8d%e0%a6%b2%e0%a6%bf%e0%a6%a4%e0%a7%87-ficci-%e0%a6%b0-%e0%a6%ac%e0%a6%be%e0%a6%b0%e0%a7%8d%e0%a6%b7%e0%a6%bf%e0%a6%95-%e0%a6%b8%e0%a6%be%e0%a6%a7%e0%a6%be%e0%a6%b0/"
+  },
+  "gu": {
+   "term": "આવકવેરો",
+   "use_on_site": "આવકવેરો",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%a6%e0%aa%bf%e0%aa%b2%e0%ab%8d%e0%aa%b9%e0%ab%80%e0%aa%ae%e0%aa%be%e0%aa%82-ficci%e0%aa%a8%e0%ab%80-%e0%aa%b5%e0%aa%be%e0%aa%b0%e0%ab%8d%e0%aa%b7%e0%aa%bf%e0%aa%95-%e0%aa%b8%e0%aa%be%e0%aa%ae/"
+  },
+  "mr": {
+   "term": "आयकर",
+   "use_on_site": "आयकर",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%87%e0%a4%95%e0%a5%8b%e0%a4%a8%e0%a5%89%e0%a4%ae%e0%a4%bf%e0%a4%95-%e0%a4%9f%e0%a4%be%e0%a4%87%e0%a4%ae%e0%a5%8d%e0%a4%b8-%e0%a4%b5%e0%a4%b0%e0%a5%8d%e0%a4%b2%e0%a5%8d%e0%a4%a1-%e0%a4%b2-4/"
+  },
+  "kn": {
+   "term": "ಆದಾಯ ತೆರಿಗೆ",
+   "use_on_site": "ಆದಾಯ ತೆರಿಗೆ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%a6%e0%b3%86%e0%b2%b9%e0%b2%b2%e0%b2%bf%e0%b2%af%e0%b2%b2%e0%b3%8d%e0%b2%b2%e0%b2%bf-%e0%b2%a8%e0%b2%a1%e0%b3%86%e0%b2%a6-%e0%b2%8e%e0%b2%ab%e0%b3%8d%e0%b2%90%e0%b2%b8%e0%b2%bf%e0%b2%b8/"
+  },
+  "pa": {
+   "term": "ਇਨਕਮ ਟੈਕਸ",
+   "use_on_site": "ਇਨਕਮ ਟੈਕਸ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%a6%e0%a8%bf%e0%a9%b1%e0%a8%b2%e0%a9%80-%e0%a8%b5%e0%a8%bf%e0%a9%b1%e0%a8%9a-%e0%a8%ab%e0%a8%bf%e0%a9%b1%e0%a8%95%e0%a9%80-%e0%a8%a6%e0%a9%80-%e0%a8%b8%e0%a8%be%e0%a8%b2%e0%a8%be%e0%a8%a8/",
+   "previous_suggestion": "ਆਮਦਨ ਕਰ"
+  }
+ },
+ "withholding tax/TDS": {
+  "hi": {
+   "term": "टीडीएस (TDS)",
+   "use_on_site": "टीडीएस (TDS / Quellensteuer)",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%b6%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%a8%e0%a5%8d-1290/",
+   "previous_suggestion": "स्रोत पर कर कटौती (TDS)",
+   "note": "verified string 'टीडीएस' on source"
+  },
+  "ta": {
+   "term": "டிடிஎஸ் (TDS)",
+   "use_on_site": "டிடிஎஸ் (TDS / Quellensteuer)",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%95%e0%af%81%e0%ae%9c%e0%ae%b0%e0%ae%be%e0%ae%a4%e0%af%8d-%e0%ae%ae%e0%ae%be%e0%ae%a8%e0%ae%bf%e0%ae%b2%e0%ae%ae%e0%af%8d-%e0%ae%b9%e0%ae%a9%e0%af%8d%e0%ae%9a%e0%ae%be%e0%ae%b2%e0%af%8d%e0%ae%aa/",
+   "previous_suggestion": "மூலத்தில் வரிப் பிடித்தம் (TDS)",
+   "note": "verified string 'டிடிஎஸ்' on source"
+  },
+  "te": {
+   "term": "టీడీఎస్ (TDS)",
+   "use_on_site": "టీడీఎస్ (TDS / Quellensteuer)",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%95%e0%b0%b0%e0%b1%8d%e0%b0%a3%e0%b0%be%e0%b0%9f%e0%b0%95%e0%b0%b2%e0%b1%8b%e0%b0%a8%e0%b0%bf-%e0%b0%ac%e0%b1%86%e0%b0%82%e0%b0%97%e0%b0%b3%e0%b1%82%e0%b0%b0%e0%b1%81%e0%b0%b2%e0%b1%8b-%e0%b0%b0/",
+   "previous_suggestion": "మూలం వద్ద పన్ను కోత (TDS)",
+   "note": "verified string 'టీడీఎస్' on source"
+  },
+  "ml": {
+   "term": "ടിഡിഎസ് (TDS)",
+   "use_on_site": "ടിഡിഎസ് (TDS / Quellensteuer)",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%a7%e0%b4%be%e0%b4%a8%e0%b4%ae%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%b0%e0%b4%bf-%e0%b4%b6%e0%b5%8d%e0%b4%b0%e0%b5%80-%e0%b4%a8%e0%b4%b0%e0%b5%87%e0%b4%a8-442/",
+   "previous_suggestion": "ഉറവിടത്തിൽ നികുതി കിഴിവ് (TDS)",
+   "note": "verified string 'ടിഡിഎസ്' on source"
+  },
+  "bn": {
+   "term": "টিডিএস (TDS)",
+   "use_on_site": "টিডিএস (TDS / Quellensteuer)",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%ac%e0%a7%87%e0%a6%99%e0%a7%8d%e0%a6%97%e0%a6%be%e0%a6%b2%e0%a7%81%e0%a6%b0%e0%a7%81%e0%a6%a4%e0%a7%87-%e0%a6%ac%e0%a6%bf%e0%a6%ad%e0%a6%bf%e0%a6%a8%e0%a7%8d%e0%a6%a8-%e0%a6%89%e0%a6%a8-2/",
+   "previous_suggestion": "উৎসে কর কর্তন (TDS)",
+   "note": "verified string 'টিডিএস' on source"
+  },
+  "gu": {
+   "term": "ટીડીએસ (TDS)",
+   "use_on_site": "ટીડીએસ (TDS / Quellensteuer)",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%ac%e0%ab%87%e0%aa%82%e0%aa%97%e0%aa%b2%e0%ab%81%e0%aa%b0%e0%ab%81%e0%aa%ae%e0%aa%be%e0%aa%82-%e0%aa%b5%e0%aa%bf%e0%aa%b5%e0%aa%bf%e0%aa%a7-%e0%aa%b5%e0%aa%bf%e0%aa%95%e0%aa%be%e0%aa%b8-2/",
+   "previous_suggestion": "સ્ત્રોત પર કર કપાત (TDS)",
+   "note": "verified string 'ટીડીએસ' on source"
+  },
+  "mr": {
+   "term": "टीडीएस (TDS)",
+   "use_on_site": "टीडीएस (TDS / Quellensteuer)",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0-%e0%a4%ae%e0%a5%8b%e0%a4%a6%e0%a5%80-%e0%a4%af-1521/",
+   "previous_suggestion": "उद्गम कर कपात (TDS)",
+   "note": "verified string 'टीडीएस' on source"
+  },
+  "kn": {
+   "term": "ಟಿಡಿಎಸ್ (TDS)",
+   "use_on_site": "ಟಿಡಿಎಸ್ (TDS / Quellensteuer)",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%95%e0%b2%b0%e0%b3%8d%e0%b2%a8%e0%b2%be%e0%b2%9f%e0%b2%95%e0%b2%a6-%e0%b2%ac%e0%b3%86%e0%b2%82%e0%b2%97%e0%b2%b3%e0%b3%82%e0%b2%b0%e0%b2%bf%e0%b2%a8%e0%b2%b2%e0%b3%8d%e0%b2%b2%e0%b2%bf-%e2%82%b9/",
+   "previous_suggestion": "ಮೂಲದಲ್ಲಿ ತೆರಿಗೆ ಕಡಿತ (TDS)",
+   "note": "verified string 'ಟಿಡಿಎಸ್' on source"
+  },
+  "pa": {
+   "term": "ਟੀਡੀਐੱਸ (TDS)",
+   "use_on_site": "ਟੀਡੀਐੱਸ (TDS / Quellensteuer)",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%b8%e0%a8%bc%e0%a9%8d%e0%a8%b0%e0%a9%80-%e0%a8%a8%e0%a8%b0%e0%a9%87%e0%a8%82%e0%a8%a6-741/",
+   "previous_suggestion": "ਸਰੋਤ ‘ਤੇ ਟੈਕਸ ਕਟੌਤੀ (TDS)",
+   "note": "verified string 'ਟੀਡੀਐੱਸ' on source"
+  }
+ },
+ "tax return": {
+  "hi": {
+   "term": "आयकर रिटर्न",
+   "use_on_site": "आयकर रिटर्न (Steuererklärung)",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%b6%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%a8%e0%a5%8d-1297/",
+   "previous_suggestion": "आयकर विवरणी"
+  },
+  "ta": {
+   "term": "வருமான வரி தாக்கல்",
+   "use_on_site": "வருமான வரி தாக்கல் (Steuererklärung)",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%a4%e0%af%87%e0%ae%9a%e0%ae%bf%e0%ae%af-%e0%ae%b5%e0%ae%bf%e0%ae%b0%e0%af%81%e0%ae%a4%e0%af%81-%e0%ae%aa%e0%af%86%e0%ae%b1%e0%af%8d%e0%ae%b1-%e0%ae%86%e0%ae%9a%e0%ae%bf%e0%ae%b0%e0%ae%bf-2/",
+   "previous_suggestion": "வருமான வரி கணக்கு"
+  },
+  "te": {
+   "term": "పన్ను రిటర్న్",
+   "use_on_site": "పన్ను రిటర్న్ (Steuererklärung)",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%a8%e0%b1%8d%e0%b0%af%e0%b1%82%e0%b0%a2%e0%b0%bf%e0%b0%b2%e0%b1%8d%e0%b0%b2%e0%b1%80%e0%b0%b2%e0%b1%8b-%e0%b0%a8%e0%b0%bf%e0%b0%b0%e0%b1%8d%e0%b0%b5%e0%b0%b9%e0%b0%bf%e0%b0%82%e0%b0%9a-2/"
+  },
+  "ml": {
+   "term": "നികുതി റിട്ടേൺ",
+   "use_on_site": "നികുതി റിട്ടേൺ (Steuererklärung)",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/2025-%e0%b4%b2%e0%b5%86-tv9-%e0%b4%89%e0%b4%9a%e0%b5%8d%e0%b4%9a%e0%b4%95%e0%b5%8b%e0%b4%9f%e0%b4%bf%e0%b4%af%e0%b4%bf%e0%b5%bd-%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%a7%e0%b4%be%e0%b4%a8%e0%b4%ae%e0%b4%a8/"
+  },
+  "bn": {
+   "term": "আয়কর রিটার্ন",
+   "use_on_site": "আয়কর রিটার্ন (Steuererklärung)",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%a6%e0%a6%bf%e0%a6%b2%e0%a7%8d%e0%a6%b2%e0%a6%bf%e0%a6%a4%e0%a7%87-ficci-%e0%a6%b0-%e0%a6%ac%e0%a6%be%e0%a6%b0%e0%a7%8d%e0%a6%b7%e0%a6%bf%e0%a6%95-%e0%a6%b8%e0%a6%be%e0%a6%a7%e0%a6%be%e0%a6%b0/",
+   "previous_suggestion": "কর রিটার্ন"
+  },
+  "gu": {
+   "term": "આવકવેરા રિટર્ન",
+   "use_on_site": "આવકવેરા રિટર્ન (Steuererklärung)",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%b6%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%a8%e0%aa%b0%e0%ab%87%e0%aa%a8%e0%ab%8d-477/",
+   "previous_suggestion": "કર રિટર્ન"
+  },
+  "mr": {
+   "term": "प्राप्तिकर विवरणपत्र",
+   "use_on_site": "प्राप्तिकर विवरणपत्र (Steuererklärung)",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0-%e0%a4%ae%e0%a5%8b%e0%a4%a6%e0%a5%80-%e0%a4%af-868/",
+   "previous_suggestion": "कर विवरणपत्र"
+  },
+  "kn": {
+   "term": "ಆದಾಯ ತೆರಿಗೆ ರಿಟರ್ನ್",
+   "use_on_site": "ಆದಾಯ ತೆರಿಗೆ ರಿಟರ್ನ್ (Steuererklärung)",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%8e%e0%b2%95%e0%b2%a8%e0%b2%be%e0%b2%ae%e0%b2%bf%e0%b2%95%e0%b3%8d-%e0%b2%9f%e0%b3%88%e0%b2%ae%e0%b3%8d%e0%b2%b8%e0%b3%8d-%e0%b2%b5%e0%b2%bf%e0%b2%b6%e0%b3%8d%e0%b2%b5-%e0%b2%a8%e0%b2%be-3/",
+   "previous_suggestion": "ತೆರಿಗೆ ರಿಟರ್ನ್"
+  },
+  "pa": {
+   "term": "ਟੈਕਸ ਰਿਟਰਨ",
+   "use_on_site": "ਟੈਕਸ ਰਿਟਰਨ (Steuererklärung)",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%b6%e0%a9%8d%e0%a8%b0%e0%a9%80-%e0%a8%a8%e0%a8%b0%e0%a9%87%e0%a8%82%e0%a8%a6%e0%a8%b0-163/"
+  }
+ },
+ "double taxation avoidance agreement (DTAA)": {
+  "hi": {
+   "term": "दोहरा कराधान परिहार करार",
+   "use_on_site": "दोहरा कराधान परिहार करार (DTAA)",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%b8%e0%a4%82%e0%a4%af%e0%a5%81%e0%a4%95%e0%a5%8d%e0%a4%a4-%e0%a4%b5%e0%a4%95%e0%a5%8d%e0%a4%a4%e0%a4%b5%e0%a5%8d%e0%a4%af-%e0%a4%ad%e0%a4%be%e0%a4%b0%e0%a4%a4-%e0%a4%94%e0%a4%b0-%e0%a4%ac/",
+   "note": "verified string 'दोहरे कराधान' on source"
+  },
+  "ta": {
+   "term": "இரட்டை வரிவிதிப்பு தவிர்ப்பு ஒப்பந்தம்",
+   "use_on_site": "இரட்டை வரிவிதிப்பு தவிர்ப்பு ஒப்பந்தம் (DTAA)",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%87%e0%ae%99%e0%af%8d%e0%ae%95%e0%ae%bf%e0%ae%b2%e0%ae%be%e0%ae%a8%e0%af%8d%e0%ae%a4%e0%af%81-%e0%ae%aa%e0%ae%bf%e0%ae%b0%e0%ae%a4%e0%ae%ae%e0%ae%b0%e0%af%81%e0%ae%9f%e0%ae%a9%e0%ae%be%e0%ae%a9/",
+   "note": "verified string 'இரட்டை வரிவிதிப்பு' on source"
+  },
+  "te": {
+   "term": "ద్వంద్వ పన్నుల నివారణ ఒప్పందం",
+   "use_on_site": "ద్వంద్వ పన్నుల నివారణ ఒప్పందం (DTAA)",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%ab%e0%b1%8d%e0%b0%b0%e0%b0%be%e0%b0%a8%e0%b1%8d%e0%b0%b8%e0%b1%8d-%e0%b0%85%e0%b0%a7%e0%b1%8d%e0%b0%af%e0%b0%95%e0%b1%8d%e0%b0%b7%e0%b1%81%e0%b0%a1%e0%b0%bf%e0%b0%a4%e0%b1%8b-%e0%b0%b8%e0%b0%82/",
+   "note": "verified string 'ద్వంద్వ పన్నుల' on source"
+  },
+  "ml": {
+   "term": "ഇരട്ട നികുതി ഒഴിവാക്കൽ കരാർ",
+   "use_on_site": "ഇരട്ട നികുതി ഒഴിവാക്കൽ കരാർ (DTAA)",
+   "source": null
+  },
+  "bn": {
+   "term": "দ্বৈত করারোপ পরিহার চুক্তি",
+   "use_on_site": "দ্বৈত করারোপ পরিহার চুক্তি (DTAA)",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%ad%e0%a6%be%e0%a6%b0%e0%a6%a4-%e0%a6%93-%e0%a6%95%e0%a6%be%e0%a6%a4%e0%a6%be%e0%a6%b0%e0%a7%87%e0%a6%b0-%e0%a6%ae%e0%a6%a7%e0%a7%8d%e0%a6%af%e0%a7%87-%e0%a6%a6%e0%a7%8d%e0%a6%ac%e0%a7%88/",
+   "previous_suggestion": "দ্বৈত কর পরিহার চুক্তি",
+   "note": "verified string 'দ্বৈত করারোপ' on source"
+  },
+  "gu": {
+   "term": "બેવડા કરવેરા નિવારણ કરાર",
+   "use_on_site": "બેવડા કરવેરા નિવારણ કરાર (DTAA)",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%b8%e0%aa%82%e0%aa%af%e0%ab%81%e0%aa%95%e0%ab%8d%e0%aa%a4-%e0%aa%a8%e0%aa%bf%e0%aa%b5%e0%ab%87%e0%aa%a6%e0%aa%a8-%e0%aa%ad%e0%aa%be%e0%aa%b0%e0%aa%a4-%e0%aa%85%e0%aa%a8%e0%ab%87-%e0%aa%ac/",
+   "note": "verified string 'બેવડા કરવેરા' on source"
+  },
+  "mr": {
+   "term": "दुहेरी करआकारणी टाळण्याचा करार",
+   "use_on_site": "दुहेरी करआकारणी टाळण्याचा करार (DTAA)",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%ad%e0%a4%be%e0%a4%b0%e0%a4%a4-%e0%a4%95%e0%a4%a4%e0%a4%be%e0%a4%b0-%e0%a4%b8%e0%a4%82%e0%a4%af%e0%a5%81%e0%a4%95%e0%a5%8d%e0%a4%a4-%e0%a4%a8%e0%a4%bf%e0%a4%b5%e0%a5%87%e0%a4%a6%e0%a4%a8/",
+   "previous_suggestion": "दुहेरी कर टाळणी करार",
+   "note": "verified string 'दुहेरी करआकारणी' on source"
+  },
+  "kn": {
+   "term": "ದ್ವಿತೆರಿಗೆ ತಪ್ಪಿಸುವ ಒಪ್ಪಂದ",
+   "use_on_site": "ದ್ವಿತೆರಿಗೆ ತಪ್ಪಿಸುವ ಒಪ್ಪಂದ (DTAA)",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%86%e0%b2%a6%e0%b2%be%e0%b2%af%e0%b2%a6-%e0%b2%ae%e0%b3%87%e0%b2%b2%e0%b2%bf%e0%b2%a8-%e0%b2%a4%e0%b3%86%e0%b2%b0%e0%b2%bf%e0%b2%97%e0%b3%86%e0%b2%97%e0%b3%86-%e0%b2%b8%e0%b2%82%e0%b2%ac/",
+   "previous_suggestion": "ದ್ವಿ ತೆರಿಗೆ ತಪ್ಪಿಸುವ ಒಪ್ಪಂದ",
+   "note": "verified string 'ದ್ವಿತೆರಿಗೆ' on source"
+  },
+  "pa": {
+   "term": "ਦੋਹਰੇ ਕਰਾਧਾਨ ਤੋਂ ਬਚਾਅ ਸਮਝੌਤਾ",
+   "use_on_site": "ਦੋਹਰੇ ਕਰਾਧਾਨ ਤੋਂ ਬਚਾਅ ਸਮਝੌਤਾ (DTAA)",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%b8%e0%a9%b0%e0%a8%af%e0%a9%81%e0%a8%95%e0%a8%a4-%e0%a8%ac%e0%a8%bf%e0%a8%86%e0%a8%a8-%e0%a8%ad%e0%a8%be%e0%a8%b0%e0%a8%a4-%e0%a8%85%e0%a8%a4%e0%a9%87-%e0%a8%ac%e0%a9%8d%e0%a8%b0%e0%a8%be/",
+   "previous_suggestion": "ਦੋਹਰੇ ਟੈਕਸ ਤੋਂ ਬਚਾਅ ਸਮਝੌਤਾ",
+   "note": "verified string 'ਦੋਹਰੇ ਕਰਾਧਾਨ' on source"
+  }
+ },
+ "bank account": {
+  "hi": {
+   "term": "बैंक खाता",
+   "use_on_site": "बैंक खाता",
+   "source": null
+  },
+  "ta": {
+   "term": "வங்கிக் கணக்கு",
+   "use_on_site": "வங்கிக் கணக்கு",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%9a%e0%ae%a4%e0%af%8d%e0%ae%a4%e0%af%80%e0%ae%b8%e0%af%8d%e0%ae%95%e0%ae%b0%e0%af%8d-%e0%ae%ae%e0%ae%be%e0%ae%a8%e0%ae%bf%e0%ae%b2%e0%ae%ae%e0%af%8d-%e0%ae%aa%e0%ae%b8%e0%af%8d%e0%ae%a4%e0%ae%b0/"
+  },
+  "te": {
+   "term": "బ్యాంకు ఖాతా",
+   "use_on_site": "బ్యాంకు ఖాతా",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%97%e0%b1%81%e0%b0%9c%e0%b0%b0%e0%b0%be%e0%b0%a4%e0%b1%8d%e0%b0%b2%e0%b1%8b%e0%b0%a8%e0%b0%bf-%e0%b0%ac%e0%b0%a8%e0%b0%b8%e0%b1%8d%e0%b0%95%e0%b0%be%e0%b0%82%e0%b0%a4%e0%b0%b2%e0%b1%8b-2/"
+  },
+  "ml": {
+   "term": "ബാങ്ക് അക്കൗണ്ട്",
+   "use_on_site": "ബാങ്ക് അക്കൗണ്ട്",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%a7%e0%b4%be%e0%b4%a8%e0%b4%ae%e0%b4%a8%e0%b5%8d%e0%b4%a4%e0%b5%8d%e0%b4%b0%e0%b4%bf-%e0%b4%b6%e0%b5%8d%e0%b4%b0%e0%b5%80-%e0%b4%a8%e0%b4%b0%e0%b5%87%e0%b4%a8-424/"
+  },
+  "bn": {
+   "term": "ব্যাঙ্ক অ্যাকাউন্ট",
+   "use_on_site": "ব্যাঙ্ক অ্যাকাউন্ট",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%ac%e0%a6%bf%e0%a6%b9%e0%a6%be%e0%a6%b0%e0%a7%87%e0%a6%b0-%e0%a6%ac%e0%a7%88%e0%a6%b6%e0%a6%be%e0%a6%b2%e0%a7%80%e0%a6%a4%e0%a7%87-%e0%a6%a8%e0%a7%80%e0%a6%a4%e0%a6%bf%e0%a6%b6-%e0%a6%b8/",
+   "previous_suggestion": "ব্যাংক অ্যাকাউন্ট"
+  },
+  "gu": {
+   "term": "બેંક ખાતું",
+   "use_on_site": "બેંક ખાતું",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%ae%e0%ab%81%e0%aa%82%e0%aa%ac%e0%aa%88%e0%aa%ae%e0%aa%be%e0%aa%82-%e0%aa%97%e0%ab%8d%e0%aa%b2%e0%ab%8b%e0%aa%ac%e0%aa%b2-%e0%aa%ab%e0%aa%bf%e0%aa%a8%e0%aa%9f%e0%ab%87%e0%aa%95-%e0%aa%ab-3/"
+  },
+  "mr": {
+   "term": "बँक खाते",
+   "use_on_site": "बँक खाते",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0-%e0%a4%ae%e0%a5%8b%e0%a4%a6%e0%a5%80-%e0%a4%b6-2/"
+  },
+  "kn": {
+   "term": "ಬ್ಯಾಂಕ್ ಖಾತೆ",
+   "use_on_site": "ಬ್ಯಾಂಕ್ ಖಾತೆ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%aa%e0%b3%8d%e0%b2%b0%e0%b2%a7%e0%b2%be%e0%b2%a8%e0%b2%ae%e0%b2%82%e0%b2%a4%e0%b3%8d%e0%b2%b0%e0%b2%bf-%e0%b2%b6%e0%b3%8d%e0%b2%b0%e0%b3%80-%e0%b2%a8%e0%b2%b0%e0%b3%87%e0%b2%82%e0%b2%a6-372/"
+  },
+  "pa": {
+   "term": "ਬੈਂਕ ਖਾਤਾ",
+   "use_on_site": "ਬੈਂਕ ਖਾਤਾ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%97%e0%a9%81%e0%a8%9c%e0%a8%b0%e0%a8%be%e0%a8%a4-%e0%a8%a6%e0%a9%87-%e0%a8%ac%e0%a8%a8%e0%a8%be%e0%a8%b8%e0%a8%95%e0%a8%be%e0%a8%82%e0%a8%a0%e0%a8%be-%e0%a8%b5%e0%a8%bf%e0%a9%b1%e0%a8%9a/",
+   "note": "verified string 'ਬੈਂਕ ਖਾਤੇ' on source"
+  }
+ },
+ "remittance": {
+  "hi": {
+   "term": "विप्रेषण",
+   "use_on_site": "विप्रेषण",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%95%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a5%80%e0%a4%af-%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%ae%e0%a4%82%e0%a4%a1%e0%a4%b2-%e0%a4%a8%e0%a5%87-%e0%a4%ae-4/"
+  },
+  "ta": {
+   "term": "பணம் அனுப்புதல்",
+   "use_on_site": "பணம் அனுப்புதல்",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%95%e0%ae%b0%e0%af%8d%e0%ae%a8%e0%ae%be%e0%ae%9f%e0%ae%95%e0%ae%be%e0%ae%b5%e0%ae%bf%e0%ae%a9%e0%af%8d-%e0%ae%9a%e0%ae%bf%e0%ae%95%e0%af%8d%e0%ae%95%e0%ae%aa%e0%ae%b2%e0%af%8d%e0%ae%b2%e0%ae%be/"
+  },
+  "te": {
+   "term": "రెమిటెన్స్",
+   "use_on_site": "రెమిటెన్స్",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%92%e0%b0%a1%e0%b0%bf%e0%b0%b6%e0%b0%be%e0%b0%b2%e0%b1%8b%e0%b0%a8%e0%b0%bf-%e0%b0%ad%e0%b1%81%e0%b0%b5%e0%b0%a8%e0%b1%87%e0%b0%b6%e0%b1%8d%e0%b0%b5%e0%b0%b0%e0%b1%8d-%e0%b0%b2%e0%b1%8b/",
+   "previous_suggestion": "నగదు బదిలీ"
+  },
+  "ml": {
+   "term": "പണമയക്കൽ",
+   "use_on_site": "പണമയക്കൽ",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%ab%e0%b4%bf%e0%b5%bb%e0%b4%b2%e0%b5%bb%e0%b4%a1%e0%b5%8d-%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%b8%e0%b4%bf%e0%b4%a1%e0%b4%a8%e0%b5%8d%e0%b4%b1%e0%b4%bf%e0%b4%a8%e0%b5%8d%e0%b4%b1%e0%b5%86-%e0%b4%94/"
+  },
+  "bn": {
+   "term": "রেমিট্যান্স",
+   "use_on_site": "রেমিট্যান্স",
+   "source": null
+  },
+  "gu": {
+   "term": "રેમિટન્સ",
+   "use_on_site": "રેમિટન્સ",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%ad%e0%aa%be%e0%aa%b0%e0%aa%a4-%e0%aa%95%e0%ab%87%e0%aa%a8%e0%ab%87%e0%aa%a1%e0%aa%be-%e0%aa%a8%e0%ab%87%e0%aa%a4%e0%aa%be%e0%aa%93%e0%aa%a8%e0%ab%81%e0%aa%82-%e0%aa%b8%e0%aa%82%e0%aa%af/",
+   "previous_suggestion": "નાણાં મોકલવા"
+  },
+  "mr": {
+   "term": "रेमिटन्स",
+   "use_on_site": "रेमिटन्स",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0-%e0%a4%ae%e0%a5%8b%e0%a4%a6%e0%a5%80-%e0%a4%af-1473/",
+   "previous_suggestion": "पैसे पाठवणे"
+  },
+  "kn": {
+   "term": "ಹಣ ರವಾನೆ",
+   "use_on_site": "ಹಣ ರವಾನೆ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਪੈਸੇ ਭੇਜਣਾ",
+   "use_on_site": "ਪੈਸੇ ਭੇਜਣਾ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%b6%e0%a9%8d%e0%a8%b0%e0%a9%80-%e0%a8%a8%e0%a8%b0%e0%a9%87%e0%a8%82%e0%a8%a6%e0%a8%b0-134/",
+   "note": "verified string 'ਪੈਸੇ ਭੇਜਣ' on source"
+  }
+ },
+ "rent": {
+  "hi": {
+   "term": "किराया",
+   "use_on_site": "किराया",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%b6%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%a8%e0%a5%8d-1239/"
+  },
+  "ta": {
+   "term": "வாடகை",
+   "use_on_site": "வாடகை",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%b0%e0%af%82-1491-%e0%ae%95%e0%af%8b%e0%ae%9f%e0%ae%bf-%e0%ae%92%e0%ae%a4%e0%af%81%e0%ae%95%e0%af%8d%e0%ae%95%e0%af%80%e0%ae%9f%e0%af%8d%e0%ae%9f%e0%ae%bf%e0%ae%b2%e0%af%8d-%e0%ae%85%e0%ae%9e/"
+  },
+  "te": {
+   "term": "అద్దె",
+   "use_on_site": "అద్దె",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%a4%e0%b0%aa%e0%b0%be%e0%b0%b2%e0%b0%be-%e0%b0%b6%e0%b0%be%e0%b0%96%e0%b0%95%e0%b1%81-%e0%b0%b8%e0%b0%82%e0%b0%ac%e0%b0%82%e0%b0%a7%e0%b0%bf%e0%b0%82%e0%b0%9a%e0%b0%bf%e0%b0%a8-%e0%b0%86/"
+  },
+  "ml": {
+   "term": "വാടക",
+   "use_on_site": "വാടക",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/1491-%e0%b4%95%e0%b5%8b%e0%b4%9f%e0%b4%bf-%e0%b4%b0%e0%b5%82%e0%b4%aa-%e0%b4%85%e0%b4%9f%e0%b4%99%e0%b5%8d%e0%b4%95%e0%b4%b2%e0%b5%8b%e0%b4%9f%e0%b5%86-%e0%b4%a4%e0%b4%aa%e0%b4%be%e0%b5%bd-%e0%b4%b5/"
+  },
+  "bn": {
+   "term": "ভাড়া",
+   "use_on_site": "ভাড়া",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%ac%e0%a6%bf%e0%a6%ae%e0%a6%be%e0%a6%a8-%e0%a6%9c%e0%a7%8d%e0%a6%ac%e0%a6%be%e0%a6%b2%e0%a6%be%e0%a6%a8%e0%a6%bf%e0%a6%b0-%e0%a6%96%e0%a6%b0%e0%a6%9a-%e0%a6%ae%e0%a7%87%e0%a6%9f%e0%a6%be/"
+  },
+  "gu": {
+   "term": "ભાડું",
+   "use_on_site": "ભાડું",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/upsc%e0%aa%a8%e0%aa%be-%e0%aa%b6%e0%aa%a4%e0%aa%be%e0%aa%ac%e0%ab%8d%e0%aa%a6%e0%ab%80-%e0%aa%b8%e0%aa%ae%e0%aa%be%e0%aa%b0%e0%ab%8b%e0%aa%b9%e0%aa%ae%e0%aa%be%e0%aa%82-%e0%aa%aa%e0%ab%8d%e0%aa%b0/"
+  },
+  "mr": {
+   "term": "भाडे",
+   "use_on_site": "भाडे",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%af%e0%a5%82%e0%a4%aa%e0%a5%80%e0%a4%8f%e0%a4%b8%e0%a4%b8%e0%a5%80-%e0%a4%85%e0%a4%b0%e0%a5%8d%e0%a4%a5%e0%a4%be%e0%a4%a4-%e0%a4%95%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a5%80%e0%a4%af/"
+  },
+  "kn": {
+   "term": "ಬಾಡಿಗೆ",
+   "use_on_site": "ಬಾಡಿಗೆ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e2%82%b91491-%e0%b2%95%e0%b3%8b%e0%b2%9f%e0%b2%bf-%e0%b2%b5%e0%b3%86%e0%b2%9a%e0%b3%8d%e0%b2%9a%e0%b2%a6%e0%b3%8a%e0%b2%82%e0%b2%a6%e0%b2%bf%e0%b2%97%e0%b3%86-%e0%b2%85%e0%b2%82%e0%b2%9a%e0%b3%86/"
+  },
+  "pa": {
+   "term": "ਕਿਰਾਇਆ",
+   "use_on_site": "ਕਿਰਾਇਆ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%af%e0%a9%82%e0%a8%aa%e0%a9%80%e0%a8%90%e0%a9%b1%e0%a8%b8%e0%a8%b8%e0%a9%80-%e0%a8%a6%e0%a9%87-%e0%a8%b6%e0%a8%a4%e0%a8%be%e0%a8%ac%e0%a8%a6%e0%a9%80-%e0%a8%b8%e0%a8%ae%e0%a8%be%e0%a8%97/"
+  }
+ },
+ "rental deposit": {
+  "hi": {
+   "term": "किराया जमा राशि",
+   "use_on_site": "किराया जमा राशि (Mietkaution)",
+   "source": null
+  },
+  "ta": {
+   "term": "வாடகை முன்பணம்",
+   "use_on_site": "வாடகை முன்பணம் (Mietkaution)",
+   "source": null
+  },
+  "te": {
+   "term": "అద్దె డిపాజిట్",
+   "use_on_site": "అద్దె డిపాజిట్ (Mietkaution)",
+   "source": null
+  },
+  "ml": {
+   "term": "വാടക ഡെപ്പോസിറ്റ്",
+   "use_on_site": "വാടക ഡെപ്പോസിറ്റ് (Mietkaution)",
+   "source": null
+  },
+  "bn": {
+   "term": "ভাড়ার জামানত",
+   "use_on_site": "ভাড়ার জামানত (Mietkaution)",
+   "source": null
+  },
+  "gu": {
+   "term": "ભાડા ડિપોઝિટ",
+   "use_on_site": "ભાડા ડિપોઝિટ (Mietkaution)",
+   "source": null
+  },
+  "mr": {
+   "term": "भाडे अनामत",
+   "use_on_site": "भाडे अनामत (Mietkaution)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಬಾಡಿಗೆ ಮುಂಗಡ",
+   "use_on_site": "ಬಾಡಿಗೆ ಮುಂಗಡ (Mietkaution)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਕਿਰਾਇਆ ਜਮ੍ਹਾਂ ਰਕਮ",
+   "use_on_site": "ਕਿਰਾਇਆ ਜਮ੍ਹਾਂ ਰਕਮ (Mietkaution)",
+   "source": null
+  }
+ },
+ "lease agreement": {
+  "hi": {
+   "term": "किरायानामा",
+   "use_on_site": "किरायानामा (Mietvertrag)",
+   "source": null
+  },
+  "ta": {
+   "term": "வாடகை ஒப்பந்தம்",
+   "use_on_site": "வாடகை ஒப்பந்தம் (Mietvertrag)",
+   "source": null
+  },
+  "te": {
+   "term": "అద్దె ఒప్పందం",
+   "use_on_site": "అద్దె ఒప్పందం (Mietvertrag)",
+   "source": null
+  },
+  "ml": {
+   "term": "വാടക കരാർ",
+   "use_on_site": "വാടക കരാർ (Mietvertrag)",
+   "source": null
+  },
+  "bn": {
+   "term": "ভাড়ার চুক্তি",
+   "use_on_site": "ভাড়ার চুক্তি (Mietvertrag)",
+   "source": null
+  },
+  "gu": {
+   "term": "ભાડા કરાર",
+   "use_on_site": "ભાડા કરાર (Mietvertrag)",
+   "source": null
+  },
+  "mr": {
+   "term": "भाडेकरार",
+   "use_on_site": "भाडेकरार (Mietvertrag)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಬಾಡಿಗೆ ಒಪ್ಪಂದ",
+   "use_on_site": "ಬಾಡಿಗೆ ಒಪ್ಪಂದ (Mietvertrag)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਕਿਰਾਇਆ ਸਮਝੌਤਾ",
+   "use_on_site": "ਕਿਰਾਇਆ ਸਮਝੌਤਾ (Mietvertrag)",
+   "source": null
+  }
+ },
+ "tenant": {
+  "hi": {
+   "term": "किरायेदार",
+   "use_on_site": "किरायेदार",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%95%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0%e0%a5%80%e0%a4%af-%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%ae%e0%a4%82%e0%a4%a1%e0%a4%b2-%e0%a4%a8%e0%a5%87-i-%e0%a4%85/"
+  },
+  "ta": {
+   "term": "வாடகைதாரர்",
+   "use_on_site": "வாடகைதாரர்",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%95%e0%ae%be%e0%ae%9a%e0%ae%bf-%e0%ae%b5%e0%ae%bf%e0%ae%b8%e0%af%8d%e0%ae%b5%e0%ae%a8%e0%ae%be%e0%ae%a4%e0%ae%b0%e0%af%8d-%e0%ae%86%e0%ae%b2%e0%ae%af-%e0%ae%b5%e0%ae%b3%e0%ae%be%e0%ae%95/"
+  },
+  "te": {
+   "term": "అద్దెదారు",
+   "use_on_site": "అద్దెదారు",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%86%e0%b0%9c%e0%b0%be%e0%b0%a6%e0%b1%8075-%e0%b0%b8%e0%b0%ae%e0%b0%be%e0%b0%b5%e0%b1%87%e0%b0%b6%e0%b0%be%e0%b0%a8%e0%b1%8d%e0%b0%a8%e0%b0%bf-%e0%b0%8e%e0%b0%95%e0%b1%8d%e0%b0%b8%e0%b1%8d/"
+  },
+  "ml": {
+   "term": "വാടകക്കാരൻ",
+   "use_on_site": "വാടകക്കാരൻ",
+   "source": null
+  },
+  "bn": {
+   "term": "ভাড়াটে",
+   "use_on_site": "ভাড়াটে",
+   "source": null
+  },
+  "gu": {
+   "term": "ભાડૂત",
+   "use_on_site": "ભાડૂત",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%95%e0%ab%87%e0%aa%a8%e0%ab%8d%e0%aa%a6%e0%ab%8d%e0%aa%b0%e0%ab%80%e0%aa%af-%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0%e0%ab%80%e0%aa%ae%e0%aa%82%e0%aa%a1%e0%aa%b3%e0%ab%87-%e0%aa%a8%e0%aa%ae/"
+  },
+  "mr": {
+   "term": "भाडेकरू",
+   "use_on_site": "भाडेकरू",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/i-%e0%a4%85%e0%a4%82%e0%a4%a6%e0%a4%ae%e0%a4%be%e0%a4%a8-%e0%a4%86%e0%a4%a3%e0%a4%bf-%e0%a4%a8%e0%a4%bf%e0%a4%95%e0%a5%8b%e0%a4%ac%e0%a4%be%e0%a4%b0-%e0%a4%ac%e0%a5%87%e0%a4%9f%e0%a5%87-%e0%a4%ad/"
+  },
+  "kn": {
+   "term": "ಬಾಡಿಗೆದಾರ",
+   "use_on_site": "ಬಾಡಿಗೆದಾರ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/i-%e0%b2%85%e0%b2%82%e0%b2%a1%e0%b2%ae%e0%b2%be%e0%b2%a8%e0%b3%8d-%e0%b2%ae%e0%b2%a4%e0%b3%8d%e0%b2%a4%e0%b3%81-%e0%b2%a8%e0%b2%bf%e0%b2%95%e0%b3%8b%e0%b2%ac%e0%b2%be%e0%b2%b0%e0%b3%8d-%e0%b2%a6/"
+  },
+  "pa": {
+   "term": "ਕਿਰਾਏਦਾਰ",
+   "use_on_site": "ਕਿਰਾਏਦਾਰ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%95%e0%a9%87%e0%a8%82%e0%a8%a6%e0%a8%b0%e0%a9%80-%e0%a8%95%e0%a9%88%e0%a8%ac%e0%a8%a8%e0%a8%bf%e0%a8%9f-%e0%a8%a8%e0%a9%87-i-%e0%a8%85%e0%a9%b0%e0%a8%a1%e0%a9%87%e0%a8%ae%e0%a8%be%e0%a8%a8/"
+  }
+ },
+ "landlord": {
+  "hi": {
+   "term": "मकान मालिक",
+   "use_on_site": "मकान मालिक",
+   "source": null
+  },
+  "ta": {
+   "term": "வீட்டு உரிமையாளர்",
+   "use_on_site": "வீட்டு உரிமையாளர்",
+   "source": null
+  },
+  "te": {
+   "term": "ఇంటి యజమాని",
+   "use_on_site": "ఇంటి యజమాని",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%ac%e0%b1%80%e0%b0%b9%e0%b0%be%e0%b0%b0%e0%b1%8d-%e0%b0%b0%e0%b0%be%e0%b0%b7%e0%b1%8d%e0%b0%9f%e0%b1%8d%e0%b0%b0-%e0%b0%9c%e0%b1%80%e0%b0%b5%e0%b0%a8%e0%b1%8b%e0%b0%aa%e0%b0%be%e0%b0%a7/"
+  },
+  "ml": {
+   "term": "വീട്ടുടമ",
+   "use_on_site": "വീട്ടുടമ",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%ad%e0%b5%8b%e0%b4%aa%e0%b5%8d%e0%b4%aa%e0%b4%be%e0%b4%b2%e0%b4%bf%e0%b5%bd-%e0%b4%a8%e0%b4%9f%e0%b4%a8%e0%b5%8d%e0%b4%a8-%e0%b4%a6%e0%b5%87%e0%b4%b5%e0%b4%bf-%e0%b4%85%e0%b4%b9%e0%b4%b2/"
+  },
+  "bn": {
+   "term": "বাড়িওয়ালা",
+   "use_on_site": "বাড়িওয়ালা",
+   "source": null
+  },
+  "gu": {
+   "term": "મકાનમાલિક",
+   "use_on_site": "મકાનમાલિક",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%b6%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%a8%e0%aa%b0%e0%ab%87%e0%aa%a8%e0%ab%8d-541/"
+  },
+  "mr": {
+   "term": "घरमालक",
+   "use_on_site": "घरमालक",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%ac%e0%a4%bf%e0%a4%b9%e0%a4%be%e0%a4%b0%e0%a4%ae%e0%a4%a7%e0%a5%80%e0%a4%b2-%e0%a4%ae%e0%a5%8b%e0%a4%a4%e0%a5%80%e0%a4%b9%e0%a4%be%e0%a4%b0%e0%a5%80-%e0%a4%af%e0%a5%87%e0%a4%a5%e0%a5%87-2/"
+  },
+  "kn": {
+   "term": "ಮನೆ ಮಾಲೀಕ",
+   "use_on_site": "ಮನೆ ಮಾಲೀಕ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਮਕਾਨ ਮਾਲਕ",
+   "use_on_site": "ਮਕਾਨ ਮਾਲਕ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%ac%e0%a8%bf%e0%a8%b9%e0%a8%be%e0%a8%b0-%e0%a8%a6%e0%a9%87-%e0%a8%ae%e0%a9%8b%e0%a8%a4%e0%a8%b9%e0%a8%be%e0%a8%b0%e0%a9%80-%e0%a8%b5%e0%a8%bf%e0%a9%b1%e0%a8%9a-%e0%a8%b5%e0%a9%b1%e0%a8%96/"
+  }
+ },
+ "municipality/commune (local authority)": {
+  "hi": {
+   "term": "नगरपालिका",
+   "use_on_site": "नगरपालिका (Gemeinde/commune)",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%b6%e0%a5%8d%e0%a4%b0%e0%a5%80-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%a8%e0%a5%8d-1285/"
+  },
+  "ta": {
+   "term": "நகராட்சி",
+   "use_on_site": "நகராட்சி (Gemeinde/commune)",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%92%e0%ae%9f%e0%ae%bf%e0%ae%9a%e0%ae%be%e0%ae%b5%e0%ae%bf%e0%ae%b2%e0%af%8d-%e0%ae%aa%e0%ae%af%e0%ae%a3%e0%ae%ae%e0%af%8d-%e0%ae%ae%e0%af%87%e0%ae%b1%e0%af%8d%e0%ae%95%e0%af%8a%e0%ae%b3%e0%af%8d/"
+  },
+  "te": {
+   "term": "పురపాలక సంఘం",
+   "use_on_site": "పురపాలక సంఘం (Gemeinde/commune)",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%97%e0%b0%be%e0%b0%82%e0%b0%a7%e0%b1%80%e0%b0%a8%e0%b0%97%e0%b0%b0%e0%b1%8d%e0%b0%b2%e0%b1%8b-%e0%b0%b0%e0%b1%86%e0%b0%82%e0%b0%a1%e0%b1%81-%e0%b0%a6%e0%b0%b6%e0%b0%be/",
+   "note": "verified string 'పురపాలక' on source"
+  },
+  "ml": {
+   "term": "നഗരസഭ",
+   "use_on_site": "നഗരസഭ (Gemeinde/commune)",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%a6%e0%b5%87%e0%b4%b6%e0%b5%80%e0%b4%af-%e0%b4%b5%e0%b4%a8%e0%b4%bf%e0%b4%a4%e0%b4%be-%e0%b4%b6%e0%b4%bf%e0%b4%b6%e0%b5%81-%e0%b4%b5%e0%b4%bf%e0%b4%95%e0%b4%b8%e0%b4%a8-%e0%b4%b5%e0%b4%95/",
+   "previous_suggestion": "തദ്ദേശ സ്ഥാപനം"
+  },
+  "bn": {
+   "term": "পৌরসভা",
+   "use_on_site": "পৌরসভা (Gemeinde/commune)",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a7%ae%e0%a7%a6%e0%a6%a4%e0%a6%ae-%e0%a6%b8%e0%a7%8d%e0%a6%ac%e0%a6%be%e0%a6%a7%e0%a7%80%e0%a6%a8%e0%a6%a4%e0%a6%be-%e0%a6%a6%e0%a6%bf%e0%a6%ac%e0%a6%b8-%e0%a6%89%e0%a6%aa%e0%a6%b2%e0%a6%95/"
+  },
+  "gu": {
+   "term": "નગરપાલિકા",
+   "use_on_site": "નગરપાલિકા (Gemeinde/commune)",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0%e0%ab%80%e0%aa%8f-%e0%aa%ae%e0%aa%b9%e0%aa%bf%e0%aa%b2%e0%aa%be-%e0%aa%85%e0%aa%a8%e0%ab%87-2/"
+  },
+  "mr": {
+   "term": "नगरपालिका",
+   "use_on_site": "नगरपालिका (Gemeinde/commune)",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8-13-%e0%a4%86%e0%a4%a3%e0%a4%bf-14-%e0%a4%a8%e0%a5%8b%e0%a4%b5%e0%a5%8d%e0%a4%b9%e0%a5%87%e0%a4%82%e0%a4%ac%e0%a4%b0/"
+  },
+  "kn": {
+   "term": "ಪುರಸಭೆ",
+   "use_on_site": "ಪುರಸಭೆ (Gemeinde/commune)",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%a8%e0%b2%b5%e0%b3%86%e0%b2%82%e0%b2%ac%e0%b2%b0%e0%b3%8d-13-14-%e0%b2%b0%e0%b2%82%e0%b2%a6%e0%b3%81-%e0%b2%95%e0%b2%b0%e0%b3%8d%e0%b2%a8%e0%b2%be%e0%b2%9f%e0%b2%95-%e0%b2%ae%e0%b2%a4%e0%b3%8d/"
+  },
+  "pa": {
+   "term": "ਨਗਰ ਪਾਲਿਕਾ",
+   "use_on_site": "ਨਗਰ ਪਾਲਿਕਾ (Gemeinde/commune)",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%aa%e0%a9%8d%e0%a8%b0%e0%a8%a7%e0%a8%be%e0%a8%a8-%e0%a8%ae%e0%a9%b0%e0%a8%a4%e0%a8%b0%e0%a9%80-%e0%a8%b8%e0%a8%bc%e0%a9%8d%e0%a8%b0%e0%a9%80-%e0%a8%a8%e0%a8%b0%e0%a9%87%e0%a8%82%e0%a8%a6-731/"
+  }
+ },
+ "registration of residence": {
+  "hi": {
+   "term": "निवास पंजीकरण",
+   "use_on_site": "निवास पंजीकरण (Anmeldung)",
+   "source": null
+  },
+  "ta": {
+   "term": "வசிப்பிடப் பதிவு",
+   "use_on_site": "வசிப்பிடப் பதிவு (Anmeldung)",
+   "source": null
+  },
+  "te": {
+   "term": "నివాస నమోదు",
+   "use_on_site": "నివాస నమోదు (Anmeldung)",
+   "source": null
+  },
+  "ml": {
+   "term": "താമസ രജിസ്ട്രേഷൻ",
+   "use_on_site": "താമസ രജിസ്ട്രേഷൻ (Anmeldung)",
+   "source": null
+  },
+  "bn": {
+   "term": "বসবাস নিবন্ধন",
+   "use_on_site": "বসবাস নিবন্ধন (Anmeldung)",
+   "source": null
+  },
+  "gu": {
+   "term": "રહેઠાણ નોંધણી",
+   "use_on_site": "રહેઠાણ નોંધણી (Anmeldung)",
+   "source": null
+  },
+  "mr": {
+   "term": "निवास नोंदणी",
+   "use_on_site": "निवास नोंदणी (Anmeldung)",
+   "source": null
+  },
+  "kn": {
+   "term": "ನಿವಾಸ ನೋಂದಣಿ",
+   "use_on_site": "ನಿವಾಸ ನೋಂದಣಿ (Anmeldung)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਰਿਹਾਇਸ਼ ਰਜਿਸਟ੍ਰੇਸ਼ਨ",
+   "use_on_site": "ਰਿਹਾਇਸ਼ ਰਜਿਸਟ੍ਰੇਸ਼ਨ (Anmeldung)",
+   "source": null
+  }
+ },
+ "school": {
+  "hi": {
+   "term": "विद्यालय",
+   "use_on_site": "विद्यालय",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%ae%e0%a4%82%e0%a4%a4%e0%a5%8d%e0%a4%b0%e0%a4%bf%e0%a4%ae%e0%a4%a3%e0%a5%8d%e0%a4%a1%e0%a4%b2-%e0%a4%a8%e0%a5%87-16%e0%a4%b5%e0%a5%87%e0%a4%82-%e0%a4%b5%e0%a4%bf%e0%a4%a4%e0%a5%8d/"
+  },
+  "ta": {
+   "term": "பள்ளி",
+   "use_on_site": "பள்ளி",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%ae%e0%ae%a9%e0%ae%a4%e0%ae%bf%e0%ae%a9%e0%af%8d-%e0%ae%95%e0%af%81%e0%ae%b0%e0%ae%b2%e0%af%8d-%e0%ae%a8%e0%ae%bf%e0%ae%95%e0%ae%b4%e0%af%8d%e0%ae%9a%e0%af%8d%e0%ae%9a%e0%ae%bf%e0%ae%af-37/"
+  },
+  "te": {
+   "term": "పాఠశాల",
+   "use_on_site": "పాఠశాల",
+   "source": "https://www.pmindia.gov.in/te/news_updates/16%e0%b0%b5-%e0%b0%86%e0%b0%b0%e0%b1%8d%e0%b0%a5%e0%b0%bf%e0%b0%95-%e0%b0%b8%e0%b0%82%e0%b0%98%e0%b0%82-%e0%b0%95%e0%b0%be%e0%b0%b2%e0%b0%82%e0%b0%b2%e0%b1%8b-2026-27-%e0%b0%a8%e0%b1%81%e0%b0%82/"
+  },
+  "ml": {
+   "term": "സ്കൂൾ",
+   "use_on_site": "സ്കൂൾ",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%a4%e0%b4%aa%e0%b4%be%e0%b5%bd-%e0%b4%aa%e0%b5%8d%e0%b4%b0%e0%b4%b5%e0%b5%bc%e0%b4%a4%e0%b5%8d%e0%b4%a4%e0%b4%a8-%e0%b4%aa%e0%b4%a6%e0%b5%8d%e0%b4%a7%e0%b4%a4%e0%b4%bf-postal-operations-scheme/"
+  },
+  "bn": {
+   "term": "বিদ্যালয়",
+   "use_on_site": "বিদ্যালয়",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%aa%e0%a7%8d%e0%a6%b0%e0%a6%be%e0%a6%aa%e0%a7%8d%e0%a6%a4%e0%a6%bf%e0%a6%b0-%e0%a6%a4%e0%a6%be%e0%a6%b2%e0%a6%bf%e0%a6%95%e0%a6%be-%e0%a6%a8%e0%a7%87%e0%a6%aa%e0%a6%be%e0%a6%b2%e0%a7%87/"
+  },
+  "gu": {
+   "term": "શાળા",
+   "use_on_site": "શાળા",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%b0%e0%aa%be%e0%aa%9c%e0%ab%8d%e0%aa%af%e0%aa%b8%e0%aa%ad%e0%aa%be%e0%aa%ae%e0%aa%be%e0%aa%82-%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d-3/"
+  },
+  "mr": {
+   "term": "शाळा",
+   "use_on_site": "शाळा",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8%e0%a4%be%e0%a4%82%e0%a4%9a%e0%a4%be-%e0%a4%89%e0%a4%a6%e0%a5%8d%e0%a4%af%e0%a4%be-%e0%a4%ac%e0%a4%bf%e0%a4%b9%e0%a4%be/"
+  },
+  "kn": {
+   "term": "ಶಾಲೆ",
+   "use_on_site": "ಶಾಲೆ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%aa%e0%b3%8d%e0%b2%b0%e0%b2%a7%e0%b2%be%e0%b2%a8%e0%b2%ae%e0%b2%82%e0%b2%a4%e0%b3%8d%e0%b2%b0%e0%b2%bf-%e0%b2%b6%e0%b3%8d%e0%b2%b0%e0%b3%80-%e0%b2%a8%e0%b2%b0%e0%b3%87%e0%b2%82%e0%b2%a6-380/"
+  },
+  "pa": {
+   "term": "ਸਕੂਲ",
+   "use_on_site": "ਸਕੂਲ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%ae%e0%a8%a8-%e0%a8%95%e0%a9%80-%e0%a8%ac%e0%a8%be%e0%a8%a4-%e0%a8%a6%e0%a9%80-140%e0%a8%b5%e0%a9%80%e0%a8%82-%e0%a8%95%e0%a9%9c%e0%a9%80-%e0%a8%b5%e0%a8%bf%e0%a9%b1%e0%a8%9a-%e0%a8%aa%e0%a9%8d/"
+  }
+ },
+ "kindergarten": {
+  "hi": {
+   "term": "बालवाड़ी",
+   "use_on_site": "बालवाड़ी (Kindergarten)",
+   "source": null
+  },
+  "ta": {
+   "term": "மழலையர் பள்ளி",
+   "use_on_site": "மழலையர் பள்ளி (Kindergarten)",
+   "source": null
+  },
+  "te": {
+   "term": "కిండర్‌గార్టెన్",
+   "use_on_site": "కిండర్‌గార్టెన్ (Kindergarten)",
+   "source": null
+  },
+  "ml": {
+   "term": "കിന്റർഗാർട്ടൻ",
+   "use_on_site": "കിന്റർഗാർട്ടൻ (Kindergarten)",
+   "source": null
+  },
+  "bn": {
+   "term": "কিন্ডারগার্টেন",
+   "use_on_site": "কিন্ডারগার্টেন (Kindergarten)",
+   "source": null
+  },
+  "gu": {
+   "term": "બાલમંદિર",
+   "use_on_site": "બાલમંદિર (Kindergarten)",
+   "source": null
+  },
+  "mr": {
+   "term": "बालवाडी",
+   "use_on_site": "बालवाडी (Kindergarten)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಶಿಶುವಿಹಾರ",
+   "use_on_site": "ಶಿಶುವಿಹಾರ (Kindergarten)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਕਿੰਡਰਗਾਰਟਨ",
+   "use_on_site": "ਕਿੰਡਰਗਾਰਟਨ (Kindergarten)",
+   "source": null
+  }
+ },
+ "child allowance": {
+  "hi": {
+   "term": "बाल भत्ता",
+   "use_on_site": "बाल भत्ता (Kinderzulage)",
+   "source": null
+  },
+  "ta": {
+   "term": "குழந்தை உதவித்தொகை",
+   "use_on_site": "குழந்தை உதவித்தொகை (Kinderzulage)",
+   "source": null
+  },
+  "te": {
+   "term": "పిల్లల భత్యం",
+   "use_on_site": "పిల్లల భత్యం (Kinderzulage)",
+   "source": null
+  },
+  "ml": {
+   "term": "കുട്ടികൾക്കുള്ള അലവൻസ്",
+   "use_on_site": "കുട്ടികൾക്കുള്ള അലവൻസ് (Kinderzulage)",
+   "source": null
+  },
+  "bn": {
+   "term": "শিশু ভাতা",
+   "use_on_site": "শিশু ভাতা (Kinderzulage)",
+   "source": null
+  },
+  "gu": {
+   "term": "બાળ ભથ્થું",
+   "use_on_site": "બાળ ભથ્થું (Kinderzulage)",
+   "source": null
+  },
+  "mr": {
+   "term": "बाल भत्ता",
+   "use_on_site": "बाल भत्ता (Kinderzulage)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಮಕ್ಕಳ ಭತ್ಯೆ",
+   "use_on_site": "ಮಕ್ಕಳ ಭತ್ಯೆ (Kinderzulage)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਬਾਲ ਭੱਤਾ",
+   "use_on_site": "ਬਾਲ ਭੱਤਾ (Kinderzulage)",
+   "source": null
+  }
+ },
+ "maternity leave": {
+  "hi": {
+   "term": "मातृत्व अवकाश",
+   "use_on_site": "मातृत्व अवकाश",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%b5%e0%a5%80%e0%a4%a1%e0%a4%bf%e0%a4%af%e0%a5%8b-%e0%a4%95%e0%a5%89%e0%a4%a8%e0%a5%8d%e0%a4%ab%e0%a5%8d%e0%a4%b0%e0%a5%87%e0%a4%82%e0%a4%b8%e0%a4%bf%e0%a4%82%e0%a4%97-%e0%a4%95%e0%a5%87-53/"
+  },
+  "ta": {
+   "term": "மகப்பேறு விடுப்பு",
+   "use_on_site": "மகப்பேறு விடுப்பு",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%95%e0%af%81%e0%ae%9c%e0%ae%b0%e0%ae%be%e0%ae%a4%e0%af%8d-%e0%ae%ae%e0%ae%be%e0%ae%a8%e0%ae%bf%e0%ae%b2%e0%ae%ae%e0%af%8d-%e0%ae%a8%e0%ae%b5%e0%af%8d%e0%ae%9a%e0%ae%be%e0%ae%b0%e0%ae%bf-2/"
+  },
+  "te": {
+   "term": "ప్రసూతి సెలవు",
+   "use_on_site": "ప్రసూతి సెలవు",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%aa%e0%b0%b6%e0%b1%8d%e0%b0%9a%e0%b0%bf%e0%b0%ae%e0%b0%ac%e0%b1%86%e0%b0%82%e0%b0%97%e0%b0%be%e0%b0%b2%e0%b1%8d%e0%b0%b2%e0%b1%8b-%e0%b0%85%e0%b0%a8%e0%b1%8d%e0%b0%a8%e0%b0%aa%e0%b1%82/"
+  },
+  "ml": {
+   "term": "പ്രസവാവധി",
+   "use_on_site": "പ്രസവാവധി",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/%e0%b4%aa%e0%b4%b6%e0%b5%8d%e0%b4%9a%e0%b4%bf%e0%b4%ae-%e0%b4%ac%e0%b4%82%e0%b4%97%e0%b4%be%e0%b4%b3%e0%b4%bf%e0%b4%b2%e0%b5%86-%e0%b4%85%e0%b4%a8%e0%b5%8d%e0%b4%a8%e0%b4%aa%e0%b5%82%e0%b5%bc%e0%b4%a3/"
+  },
+  "bn": {
+   "term": "মাতৃত্বকালীন ছুটি",
+   "use_on_site": "মাতৃত্বকালীন ছুটি",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%aa%e0%a6%b6%e0%a7%8d%e0%a6%9a%e0%a6%bf%e0%a6%ae%e0%a6%ac%e0%a6%99%e0%a7%8d%e0%a6%97%e0%a7%87-%e0%a6%85%e0%a6%a8%e0%a7%8d%e0%a6%a8%e0%a6%aa%e0%a7%82%e0%a6%b0%e0%a7%8d%e0%a6%a3%e0%a6%be-%e0%a6%af/"
+  },
+  "gu": {
+   "term": "માતૃત્વ રજા",
+   "use_on_site": "માતૃત્વ રજા",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%ab%8d%e0%aa%b0%e0%aa%a7%e0%aa%be%e0%aa%a8%e0%aa%ae%e0%aa%82%e0%aa%a4%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%b6%e0%ab%8d%e0%aa%b0%e0%ab%80-%e0%aa%a8%e0%aa%b0%e0%ab%87%e0%aa%a8%e0%ab%8d-816/",
+   "previous_suggestion": "પ્રસૂતિ રજા"
+  },
+  "mr": {
+   "term": "प्रसूती रजा",
+   "use_on_site": "प्रसूती रजा",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%aa%e0%a4%82%e0%a4%a4%e0%a4%aa%e0%a5%8d%e0%a4%b0%e0%a4%a7%e0%a4%be%e0%a4%a8-%e0%a4%a8%e0%a4%b0%e0%a5%87%e0%a4%82%e0%a4%a6%e0%a5%8d%e0%a4%b0-%e0%a4%ae%e0%a5%8b%e0%a4%a6%e0%a5%80-%e0%a4%af-1351/"
+  },
+  "kn": {
+   "term": "ಹೆರಿಗೆ ರಜೆ",
+   "use_on_site": "ಹೆರಿಗೆ ರಜೆ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%aa%e0%b2%b6%e0%b3%8d%e0%b2%9a%e0%b2%bf%e0%b2%ae-%e0%b2%ac%e0%b2%82%e0%b2%97%e0%b2%be%e0%b2%b3%e0%b2%a6-%e0%b2%85%e0%b2%a8%e0%b3%8d%e0%b2%a8%e0%b2%aa%e0%b3%82%e0%b2%b0%e0%b3%8d%e0%b2%a3/"
+  },
+  "pa": {
+   "term": "ਜਣੇਪਾ ਛੁੱਟੀ",
+   "use_on_site": "ਜਣੇਪਾ ਛੁੱਟੀ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%a8%e0%a8%b5%e0%a9%80%e0%a8%82-%e0%a8%a6%e0%a8%bf%e0%a9%b1%e0%a8%b2%e0%a9%80-%e0%a8%b5%e0%a8%bf%e0%a9%b1%e0%a8%9a-%e0%a8%a8%e0%a8%be%e0%a8%b0%e0%a9%80-%e0%a8%b8%e0%a8%bc%e0%a8%95%e0%a8%a4/"
+  }
+ },
+ "paternity leave": {
+  "hi": {
+   "term": "पितृत्व अवकाश",
+   "use_on_site": "पितृत्व अवकाश",
+   "source": null
+  },
+  "ta": {
+   "term": "தந்தைமை விடுப்பு",
+   "use_on_site": "தந்தைமை விடுப்பு",
+   "source": null
+  },
+  "te": {
+   "term": "పితృత్వ సెలవు",
+   "use_on_site": "పితృత్వ సెలవు",
+   "source": null
+  },
+  "ml": {
+   "term": "പിതൃത്വ അവധി",
+   "use_on_site": "പിതൃത്വ അവധി",
+   "source": null
+  },
+  "bn": {
+   "term": "পিতৃত্বকালীন ছুটি",
+   "use_on_site": "পিতৃত্বকালীন ছুটি",
+   "source": null
+  },
+  "gu": {
+   "term": "પિતૃત્વ રજા",
+   "use_on_site": "પિતૃત્વ રજા",
+   "source": null
+  },
+  "mr": {
+   "term": "पितृत्व रजा",
+   "use_on_site": "पितृत्व रजा",
+   "source": null
+  },
+  "kn": {
+   "term": "ಪಿತೃತ್ವ ರಜೆ",
+   "use_on_site": "ಪಿತೃತ್ವ ರಜೆ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਪਿਤਰਤਾ ਛੁੱਟੀ",
+   "use_on_site": "ਪਿਤਰਤਾ ਛੁੱਟੀ",
+   "source": null
+  }
+ },
+ "driving licence": {
+  "hi": {
+   "term": "ड्राइविंग लाइसेंस",
+   "use_on_site": "ड्राइविंग लाइसेंस",
+   "source": "https://www.pmindia.gov.in/hi/news_updates/%e0%a4%a8%e0%a4%88-%e0%a4%a6%e0%a4%bf%e0%a4%b2%e0%a5%8d%e0%a4%b2%e0%a5%80-%e0%a4%ae%e0%a5%87%e0%a4%82-%e0%a4%b0%e0%a4%bf%e0%a4%aa%e0%a4%ac%e0%a5%8d%e0%a4%b2%e0%a4%bf%e0%a4%95-%e0%a4%b8%e0%a4%ae-2/"
+  },
+  "ta": {
+   "term": "ஓட்டுநர் உரிமம்",
+   "use_on_site": "ஓட்டுநர் உரிமம்",
+   "source": "https://www.pmindia.gov.in/ta/news_updates/%e0%ae%9f%e0%ae%bf%e0%ae%9c%e0%ae%bf%e0%ae%9f%e0%af%8d%e0%ae%9f%e0%ae%b2%e0%af%8d-%e0%ae%87%e0%ae%a8%e0%af%8d%e0%ae%a4%e0%ae%bf%e0%ae%af%e0%ae%be-%e0%ae%87%e0%ae%af%e0%ae%95%e0%af%8d%e0%ae%95%e0%ae%a4/"
+  },
+  "te": {
+   "term": "డ్రైవింగ్ లైసెన్స్",
+   "use_on_site": "డ్రైవింగ్ లైసెన్స్",
+   "source": "https://www.pmindia.gov.in/te/news_updates/%e0%b0%a8%e0%b1%8d%e0%b0%af%e0%b1%82%e0%b0%a2%e0%b0%bf%e0%b0%b2%e0%b1%8d%e0%b0%b2%e0%b1%80%e0%b0%b2%e0%b1%8b-%e0%b0%a8%e0%b0%bf%e0%b0%b0%e0%b1%8d%e0%b0%b5%e0%b0%b9%e0%b0%bf%e0%b0%82%e0%b0%9a-2/"
+  },
+  "ml": {
+   "term": "ഡ്രൈവിംഗ് ലൈസൻസ്",
+   "use_on_site": "ഡ്രൈവിംഗ് ലൈസൻസ്",
+   "source": "https://www.pmindia.gov.in/ml/news_updates/2026-%e0%b4%9c%e0%b5%82%e0%b4%a3%e0%b4%bf%e0%b5%bd-%e0%b4%a8%e0%b5%8d%e0%b4%af%e0%b5%82%e0%b4%a1%e0%b5%bd%e0%b4%b9%e0%b4%bf%e0%b4%af%e0%b4%bf%e0%b5%bd-%e0%b4%a8%e0%b4%9f%e0%b4%a8%e0%b5%8d%e0%b4%a8/"
+  },
+  "bn": {
+   "term": "ড্রাইভিং লাইসেন্স",
+   "use_on_site": "ড্রাইভিং লাইসেন্স",
+   "source": "https://www.pmindia.gov.in/bn/news_updates/%e0%a6%a8%e0%a6%a4%e0%a7%81%e0%a6%a8-%e0%a6%a6%e0%a6%bf%e0%a6%b2%e0%a7%8d%e0%a6%b2%e0%a6%bf%e0%a6%a4%e0%a7%87-%e0%a6%b0%e0%a6%bf%e0%a6%aa%e0%a6%be%e0%a6%ac%e0%a6%b2%e0%a6%bf%e0%a6%95/"
+  },
+  "gu": {
+   "term": "ડ્રાઇવિંગ લાઇસન્સ",
+   "use_on_site": "ડ્રાઇવિંગ લાઇસન્સ",
+   "source": "https://www.pmindia.gov.in/gu/news_updates/%e0%aa%aa%e0%ab%87%e0%aa%b0%e0%aa%bf%e0%aa%b8%e0%aa%ae%e0%aa%be%e0%aa%82-%e0%aa%b5%e0%aa%bf%e0%aa%b5%e0%aa%be%e0%aa%9f%e0%ab%87%e0%aa%95-2026-vivatech-2026-%e0%aa%a6%e0%aa%b0%e0%aa%ae%e0%aa%bf/"
+  },
+  "mr": {
+   "term": "वाहन चालक परवाना",
+   "use_on_site": "वाहन चालक परवाना",
+   "source": "https://www.pmindia.gov.in/mr/news_updates/%e0%a4%a1%e0%a4%bf%e0%a4%9c%e0%a4%bf%e0%a4%9f%e0%a4%b2-%e0%a4%ad%e0%a4%be%e0%a4%b0%e0%a4%a4-%e0%a4%85%e0%a4%ad%e0%a4%bf%e0%a4%af%e0%a4%be%e0%a4%a8%e0%a4%be%e0%a4%9a%e0%a5%8d%e0%a4%af%e0%a4%be/"
+  },
+  "kn": {
+   "term": "ಚಾಲನಾ ಪರವಾನಗಿ",
+   "use_on_site": "ಚಾಲನಾ ಪರವಾನಗಿ",
+   "source": "https://www.pmindia.gov.in/kn/news_updates/%e0%b2%a8%e0%b2%b5%e0%b2%a6%e0%b3%86%e0%b2%b9%e0%b2%b2%e0%b2%bf%e0%b2%af%e0%b2%b2%e0%b3%8d%e0%b2%b2%e0%b2%bf-%e0%b2%a8%e0%b2%a1%e0%b3%86%e0%b2%a6-%e0%b2%b0%e0%b2%bf%e0%b2%aa%e0%b2%ac%e0%b3%8d%e0%b2%b2/"
+  },
+  "pa": {
+   "term": "ਡਰਾਈਵਿੰਗ ਲਾਇਸੈਂਸ",
+   "use_on_site": "ਡਰਾਈਵਿੰਗ ਲਾਇਸੈਂਸ",
+   "source": "https://www.pmindia.gov.in/pa/news_updates/%e0%a8%9c%e0%a8%be%e0%a8%a4-%e0%a8%a7%e0%a8%b0%e0%a8%ae-%e0%a8%a8%e0%a8%b9%e0%a9%80%e0%a8%82-%e0%a8%b5%e0%a8%bf%e0%a8%95%e0%a8%be%e0%a8%b8-%e0%a8%b9%e0%a9%80-%e0%a8%b8%e0%a8%be%e0%a8%a1%e0%a8%be/"
+  }
+ },
+ "emergency number": {
+  "hi": {
+   "term": "आपातकालीन नंबर",
+   "use_on_site": "आपातकालीन नंबर (112/144/117/118)",
+   "source": null
+  },
+  "ta": {
+   "term": "அவசர எண்",
+   "use_on_site": "அவசர எண் (112/144/117/118)",
+   "source": null
+  },
+  "te": {
+   "term": "అత్యవసర నంబర్",
+   "use_on_site": "అత్యవసర నంబర్ (112/144/117/118)",
+   "source": null
+  },
+  "ml": {
+   "term": "അടിയന്തര നമ്പർ",
+   "use_on_site": "അടിയന്തര നമ്പർ (112/144/117/118)",
+   "source": null
+  },
+  "bn": {
+   "term": "জরুরি নম্বর",
+   "use_on_site": "জরুরি নম্বর (112/144/117/118)",
+   "source": null
+  },
+  "gu": {
+   "term": "કટોકટી નંબર",
+   "use_on_site": "કટોકટી નંબર (112/144/117/118)",
+   "source": null
+  },
+  "mr": {
+   "term": "आपत्कालीन क्रमांक",
+   "use_on_site": "आपत्कालीन क्रमांक (112/144/117/118)",
+   "source": null
+  },
+  "kn": {
+   "term": "ತುರ್ತು ಸಂಖ್ಯೆ",
+   "use_on_site": "ತುರ್ತು ಸಂಖ್ಯೆ (112/144/117/118)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਐਮਰਜੈਂਸੀ ਨੰਬਰ",
+   "use_on_site": "ਐਮਰਜੈਂਸੀ ਨੰਬਰ (112/144/117/118)",
+   "source": null
+  }
+ },
+ "doctor": {
+  "hi": {
+   "term": "डॉक्टर",
+   "use_on_site": "डॉक्टर",
+   "source": null
+  },
+  "ta": {
+   "term": "மருத்துவர்",
+   "use_on_site": "மருத்துவர்",
+   "source": null
+  },
+  "te": {
+   "term": "వైద్యుడు",
+   "use_on_site": "వైద్యుడు",
+   "source": null
+  },
+  "ml": {
+   "term": "ഡോക്ടർ",
+   "use_on_site": "ഡോക്ടർ",
+   "source": null
+  },
+  "bn": {
+   "term": "ডাক্তার",
+   "use_on_site": "ডাক্তার",
+   "source": null
+  },
+  "gu": {
+   "term": "ડૉક્ટર",
+   "use_on_site": "ડૉક્ટર",
+   "source": null
+  },
+  "mr": {
+   "term": "डॉक्टर",
+   "use_on_site": "डॉक्टर",
+   "source": null
+  },
+  "kn": {
+   "term": "ವೈದ್ಯ",
+   "use_on_site": "ವೈದ್ಯ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਡਾਕਟਰ",
+   "use_on_site": "ਡਾਕਟਰ",
+   "source": null
+  }
+ },
+ "hospital": {
+  "hi": {
+   "term": "अस्पताल",
+   "use_on_site": "अस्पताल",
+   "source": null
+  },
+  "ta": {
+   "term": "மருத்துவமனை",
+   "use_on_site": "மருத்துவமனை",
+   "source": null
+  },
+  "te": {
+   "term": "ఆసుపత్రి",
+   "use_on_site": "ఆసుపత్రి",
+   "source": null
+  },
+  "ml": {
+   "term": "ആശുപത്രി",
+   "use_on_site": "ആശുപത്രി",
+   "source": null
+  },
+  "bn": {
+   "term": "হাসপাতাল",
+   "use_on_site": "হাসপাতাল",
+   "source": null
+  },
+  "gu": {
+   "term": "હોસ્પિટલ",
+   "use_on_site": "હોસ્પિટલ",
+   "source": null
+  },
+  "mr": {
+   "term": "रुग्णालय",
+   "use_on_site": "रुग्णालय",
+   "source": null
+  },
+  "kn": {
+   "term": "ಆಸ್ಪತ್ರೆ",
+   "use_on_site": "ಆಸ್ಪತ್ರೆ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਹਸਪਤਾਲ",
+   "use_on_site": "ਹਸਪਤਾਲ",
+   "source": null
+  }
+ },
+ "pharmacy": {
+  "hi": {
+   "term": "दवा की दुकान",
+   "use_on_site": "दवा की दुकान (Apotheke)",
+   "source": null
+  },
+  "ta": {
+   "term": "மருந்தகம்",
+   "use_on_site": "மருந்தகம் (Apotheke)",
+   "source": null
+  },
+  "te": {
+   "term": "మందుల దుకాణం",
+   "use_on_site": "మందుల దుకాణం (Apotheke)",
+   "source": null
+  },
+  "ml": {
+   "term": "ഫാർമസി",
+   "use_on_site": "ഫാർമസി (Apotheke)",
+   "source": null
+  },
+  "bn": {
+   "term": "ওষুধের দোকান",
+   "use_on_site": "ওষুধের দোকান (Apotheke)",
+   "source": null
+  },
+  "gu": {
+   "term": "દવાની દુકાન",
+   "use_on_site": "દવાની દુકાન (Apotheke)",
+   "source": null
+  },
+  "mr": {
+   "term": "औषधालय",
+   "use_on_site": "औषधालय (Apotheke)",
+   "source": null
+  },
+  "kn": {
+   "term": "ಔಷಧಾಲಯ",
+   "use_on_site": "ಔಷಧಾಲಯ (Apotheke)",
+   "source": null
+  },
+  "pa": {
+   "term": "ਦਵਾਈਆਂ ਦੀ ਦੁਕਾਨ",
+   "use_on_site": "ਦਵਾਈਆਂ ਦੀ ਦੁਕਾਨ (Apotheke)",
+   "source": null
+  }
+ },
+ "association": {
+  "hi": {
+   "term": "संघ",
+   "use_on_site": "संघ",
+   "source": null
+  },
+  "ta": {
+   "term": "சங்கம்",
+   "use_on_site": "சங்கம்",
+   "source": null
+  },
+  "te": {
+   "term": "సంఘం",
+   "use_on_site": "సంఘం",
+   "source": null
+  },
+  "ml": {
+   "term": "സംഘടന",
+   "use_on_site": "സംഘടന",
+   "source": null
+  },
+  "bn": {
+   "term": "সংগঠন",
+   "use_on_site": "সংগঠন",
+   "source": null
+  },
+  "gu": {
+   "term": "મંડળ",
+   "use_on_site": "મંડળ",
+   "source": null
+  },
+  "mr": {
+   "term": "मंडळ",
+   "use_on_site": "मंडळ",
+   "source": null
+  },
+  "kn": {
+   "term": "ಸಂಘ",
+   "use_on_site": "ಸಂಘ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਸੰਸਥਾ",
+   "use_on_site": "ਸੰਸਥਾ",
+   "source": null
+  }
+ },
+ "temple": {
+  "hi": {
+   "term": "मंदिर",
+   "use_on_site": "मंदिर",
+   "source": null
+  },
+  "ta": {
+   "term": "கோயில்",
+   "use_on_site": "கோயில்",
+   "source": null
+  },
+  "te": {
+   "term": "ఆలయం",
+   "use_on_site": "ఆలయం",
+   "source": null
+  },
+  "ml": {
+   "term": "ക്ഷേത്രം",
+   "use_on_site": "ക്ഷേത്രം",
+   "source": null
+  },
+  "bn": {
+   "term": "মন্দির",
+   "use_on_site": "মন্দির",
+   "source": null
+  },
+  "gu": {
+   "term": "મંદિર",
+   "use_on_site": "મંદિર",
+   "source": null
+  },
+  "mr": {
+   "term": "मंदिर",
+   "use_on_site": "मंदिर",
+   "source": null
+  },
+  "kn": {
+   "term": "ದೇವಾಲಯ",
+   "use_on_site": "ದೇವಾಲಯ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਮੰਦਰ",
+   "use_on_site": "ਮੰਦਰ",
+   "source": null
+  }
+ },
+ "gurdwara": {
+  "hi": {
+   "term": "गुरुद्वारा",
+   "use_on_site": "गुरुद्वारा",
+   "source": null
+  },
+  "ta": {
+   "term": "குருத்வாரா",
+   "use_on_site": "குருத்வாரா",
+   "source": null
+  },
+  "te": {
+   "term": "గురుద్వారా",
+   "use_on_site": "గురుద్వారా",
+   "source": null
+  },
+  "ml": {
+   "term": "ഗുരുദ്വാര",
+   "use_on_site": "ഗുരുദ്വാര",
+   "source": null
+  },
+  "bn": {
+   "term": "গুরুদ্বার",
+   "use_on_site": "গুরুদ্বার",
+   "source": null
+  },
+  "gu": {
+   "term": "ગુરુદ્વારા",
+   "use_on_site": "ગુરુદ્વારા",
+   "source": null
+  },
+  "mr": {
+   "term": "गुरुद्वारा",
+   "use_on_site": "गुरुद्वारा",
+   "source": null
+  },
+  "kn": {
+   "term": "ಗುರುದ್ವಾರ",
+   "use_on_site": "ಗುರುದ್ವಾರ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਗੁਰਦੁਆਰਾ",
+   "use_on_site": "ਗੁਰਦੁਆਰਾ",
+   "source": null
+  }
+ },
+ "grocery store": {
+  "hi": {
+   "term": "किराना स्टोर",
+   "use_on_site": "किराना स्टोर",
+   "source": null
+  },
+  "ta": {
+   "term": "மளிகைக் கடை",
+   "use_on_site": "மளிகைக் கடை",
+   "source": null
+  },
+  "te": {
+   "term": "కిరాణా దుకాణం",
+   "use_on_site": "కిరాణా దుకాణం",
+   "source": null
+  },
+  "ml": {
+   "term": "പലചരക്ക് കട",
+   "use_on_site": "പലചരക്ക് കട",
+   "source": null
+  },
+  "bn": {
+   "term": "মুদির দোকান",
+   "use_on_site": "মুদির দোকান",
+   "source": null
+  },
+  "gu": {
+   "term": "કરિયાણાની દુકાન",
+   "use_on_site": "કરિયાણાની દુકાન",
+   "source": null
+  },
+  "mr": {
+   "term": "किराणा दुकान",
+   "use_on_site": "किराणा दुकान",
+   "source": null
+  },
+  "kn": {
+   "term": "ದಿನಸಿ ಅಂಗಡಿ",
+   "use_on_site": "ದಿನಸಿ ಅಂಗಡಿ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਕਰਿਆਨੇ ਦੀ ਦੁਕਾਨ",
+   "use_on_site": "ਕਰਿਆਨੇ ਦੀ ਦੁਕਾਨ",
+   "source": null
+  }
+ },
+ "event": {
+  "hi": {
+   "term": "कार्यक्रम",
+   "use_on_site": "कार्यक्रम",
+   "source": null
+  },
+  "ta": {
+   "term": "நிகழ்வு",
+   "use_on_site": "நிகழ்வு",
+   "source": null
+  },
+  "te": {
+   "term": "కార్యక్రమం",
+   "use_on_site": "కార్యక్రమం",
+   "source": null
+  },
+  "ml": {
+   "term": "പരിപാടി",
+   "use_on_site": "പരിപാടി",
+   "source": null
+  },
+  "bn": {
+   "term": "অনুষ্ঠান",
+   "use_on_site": "অনুষ্ঠান",
+   "source": null
+  },
+  "gu": {
+   "term": "કાર્યક્રમ",
+   "use_on_site": "કાર્યક્રમ",
+   "source": null
+  },
+  "mr": {
+   "term": "कार्यक्रम",
+   "use_on_site": "कार्यक्रम",
+   "source": null
+  },
+  "kn": {
+   "term": "ಕಾರ್ಯಕ್ರಮ",
+   "use_on_site": "ಕಾರ್ಯಕ್ರಮ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਸਮਾਗਮ",
+   "use_on_site": "ਸਮਾਗਮ",
+   "source": null
+  }
+ },
+ "community": {
+  "hi": {
+   "term": "समुदाय",
+   "use_on_site": "समुदाय",
+   "source": null
+  },
+  "ta": {
+   "term": "சமூகம்",
+   "use_on_site": "சமூகம்",
+   "source": null
+  },
+  "te": {
+   "term": "సమాజం",
+   "use_on_site": "సమాజం",
+   "source": null
+  },
+  "ml": {
+   "term": "സമൂഹം",
+   "use_on_site": "സമൂഹം",
+   "source": null
+  },
+  "bn": {
+   "term": "সম্প্রদায়",
+   "use_on_site": "সম্প্রদায়",
+   "source": null
+  },
+  "gu": {
+   "term": "સમુદાય",
+   "use_on_site": "સમુદાય",
+   "source": null
+  },
+  "mr": {
+   "term": "समुदाय",
+   "use_on_site": "समुदाय",
+   "source": null
+  },
+  "kn": {
+   "term": "ಸಮುದಾಯ",
+   "use_on_site": "ಸಮುದಾಯ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਭਾਈਚਾਰਾ",
+   "use_on_site": "ਭਾਈਚਾਰਾ",
+   "source": null
+  }
+ },
+ "newsletter": {
+  "hi": {
+   "term": "न्यूज़लेटर",
+   "use_on_site": "न्यूज़लेटर",
+   "source": null
+  },
+  "ta": {
+   "term": "செய்தி மடல்",
+   "use_on_site": "செய்தி மடல்",
+   "source": null
+  },
+  "te": {
+   "term": "వార్తాలేఖ",
+   "use_on_site": "వార్తాలేఖ",
+   "source": null
+  },
+  "ml": {
+   "term": "വാർത്താക്കുറിപ്പ്",
+   "use_on_site": "വാർത്താക്കുറിപ്പ്",
+   "source": null
+  },
+  "bn": {
+   "term": "নিউজলেটার",
+   "use_on_site": "নিউজলেটার",
+   "source": null
+  },
+  "gu": {
+   "term": "ન્યૂઝલેટર",
+   "use_on_site": "ન્યૂઝલેટર",
+   "source": null
+  },
+  "mr": {
+   "term": "वृत्तपत्रिका",
+   "use_on_site": "वृत्तपत्रिका",
+   "source": null
+  },
+  "kn": {
+   "term": "ಸುದ್ದಿಪತ್ರ",
+   "use_on_site": "ಸುದ್ದಿಪತ್ರ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਨਿਊਜ਼ਲੈਟਰ",
+   "use_on_site": "ਨਿਊਜ਼ਲੈਟਰ",
+   "source": null
+  }
+ },
+ "sign in": {
+  "hi": {
+   "term": "साइन इन करें",
+   "use_on_site": "साइन इन करें",
+   "source": null
+  },
+  "ta": {
+   "term": "உள்நுழைக",
+   "use_on_site": "உள்நுழைக",
+   "source": null
+  },
+  "te": {
+   "term": "సైన్ ఇన్",
+   "use_on_site": "సైన్ ఇన్",
+   "source": null
+  },
+  "ml": {
+   "term": "സൈൻ ഇൻ",
+   "use_on_site": "സൈൻ ഇൻ",
+   "source": null
+  },
+  "bn": {
+   "term": "সাইন ইন",
+   "use_on_site": "সাইন ইন",
+   "source": null
+  },
+  "gu": {
+   "term": "સાઇન ઇન",
+   "use_on_site": "સાઇન ઇન",
+   "source": null
+  },
+  "mr": {
+   "term": "साइन इन करा",
+   "use_on_site": "साइन इन करा",
+   "source": null
+  },
+  "kn": {
+   "term": "ಸೈನ್ ಇನ್",
+   "use_on_site": "ಸೈನ್ ಇನ್",
+   "source": null
+  },
+  "pa": {
+   "term": "ਸਾਈਨ ਇਨ ਕਰੋ",
+   "use_on_site": "ਸਾਈਨ ਇਨ ਕਰੋ",
+   "source": null
+  }
+ },
+ "join": {
+  "hi": {
+   "term": "जुड़ें",
+   "use_on_site": "जुड़ें",
+   "source": null
+  },
+  "ta": {
+   "term": "இணையுங்கள்",
+   "use_on_site": "இணையுங்கள்",
+   "source": null
+  },
+  "te": {
+   "term": "చేరండి",
+   "use_on_site": "చేరండి",
+   "source": null
+  },
+  "ml": {
+   "term": "ചേരുക",
+   "use_on_site": "ചേരുക",
+   "source": null
+  },
+  "bn": {
+   "term": "যোগ দিন",
+   "use_on_site": "যোগ দিন",
+   "source": null
+  },
+  "gu": {
+   "term": "જોડાઓ",
+   "use_on_site": "જોડાઓ",
+   "source": null
+  },
+  "mr": {
+   "term": "सामील व्हा",
+   "use_on_site": "सामील व्हा",
+   "source": null
+  },
+  "kn": {
+   "term": "ಸೇರಿ",
+   "use_on_site": "ಸೇರಿ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਸ਼ਾਮਲ ਹੋਵੋ",
+   "use_on_site": "ਸ਼ਾਮਲ ਹੋਵੋ",
+   "source": null
+  }
+ },
+ "privacy policy": {
+  "hi": {
+   "term": "गोपनीयता नीति",
+   "use_on_site": "गोपनीयता नीति",
+   "source": null
+  },
+  "ta": {
+   "term": "தனியுரிமைக் கொள்கை",
+   "use_on_site": "தனியுரிமைக் கொள்கை",
+   "source": null
+  },
+  "te": {
+   "term": "గోప్యతా విధానం",
+   "use_on_site": "గోప్యతా విధానం",
+   "source": null
+  },
+  "ml": {
+   "term": "സ്വകാര്യതാ നയം",
+   "use_on_site": "സ്വകാര്യതാ നയം",
+   "source": null
+  },
+  "bn": {
+   "term": "গোপনীয়তা নীতি",
+   "use_on_site": "গোপনীয়তা নীতি",
+   "source": null
+  },
+  "gu": {
+   "term": "ગોપનીયતા નીતિ",
+   "use_on_site": "ગોપનીયતા નીતિ",
+   "source": null
+  },
+  "mr": {
+   "term": "गोपनीयता धोरण",
+   "use_on_site": "गोपनीयता धोरण",
+   "source": null
+  },
+  "kn": {
+   "term": "ಗೌಪ್ಯತಾ ನೀತಿ",
+   "use_on_site": "ಗೌಪ್ಯತಾ ನೀತಿ",
+   "source": null
+  },
+  "pa": {
+   "term": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ",
+   "use_on_site": "ਪਰਦੇਦਾਰੀ ਨੀਤੀ",
+   "source": null
+  }
+ },
+ "cookies": {
+  "hi": {
+   "term": "कुकीज़",
+   "use_on_site": "कुकीज़",
+   "source": null
+  },
+  "ta": {
+   "term": "குக்கீகள்",
+   "use_on_site": "குக்கீகள்",
+   "source": null
+  },
+  "te": {
+   "term": "కుకీలు",
+   "use_on_site": "కుకీలు",
+   "source": null
+  },
+  "ml": {
+   "term": "കുക്കികൾ",
+   "use_on_site": "കുക്കികൾ",
+   "source": null
+  },
+  "bn": {
+   "term": "কুকিজ",
+   "use_on_site": "কুকিজ",
+   "source": null
+  },
+  "gu": {
+   "term": "કૂકીઝ",
+   "use_on_site": "કૂકીઝ",
+   "source": null
+  },
+  "mr": {
+   "term": "कुकीज",
+   "use_on_site": "कुकीज",
+   "source": null
+  },
+  "kn": {
+   "term": "ಕುಕೀಗಳು",
+   "use_on_site": "ಕುಕೀಗಳು",
+   "source": null
+  },
+  "pa": {
+   "term": "ਕੂਕੀਜ਼",
+   "use_on_site": "ਕੂਕੀਜ਼",
+   "source": null
+  }
+ },
+ "terms of use": {
+  "hi": {
+   "term": "उपयोग की शर्तें",
+   "use_on_site": "उपयोग की शर्तें",
+   "source": null
+  },
+  "ta": {
+   "term": "பயன்பாட்டு விதிமுறைகள்",
+   "use_on_site": "பயன்பாட்டு விதிமுறைகள்",
+   "source": null
+  },
+  "te": {
+   "term": "వినియోగ నిబంధనలు",
+   "use_on_site": "వినియోగ నిబంధనలు",
+   "source": null
+  },
+  "ml": {
+   "term": "ഉപയോഗ നിബന്ധനകൾ",
+   "use_on_site": "ഉപയോഗ നിബന്ധനകൾ",
+   "source": null
+  },
+  "bn": {
+   "term": "ব্যবহারের শর্তাবলী",
+   "use_on_site": "ব্যবহারের শর্তাবলী",
+   "source": null
+  },
+  "gu": {
+   "term": "ઉપયોગની શરતો",
+   "use_on_site": "ઉપયોગની શરતો",
+   "source": null
+  },
+  "mr": {
+   "term": "वापराच्या अटी",
+   "use_on_site": "वापराच्या अटी",
+   "source": null
+  },
+  "kn": {
+   "term": "ಬಳಕೆಯ ನಿಯಮಗಳು",
+   "use_on_site": "ಬಳಕೆಯ ನಿಯಮಗಳು",
+   "source": null
+  },
+  "pa": {
+   "term": "ਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ",
+   "use_on_site": "ਵਰਤੋਂ ਦੀਆਂ ਸ਼ਰਤਾਂ",
+   "source": null
+  }
+ },
+ "_meta": {
+  "verification": "Each 'source' is a pmindia.gov.in (Government of India, PM's Office, official regional-language site mirroring PIB releases) article in that language whose text was fetched and found to contain the term string (or the 'note' fragment). Search+fetch done 2026-12-02. source=null means not verified.",
+  "method_caveat": "Substring match; short terms (tax) trivially match. Swiss-specific concepts have no Indian government usage."
+ }
+}

@@ -1,0 +1,821 @@
+{
+  "residence permit (B permit)": {
+    "de": "Aufenthaltsbewilligung (Ausweis B)",
+    "fr": "autorisation de séjour (permis B)",
+    "it": "permesso di dimora (permesso B)",
+    "rm": "permissiun da dimora (permissiun B)",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/aufenthaltsbewilligungen-fuer-eu-efta-angehoerige",
+      "fr": "https://www.sem.admin.ch/fr/permis-de-sejour-pour-ressortissants-ue-aele",
+      "it": "https://www.sem.admin.ch/it/permessi-di-dimora-per-cittadini-ue-aels",
+      "rm": "https://www.termdat.bk.admin.ch/entry/38370"
+    },
+    "note": "TERMDAT 38370/38543. Common FR usage 'permis de séjour'; TERMDAT lists 'Aufenthaltsgenehmigung'/'permesso di soggiorno' as non-Swiss variants (entry 38369)."
+  },
+  "short-term permit (L permit)": {
+    "de": "Kurzaufenthaltsbewilligung (Ausweis L)",
+    "fr": "autorisation de courte durée (permis L)",
+    "it": "permesso di soggiorno di breve durata (permesso L)",
+    "rm": "permissiun da dimora curta (permissiun L)",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/aufenthaltsbewilligungen-fuer-eu-efta-angehoerige",
+      "fr": "https://www.sem.admin.ch/fr/permis-de-sejour-pour-ressortissants-ue-aele",
+      "it": "https://www.sem.admin.ch/it/permessi-di-dimora-per-cittadini-ue-aels",
+      "rm": "https://www.termdat.bk.admin.ch/entry/38373"
+    },
+    "note": "TERMDAT 38373/38544."
+  },
+  "settlement permit (C permit)": {
+    "de": "Niederlassungsbewilligung (Ausweis C)",
+    "fr": "autorisation d’établissement (permis C)",
+    "it": "permesso di domicilio (permesso C)",
+    "rm": "permissiun da domicil (permissiun C)",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/aufenthaltsbewilligungen-fuer-eu-efta-angehoerige",
+      "fr": "https://www.sem.admin.ch/fr/permis-de-sejour-pour-ressortissants-ue-aele",
+      "it": "https://www.sem.admin.ch/it/permessi-di-dimora-per-cittadini-ue-aels",
+      "rm": "https://www.termdat.bk.admin.ch/entry/38375"
+    },
+    "note": "TERMDAT 38375/38546. SEM uses typographic apostrophe (d’établissement)."
+  },
+  "cross-border commuter permit (G permit)": {
+    "de": "Grenzgängerbewilligung (Ausweis G)",
+    "fr": "autorisation frontalière (permis G)",
+    "it": "permesso per frontalieri (permesso G)",
+    "rm": "permissiun da cunfinaris (permissiun G)",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/ausweis-g-grenzgaengerbewilligung",
+      "fr": "https://www.sem.admin.ch/fr/livret-g-autorisation-frontaliere",
+      "it": "https://www.sem.admin.ch/it/permesso-g-frontalieri",
+      "rm": "https://www.termdat.bk.admin.ch/entry/38376"
+    },
+    "note": "TERMDAT 38376/38547. SEM FR page title uses 'livret G' (document), legal term 'autorisation frontalière'."
+  },
+  "Ci permit": {
+    "de": "Ausweis Ci",
+    "fr": "permis Ci",
+    "it": "permesso Ci",
+    "rm": "permissiun Ci",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/faq-einreise",
+      "fr": "https://www.termdat.bk.admin.ch/entry/38545",
+      "it": "https://www.termdat.bk.admin.ch/entry/38545",
+      "rm": "https://www.termdat.bk.admin.ch/entry/38545"
+    },
+    "note": "For spouses/children of staff of foreign representations / intergovernmental organisations (TERMDAT 38545)."
+  },
+  "family reunification": {
+    "de": "Familiennachzug",
+    "fr": "regroupement familial",
+    "it": "ricongiungimento familiare",
+    "rm": "reuniun da la famiglia",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/faq-einreise",
+      "fr": "https://www.sem.admin.ch/fr/faq-entree",
+      "it": "https://www.sem.admin.ch/it/faq-entrata",
+      "rm": "https://www.termdat.bk.admin.ch/entry/37788"
+    },
+    "note": ""
+  },
+  "naturalisation": {
+    "de": "Einbürgerung",
+    "fr": "naturalisation",
+    "it": "naturalizzazione",
+    "rm": "natiralisaziun",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/ordentliche-einbuergerung",
+      "fr": "https://www.sem.admin.ch/fr/naturalisation-ordinaire",
+      "it": "https://www.sem.admin.ch/it/naturalizzazione-ordinaria",
+      "rm": "https://www.termdat.bk.admin.ch/entry/110119"
+    },
+    "note": "Ordinary naturalisation: ordentliche Einbürgerung / naturalisation ordinaire / naturalizzazione ordinaria / natiralisaziun ordinaria (TERMDAT 443424)."
+  },
+  "Swiss citizenship": {
+    "de": "Schweizer Bürgerrecht",
+    "fr": "droit de cité suisse",
+    "it": "cittadinanza svizzera",
+    "rm": "dretg da burgais svizzer",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/395999",
+      "fr": "https://www.termdat.bk.admin.ch/entry/217168",
+      "it": "https://www.termdat.bk.admin.ch/entry/217168",
+      "rm": "https://www.termdat.bk.admin.ch/entry/395999"
+    },
+    "note": "FR/IT built from TERMDAT 217168 (Bürgerrecht = droit de cité / cittadinanza). Everyday EN 'Swiss passport/nationality' – avoid 'citoyenneté' in FR official texts."
+  },
+  "integration criteria": {
+    "de": "Integrationskriterien",
+    "fr": "critères d’intégration",
+    "it": "criteri d’integrazione",
+    "rm": "criteris d'integraziun",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/faq-einreise",
+      "fr": "https://www.sem.admin.ch/fr/faq-entree",
+      "it": "https://www.sem.admin.ch/it/faq-entrata",
+      "rm": "https://www.termdat.bk.admin.ch/entry/443423"
+    },
+    "note": "Seen in SEM FAQ title 'FAQ Aufenthalt und Integrationskriterien'. RM singular 'criteri d'integraziun' in TERMDAT 443423; plural 'criteris' is inferred."
+  },
+  "State Secretariat for Migration (SEM)": {
+    "de": "Staatssekretariat für Migration (SEM)",
+    "fr": "Secrétariat d’État aux migrations (SEM)",
+    "it": "Segreteria di Stato della migrazione (SEM)",
+    "rm": "Secretariat da stadi per la migraziun (SEM)",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/faq-einreise",
+      "fr": "https://www.sem.admin.ch/fr/faq-entree",
+      "it": "https://www.sem.admin.ch/it/faq-entrata",
+      "rm": null
+    },
+    "note": "no official rm source; RG form unverified (built from TERMDAT 503291 'secretariat dal stadi'; exact rm name not found)."
+  },
+  "cantonal migration office": {
+    "de": "kantonale Migrationsbehörde",
+    "fr": "autorité cantonale de migration",
+    "it": "autorità cantonale di migrazione",
+    "rm": "autoritad chantunala da migraziun",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/38217",
+      "fr": "https://www.termdat.bk.admin.ch/entry/38217",
+      "it": "https://www.termdat.bk.admin.ch/entry/38217",
+      "rm": "https://www.termdat.bk.admin.ch/entry/38217"
+    },
+    "note": "Generic legal term. Canton-specific names vary (Migrationsamt ZH, Office cantonal de la population et des migrations GE, Sezione della popolazione TI)."
+  },
+  "residents' registration office": {
+    "de": "Einwohnerkontrolle / Einwohneramt",
+    "fr": "contrôle des habitants",
+    "it": "ufficio controllo abitanti",
+    "rm": "controlla d'abitants / uffizi d'abitants",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/396606",
+      "fr": "https://www.termdat.bk.admin.ch/entry/489502",
+      "it": null,
+      "rm": "https://www.termdat.bk.admin.ch/entry/396606"
+    },
+    "note": "Name varies by commune (Einwohnerdienste, Personenmeldeamt, Office de la population). IT not found in TERMDAT – 'ufficio controllo abitanti' is common Ticino usage, unverified."
+  },
+  "registering with the commune (arrival notification)": {
+    "de": "Anmeldung",
+    "fr": "déclaration d’arrivée",
+    "it": "notificazione dell’arrivo",
+    "rm": "annunzia",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/38342",
+      "fr": "https://www.termdat.bk.admin.ch/entry/38342",
+      "it": "https://www.termdat.bk.admin.ch/entry/38342",
+      "rm": "https://www.termdat.bk.admin.ch/entry/38342"
+    },
+    "note": "Departure: Abmeldung / déclaration de départ / notificazione della partenza / annunzia da la partenza (TERMDAT 38348)."
+  },
+  "moving notification (change of address/domicile)": {
+    "de": "Wohnsitzwechsel (Umzugsmeldung)",
+    "fr": "changement de domicile",
+    "it": "cambiamento di domicilio",
+    "rm": "midada da domicil",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/232730",
+      "fr": "https://www.termdat.bk.admin.ch/entry/232730",
+      "it": "https://www.termdat.bk.admin.ch/entry/232730",
+      "rm": "https://www.termdat.bk.admin.ch/entry/232730"
+    },
+    "note": "'Umzugsmeldung' is common usage (eUmzugCH) but not a TERMDAT entry; official concept is Wohnsitzwechsel + An-/Abmeldung."
+  },
+  "debt collection register extract": {
+    "de": "Betreibungsregisterauszug",
+    "fr": "extrait du registre des poursuites",
+    "it": "estratto del registro delle esecuzioni",
+    "rm": "extract dal register da scussiun",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/384196",
+      "fr": "https://www.termdat.bk.admin.ch/entry/384196",
+      "it": "https://www.termdat.bk.admin.ch/entry/384196",
+      "rm": "https://www.termdat.bk.admin.ch/entry/384196"
+    },
+    "note": "Common DE usage 'Betreibungsauszug'."
+  },
+  "compulsory basic health insurance": {
+    "de": "obligatorische Krankenpflegeversicherung (OKP)",
+    "fr": "assurance obligatoire des soins (AOS)",
+    "it": "assicurazione obbligatoria delle cure medico-sanitarie (AOMS)",
+    "rm": "assicuranza obligatorica per la tgira da malsauns",
+    "source": {
+      "de": "https://www.bag.admin.ch/de/krankenversicherung-das-wichtigste-in-kuerze",
+      "fr": "https://www.bag.admin.ch/fr/assurance-maladie-lessentiel-en-bref",
+      "it": "https://www.bag.admin.ch/it/assicurazione-malattie-lessenziale-in-breve",
+      "rm": "https://www.termdat.bk.admin.ch/entry/37586"
+    },
+    "note": "Common usage: Grundversicherung / assurance de base / assicurazione di base (also TERMDAT synonyms)."
+  },
+  "health insurance premium": {
+    "de": "Krankenversicherungsprämie",
+    "fr": "prime d’assurance-maladie",
+    "it": "premio dell’assicurazione malattie",
+    "rm": "premia da l'assicuranza da malsauns",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/37728",
+      "fr": "https://www.termdat.bk.admin.ch/entry/37728",
+      "it": "https://www.termdat.bk.admin.ch/entry/37728",
+      "rm": "https://www.termdat.bk.admin.ch/entry/37728"
+    },
+    "note": "Common DE usage 'Krankenkassenprämie'."
+  },
+  "deductible (franchise)": {
+    "de": "Franchise",
+    "fr": "franchise",
+    "it": "franchigia",
+    "rm": "franschisa",
+    "source": {
+      "de": "https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte",
+      "fr": "https://www.bag.admin.ch/fr/assurance-maladie-participation-aux-couts-pour-assures-domicilies-en-suisse",
+      "it": "https://www.bag.admin.ch/it/assicurazione-malattie-partecipazione-ai-costi-per-assicurati-domiciliati-in-svizzera",
+      "rm": "https://www.termdat.bk.admin.ch/entry/37529"
+    },
+    "note": "Optional higher deductible: wählbare Franchise / franchise à option / franchigia opzionale / franschisa tschernibla (TERMDAT 37648)."
+  },
+  "co-payment (retention fee)": {
+    "de": "Selbstbehalt",
+    "fr": "quote-part",
+    "it": "aliquota percentuale",
+    "rm": "resalva persunala",
+    "source": {
+      "de": "https://www.bag.admin.ch/de/krankenversicherung-kostenbeteiligung-fuer-in-der-schweiz-wohnhafte-versicherte",
+      "fr": "https://www.bag.admin.ch/fr/assurance-maladie-participation-aux-couts-pour-assures-domicilies-en-suisse",
+      "it": "https://www.bag.admin.ch/it/assicurazione-malattie-partecipazione-ai-costi-per-assicurati-domiciliati-in-svizzera",
+      "rm": "https://www.termdat.bk.admin.ch/entry/37607"
+    },
+    "note": "Note: in road-traffic/motor insurance TERMDAT maps Selbstbehalt to 'franchise' (entry 158137) – do not reuse that sense for health insurance."
+  },
+  "premium reduction (subsidy)": {
+    "de": "Prämienverbilligung",
+    "fr": "réduction des primes",
+    "it": "riduzione dei premi",
+    "rm": "reducziun da las premias",
+    "source": {
+      "de": "https://www.bag.admin.ch/de/krankenversicherung-praemienverbilligung",
+      "fr": "https://www.bag.admin.ch/fr/assurance-maladie-reduction-des-primes",
+      "it": "https://www.bag.admin.ch/it/assicurazione-malattie-riduzione-dei-premi",
+      "rm": "https://www.termdat.bk.admin.ch/entry/37598"
+    },
+    "note": "Common usage: IPV (individuelle Prämienverbilligung), 'subside' (FR cantons VD/GE)."
+  },
+  "Federal Office of Public Health (FOPH)": {
+    "de": "Bundesamt für Gesundheit (BAG)",
+    "fr": "Office fédéral de la santé publique (OFSP)",
+    "it": "Ufficio federale della sanità pubblica (UFSP)",
+    "rm": "Uffizi federal da sanadad publica (UFSP)",
+    "source": {
+      "de": "https://www.bag.admin.ch/de/krankenversicherung-das-wichtigste-in-kuerze",
+      "fr": "https://www.bag.admin.ch/fr/assurance-maladie-lessentiel-en-bref",
+      "it": "https://www.bag.admin.ch/it/assicurazione-malattie-lessenziale-in-breve",
+      "rm": "https://www.termdat.bk.admin.ch/entry/392443"
+    },
+    "note": "RM abbreviation unverified."
+  },
+  "accident insurance": {
+    "de": "Unfallversicherung",
+    "fr": "assurance-accidents",
+    "it": "assicurazione contro gli infortuni",
+    "rm": "assicuranza cunter accidents",
+    "source": {
+      "de": "https://www.bag.admin.ch/de/krankenversicherung-das-wichtigste-in-kuerze",
+      "fr": "https://www.termdat.bk.admin.ch/entry/37634",
+      "it": "https://www.termdat.bk.admin.ch/entry/37634",
+      "rm": "https://www.termdat.bk.admin.ch/entry/37634"
+    },
+    "note": "Compulsory for employees under UVG/LAA/LAINF."
+  },
+  "household contents insurance": {
+    "de": "Hausratversicherung",
+    "fr": "assurance ménage",
+    "it": "assicurazione mobilia domestica",
+    "rm": "assicuranza da mobigliar",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/396120",
+      "fr": null,
+      "it": null,
+      "rm": "https://www.termdat.bk.admin.ch/entry/396120"
+    },
+    "note": "Private insurance; only rm in TERMDAT (396120). FR/IT are insurer-market terms, unverified on an official source."
+  },
+  "private liability insurance": {
+    "de": "Privathaftpflichtversicherung",
+    "fr": "assurance responsabilité civile privée",
+    "it": "assicurazione responsabilità civile privata",
+    "rm": "assicuranza privata da responsabladad",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/413428",
+      "fr": null,
+      "it": null,
+      "rm": "https://www.termdat.bk.admin.ch/entry/413428"
+    },
+    "note": "FR/IT market terms, unverified. Common FR shortening 'RC privée'."
+  },
+  "legal protection insurance": {
+    "de": "Rechtsschutzversicherung",
+    "fr": "assurance de protection juridique",
+    "it": "assicurazione di protezione giuridica",
+    "rm": "assicuranza da protecziun giuridica",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/56626",
+      "fr": "https://www.termdat.bk.admin.ch/entry/56626",
+      "it": "https://www.termdat.bk.admin.ch/entry/56626",
+      "rm": "https://www.termdat.bk.admin.ch/entry/400745"
+    },
+    "note": "TERMDAT 56626 has 'assurance de la protection juridique'/'assicurazione della protezione giuridica'; market usage drops the article."
+  },
+  "old-age and survivors' insurance (AHV)": {
+    "de": "Alters- und Hinterlassenenversicherung (AHV)",
+    "fr": "assurance-vieillesse et survivants (AVS)",
+    "it": "assicurazione vecchiaia e superstiti (AVS)",
+    "rm": "assicuranza per vegls e survivents (AVS)",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/498",
+      "fr": "https://www.termdat.bk.admin.ch/entry/498",
+      "it": "https://www.termdat.bk.admin.ch/entry/498",
+      "rm": "https://www.termdat.bk.admin.ch/entry/498"
+    },
+    "note": "First pillar."
+  },
+  "disability insurance (IV)": {
+    "de": "Invalidenversicherung (IV)",
+    "fr": "assurance-invalidité (AI)",
+    "it": "assicurazione per l’invalidità (AI)",
+    "rm": "assicuranza d'invaliditad (AI)",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/499",
+      "fr": "https://www.termdat.bk.admin.ch/entry/499",
+      "it": "https://www.termdat.bk.admin.ch/entry/499",
+      "rm": "https://www.termdat.bk.admin.ch/entry/499"
+    },
+    "note": ""
+  },
+  "income compensation (EO)": {
+    "de": "Erwerbsersatzordnung (EO)",
+    "fr": "allocations pour perte de gain (APG)",
+    "it": "indennità di perdita di guadagno (IPG)",
+    "rm": "urden da cumpensaziun dal gudogn",
+    "source": {
+      "de": "https://www.bsv.admin.ch/de/eo-elternschaft",
+      "fr": "https://www.bsv.admin.ch/fr/apg-parentalite",
+      "it": "https://www.bsv.admin.ch/it/ipg-genitore",
+      "rm": "https://www.termdat.bk.admin.ch/entry/395146"
+    },
+    "note": "Page slugs apg-parentalite / ipg-genitore confirm APG/IPG. TERMDAT 487717 'régime des allocations pour perte de gain'."
+  },
+  "occupational pension (BVG / 2nd pillar)": {
+    "de": "berufliche Vorsorge (BVG, 2. Säule)",
+    "fr": "prévoyance professionnelle (LPP, 2e pilier)",
+    "it": "previdenza professionale (LPP, 2° pilastro)",
+    "rm": "provediment professiunal (2. pitga)",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/46278",
+      "fr": "https://www.termdat.bk.admin.ch/entry/46278",
+      "it": "https://www.termdat.bk.admin.ch/entry/46278",
+      "rm": "https://www.termdat.bk.admin.ch/entry/46278"
+    },
+    "note": ""
+  },
+  "pillar 3a": {
+    "de": "gebundene Selbstvorsorge (Säule 3a)",
+    "fr": "prévoyance individuelle liée (pilier 3a)",
+    "it": "previdenza individuale vincolata (pilastro 3a)",
+    "rm": "provediment individual lià (pitga 3a)",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/46350",
+      "fr": "https://www.termdat.bk.admin.ch/entry/46350",
+      "it": "https://www.termdat.bk.admin.ch/entry/46350",
+      "rm": "https://www.termdat.bk.admin.ch/entry/46350"
+    },
+    "note": "Common usage: 'Säule 3a' / '3e pilier A'."
+  },
+  "vested benefits": {
+    "de": "Freizügigkeitsleistung (Austrittsleistung)",
+    "fr": "prestation de libre passage (prestation de sortie)",
+    "it": "prestazione di libero passaggio (prestazione d’uscita)",
+    "rm": "prestaziun da libra circulaziun",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/46345",
+      "fr": "https://www.termdat.bk.admin.ch/entry/46345",
+      "it": "https://www.termdat.bk.admin.ch/entry/46345",
+      "rm": "https://www.termdat.bk.admin.ch/entry/46345"
+    },
+    "note": "Vested benefits institution: Freizügigkeitseinrichtung / institution de libre passage / istituto di libero passaggio / instituziun da libra circulaziun (TERMDAT 46262). Common: 'Freizügigkeitskonto'."
+  },
+  "Federal Social Insurance Office (FSIO)": {
+    "de": "Bundesamt für Sozialversicherungen (BSV)",
+    "fr": "Office fédéral des assurances sociales (OFAS)",
+    "it": "Ufficio federale delle assicurazioni sociali (UFAS)",
+    "rm": "Uffizi federal d'assicuranzas socialas",
+    "source": {
+      "de": "https://www.bsv.admin.ch/de/familienzulagen-leistungen-und-voraussetzungen",
+      "fr": "https://www.bsv.admin.ch/fr/allocations-familiales-prestations-et-conditions",
+      "it": "https://www.termdat.bk.admin.ch/entry/538440",
+      "rm": "https://www.termdat.bk.admin.ch/entry/389788"
+    },
+    "note": ""
+  },
+  "withholding tax (tax at source)": {
+    "de": "Quellensteuer",
+    "fr": "impôt à la source",
+    "it": "imposta alla fonte",
+    "rm": "taglia a la funtauna",
+    "source": {
+      "de": "https://www.estv.admin.ch/estv/de/home/direkte-bundessteuer/dbst-quellensteuer.html",
+      "fr": "https://www.termdat.bk.admin.ch/entry/46188",
+      "it": "https://www.termdat.bk.admin.ch/entry/46188",
+      "rm": "https://www.termdat.bk.admin.ch/entry/46188"
+    },
+    "note": "Do NOT translate as 'Verrechnungssteuer' (= 35% withholding tax on investment income)."
+  },
+  "subsequent ordinary assessment (NOV/TOU)": {
+    "de": "nachträgliche ordentliche Veranlagung (NOV)",
+    "fr": "taxation ordinaire ultérieure (TOU)",
+    "it": "tassazione ordinaria ulteriore (TOU)",
+    "rm": "taxaziun ordinaria posteriura",
+    "source": {
+      "de": "https://www.estv.admin.ch/estv/de/home/direkte-bundessteuer/dbst-quellensteuer.html",
+      "fr": "https://www.termdat.bk.admin.ch/entry/498196",
+      "it": null,
+      "rm": null
+    },
+    "note": "IT and RM not verified on an official source (IT is standard ESTV usage but page not fetched); no official rm source; RG form unverified."
+  },
+  "tax return": {
+    "de": "Steuererklärung",
+    "fr": "déclaration d’impôt",
+    "it": "dichiarazione d’imposta",
+    "rm": "decleraziun da taglia",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/56152",
+      "fr": "https://www.termdat.bk.admin.ch/entry/56152",
+      "it": "https://www.termdat.bk.admin.ch/entry/56152",
+      "rm": "https://www.termdat.bk.admin.ch/entry/56152"
+    },
+    "note": "Common IT usage 'dichiarazione fiscale'/'dei redditi'."
+  },
+  "wealth tax": {
+    "de": "Vermögenssteuer",
+    "fr": "impôt sur la fortune",
+    "it": "imposta sulla sostanza",
+    "rm": "taglia sin la facultad",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/156889",
+      "fr": "https://www.termdat.bk.admin.ch/entry/156889",
+      "it": "https://www.termdat.bk.admin.ch/entry/156889",
+      "rm": "https://www.termdat.bk.admin.ch/entry/156889"
+    },
+    "note": ""
+  },
+  "double taxation agreement": {
+    "de": "Doppelbesteuerungsabkommen (DBA)",
+    "fr": "convention contre les doubles impositions (CDI)",
+    "it": "convenzione per evitare le doppie imposizioni (CDI)",
+    "rm": "cunvegna davart l'imposiziun dubla da taglia",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/69186",
+      "fr": "https://www.termdat.bk.admin.ch/entry/495623",
+      "it": "https://www.termdat.bk.admin.ch/entry/69186",
+      "rm": "https://www.termdat.bk.admin.ch/entry/69186"
+    },
+    "note": ""
+  },
+  "Federal Tax Administration (FTA)": {
+    "de": "Eidgenössische Steuerverwaltung (ESTV)",
+    "fr": "Administration fédérale des contributions (AFC)",
+    "it": "Amministrazione federale delle contribuzioni (AFC)",
+    "rm": "Administraziun federala da taglia",
+    "source": {
+      "de": "https://www.estv.admin.ch/estv/de/home/direkte-bundessteuer/dbst-quellensteuer.html",
+      "fr": "https://www.serafe.ch/fr/",
+      "it": "https://www.serafe.ch/it/",
+      "rm": "https://www.termdat.bk.admin.ch/entry/391022"
+    },
+    "note": ""
+  },
+  "rental deposit": {
+    "de": "Mietzinsdepot (Mietkaution)",
+    "fr": "garantie de loyer",
+    "it": "deposito della pigione (garanzia di locazione)",
+    "rm": "deposit dal tschains da locaziun (cauziun)",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/39755",
+      "fr": "https://www.termdat.bk.admin.ch/entry/39755",
+      "it": "https://www.termdat.bk.admin.ch/entry/39755",
+      "rm": "https://www.termdat.bk.admin.ch/entry/39755"
+    },
+    "note": "Legal term (OR 257e): Sicherheit / sûretés. Common: Mietkaution / dépôt de garantie / cauzione."
+  },
+  "reference interest rate": {
+    "de": "hypothekarischer Referenzzinssatz",
+    "fr": "taux hypothécaire de référence",
+    "it": "tasso ipotecario di riferimento",
+    "rm": "tschains da referenza ipotecar",
+    "source": {
+      "de": "https://www.bwo.admin.ch/de/referenzzinssatz",
+      "fr": "https://www.bwo.admin.ch/fr/taux-de-reference",
+      "it": "https://www.bwo.admin.ch/it/tasso-di-riferimento",
+      "rm": null
+    },
+    "note": "no official rm source; RG form unverified."
+  },
+  "conciliation authority (rental)": {
+    "de": "Schlichtungsbehörde (in Mietsachen)",
+    "fr": "autorité de conciliation (en matière de bail)",
+    "it": "autorità di conciliazione (in materia di locazione)",
+    "rm": "autoritad da mediaziun",
+    "source": {
+      "de": "https://www.bwo.admin.ch/de/referenzzinssatz",
+      "fr": "https://www.bwo.admin.ch/fr/taux-de-reference",
+      "it": "https://www.bwo.admin.ch/it/tasso-di-riferimento",
+      "rm": "https://www.termdat.bk.admin.ch/entry/392253"
+    },
+    "note": "Common DE usage 'Schlichtungsstelle'."
+  },
+  "notice period": {
+    "de": "Kündigungsfrist",
+    "fr": "délai de congé",
+    "it": "termine di disdetta",
+    "rm": "termin da disditga",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/91196",
+      "fr": "https://www.termdat.bk.admin.ch/entry/91196",
+      "it": "https://www.termdat.bk.admin.ch/entry/91196",
+      "rm": "https://www.termdat.bk.admin.ch/entry/91196"
+    },
+    "note": "Tenancy law entry (MIET17)."
+  },
+  "termination date": {
+    "de": "Kündigungstermin",
+    "fr": "terme de congé",
+    "it": "scadenza di disdetta",
+    "rm": "termin da disditga",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/91339",
+      "fr": "https://www.termdat.bk.admin.ch/entry/91339",
+      "it": "https://www.termdat.bk.admin.ch/entry/91339",
+      "rm": "https://www.termdat.bk.admin.ch/entry/91339"
+    },
+    "note": "RM uses same term for period and date."
+  },
+  "handover protocol": {
+    "de": "Übergabeprotokoll / Rückgabeprotokoll",
+    "fr": "état des lieux (procès-verbal de remise / de restitution)",
+    "it": "verbale di consegna / verbale di restituzione",
+    "rm": "protocol da restituziun",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/91210",
+      "fr": "https://www.termdat.bk.admin.ch/entry/91210",
+      "it": "https://www.termdat.bk.admin.ch/entry/91210",
+      "rm": "https://www.termdat.bk.admin.ch/entry/91210"
+    },
+    "note": "TERMDAT 91210 is the move-out (Rückgabeprotokoll / procès verbal de restitution / verbale di restituzione). Everyday FR usage is 'état des lieux'; DE 'Wohnungsabnahme'."
+  },
+  "utilities / ancillary costs": {
+    "de": "Nebenkosten",
+    "fr": "frais accessoires",
+    "it": "spese accessorie",
+    "rm": "custs accessorics",
+    "source": {
+      "de": "https://www.bwo.admin.ch/de/referenzzinssatz",
+      "fr": "https://www.bwo.admin.ch/fr/taux-de-reference",
+      "it": "https://www.bwo.admin.ch/it/tasso-di-riferimento",
+      "rm": "https://www.termdat.bk.admin.ch/entry/390626"
+    },
+    "note": "Often 'Heiz- und Nebenkosten' / 'charges'."
+  },
+  "child allowance": {
+    "de": "Kinderzulage",
+    "fr": "allocation pour enfant",
+    "it": "assegno per i figli",
+    "rm": "supplement per uffants",
+    "source": {
+      "de": "https://www.bsv.admin.ch/de/familienzulagen-leistungen-und-voraussetzungen",
+      "fr": "https://www.bsv.admin.ch/fr/allocations-familiales-prestations-et-conditions",
+      "it": "https://www.bsv.admin.ch/it/assegni-familiari-prestazioni-e-condizioni",
+      "rm": "https://www.termdat.bk.admin.ch/entry/6614"
+    },
+    "note": ""
+  },
+  "education allowance": {
+    "de": "Ausbildungszulage",
+    "fr": "allocation de formation professionnelle",
+    "it": "assegno di formazione",
+    "rm": "supplement per scolaziun",
+    "source": {
+      "de": "https://www.bsv.admin.ch/de/familienzulagen-leistungen-und-voraussetzungen",
+      "fr": "https://www.termdat.bk.admin.ch/entry/93630",
+      "it": "https://www.bsv.admin.ch/it/assegni-familiari-prestazioni-e-condizioni",
+      "rm": "https://www.termdat.bk.admin.ch/entry/93630"
+    },
+    "note": "Family allowances generic: Familienzulagen / allocations familiales / assegni familiari / supplements da famiglia."
+  },
+  "maternity allowance": {
+    "de": "Mutterschaftsentschädigung",
+    "fr": "allocation de maternité",
+    "it": "indennità di maternità",
+    "rm": "indemnisaziun da maternitad",
+    "source": {
+      "de": "https://www.bsv.admin.ch/de/eo-elternschaft",
+      "fr": "https://www.bsv.admin.ch/fr/apg-parentalite",
+      "it": "https://www.bsv.admin.ch/it/ipg-genitore",
+      "rm": "https://www.termdat.bk.admin.ch/entry/93386"
+    },
+    "note": "Leave itself: Mutterschaftsurlaub / congé de maternité / congedo di maternità."
+  },
+  "paternity leave (other parent's leave)": {
+    "de": "Urlaub des andern Elternteils",
+    "fr": "congé de l’autre parent",
+    "it": "congedo dell’altro genitore",
+    "rm": "congedi da l'auter genitur",
+    "source": {
+      "de": "https://www.bsv.admin.ch/de/urlaube-fuer-eltern",
+      "fr": "https://www.bsv.admin.ch/fr/conges-pour-les-parents",
+      "it": "https://www.bsv.admin.ch/it/ipg-genitore",
+      "rm": null
+    },
+    "note": "Official since 2024 (replaces Vaterschaftsurlaub/congé paternité/congedo di paternità, still common usage; rm 'congedi da paternitad' TERMDAT 41649). IT page uses 'congedo per l'altro genitore'. RM other-parent form no official rm source; RG form unverified."
+  },
+  "compulsory schooling": {
+    "de": "obligatorische Schule",
+    "fr": "scolarité obligatoire",
+    "it": "scuola dell’obbligo",
+    "rm": "scola obligatorica",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/40109",
+      "fr": "https://www.termdat.bk.admin.ch/entry/40109",
+      "it": "https://www.termdat.bk.admin.ch/entry/40109",
+      "rm": "https://www.termdat.bk.admin.ch/entry/40109"
+    },
+    "note": ""
+  },
+  "kindergarten": {
+    "de": "Kindergarten",
+    "fr": "école enfantine",
+    "it": "scuola dell’infanzia",
+    "rm": "scolina",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/40427",
+      "fr": "https://www.termdat.bk.admin.ch/entry/40427",
+      "it": "https://www.termdat.bk.admin.ch/entry/40427",
+      "rm": "https://www.termdat.bk.admin.ch/entry/40427"
+    },
+    "note": "FR cantons often use '1re–2e HarmoS' / 'école enfantine'; IT 'asilo' colloquial."
+  },
+  "lower secondary": {
+    "de": "Sekundarstufe I",
+    "fr": "degré secondaire I",
+    "it": "livello secondario I",
+    "rm": "stgalim secundar I",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/40104",
+      "fr": "https://www.termdat.bk.admin.ch/entry/40104",
+      "it": "https://www.termdat.bk.admin.ch/entry/40104",
+      "rm": "https://www.termdat.bk.admin.ch/entry/40104"
+    },
+    "note": "IT colloquial 'scuola media'."
+  },
+  "Matura (baccalaureate)": {
+    "de": "gymnasiale Maturität",
+    "fr": "maturité gymnasiale",
+    "it": "maturità liceale",
+    "rm": "maturitad gimnasiala",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/40296",
+      "fr": "https://www.termdat.bk.admin.ch/entry/40296",
+      "it": "https://www.termdat.bk.admin.ch/entry/40296",
+      "rm": "https://www.termdat.bk.admin.ch/entry/40296"
+    },
+    "note": "Common DE 'Matura', FR 'maturité', school: Gymnasium / gymnase, collège / liceo."
+  },
+  "vocational education and training (apprenticeship)": {
+    "de": "berufliche Grundbildung (Lehre)",
+    "fr": "formation professionnelle initiale (apprentissage)",
+    "it": "formazione professionale di base (tirocinio)",
+    "rm": "furmaziun fundamentala professiunala (emprendissadi)",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/40029",
+      "fr": "https://www.termdat.bk.admin.ch/entry/40029",
+      "it": "https://www.termdat.bk.admin.ch/entry/40029",
+      "rm": "https://www.termdat.bk.admin.ch/entry/40029"
+    },
+    "note": "'Lehre'/'apprentissage'/'tirocinio' are common usage; TERMDAT gives emprendissadi as rm synonym."
+  },
+  "driving licence exchange": {
+    "de": "Umtausch des ausländischen Führerausweises",
+    "fr": "échange du permis de conduire étranger",
+    "it": "scambio della licenza di condurre estera",
+    "rm": "barat dal permiss da manischar ester",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/158059",
+      "fr": "https://www.termdat.bk.admin.ch/entry/158059",
+      "it": "https://www.termdat.bk.admin.ch/entry/158059",
+      "rm": "https://www.termdat.bk.admin.ch/entry/158059"
+    },
+    "note": "Base term Führerausweis/permis de conduire/licenza di condurre/permiss da manischar verified (TERMDAT 158059); exchange phrase composed. RM 'barat' unverified. Common IT usage 'patente'."
+  },
+  "control drive": {
+    "de": "Kontrollfahrt",
+    "fr": "course de contrôle",
+    "it": "corsa di controllo",
+    "rm": "viadi da controlla",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/159963",
+      "fr": "https://www.termdat.bk.admin.ch/entry/159963",
+      "it": "https://www.termdat.bk.admin.ch/entry/159963",
+      "rm": null
+    },
+    "note": "no official rm source; RG form unverified."
+  },
+  "road traffic office": {
+    "de": "Strassenverkehrsamt",
+    "fr": "service des automobiles",
+    "it": "ufficio della circolazione",
+    "rm": "uffizi da traffic",
+    "source": {
+      "de": null,
+      "fr": "https://asa.ch/fr/",
+      "it": "https://asa.ch/it/",
+      "rm": null
+    },
+    "note": "Cantonal names vary (StVA, SAN VD, OCV GE, Sezione della circolazione TI; GR: Strassenverkehrsamt/Uffizi da traffic). asa.ch/it uses 'servizi della circolazione'. DE asa page not fetched; no official rm source; RG form unverified."
+  },
+  "Half Fare Travelcard": {
+    "de": "Halbtax",
+    "fr": "abonnement demi-tarif",
+    "it": "abbonamento metà-prezzo",
+    "rm": "abunament da mesa taxa",
+    "source": {
+      "de": null,
+      "fr": null,
+      "it": null,
+      "rm": "https://www.termdat.bk.admin.ch/entry/407593"
+    },
+    "note": "sbb.ch returned 403 to fetching – DE/FR/IT are SBB product names, not verified in this run. RM from TERMDAT 407593."
+  },
+  "GA travelcard": {
+    "de": "GA (Generalabonnement)",
+    "fr": "AG (abonnement général)",
+    "it": "AG (abbonamento generale)",
+    "rm": "abunament general",
+    "source": {
+      "de": "https://www.termdat.bk.admin.ch/entry/407592",
+      "fr": "https://www.termdat.bk.admin.ch/entry/93679",
+      "it": "https://www.termdat.bk.admin.ch/entry/93679",
+      "rm": "https://www.termdat.bk.admin.ch/entry/407592"
+    },
+    "note": "Product name 'GA' is used in DE; FR/IT 'AG'. FR/IT inferred from TERMDAT 93679 'abonnement général grison'."
+  },
+  "Schengen visa": {
+    "de": "Schengen-Visum (Visum C)",
+    "fr": "visa Schengen (visa C)",
+    "it": "visto Schengen (visto C)",
+    "rm": "visum da Schengen",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/faq-einreise",
+      "fr": "https://www.sem.admin.ch/fr/faq-entree",
+      "it": "https://www.sem.admin.ch/it/faq-entrata",
+      "rm": "https://www.termdat.bk.admin.ch/entry/38551"
+    },
+    "note": "Long stay: Visum D / visa D / visto D."
+  },
+  "declaration of commitment (guarantee for visitors)": {
+    "de": "Verpflichtungserklärung",
+    "fr": "déclaration de prise en charge",
+    "it": "dichiarazione di garanzia",
+    "rm": "decleranza d'obligaziun",
+    "source": {
+      "de": "https://www.sem.admin.ch/de/faq-einreise",
+      "fr": "https://www.sem.admin.ch/fr/faq-entree",
+      "it": "https://www.sem.admin.ch/it/faq-entrata",
+      "rm": "https://www.termdat.bk.admin.ch/entry/382327"
+    },
+    "note": ""
+  },
+  "radio and TV fee (Serafe)": {
+    "de": "Radio- und Fernsehabgabe",
+    "fr": "redevance de radio-télévision",
+    "it": "canone radiotelevisivo",
+    "rm": "taxa da radio e televisiun",
+    "source": {
+      "de": "https://www.serafe.ch/de/",
+      "fr": "https://www.serafe.ch/fr/",
+      "it": "https://www.serafe.ch/it/",
+      "rm": "https://www.termdat.bk.admin.ch/entry/414866"
+    },
+    "note": "Serafe is the collection agency, not the fee. Common usage 'Billag' is obsolete."
+  },
+  "Federal Statistical Office (FSO)": {
+    "de": "Bundesamt für Statistik (BFS)",
+    "fr": "Office fédéral de la statistique (OFS)",
+    "it": "Ufficio federale di statistica (UST)",
+    "rm": "Uffizi federal da statistica (UST)",
+    "source": {
+      "de": "https://www.bfs.admin.ch/bfs/de/home.html",
+      "fr": "https://www.bfs.admin.ch/bfs/fr/home.html",
+      "it": "https://www.bfs.admin.ch/bfs/it/home.html",
+      "rm": "https://www.termdat.bk.admin.ch/entry/389777"
+    },
+    "note": ""
+  }
+}
