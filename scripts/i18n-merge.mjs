@@ -13,12 +13,12 @@ for (const l of LOCALES) {
     for (const [k, v] of Object.entries(d)) {
       if (!keys.has(k) || typeof v !== "string" || !v.trim()) continue;
       // placeholders must survive translation
-      const ph = s => (s.match(/\{\w+\}/g) || []).sort().join();
+      const ph = s => (s.match(/\{\w+\}|<\/?[A-Za-z][\w-]*\s*\/?>/g) || []).map(t => t.replace(/\s+/g, "")).sort().join();
       if (ph(k) !== ph(v)) { bad++; continue; }
       cur[k] = v; added++;
     }
   }
   const sorted = Object.fromEntries(Object.keys(cur).filter(k => keys.has(k)).sort().map(k => [k, cur[k]]));
   writeFileSync(out, JSON.stringify(sorted, null, 1) + "\n");
-  console.log(`${l}: ${Object.keys(sorted).length}/${keys.size} (${added} merged, ${bad} rejected for placeholder mismatch)`);
+  console.log(`${l}: ${Object.keys(sorted).length}/${keys.size} (${added} merged, ${bad} rejected for placeholder/tag mismatch)`);
 }
