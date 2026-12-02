@@ -100,7 +100,7 @@ export default async function CitiesPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="text-xs text-blue-400 mt-4 group-hover:text-blue-300">Explore {city.name} guide →</p>
+                <p className="text-xs text-blue-400 mt-4 group-hover:text-blue-300">{tr("Explore {city} guide →", { city: city.name })}</p>
               </div>
             </Link>
           ))}

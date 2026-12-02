@@ -360,7 +360,7 @@ export default async function BernPage() {
                 </div>
                 <div>
                   <p style={{ color: "var(--text)", fontWeight: 600, fontSize: 14 }}>{tr("Gurten (858 m)")}</p>
-                  <p style={{ color: "var(--text-2)", fontSize: 13 }}>Bern&apos;s local hill via Gurtenbahn funicular; panoramic Alps views (Eiger, Mönch, Jungfrau); annual Gurtenfestival in July</p>
+                  <p style={{ color: "var(--text-2)", fontSize: 13 }}>{tr("Bern's local hill via Gurtenbahn funicular; panoramic Alps views (Eiger, Mönch, Jungfrau); annual Gurtenfestival in July")}</p>
                 </div>
                 <div>
                   <p style={{ color: "var(--text)", fontWeight: 600, fontSize: 14 }}>{tr("Aare River — Marzilibad")}</p>
@@ -409,7 +409,7 @@ export default async function BernPage() {
                 </div>
                 <div>
                   <p style={{ color: "var(--text)", fontWeight: 600, fontSize: 14 }}>{tr("UNESCO Old Town (Altstadt)")}</p>
-                  <p style={{ color: "var(--text-2)", fontSize: 13 }}>6 km of sandstone arcaded walkways (Lauben); 11 Renaissance fountains; free to explore</p>
+                  <p style={{ color: "var(--text-2)", fontSize: 13 }}>{tr("6 km of sandstone arcaded walkways (Lauben); 11 Renaissance fountains; free to explore")}</p>
                 </div>
                 <div>
                   <p style={{ color: "var(--text)", fontWeight: 600, fontSize: 14 }}>{tr("Zytglogge (Clock Tower)")}</p>
