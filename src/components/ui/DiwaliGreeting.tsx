@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Share2, Download, X } from "lucide-react";
-import { DIWALI_CAMPAIGN } from "./DiwaliSplash";
+import { DIWALI_CAMPAIGN } from "@/lib/diwaliCampaign";
 import { useTr } from "@/lib/i18n/client";
 
 // The full-screen splash covers the festival itself; this small card carries the wishes through the days that follow.

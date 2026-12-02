@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "i18n:extract": "node scripts/i18n-extract.mjs",
-    "i18n:check": "node scripts/i18n-check.mjs"
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "i18n:merge": "node scripts/i18n-merge.mjs"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.17",

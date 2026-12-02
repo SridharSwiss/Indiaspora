@@ -8,18 +8,8 @@ import { getTr } from "@/lib/i18n/server";
 // The whole campaign (splash + follow-up greeting card) runs from START to END.
 // The full-screen splash shows from SPLASH_FROM until SPLASH_UNTIL; the small greeting card
 // (DiwaliGreeting) takes over from SPLASH_UNTIL until END.
-export const DIWALI_CAMPAIGN = {
-  label: "Diwali 2026",
-  festivalDate: "8 November 2026",
-  start: "2026-10-25T00:00:00+02:00",
-  splashFrom: "2026-11-05T00:00:00+01:00",
-  splashUntil: "2026-11-09T00:00:00+01:00",
-  end: "2026-11-12T00:00:00+01:00",
-} as const;
-
-export function isDiwaliCampaignActive(now: number = Date.now()): boolean {
-  return now >= new Date(DIWALI_CAMPAIGN.start).getTime() && now < new Date(DIWALI_CAMPAIGN.end).getTime();
-}
+import { DIWALI_CAMPAIGN, isDiwaliCampaignActive } from "@/lib/diwaliCampaign";
+export { DIWALI_CAMPAIGN, isDiwaliCampaignActive };
 
 const SPARKS: [number, number, number, number][] = [
   // left %, size px, duration s, delay s
