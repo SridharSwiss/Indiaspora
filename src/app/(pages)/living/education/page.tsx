@@ -119,7 +119,7 @@ const fachhochschulen: { name: string; url: string; city: string; note: string }
   { name: "ZHAW (Zurich University of Applied Sciences)", url: "https://www.zhaw.ch/en/", city: "Zurich / Winterthur / Wädenswil", note: "Largest UAS in the German-speaking region — engineering, business, life sciences, health, social work, and linguistics." },
   { name: "UniDistance Suisse", url: "https://www.unidistance.ch/en/", city: "Brig (online)", note: "Switzerland's only distance-learning university — law, economics, history, and psychology. Fully online; affordable fees." },
   { name: "Swiss Federal University of Vocational Education and Training (SFUVET)", url: "https://www.sfuvet.swiss", city: "Bern / Zollikofen", note: "Federal institute for vocational and professional education, teacher training for VET schools." },
-  { name: "Swiss Federal Institute for Sports Muttenz (SFISM / EHSM)", url: "https://www.baspo.admin.ch", city: "Magglingen", note: "Federal institute for sports science and elite sports coaching." },
+  { name: "Swiss Federal Institute of Sport Magglingen (SFISM / EHSM)", url: "https://www.baspo.admin.ch", city: "Magglingen", note: "Federal institute for sports science and elite sports coaching." },
 ];
 
 const arts: { name: string; url: string; city: string; note: string }[] = [
