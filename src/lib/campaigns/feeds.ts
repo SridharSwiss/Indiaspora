@@ -14,7 +14,7 @@ function tag(block: string, name: string) {
 
 async function readFeed(url: string, source: string, limit: number): Promise<FeedItem[]> {
   try {
-    const res = await fetch(url, { headers: { "User-Agent": "IndiasporaDigest/1.0 (+https://indiaspora.ch)" }, signal: AbortSignal.timeout(10000) });
+    const res = await fetch(url, { headers: { "User-Agent": "IndiasporaDigest/1.0 (+https://www.indiaspora.ch)" }, signal: AbortSignal.timeout(10000) });
     if (!res.ok) return [];
     const xml = await res.text();
     const items = xml.split(/<item[ >]/).slice(1);

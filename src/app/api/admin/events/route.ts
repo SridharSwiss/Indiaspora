@@ -256,7 +256,7 @@ export async function PATCH(req: NextRequest) {
           push = await sendToTopics(["events_all", `city_${topicSlug(cityOf(ev.location ?? ""))}`, `cat_${topicSlug(ev.category ?? "")}`], {
             title: `New event: ${ev.title}`,
             body: [ev.date, ev.location].filter(Boolean).join(" · "),
-            link: `https://indiaspora.ch/events?event=${ev.id}`,
+            link: `https://www.indiaspora.ch/events?event=${ev.id}`,
             data: { eventId: String(ev.id) },
           });
         } catch (e) { push = { ok: false, error: e instanceof Error ? e.message : "Push failed" }; }

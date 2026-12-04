@@ -13,7 +13,7 @@ async function up() { for (let i = 0; i < 60; i++) { try { await fetch(BASE + "/
 try {
   await up();
   const seen = new Set(), queue = ["/"];
-  try { const sm = await (await fetch(BASE + "/sitemap.xml")).text(); for (const m of sm.matchAll(/<loc>https:\/\/indiaspora\.ch([^<]*)<\/loc>/g)) queue.push(m[1] || "/"); } catch {}
+  try { const sm = await (await fetch(BASE + "/sitemap.xml")).text(); for (const m of sm.matchAll(/<loc>https:\/\/www\.indiaspora\.ch([^<]*)<\/loc>/g)) queue.push(m[1] || "/"); } catch {}
   while (queue.length && seen.size < 600) {
     const p = queue.shift().split("#")[0].split("?")[0] || "/";
     if (seen.has(p) || /^\/(api|admin|_next)/.test(p) || /^\/(de|fr|it|rm|hi|ta|te|ml|bn|gu|mr|kn|pa)(\/|$)/.test(p) || /\.[a-z0-9]{2,5}$/i.test(p)) continue;

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-// Served at https://indiaspora.ch/.well-known/assetlinks.json (rewrite in next.config.ts).
+// Served at https://www.indiaspora.ch/.well-known/assetlinks.json (rewrite in next.config.ts).
 // Lets the Android app open indiaspora.ch links (events, login callback) directly.
 // Set in Vercel: ANDROID_PACKAGE_NAME (default ch.indiaspora.app) and
 // ANDROID_SHA256_CERT_FINGERPRINTS = comma-separated SHA-256 fingerprints

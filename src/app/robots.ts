@@ -11,7 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/gated-preview", "/admin", "/api/", "/login", "/unsubscribe", "/account/"],
       },
     ],
-    sitemap: "https://indiaspora.ch/sitemap.xml",
-    host: "https://indiaspora.ch",
+    sitemap: "https://www.indiaspora.ch/sitemap.xml",
+    host: "https://www.indiaspora.ch",
   };
 }

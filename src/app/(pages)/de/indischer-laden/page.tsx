@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Indischer Laden in der Schweiz: Indische Lebensmittel in Zürich, Basel, Bern",
   description: "Indischer Laden in Ihrer Nähe: indische Lebensmittelgeschäfte in Zürich, Winterthur, Basel, Bern, Genf und Lausanne mit Adresse, Telefon, Google-Maps-Link und Sortiment. Dazu Online-Shops mit Lieferung in die ganze Schweiz.",
   keywords: ["indischer laden", "indischer laden zürich", "indischer laden basel", "indischer laden bern", "indische lebensmittel schweiz", "indischer supermarkt"],
-  alternates: { canonical: "https://indiaspora.ch/de/indischer-laden", languages: { en: "https://indiaspora.ch/food/grocery", "de-CH": "https://indiaspora.ch/de/indischer-laden", "fr-CH": "https://indiaspora.ch/fr/epicerie-indienne", "x-default": "https://indiaspora.ch/food/grocery" } },
+  alternates: { canonical: "https://www.indiaspora.ch/de/indischer-laden", languages: { en: "https://www.indiaspora.ch/food/grocery", "de-CH": "https://www.indiaspora.ch/de/indischer-laden", "fr-CH": "https://www.indiaspora.ch/fr/epicerie-indienne", "x-default": "https://www.indiaspora.ch/food/grocery" } },
   openGraph: { locale: "de_CH", title: "Indischer Laden in der Schweiz | Indiaspora", description: "Indische Lebensmittelgeschäfte nach Stadt, mit Adressen und Maps-Links." },
 };
 
@@ -23,7 +23,7 @@ export default function IndischerLaden() {
         badge="Lebensmittel"
         breadcrumbs={[{ label: "Food & Dining", href: "/food" }, { label: "Indischer Laden" }]}
       />
-      <GroceryJsonLd cities={ORDER} url="https://indiaspora.ch/de/indischer-laden" />
+      <GroceryJsonLd cities={ORDER} url="https://www.indiaspora.ch/de/indischer-laden" />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-sm space-y-3" style={{ color: "var(--text-2)" }}>
         <p>
           Sie suchen einen indischen Laden in Ihrer Nähe? Hier finden Sie indische Lebensmittelgeschäfte in der ganzen Schweiz,

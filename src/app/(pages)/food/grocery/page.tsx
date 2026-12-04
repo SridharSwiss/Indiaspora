@@ -40,7 +40,7 @@ export default async function GroceryPage() {
         ]}
       />
 
-      <GroceryJsonLd cities={CITY_ORDER} url="https://indiaspora.ch/food/grocery" />
+      <GroceryJsonLd cities={CITY_ORDER} url="https://www.indiaspora.ch/food/grocery" />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-sm space-y-3" style={{ color: "var(--text-2)" }}>
         <p>
           {tr("Looking for an Indian grocery near you? Below are Indian grocery stores in Zurich, Geneva, Basel, Bern, Lausanne and Winterthur, with addresses, Google Maps links and what each shop sells, from fresh curry leaves and paneer to atta, dals and MDH or Everest masalas. Prefer delivery? Several Swiss shops ship Indian groceries nationwide.")}

@@ -23,7 +23,7 @@ export async function getTr() {
   return Object.assign(tr, { locale, href: (h: string) => localizeHref(h, locale) });
 }
 
-export const SITE_URL = "https://indiaspora.ch";
+export const SITE_URL = "https://www.indiaspora.ch";
 
 /**
  * SEO alternates for a page path ("/living/permits"): self-referencing canonical in the

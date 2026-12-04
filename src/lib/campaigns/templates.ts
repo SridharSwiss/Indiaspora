@@ -1,7 +1,7 @@
 import type { FeedItem } from "./feeds";
 import type { Festival } from "./festivals";
 
-export const SITE = "https://indiaspora.ch";
+export const SITE = "https://www.indiaspora.ch";
 export const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const paras = (t: string) => t.split(/\n{2,}/).map(p => `<p style="font-size:15px;color:#3F3832;line-height:1.7;margin:0 0 16px">${esc(p).replace(/\n/g, "<br>")}</p>`).join("");

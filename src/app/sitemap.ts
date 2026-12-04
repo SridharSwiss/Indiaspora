@@ -2,7 +2,7 @@ import { MetadataRoute } from "next";
 import { LOCALES, LOCALE_INFO, localizeHref, NATIVE_LOCALIZED_PATHS } from "@/lib/i18n/config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://indiaspora.ch";
+  const base = "https://www.indiaspora.ch";
   const now = new Date();
 
   const entries: MetadataRoute.Sitemap = [

@@ -42,7 +42,7 @@ export default async function CityGroceryPage({ params }: Props) {
         badge={tr("Groceries")}
         breadcrumbs={[{ label: tr("Food & Dining"), href: tr.href("/food") }, { label: tr("Grocery Stores"), href: tr.href("/food/grocery") }, { label: c.en }]}
       />
-      <GroceryJsonLd cities={[key]} url={`https://indiaspora.ch/food/${key}`} />
+      <GroceryJsonLd cities={[key]} url={`https://www.indiaspora.ch/food/${key}`} />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-sm space-y-3" style={{ color: "var(--text-2)" }}>
         <p>
           {tr("Looking for an Indian grocery near you in {city}? These shops stock Indian spices and masalas, dals, rice, atta, snacks and, at most of them, fresh Indian vegetables. Tap Google Maps for directions and current opening hours.", { city: c.en })}

@@ -35,12 +35,12 @@ export default function PageHeader({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://indiaspora.ch" },
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.indiaspora.ch" },
       ...breadcrumbs.map((crumb, i) => ({
         "@type": "ListItem",
         position: i + 2,
         name: crumb.label,
-        ...(crumb.href ? { item: `https://indiaspora.ch${crumb.href}` } : {}),
+        ...(crumb.href ? { item: `https://www.indiaspora.ch${crumb.href}` } : {}),
       })),
     ],
   };

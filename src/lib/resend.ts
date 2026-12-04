@@ -48,7 +48,7 @@ export async function sendWelcomeEmail(email: string, name: string) {
           </div>`).join("")}
         </div>
       </div>
-      <a href="https://indiaspora.ch" style="display:block;text-align:center;background:linear-gradient(135deg,#F97316,#FB923C);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px">
+      <a href="https://www.indiaspora.ch" style="display:block;text-align:center;background:linear-gradient(135deg,#F97316,#FB923C);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px">
         Explore the Community →
       </a>
     </div>
@@ -56,8 +56,8 @@ export async function sendWelcomeEmail(email: string, name: string) {
     <div style="padding:24px 36px;border-top:1px solid #F2F0EB;text-align:center">
       <p style="font-size:12px;color:#A1A1AA;margin:0">
         © ${new Date().getFullYear()} Indiaspora · Switzerland<br>
-        <a href="https://indiaspora.ch/privacy" style="color:#F97316;text-decoration:none">Privacy Policy</a> ·
-        <a href="https://indiaspora.ch/terms" style="color:#F97316;text-decoration:none">Terms</a>
+        <a href="https://www.indiaspora.ch/privacy" style="color:#F97316;text-decoration:none">Privacy Policy</a> ·
+        <a href="https://www.indiaspora.ch/terms" style="color:#F97316;text-decoration:none">Terms</a>
       </p>
     </div>
   </div>
@@ -93,7 +93,7 @@ export async function sendPendingEmail(email: string, name: string) {
           Your application is currently under review. We typically respond within 1–2 business days.
         </p>
       </div>
-      <a href="https://indiaspora.ch" style="display:block;text-align:center;background:linear-gradient(135deg,#F97316,#FB923C);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px">
+      <a href="https://www.indiaspora.ch" style="display:block;text-align:center;background:linear-gradient(135deg,#F97316,#FB923C);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px">
         Explore Indiaspora →
       </a>
     </div>
@@ -127,7 +127,7 @@ export async function sendApprovalEmail(email: string, name: string, tier: strin
         Great news! Your <strong>${tier}</strong> membership has been approved.
         Welcome to Switzerland's Indian community hub — you're now part of our community of Indians living across Switzerland.
       </p>
-      <a href="https://indiaspora.ch" style="display:block;text-align:center;background:linear-gradient(135deg,#059669,#10B981);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px">
+      <a href="https://www.indiaspora.ch" style="display:block;text-align:center;background:linear-gradient(135deg,#059669,#10B981);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px">
         Explore the Community →
       </a>
     </div>
@@ -165,7 +165,7 @@ export async function sendRejectionEmail(email: string, name: string, note?: str
         You're still welcome to explore Indiaspora as a visitor, and you may reapply in the future.
         If you have any questions, please reach out to us at <a href="mailto:hello@indiaspora.ch" style="color:#F97316">hello@indiaspora.ch</a>.
       </p>
-      <a href="https://indiaspora.ch" style="display:block;text-align:center;background:linear-gradient(135deg,#F97316,#FB923C);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px">
+      <a href="https://www.indiaspora.ch" style="display:block;text-align:center;background:linear-gradient(135deg,#F97316,#FB923C);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px">
         Visit Indiaspora →
       </a>
     </div>
@@ -195,7 +195,7 @@ export async function sendMembershipConfirmEmail(email: string, name: string, ti
     <div style="padding:36px">
       <p style="font-size:15px;color:#52525C;line-height:1.7">Hi ${name}, your <strong>${tier}</strong> membership is now active.
       Thank you for supporting the Indian community in Switzerland!</p>
-      <a href="https://indiaspora.ch/" style="display:block;text-align:center;background:linear-gradient(135deg,#4F46E5,#6366F1);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;margin-top:24px">
+      <a href="https://www.indiaspora.ch/" style="display:block;text-align:center;background:linear-gradient(135deg,#4F46E5,#6366F1);color:#fff;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:700;margin-top:24px">
         Explore Indiaspora →
       </a>
     </div>

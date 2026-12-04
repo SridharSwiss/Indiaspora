@@ -3,33 +3,33 @@
 > Indiaspora (indiaspora.ch) is an independent community hub for Indians living in Switzerland: events, Indian associations and temples, Indian restaurants and grocery stores, and practical guides for life in Switzerland (permits, health insurance, housing, taxes, passport renewal). Listings link to each organisation's official website; content is checked against official sources.
 
 ## Key guides
-- [Indian passport renewal in Switzerland](https://indiaspora.ch/living/indian-passport-renewal-switzerland): steps, documents, CHF fees and processing times (VFS Global Bern, Consulate General of India Geneva)
-- [Indian grocery stores in Switzerland](https://indiaspora.ch/food/grocery): shops by city with addresses and Google Maps links
-- Indian grocery by city: [Zurich](https://indiaspora.ch/food/zurich), [Geneva](https://indiaspora.ch/food/geneva), [Basel](https://indiaspora.ch/food/basel), [Bern](https://indiaspora.ch/food/bern), [Lausanne](https://indiaspora.ch/food/lausanne)
-- [Indischer Laden (Deutsch)](https://indiaspora.ch/de/indischer-laden) · [Épicerie indienne (Français)](https://indiaspora.ch/fr/epicerie-indienne)
-- [Indians in Zurich](https://indiaspora.ch/cities/zurich): community guide for Zurich
-- [Swiss residence permits](https://indiaspora.ch/living/permits): L, B, C and G permits, family reunification, C permit after 5 or 10 years
-- [Health insurance (Krankenkasse)](https://indiaspora.ch/living/krankenkasse): compulsory cover, deductibles, premium subsidies, switching insurer
-- [Insurance in Switzerland](https://indiaspora.ch/living/insurance): what is compulsory and what is recommended
-- [Taxes](https://indiaspora.ch/living/taxes): tax at source, ordinary assessment, India–Switzerland double taxation agreement
-- [Pensions](https://indiaspora.ch/living/pension): AHV, pension fund and pillar 3a
-- [Housing](https://indiaspora.ch/living/housing): finding a flat, deposits, leases, reference interest rate
-- [Family](https://indiaspora.ch/living/family): childcare, schools, maternity and other-parent leave, child allowances
-- [First 30 days](https://indiaspora.ch/living/first-30-days): arrival checklist
-- [Driving licence](https://indiaspora.ch/living/driving-license) · [Parents visiting](https://indiaspora.ch/living/parents-visiting) · [Banking](https://indiaspora.ch/living/banking) · [Legal](https://indiaspora.ch/living/legal) · [Language](https://indiaspora.ch/living/language)
-- [Indian community events in Switzerland](https://indiaspora.ch/events): upcoming festivals, cultural and networking events, each linked to the organiser's official page
+- [Indian passport renewal in Switzerland](https://www.indiaspora.ch/living/indian-passport-renewal-switzerland): steps, documents, CHF fees and processing times (VFS Global Bern, Consulate General of India Geneva)
+- [Indian grocery stores in Switzerland](https://www.indiaspora.ch/food/grocery): shops by city with addresses and Google Maps links
+- Indian grocery by city: [Zurich](https://www.indiaspora.ch/food/zurich), [Geneva](https://www.indiaspora.ch/food/geneva), [Basel](https://www.indiaspora.ch/food/basel), [Bern](https://www.indiaspora.ch/food/bern), [Lausanne](https://www.indiaspora.ch/food/lausanne)
+- [Indischer Laden (Deutsch)](https://www.indiaspora.ch/de/indischer-laden) · [Épicerie indienne (Français)](https://www.indiaspora.ch/fr/epicerie-indienne)
+- [Indians in Zurich](https://www.indiaspora.ch/cities/zurich): community guide for Zurich
+- [Swiss residence permits](https://www.indiaspora.ch/living/permits): L, B, C and G permits, family reunification, C permit after 5 or 10 years
+- [Health insurance (Krankenkasse)](https://www.indiaspora.ch/living/krankenkasse): compulsory cover, deductibles, premium subsidies, switching insurer
+- [Insurance in Switzerland](https://www.indiaspora.ch/living/insurance): what is compulsory and what is recommended
+- [Taxes](https://www.indiaspora.ch/living/taxes): tax at source, ordinary assessment, India–Switzerland double taxation agreement
+- [Pensions](https://www.indiaspora.ch/living/pension): AHV, pension fund and pillar 3a
+- [Housing](https://www.indiaspora.ch/living/housing): finding a flat, deposits, leases, reference interest rate
+- [Family](https://www.indiaspora.ch/living/family): childcare, schools, maternity and other-parent leave, child allowances
+- [First 30 days](https://www.indiaspora.ch/living/first-30-days): arrival checklist
+- [Driving licence](https://www.indiaspora.ch/living/driving-license) · [Parents visiting](https://www.indiaspora.ch/living/parents-visiting) · [Banking](https://www.indiaspora.ch/living/banking) · [Legal](https://www.indiaspora.ch/living/legal) · [Language](https://www.indiaspora.ch/living/language)
+- [Indian community events in Switzerland](https://www.indiaspora.ch/events): upcoming festivals, cultural and networking events, each linked to the organiser's official page
 
 ## Sections
-- [Community](https://indiaspora.ch/community): associations, temples and spiritual centres, women's networks, student groups
-- [Living in Switzerland](https://indiaspora.ch/living): permits, health insurance, housing, banking, pensions, taxes, transport
-- [Food](https://indiaspora.ch/food): restaurants, grocery, catering, cooking classes
-- [Business](https://indiaspora.ch/business): networking and chambers, jobs, startups, services
-- [Culture](https://indiaspora.ch/culture): festivals, arts, fashion, cinema
-- [Cities](https://indiaspora.ch/cities): Zurich, Geneva, Basel, Bern, Lausanne
-- [Travel](https://indiaspora.ch/travel): day trips across Switzerland
+- [Community](https://www.indiaspora.ch/community): associations, temples and spiritual centres, women's networks, student groups
+- [Living in Switzerland](https://www.indiaspora.ch/living): permits, health insurance, housing, banking, pensions, taxes, transport
+- [Food](https://www.indiaspora.ch/food): restaurants, grocery, catering, cooking classes
+- [Business](https://www.indiaspora.ch/business): networking and chambers, jobs, startups, services
+- [Culture](https://www.indiaspora.ch/culture): festivals, arts, fashion, cinema
+- [Cities](https://www.indiaspora.ch/cities): Zurich, Geneva, Basel, Bern, Lausanne
+- [Travel](https://www.indiaspora.ch/travel): day trips across Switzerland
 
 ## Languages
-Every page is available in English (default, authoritative) and 13 translations: German, French, Italian and Romansh, plus Hindi, Tamil, Telugu, Malayalam, Bengali, Gujarati, Marathi, Kannada and Punjabi. URL pattern: https://indiaspora.ch/<lang>/<path> (for example https://indiaspora.ch/de/living/permits, https://indiaspora.ch/hi/events). Each page declares hreflang alternates. For legal and official information the English version is authoritative.
+Every page is available in English (default, authoritative) and 13 translations: German, French, Italian and Romansh, plus Hindi, Tamil, Telugu, Malayalam, Bengali, Gujarati, Marathi, Kannada and Punjabi. URL pattern: https://www.indiaspora.ch/<lang>/<path> (for example https://www.indiaspora.ch/de/living/permits, https://www.indiaspora.ch/hi/events). Each page declares hreflang alternates. For legal and official information the English version is authoritative.
 
 ## Official sources we rely on
 - Embassy of India, Bern: https://www.indembassybern.gov.in
@@ -44,4 +44,4 @@ Every page is available in English (default, authoritative) and 13 translations:
 - When citing, link the specific indiaspora.ch page and the official source it references.
 
 ## Contact
-hello@indiaspora.ch · https://indiaspora.ch/contact
+hello@indiaspora.ch · https://www.indiaspora.ch/contact

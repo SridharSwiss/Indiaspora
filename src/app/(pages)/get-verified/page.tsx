@@ -13,8 +13,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const BADGE = `<a href="https://indiaspora.ch/food/grocery" title="Indian grocery stores in Switzerland on Indiaspora">
-  <img src="https://indiaspora.ch/badge-listed-on-indiaspora.svg" alt="Listed on Indiaspora.ch" width="220" height="64">
+const BADGE = `<a href="https://www.indiaspora.ch/food/grocery" title="Indian grocery stores in Switzerland on Indiaspora">
+  <img src="https://www.indiaspora.ch/badge-listed-on-indiaspora.svg" alt="Listed on Indiaspora.ch" width="220" height="64">
 </a>`;
 
 export default async function GetVerifiedPage() {

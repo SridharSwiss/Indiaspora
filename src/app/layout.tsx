@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   const ogLocale = { de: "de_CH", fr: "fr_CH", it: "it_CH", rm: "rm_CH" }[tr.locale as string] ?? (tr.locale === "en" ? "en_CH" : `${tr.locale}_IN`);
   return {
-  metadataBase: new URL("https://indiaspora.ch"),
+  metadataBase: new URL("https://www.indiaspora.ch"),
   title: {
     default: tr("Indiaspora: Indian Community in Switzerland"),
     template: "%s | Indiaspora",
@@ -54,7 +54,7 @@ export async function generateMetadata(): Promise<Metadata> {
     type: "website",
     locale: ogLocale,
     siteName: "Indiaspora",
-    url: "https://indiaspora.ch",
+    url: "https://www.indiaspora.ch",
   },
   twitter: {
     card: "summary_large_image",
@@ -74,8 +74,8 @@ const organizationSchema = {
   "@type": "Organization",
   "name": "Indiaspora",
   "alternateName": ["IndiaSwiss", "Swiss Indian Community Hub"],
-  "url": "https://indiaspora.ch",
-  "logo": "https://indiaspora.ch/logo.png",
+  "url": "https://www.indiaspora.ch",
+  "logo": "https://www.indiaspora.ch/logo.png",
   "description": "The community hub for Indians living in Switzerland. Indian community hub covering restaurants, events, temples, associations, business networking, and living guides.",
   "foundingLocation": { "@type": "Place", "name": "Switzerland" },
   "areaServed": { "@type": "Country", "name": "Switzerland" },
@@ -86,12 +86,12 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Indiaspora",
-  "url": "https://indiaspora.ch",
+  "url": "https://www.indiaspora.ch",
   "description": "The community hub for Indians in Switzerland: restaurants, events, temples, associations, living guides.",
   "inLanguage": "en",
   "potentialAction": {
     "@type": "SearchAction",
-    "target": { "@type": "EntryPoint", "urlTemplate": "https://indiaspora.ch/search?q={search_term_string}" },
+    "target": { "@type": "EntryPoint", "urlTemplate": "https://www.indiaspora.ch/search?q={search_term_string}" },
     "query-input": "required name=search_term_string",
   },
 };

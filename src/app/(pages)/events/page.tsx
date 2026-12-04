@@ -213,7 +213,7 @@ export default async function EventsPage() {
     ...(e.description ? { description: e.description } : {}),
     ...(e.organiser ? { organizer: { "@type": "Organization", name: e.organiser, ...(e.url ? { url: e.url } : {}) } } : {}),
     ...(e.url ? { url: e.url } : {}),
-    ...(e.image ? { image: e.image.startsWith("http") ? e.image : `https://indiaspora.ch${e.image}` } : {}),
+    ...(e.image ? { image: e.image.startsWith("http") ? e.image : `https://www.indiaspora.ch${e.image}` } : {}),
   }));
 
   return (

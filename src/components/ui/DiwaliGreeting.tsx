@@ -43,7 +43,7 @@ export default function DiwaliGreeting() {
   };
 
   async function share() {
-    const url = "https://indiaspora.ch";
+    const url = "https://www.indiaspora.ch";
     try {
       if (navigator.share) { await navigator.share({ title: "Shubh Deepavali", text: tr(SHARE_TEXT), url }); return; }
       await navigator.clipboard.writeText(`${tr(SHARE_TEXT)} ${url}`);

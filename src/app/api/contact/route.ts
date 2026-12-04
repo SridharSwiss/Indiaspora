@@ -87,7 +87,7 @@ export async function POST(req: NextRequest) {
           <p style="font-size:16px">Namaste ${first},</p>
           <p style="font-size:15px;line-height:1.7">Thank you for writing to Indiaspora. We have received your message about <strong>${esc(topic)}</strong> and a member of the team will reply by email, usually within two working days.</p>
           <p style="font-size:14px;line-height:1.7;color:#52525B;border-left:3px solid #CEB07A;padding-left:12px;white-space:pre-wrap">${esc(message.length > 400 ? message.slice(0, 400) + "…" : message)}</p>
-          <p style="font-size:15px;line-height:1.7">Warm regards,<br><strong>Swiss Indiaspora Team</strong><br><a href="https://indiaspora.ch" style="color:#C2410C">indiaspora.ch</a></p></div>`,
+          <p style="font-size:15px;line-height:1.7">Warm regards,<br><strong>Swiss Indiaspora Team</strong><br><a href="https://www.indiaspora.ch" style="color:#C2410C">indiaspora.ch</a></p></div>`,
       }).catch(() => undefined); // the acknowledgement is a courtesy; never fail the request over it
     } catch (e) {
       emailStatus = "failed"; emailError = e instanceof Error ? e.message.slice(0, 300) : "unknown";

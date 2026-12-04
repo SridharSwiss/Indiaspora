@@ -37,7 +37,7 @@ const CAL = "Find celebrations on the Indiaspora events calendar, and add your o
 export const FESTIVALS: Festival[] = [
   {
     id: "diwali", name: "Diwali", emoji: "🪔", greeting: "Shubh Deepavali", colors: ["#F97316", "#DC2626"],
-    image: "https://indiaspora.ch/images/diwali/diwali-2026-banner.jpg",
+    image: "https://www.indiaspora.ch/images/diwali/diwali-2026-banner.jpg",
     fixed: "8 November 2026", // update each year: Diwali moves with the lunar calendar
     greetings: ["Happy Diwali", "Frohe Diwali", "Joyeuse Diwali", "Buona Diwali"],
     blurb: "May the lights of Diwali bring warmth to your home, sweetness to your table and fresh beginnings to your year.",

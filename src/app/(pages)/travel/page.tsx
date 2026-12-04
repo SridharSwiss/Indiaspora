@@ -44,7 +44,7 @@ const travelSchema = {
   name: "Switzerland — Indian Diaspora Travel Guide",
   description:
     "Comprehensive travel guide for Indians visiting or living in Switzerland, covering Alpine excursions, Swiss Travel Pass advice, senior-friendly routes, and Indian dining near mountain destinations.",
-  url: "https://indiaspora.ch/travel",
+  url: "https://www.indiaspora.ch/travel",
   touristType: ["Family", "Indian diaspora", "Senior travellers", "First-time visitors"],
   includesAttraction: [
     {
