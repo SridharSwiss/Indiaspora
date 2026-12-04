@@ -12,6 +12,7 @@ import Footer from "@/components/layout/Footer";
 import BottomNav from "@/components/layout/BottomNav";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import CookieBanner from "@/components/CookieBanner";
+import TableEnhancer from "@/components/ui/TableEnhancer";
 import BannerManager from "@/components/ui/BannerManager";
 import DiwaliGreeting from "@/components/ui/DiwaliGreeting";
 import DiwaliSplash from "@/components/ui/DiwaliSplash";
@@ -127,6 +128,7 @@ export default async function RootLayout({
         <a href="#main-content" className="skip-link">{tr("Skip to main content")}</a>
         <div className="app-chrome"><DiwaliSplash /></div>
         <div className="app-chrome"><CookieBanner /></div>
+        <TableEnhancer />
         <AnalyticsTracker />
         <div className="app-chrome"><Navbar /></div>
         <main id="main-content" tabIndex={-1} className="flex-1">
