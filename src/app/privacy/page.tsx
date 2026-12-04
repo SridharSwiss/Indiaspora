@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: tr("Privacy Policy — Indiaspora"),
   description: tr("How Indiaspora collects, uses, and protects your personal data — Swiss nDSG and EU GDPR compliant."),
-  alternates: { canonical: "https://indiaspora.ch/privacy" },
+  alternates: await seoAlternates("/privacy"),
   };
 }
 

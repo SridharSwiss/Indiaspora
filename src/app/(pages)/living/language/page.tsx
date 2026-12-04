@@ -20,7 +20,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Language Requirements & Integration Courses in Switzerland for Indians"),
     description: tr("Language levels for the C permit and Swiss citizenship, the fide test and its fees, subsidised German and French courses in Zurich, Basel, Geneva, Bern and Vaud."),
     keywords: ["language requirement C permit Switzerland", "fide test", "A2 B1 Swiss citizenship", "subsidised German course Zurich", "French course Geneva integration", "Swiss German vs Standard German"],
-    alternates: { canonical: "https://indiaspora.ch/living/language" },
+    alternates: await seoAlternates("/living/language"),
     openGraph: {
       title: tr("Language Requirements & Integration Courses in Switzerland"),
       description: tr("C permit and naturalisation language levels, the fide test and subsidised courses by canton."),

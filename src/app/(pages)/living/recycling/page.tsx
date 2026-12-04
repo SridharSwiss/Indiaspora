@@ -16,7 +16,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Waste & Recycling in Switzerland: Bag Fees, Sorting & Recycling Points"),
     description: tr("How rubbish works in Zurich, Basel, Bern, Geneva and Lausanne: official fee bags (Züri-Sack, Bebbi-Sagg), what goes where, recycling points and waste apps."),
     keywords: ["Züri-Sack", "Bebbi-Sagg price", "recycling Switzerland", "taxe au sac Lausanne", "waste Geneva", "recycling Zurich Indians"],
-    alternates: { canonical: "https://indiaspora.ch/living/recycling" },
+    alternates: await seoAlternates("/living/recycling"),
     openGraph: {
       title: tr("Waste & Recycling in Switzerland"),
       description: tr("Fee bags, sorting and recycling points in Zurich, Basel, Bern, Geneva and Lausanne."),

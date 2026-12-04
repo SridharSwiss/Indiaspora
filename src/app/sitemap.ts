@@ -37,6 +37,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/get-verified`, lastModified: now, changeFrequency: "yearly", priority: 0.4 },
     { url: `${base}/food/catering`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/food/cooking`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/food/supermarket`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     // Business
     { url: `${base}/business`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/business/networking`, lastModified: now, changeFrequency: "monthly", priority: 0.8 },
@@ -70,6 +71,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/travel`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
     // Other
     { url: `${base}/events`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
+    { url: `${base}/events/submit`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/join`, lastModified: now, changeFrequency: "yearly", priority: 0.5 },
     { url: `${base}/news`, lastModified: now, changeFrequency: "hourly", priority: 0.9 },
     { url: `${base}/resources`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/advice`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
@@ -77,6 +80,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/advertise`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/credits`, lastModified: now, changeFrequency: "yearly", priority: 0.2 },
   ];
 
   // Every page also exists in 13 other languages under /<locale>/… (hreflang alternates)

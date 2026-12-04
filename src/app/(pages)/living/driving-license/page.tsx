@@ -19,7 +19,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Convert an Indian Driving Licence in Switzerland (Kontrollfahrt)"),
     description: tr("Exchange your Indian licence within 12 months: control drive (one attempt), eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud, plus checks from age 75."),
     keywords: ["convert Indian driving license Switzerland", "Kontrollfahrt", "course de contrôle", "Indian license exchange Zurich", "échange permis Genève", "Führerausweis umtauschen"],
-    alternates: { canonical: "https://indiaspora.ch/living/driving-license" },
+    alternates: await seoAlternates("/living/driving-license"),
     openGraph: {
       title: tr("Convert an Indian Driving Licence in Switzerland"),
       description: tr("12-month deadline, one-attempt control drive, documents and fees by canton."),

@@ -2,13 +2,14 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 type Tr = Awaited<ReturnType<typeof getTr>>;
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/community/spiritual"),
   title: tr("Hindu Temples, Pandits & Spiritual Centres in Switzerland"),
   description: tr("Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland — Zurich, Basel, Bern, Geneva."),
   keywords: ["Hindu temples Switzerland", "pandit Switzerland", "Hindu priest Switzerland", "Gruhapravesha Switzerland", "puja ceremony Zurich", "Satyanarayan puja Switzerland", "Hindu priest Zurich", "Gurdwara Switzerland", "Gurdwara Langenthal", "ISKCON Zurich Sunday feast", "Hindu temple Bern", "Hindu temple Lucerne", "Sivananda yoga Geneva"],

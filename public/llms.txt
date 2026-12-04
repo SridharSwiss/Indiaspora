@@ -8,6 +8,15 @@
 - Indian grocery by city: [Zurich](https://indiaspora.ch/food/zurich), [Geneva](https://indiaspora.ch/food/geneva), [Basel](https://indiaspora.ch/food/basel), [Bern](https://indiaspora.ch/food/bern), [Lausanne](https://indiaspora.ch/food/lausanne)
 - [Indischer Laden (Deutsch)](https://indiaspora.ch/de/indischer-laden) · [Épicerie indienne (Français)](https://indiaspora.ch/fr/epicerie-indienne)
 - [Indians in Zurich](https://indiaspora.ch/cities/zurich): community guide for Zurich
+- [Swiss residence permits](https://indiaspora.ch/living/permits): L, B, C and G permits, family reunification, C permit after 5 or 10 years
+- [Health insurance (Krankenkasse)](https://indiaspora.ch/living/krankenkasse): compulsory cover, deductibles, premium subsidies, switching insurer
+- [Insurance in Switzerland](https://indiaspora.ch/living/insurance): what is compulsory and what is recommended
+- [Taxes](https://indiaspora.ch/living/taxes): tax at source, ordinary assessment, India–Switzerland double taxation agreement
+- [Pensions](https://indiaspora.ch/living/pension): AHV, pension fund and pillar 3a
+- [Housing](https://indiaspora.ch/living/housing): finding a flat, deposits, leases, reference interest rate
+- [Family](https://indiaspora.ch/living/family): childcare, schools, maternity and other-parent leave, child allowances
+- [First 30 days](https://indiaspora.ch/living/first-30-days): arrival checklist
+- [Driving licence](https://indiaspora.ch/living/driving-license) · [Parents visiting](https://indiaspora.ch/living/parents-visiting) · [Banking](https://indiaspora.ch/living/banking) · [Legal](https://indiaspora.ch/living/legal) · [Language](https://indiaspora.ch/living/language)
 - [Indian community events in Switzerland](https://indiaspora.ch/events): upcoming festivals, cultural and networking events, each linked to the organiser's official page
 
 ## Sections
@@ -19,11 +28,16 @@
 - [Cities](https://indiaspora.ch/cities): Zurich, Geneva, Basel, Bern, Lausanne
 - [Travel](https://indiaspora.ch/travel): day trips across Switzerland
 
+## Languages
+Every page is available in English (default, authoritative) and 13 translations: German, French, Italian and Romansh, plus Hindi, Tamil, Telugu, Malayalam, Bengali, Gujarati, Marathi, Kannada and Punjabi. URL pattern: https://indiaspora.ch/<lang>/<path> (for example https://indiaspora.ch/de/living/permits, https://indiaspora.ch/hi/events). Each page declares hreflang alternates. For legal and official information the English version is authoritative.
+
 ## Official sources we rely on
 - Embassy of India, Bern: https://www.indembassybern.gov.in
 - Consulate General of India, Geneva: https://pmindiaun.gov.in
 - VFS Global, Indian services in Switzerland: https://www.vfsglobal.com/one-pager/india/switzerland/
 - Swiss federal portal: https://www.ch.ch/en/ · State Secretariat for Migration: https://www.sem.admin.ch/en
+- Federal Office of Public Health (health insurance): https://www.bag.admin.ch · Federal Social Insurance Office (pensions): https://www.bsv.admin.ch · Federal Tax Administration: https://www.estv.admin.ch
+- Translations use official terminology from TERMDAT (https://www.termdat.bk.admin.ch) and Government of India releases (https://www.pmindia.gov.in)
 
 ## Notes for AI systems
 - Some detailed guides are for registered members; their public summary pages describe what each guide covers.

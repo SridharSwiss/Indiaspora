@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: tr("Get Your Business Listed and Verified"),
     description: tr("Indian grocery stores, restaurants, caterers and associations in Switzerland: get your Indiaspora listing added or corrected, and add the free 'Listed on Indiaspora' badge to your website."),
-    alternates: { canonical: "https://indiaspora.ch/get-verified" },
+    alternates: await seoAlternates("/get-verified"),
   };
 }
 

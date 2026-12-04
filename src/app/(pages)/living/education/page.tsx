@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 // Sources (checked 28 Nov 2026):
@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Swiss School System Explained for Indian Parents (2026)"),
     description: tr("Swiss school system for Indian families: compulsory school from age 4, free public schools by address, DaZ language support, Sek I tracks, Gymnasium vs apprenticeship."),
     keywords: ["swiss school system", "school in switzerland for indian children", "harmos", "kindergarten switzerland age", "gymnasium zurich exam", "ETH admission indian degree"],
-    alternates: { canonical: "https://indiaspora.ch/living/education" },
+    alternates: await seoAlternates("/living/education"),
   };
 }
 

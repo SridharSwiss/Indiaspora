@@ -1,11 +1,12 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/food/cooking"),
   title: tr("Indian Cooking Classes in Switzerland"),
   description: tr("Learn regional Indian cooking — classes, workshops, community events, and YouTube resources."),
   openGraph: {

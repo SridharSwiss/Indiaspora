@@ -1,8 +1,19 @@
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import Categories from "@/components/sections/Categories";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: { absolute: tr("Indiaspora: Indian Community in Switzerland") },
+    description: tr("Indiaspora is the hub for Indians in Switzerland: Indian events, restaurants and grocery stores, associations and temples, and practical guides for permits, insurance, housing and taxes."),
+    alternates: await seoAlternates("/"),
+  };
+}
+
 
 const ImageCards = dynamic(() => import("@/components/sections/ImageCards"));
 const Events = dynamic(() => import("@/components/sections/Events"));

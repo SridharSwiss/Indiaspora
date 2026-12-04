@@ -1,11 +1,12 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/culture/arts"),
   title: tr("Bharatanatyam & Bollywood Dance Classes for Kids in Switzerland — Zurich, Zug, Uster"),
   description: tr("Bharatanatyam and Bollywood dance classes for children and adults in Zurich, Zug, Uster, Basel, Geneva and Lausanne. Also Carnatic music, tabla, sitar, and Indian classical arts. Find the best Indian dance school near you in Switzerland."),
   keywords: ["Bharatanatyam classes Zurich", "Bollywood dance classes kids Switzerland", "Indian dance school Zurich", "Bharatanatyam Uster", "Bollywood dance Zug", "Indian classical dance Switzerland", "Carnatic music Switzerland", "tabla classes Zurich", "Indian music school Switzerland"],

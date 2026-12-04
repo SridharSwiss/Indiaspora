@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import SwissTourismExplorer from "@/components/tourism/SwissTourismExplorer";
 import PassCalculator from "@/components/tourism/PassCalculator";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/travel"),
   title: tr("Swiss Travel Guide for Indians — Day Trips, Alpine Excursions & Pass Advice"),
   description:
     tr("Curated Switzerland travel itineraries for Indians and visiting parents: Jungfraujoch, Mt. Titlis, Rhine Falls, Glacier 3000, Rigi, Stoos — with senior mobility notes, Indian vegetarian food stops, and Swiss Travel Pass vs Halbtax guidance. Departing from Zurich, Basel, Geneva, Lausanne, Bern, and Zug."),

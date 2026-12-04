@@ -1,11 +1,12 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/culture/fashion"),
   title: tr("Indian Fashion & Boutiques in Switzerland"),
   description: tr("Find Indian sarees, lehengas, designer wear, and jewellery in Switzerland — physical boutiques and online options."),
   openGraph: {

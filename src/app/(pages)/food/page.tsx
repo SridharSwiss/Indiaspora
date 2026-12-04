@@ -4,7 +4,7 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import { CITIES, STORES, storesIn, type CityKey } from "@/lib/grocery";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: tr("Indian Food and Indian Grocery in Switzerland"),
   description: tr("Indian restaurants, Indian grocery stores near you, caterers, home chefs and cooking classes in Zurich, Geneva, Basel, Bern and Lausanne."),
-  alternates: { canonical: "https://indiaspora.ch/food" },
+  alternates: await seoAlternates("/food"),
 };
 }
 

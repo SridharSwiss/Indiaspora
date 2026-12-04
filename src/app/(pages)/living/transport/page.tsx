@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: tr("Public Transport in Switzerland for Indians — Half Fare, GA, City Passes"),
     description: tr("Swiss transport guide for Indians: Half Fare Travelcard CHF 190 (CHF 195 from 13 Dec 2026), GA CHF 3,995 (CHF 4,095 from 13 Dec 2026), city networks and driving with an Indian licence."),
-    alternates: { canonical: "https://indiaspora.ch/living/transport" },
+    alternates: await seoAlternates("/living/transport"),
     openGraph: {
       title: tr("Public Transport in Switzerland for Indians"),
       description: tr("Half Fare Travelcard, GA, city networks and driving with an Indian licence."),

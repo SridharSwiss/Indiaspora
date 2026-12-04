@@ -1,12 +1,13 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/business/jobs"),
   title: tr("IT & Pharma Jobs Switzerland for Indian Professionals"),
   description: tr("Jobs in Switzerland for Indians — IT jobs Zurich English speakers, pharma jobs Basel, salary benchmarks, work permit guide, and top job portals."),
   keywords: ["IT jobs Zurich Indians", "IT jobs Zurich English speakers", "pharma jobs Basel", "Indian professionals Switzerland", "jobs Switzerland Indian nationals", "work permit Switzerland India"],

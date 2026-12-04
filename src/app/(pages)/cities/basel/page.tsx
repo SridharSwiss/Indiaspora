@@ -4,12 +4,13 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/cities/basel"),
   title: tr("Indians in Basel — Community & Pharma Jobs Guide"),
   description: tr("Guide for Indians in Basel — pharma jobs Basel (Novartis, Roche), Indian community, InBa festival, registration, transport, and emergency contacts."),
   keywords: ["Indians in Basel", "Indian community Basel", "pharma jobs Basel", "Indian professionals Basel", "Novartis Roche Indian employees", "InBa Basel"],

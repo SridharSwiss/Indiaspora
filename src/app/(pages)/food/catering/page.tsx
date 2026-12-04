@@ -1,11 +1,12 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/food/catering"),
   title: tr("Indian Catering for Birthday Parties, Weddings & Events in Switzerland"),
   description: tr("Indian catering for birthday parties, weddings, Diwali celebrations, corporate events, and tiffin delivery in Zurich, Geneva, Basel, Bern, and Zug. Home chefs and full-service caterers available across Switzerland."),
   keywords: ["Indian catering Zurich", "Indian catering birthday party Zurich", "Indian wedding catering Switzerland", "Indian food for party Zurich", "tiffin delivery Zurich", "Indian home chef Zurich", "Indian caterer Basel", "Indian food delivery Switzerland"],

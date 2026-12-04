@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import SectionTabs from "@/components/ui/SectionTabs";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 type Tr = Awaited<ReturnType<typeof getTr>>;
@@ -11,6 +11,7 @@ type Tr = Awaited<ReturnType<typeof getTr>>;
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/community/associations"),
   title: tr("Indian Associations & Clubs in Switzerland"),
   description: tr("Complete directory of Indian associations in Switzerland — city associations, regional language groups, professional networks, student bodies, cultural organisations and civil society."),
   openGraph: {

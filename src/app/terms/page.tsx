@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: tr("Terms of Use — Indiaspora"),
   description: tr("Terms of use, disclaimer, and community advice policy for Indiaspora."),
-  alternates: { canonical: "https://indiaspora.ch/terms" },
+  alternates: await seoAlternates("/terms"),
   };
 }
 

@@ -4,7 +4,7 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: tr("Indians in Zurich: Community Guide for Indians Living in Zürich"),
   description: tr("Guide for Indians in Zurich — IAGZ community, Indian restaurants Zurich, Indian grocery near Zurich HB, Diwali Zurich 2026, registration, and transport."),
-  alternates: { canonical: "https://indiaspora.ch/cities/zurich" },
+  alternates: await seoAlternates("/cities/zurich"),
   keywords: ["Indians in Zurich", "Indian community Zurich", "Diwali Zurich", "Indian restaurants Zurich", "IAGZ Zurich", "Indian grocery near Zurich HB"],
   openGraph: {
     title: tr("Indians in Zurich: Community Guide for Indians Living in Zürich"),

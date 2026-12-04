@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import ContactForm from "@/components/contact/ContactForm";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import { Mail, MapPin, Clock, Users, CalendarPlus, HelpCircle, Megaphone, FileX } from "lucide-react";
 
 import { rich } from "@/lib/i18n/rich";
@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: tr("Contact Us"),
     description: tr("Get in touch with the Indiaspora team: questions, events and listings, advertising, membership, feedback and takedown requests. We reply within two working days."),
-    alternates: { canonical: "https://indiaspora.ch/contact" },
+    alternates: await seoAlternates("/contact"),
   };
 }
 

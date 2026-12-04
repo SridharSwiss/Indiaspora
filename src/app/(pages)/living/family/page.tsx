@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 // Sources (checked 28 Nov 2026):
@@ -39,7 +39,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Moving to Switzerland with Kids: Family Guide for Indians (2026)"),
     description: tr("Moving to Switzerland with children: family allowances (CHF 215/268 minimum), childcare, maternity and paternity leave, child health insurance, and Indian birth registration."),
     keywords: ["moving to switzerland with kids", "family allowance switzerland", "kinderzulagen", "maternity leave switzerland", "kita switzerland", "indian baby born in switzerland passport"],
-    alternates: { canonical: "https://indiaspora.ch/living/family" },
+    alternates: await seoAlternates("/living/family"),
   };
 }
 

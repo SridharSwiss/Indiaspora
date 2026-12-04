@@ -1,12 +1,13 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/business/services"),
   title: tr("Professional Services for Indians in Switzerland"),
   description: tr("Find Indian-background lawyers, accountants, relocation consultants, and financial advisors in Switzerland."),
   openGraph: {

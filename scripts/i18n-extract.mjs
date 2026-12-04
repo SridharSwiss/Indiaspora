@@ -16,7 +16,7 @@ try {
   try { const sm = await (await fetch(BASE + "/sitemap.xml")).text(); for (const m of sm.matchAll(/<loc>https:\/\/indiaspora\.ch([^<]*)<\/loc>/g)) queue.push(m[1] || "/"); } catch {}
   while (queue.length && seen.size < 600) {
     const p = queue.shift().split("#")[0].split("?")[0] || "/";
-    if (seen.has(p) || /^\/(api|admin|_next)/.test(p) || /\.[a-z0-9]{2,5}$/i.test(p)) continue;
+    if (seen.has(p) || /^\/(api|admin|_next)/.test(p) || /^\/(de|fr|it|rm|hi|ta|te|ml|bn|gu|mr|kn|pa)(\/|$)/.test(p) || /\.[a-z0-9]{2,5}$/i.test(p)) continue;
     seen.add(p);
     try {
       const html = await (await fetch(BASE + p)).text();
@@ -28,6 +28,9 @@ try {
   const lit = new Set();
   const walk = d => { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (/\.tsx?$/.test(f)) { const s = readFileSync(p, "utf8"); for (const m of s.matchAll(/\btr\(\s*"((?:[^"\\]|\\.)*)"/g)) lit.add(JSON.parse(`"${m[1]}"`)); for (const m of s.matchAll(/\btr\(\s*'((?:[^'\\]|\\.)*)'/g)) lit.add(m[1].replace(/\\'/g, "'")); } } };
   walk("src");
+  // SEO summaries shown to signed-out visitors on members-only pages (gated preview)
+  const sum = readFileSync("src/lib/seoSummaries.ts", "utf8");
+  for (const m of sum.matchAll(/"(title|description|heading|subtitle)": "((?:[^"\\]|\\.)*)"/g)) lit.add(JSON.parse(`"${m[2]}"`));
   const keys = [...new Set([...runtime, ...lit])].filter(k => k && /[A-Za-z]/.test(k)).sort();
   writeFileSync("scripts/i18n/keys.json", JSON.stringify(keys, null, 1));
   console.log(`Crawled ${seen.size} pages; ${keys.length} phrases → scripts/i18n/keys.json`);

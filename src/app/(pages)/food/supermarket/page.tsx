@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 import SupermarketTabs from "@/components/food/SupermarketTabs";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/food/supermarket"),
   title: tr("Swiss Supermarket Decoder for Indians — Migros, Coop, Denner Guide"),
   description: tr("Decode Swiss supermarket labels, dairy, flour, spices and vegetables. A practical guide for Indians living in Switzerland — what to buy at Migros, Coop, Denner, Aldi and Lidl, with Indian cooking equivalents."),
   keywords: ["Swiss supermarket guide Indians", "Swiss flour Indian equivalent", "Migros Coop Indian cooking", "Swiss spice names German", "Swiss dairy guide Indians", "supermarket decoder Switzerland"],

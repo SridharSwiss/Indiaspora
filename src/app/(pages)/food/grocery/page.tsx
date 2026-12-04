@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 import Link from "next/link";
 import { CITIES, ONLINE, type CityKey } from "@/lib/grocery";
@@ -12,10 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indian Grocery Stores in Switzerland: Find an Indian Grocery Near You"),
   description: tr("Indian grocery stores near you in Zurich, Geneva, Basel, Bern, Lausanne and Winterthur: addresses, phone numbers, Google Maps links and what each shop sells, plus online Indian grocery delivery across Switzerland."),
   keywords: ["indian grocery near me", "indian grocery", "indian grocery switzerland", "indischer laden", "épicerie indienne", "indian grocery zurich", "indian grocery geneva", "indian grocery basel", "indian grocery bern", "indian grocery lausanne"],
-  alternates: {
-    canonical: "https://indiaspora.ch/food/grocery",
-    languages: { en: "https://indiaspora.ch/food/grocery", "de-CH": "https://indiaspora.ch/de/indischer-laden", "fr-CH": "https://indiaspora.ch/fr/epicerie-indienne", "x-default": "https://indiaspora.ch/food/grocery" },
-  },
+  alternates: await seoAlternates("/food/grocery"),
   openGraph: {
     title: tr("Indian Grocery Stores in Switzerland | Indiaspora"),
     description: tr("Indian grocery shops by city with addresses, Maps links and online delivery options."),

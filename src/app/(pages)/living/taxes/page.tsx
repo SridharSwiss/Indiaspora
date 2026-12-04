@@ -12,7 +12,7 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Swiss Taxes for Indians: Quellensteuer, NOV, India–Switzerland DTAA and Pillar 3a"),
     description: tr("Swiss tax guide for Indians: tax at source on a B permit, when the ordinary assessment (NOV) applies, the 31 March deadline, DTAA rules for Indian income, and pillar 3a."),
     keywords: ["Quellensteuer Indians Switzerland", "nachträgliche ordentliche Veranlagung", "NOV 31 March", "DTAA India Switzerland", "Indian rental income Swiss tax", "Pillar 3a 2026 7258", "C permit tax return Switzerland"],
-    alternates: { canonical: "https://indiaspora.ch/living/taxes" },
+    alternates: await seoAlternates("/living/taxes"),
   };
 }
 

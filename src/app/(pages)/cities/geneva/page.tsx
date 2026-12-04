@@ -4,12 +4,13 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/cities/geneva"),
   title: tr("Indians in Geneva — Community & Professional Guide"),
   description: tr("Guide for Indians in Geneva — Indian association Geneva, UN jobs, professional networking groups, consulate, registration, and Indian community events."),
   keywords: ["Indians in Geneva", "Indian association Geneva", "Indian professional networking Geneva", "Indian community Geneva", "Indian consulate Geneva"],

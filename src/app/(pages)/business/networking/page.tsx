@@ -1,12 +1,13 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import PageHeader from "@/components/ui/PageHeader";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/business/networking"),
   title: tr("Indian Business Networking Switzerland — SICC, TiE, TEPA"),
   description: tr("Connect with Indian professionals via SICC, TiE Zurich, and networking groups in Geneva. India–Switzerland TEPA trade agreement resources and bilateral business events."),
   keywords: ["India Switzerland TEPA trade agreement", "SICC Swiss Indian Chamber of Commerce", "TiE Zurich", "Indian professional networking Geneva", "Indian business networking Switzerland"],

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import { CITIES, ONLINE, storesIn, type CityKey } from "@/lib/grocery";
 import { CityStores, UpdatedNote, GroceryJsonLd } from "@/components/food/GroceryDirectory";
 
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: n > 1 ? tr("Indian Grocery in {city}: {n} Indian Grocery Stores Near You", { city: c.en, n }) : tr("Indian Grocery in {city}: {n} Indian Grocery Store Near You", { city: c.en, n }),
     description: tr("Indian grocery stores in {region}: addresses, phone numbers, Google Maps links and what each shop sells (spices, dals, atta, fresh vegetables, frozen food).", { region: c.region }) + ` Indischer Laden ${c.de} · Épicerie indienne ${c.fr}.`,
-    alternates: { canonical: `https://indiaspora.ch/food/${city}` },
+    alternates: await seoAlternates(`/food/${city}`),
     keywords: [`indian grocery ${c.en.toLowerCase()}`, `indian grocery near me ${c.en.toLowerCase()}`, `indischer laden ${c.de.toLowerCase()}`, `épicerie indienne ${c.fr.toLowerCase()}`, "indian grocery near me"],
   };
 }

@@ -6,7 +6,7 @@ import {
   Plane, Home, Heart, GraduationCap, Building2, Train, Scale, Languages, ClipboardCheck, ShieldCheck,
   Baby, Users, Receipt, PiggyBank, BookUser, Car, Recycle, Stethoscope, type LucideIcon,
 } from "lucide-react";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Moving to Switzerland from India: Complete Living Guide"),
     description: tr("Step-by-step guide for Indians moving to Switzerland: permits, first 30 days, finding an apartment, health and household insurance, kids and schools, banking, taxes and pensions."),
     keywords: ["moving to Switzerland from India", "living in Switzerland guide", "Indian expat Switzerland", "find apartment Switzerland", "health insurance Switzerland", "household insurance Switzerland", "schools in Switzerland for expats", "first steps Switzerland"],
-    alternates: { canonical: "https://indiaspora.ch/living" },
+    alternates: await seoAlternates("/living"),
     openGraph: {
       title: tr("Moving to Switzerland from India: Living Guide"),
       description: tr("Permits, housing, insurance, family and schools, banking, taxes: every step of moving to Switzerland."),

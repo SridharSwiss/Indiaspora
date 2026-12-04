@@ -23,14 +23,16 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  const ogLocale = { de: "de_CH", fr: "fr_CH", it: "it_CH", rm: "rm_CH" }[tr.locale as string] ?? (tr.locale === "en" ? "en_CH" : `${tr.locale}_IN`);
+  return {
   metadataBase: new URL("https://indiaspora.ch"),
   title: {
-    default: "Indiaspora: Indian Community in Switzerland · Communauté indienne en Suisse",
+    default: tr("Indiaspora: Indian Community in Switzerland"),
     template: "%s | Indiaspora",
   },
-  description:
-    "Indiaspora is the hub for Indians in Switzerland (Indiens en Suisse, Inder in der Schweiz): Indian events, restaurants and grocery stores, associations and temples, and practical guides for life in Switzerland.",
+  description: tr("Indiaspora is the hub for Indians in Switzerland: Indian events, restaurants and grocery stores, associations and temples, and practical guides for permits, insurance, housing and taxes."),
   keywords: [
     "Indians in Switzerland",
     "Swiss Indian community",
@@ -47,24 +49,25 @@ export const metadata: Metadata = {
     "Indian community hub Switzerland",
   ],
   openGraph: {
-    title: "Indiaspora – The Swiss Indian Community Hub",
-    description: "Your definitive guide to Indian community life in Switzerland",
+    title: tr("Indiaspora: Indian Community in Switzerland"),
+    description: tr("Your guide to Indian community life in Switzerland"),
     type: "website",
-    locale: "en_CH",
+    locale: ogLocale,
     siteName: "Indiaspora",
     url: "https://indiaspora.ch",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Indiaspora – The Swiss Indian Community Hub",
-    description: "Your definitive guide to Indian community life in Switzerland",
+    title: tr("Indiaspora: Indian Community in Switzerland"),
+    description: tr("Your guide to Indian community life in Switzerland"),
   },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
   },
-};
+  };
+}
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -111,11 +114,7 @@ export default async function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
         {font && <link rel="stylesheet" href={`https://fonts.googleapis.com/css2?family=${font}:wght@400;600;700&display=swap`} />}
-        {/* Alternate language versions of this page (each language has its own /<locale> URL) */}
-        {LOCALES.map(l => (
-          <link key={l} rel="alternate" hrefLang={LOCALE_INFO[l].hreflang} href={`https://indiaspora.ch${localizeHref(basePath, l)}`} />
-        ))}
-        <link rel="alternate" hrefLang="x-default" href={`https://indiaspora.ch${basePath}`} />
+        {/* hreflang alternates come from each page's metadata (seoAlternates) */}
         {/* In-app mode for the Android app's web views: ?app=1 (kept for the session) or an "IndiasporaApp" user agent hides site chrome */}
         <script dangerouslySetInnerHTML={{ __html: `try{var q=new URLSearchParams(location.search);if(q.get('app')==='1')sessionStorage.setItem('appMode','1');if(q.get('app')==='0')sessionStorage.removeItem('appMode');if(sessionStorage.getItem('appMode')==='1'||/IndiasporaApp/.test(navigator.userAgent))document.documentElement.classList.add('app-mode')}catch(e){}` }} />
         {/* Apply the saved theme before first paint (same key/attribute the Navbar uses) to avoid a flash of the wrong theme */}

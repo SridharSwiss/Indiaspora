@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Swiss deposit protection esisuisse",
       "Swiss banking guide Indian expat",
     ] as string[],
-    alternates: { canonical: "https://indiaspora.ch/living/banking" },
+    alternates: await seoAlternates("/living/banking"),
     openGraph: {
       title: tr("Bank Account & Pillar 3a in Switzerland for Indians"),
       description: tr("How to open a Swiss bank account, send money to India, and use Pillar 3a — with official 2026/2027 limits."),

@@ -2,12 +2,13 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/living/healthcare"),
     title: tr("Best Health Insurance Switzerland Expat Family"),
     description: tr("Best health insurance Switzerland expat family Zurich — compare Krankenkasse for Indians, franchise options, Helsana, CSS, Swica, Concordia family plans reviewed."),
     keywords: [

@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { IMAGE_CREDITS } from "@/lib/image-credits";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
-  return { title: tr("Image credits") };
+  return {
+    alternates: await seoAlternates("/credits"), title: tr("Image credits") };
 }
 
 export default async function CreditsPage() {

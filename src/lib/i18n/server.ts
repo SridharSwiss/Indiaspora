@@ -22,3 +22,20 @@ export async function getTr() {
   };
   return Object.assign(tr, { locale, href: (h: string) => localizeHref(h, locale) });
 }
+
+export const SITE_URL = "https://indiaspora.ch";
+
+/**
+ * SEO alternates for a page path ("/living/permits"): self-referencing canonical in the
+ * visitor's language plus hreflang links for every locale and x-default (English).
+ */
+export async function seoAlternates(path: string) {
+  const { LOCALES, LOCALE_INFO } = await import("./config");
+  const locale = await getLocale();
+  const p = path === "" ? "/" : path;
+  const url = (l: Locale) => `${SITE_URL}${localizeHref(p, l)}`.replace(/(?<=\.ch)\/$/, "");
+  return {
+    canonical: url(locale),
+    languages: { ...Object.fromEntries(LOCALES.map((l) => [LOCALE_INFO[l].hreflang, url(l)])), "x-default": url(DEFAULT_LOCALE) },
+  };
+}

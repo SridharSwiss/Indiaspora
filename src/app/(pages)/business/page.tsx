@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import OrgLogo from "@/components/ui/OrgLogo";
@@ -50,7 +50,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: tr("Indian Business Network in Switzerland: Jobs, Chambers, Startups"),
   description: tr("Business resources for Indians in Switzerland: India–Swiss chambers of commerce and networks, jobs and work permits, Indian-founded startups and professional services."),
-  alternates: { canonical: "https://indiaspora.ch/business" },
+  alternates: await seoAlternates("/business"),
 };
 }
 

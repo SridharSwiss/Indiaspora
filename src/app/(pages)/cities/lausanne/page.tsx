@@ -4,12 +4,13 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/cities/lausanne"),
   title: tr("Indians in Lausanne — EPFL Students & Community Guide"),
   description: tr("Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources."),
   keywords: ["Indians in Lausanne", "EPFL Indian students", "cost of living Lausanne", "Indian students EPFL", "Swiss student visa blocked account", "YUVA EPFL"],

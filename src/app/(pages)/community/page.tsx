@@ -3,11 +3,12 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/community"),
   title: tr("Indian Community in Switzerland — Associations, Temples & Networks"),
   description: tr("Find Indian community associations, temples, student groups, and women's networks across Switzerland: IAGZ, SICC, IAG Geneva, Indian Association Bern, TeluguSwiss, SwissPuja and more."),
   keywords: ["Indian community Switzerland", "Indians in Switzerland", "Indian associations Switzerland", "Indian organisations Zurich", "IAGZ", "SICC Switzerland", "Indian expat community Switzerland"],

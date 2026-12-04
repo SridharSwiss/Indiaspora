@@ -14,7 +14,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Swiss Residence Permits for Indians: L, B, C, G Permits, C Permit After 5 or 10 Years"),
     description: tr("Swiss permits for Indian nationals: L, B, C and G rules from the Foreign Nationals Act, C permit after 10 or 5 years, language levels, family reunification and permit lapse."),
     keywords: ["Swiss Permit B Indian", "C permit Switzerland Indian 10 years", "early C permit 5 years B1", "family reunification Switzerland B permit", "change canton B permit", "permit lapse 6 months abroad Switzerland", "SEM permit Switzerland Indians"],
-    alternates: { canonical: "https://indiaspora.ch/living/permits" },
+    alternates: await seoAlternates("/living/permits"),
   };
 }
 

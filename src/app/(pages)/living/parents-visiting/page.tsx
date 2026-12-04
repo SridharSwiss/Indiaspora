@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Indian Parents Visiting Switzerland: Schengen Visa, Guarantee & Insurance"),
     description: tr("Schengen visa for Indian parents: VFS application, 90/180-day rule, host guarantee (Verpflichtungserklärung) in Zurich and Bern, EUR 30,000 insurance and extensions."),
     keywords: ["Indian parents visiting Switzerland", "Schengen visa parents India", "Verpflichtungserklärung Zurich", "visitor insurance Switzerland 30000", "VFS Switzerland India", "extend Schengen visa Switzerland"],
-    alternates: { canonical: "https://indiaspora.ch/living/parents-visiting" },
+    alternates: await seoAlternates("/living/parents-visiting"),
     openGraph: {
       title: tr("Indian Parents Visiting Switzerland: Schengen Visa Guide"),
       description: tr("VFS application, host guarantee, insurance, 90/180 rule and extensions."),

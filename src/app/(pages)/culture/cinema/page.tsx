@@ -1,12 +1,13 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/culture/cinema"),
   title: tr("Indian Cinema & Entertainment in Switzerland"),
   description: tr("Watch Bollywood and Indian regional films in Switzerland — screenings, film festivals, streaming platforms, and community events."),
   openGraph: {

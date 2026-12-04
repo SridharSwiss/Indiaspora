@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import PageHeader from "@/components/ui/PageHeader";
 import Link from "next/link";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 const cities = [
   {
@@ -58,7 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   title: tr("Indian Community by City: Zurich, Geneva, Basel, Bern, Lausanne"),
   description: tr("City guides for Indians in Switzerland: Indian associations, temples, Indian grocery stores and restaurants, events and practical tips in Zurich, Geneva, Basel, Bern and Lausanne."),
-  alternates: { canonical: "https://indiaspora.ch/cities" },
+  alternates: await seoAlternates("/cities"),
   };
 }
 

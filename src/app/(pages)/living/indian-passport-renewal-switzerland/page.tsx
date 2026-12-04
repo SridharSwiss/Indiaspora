@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 // Sources (checked 24 Nov 2026):
@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Indian Passport Renewal in Switzerland (2026): Steps, Documents, Fees"),
     description: tr("How to renew an Indian passport in Switzerland: online form on Global Passport Seva, documents, fees in CHF (from CHF 118 for an adult), processing time of 5–7 weeks, and where to submit in Bern (VFS Global) or Geneva."),
     keywords: ["indian passport renewal switzerland", "indian passport renewal bern", "indian passport renewal geneva", "vfs indian passport switzerland", "renew indian passport zurich"],
-    alternates: { canonical: "https://indiaspora.ch/living/indian-passport-renewal-switzerland" },
+    alternates: await seoAlternates("/living/indian-passport-renewal-switzerland"),
   };
 }
 

@@ -13,7 +13,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: tr("Welcome to Switzerland — First Steps for Indians"),
     description: tr("Arriving in Switzerland from India? Register at your commune within 14 days, get health insurance within 3 months, open a bank account, SIM card and transport pass."),
-    alternates: { canonical: "https://indiaspora.ch/living/welcome" },
+    alternates: await seoAlternates("/living/welcome"),
     openGraph: {
       title: tr("Welcome to Switzerland — First Steps for Indians"),
       description: tr("Step-by-step arrival guide: commune registration, health insurance, bank account, SIM card, transport and the Indian Embassy."),

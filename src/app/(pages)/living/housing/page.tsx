@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 // Sources (all checked 28 Nov 2026):
@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "lex koller b permit buy apartment",
       "housing switzerland indian expat",
     ],
-    alternates: { canonical: "https://indiaspora.ch/living/housing" },
+    alternates: await seoAlternates("/living/housing"),
   };
 }
 

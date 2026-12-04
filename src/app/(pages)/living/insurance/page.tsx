@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
 // Sources (checked 28 Nov 2026):
@@ -37,7 +37,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Insurance in Switzerland: What Is Compulsory and What You Need (2026)"),
     description: tr("Which insurances are compulsory in Switzerland: health, accident, car liability, contents in some cantons. Plus liability, legal protection, checklists and switching rules."),
     keywords: ["insurance switzerland compulsory", "mandatory insurance switzerland", "household contents insurance switzerland", "liability insurance switzerland expat", "legal protection insurance switzerland", "cancel insurance switzerland", "insurance switzerland newcomers"],
-    alternates: { canonical: "https://indiaspora.ch/living/insurance" },
+    alternates: await seoAlternates("/living/insurance"),
   };
 }
 

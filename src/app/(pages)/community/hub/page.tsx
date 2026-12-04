@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import CommunityLifeHub from "@/components/community/CommunityLifeHub";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
+    alternates: await seoAlternates("/community/hub"),
   title: tr("Swiss-Indian Daily Life Hub — Permits, Groceries, Driving License & More"),
   description: tr("Your interactive daily life navigator for Indians in Switzerland. From Gemeinde registration (Day 1) to Pillar 3a, Indian driving license Kontrollfahrt, Zürisack guide, parents visiting visa, and Swiss supermarket decoder."),
   keywords: ["Indians in Switzerland daily life", "register Gemeinde Switzerland Indian", "Kontrollfahrt Indian driving license", "Zürisack guide Indians", "Indian grocery Switzerland decoder", "parents visiting Switzerland Schengen visa", "Indian expat Switzerland guide", "Swiss B permit C permit guide", "Pillar 3a Indians Switzerland", "OCI renewal VFS Zurich"],

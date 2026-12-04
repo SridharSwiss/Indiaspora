@@ -1,9 +1,20 @@
+import type { Metadata } from "next";
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Resources for Indians in Switzerland"),
+    description: tr("Official Swiss government services, Indian embassy and consulate resources, and community organisations for Indians living in Switzerland."),
+    alternates: await seoAlternates("/resources"),
+  };
+}
+
 const resources = [
   {
     category: "Official Swiss Government",

@@ -1,9 +1,20 @@
+import type { Metadata } from "next";
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import OrgLogo from "@/components/ui/OrgLogo";
 import PageHeader from "@/components/ui/PageHeader";
-import { getTr } from "@/lib/i18n/server";
+import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const tr = await getTr();
+  return {
+    title: tr("Indian Culture & Arts in Switzerland"),
+    description: tr("Indian classical dance, music, festivals, fashion and cinema in Switzerland: groups, schools, venues and the festival calendar."),
+    alternates: await seoAlternates("/culture"),
+  };
+}
+
 const festivals = [
   { name: "IAGZ Diwali Gala", date: "November 2026", location: "Mattenhofsaal, Zurich", desc: "Annual Diwali gala with cultural performances, dinner, and community awards — the biggest Indian event in Switzerland", organiser: "IAGZ", url: "https://www.iagz.ch" },
   { name: "Holi Zuri Openair", date: "March 2026", location: "Zurich", desc: "Open-air Holi celebration with organic colours, live music and DJs. One of the largest in Switzerland.", organiser: "holizuri.ch", url: "https://holizuri.ch" },
