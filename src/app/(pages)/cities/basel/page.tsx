@@ -1,3 +1,4 @@
+import CityEssentials from "@/components/city/CityEssentials";
 import CityGallery from "@/components/city/CityGallery";
 import CityTop10 from "@/components/city/CityTop10";
 import EmojiIcon from "@/components/ui/EmojiIcon";
@@ -756,6 +757,7 @@ export default async function BaselPage() {
           </div>
         </section>
       </div>
+      <CityEssentials city="basel" />
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import CityEssentials from "@/components/city/CityEssentials";
 import CityGallery from "@/components/city/CityGallery";
 import CityTop10 from "@/components/city/CityTop10";
 import EmojiIcon from "@/components/ui/EmojiIcon";
@@ -418,6 +419,7 @@ export default async function GenevaPage() {
         </section>
 
       </div>
+      <CityEssentials city="geneva" />
     </div>
   );
 }

@@ -64,4 +64,8 @@ export const GUIDES: Guide[] = [
   { path: "/culture/festival-calendar", title: "Indian festival calendar 2027", blurb: "Official dates for Diwali, Holi, Navratri, Onam and more, and where the community celebrates.", category: "Culture & Events" },
   { path: "/community/indian-languages-for-kids", title: "Indian language classes for kids", blurb: "Tamil, Marathi, Telugu and Malayalam classes, and how cantonal mother-tongue courses work.", category: "Family & Education" },
   { path: "/community/sports-cricket", title: "Cricket and sports clubs", blurb: "Cricket Switzerland clubs by region, leagues, youth cricket and badminton.", category: "Community & Faith" },
+  { path: "/living/having-a-baby", title: "Having a baby in Switzerland", blurb: "Pregnancy costs, maternity leave, registering the birth in Switzerland and India, and the baby's passport.", category: "Family & Education" },
+  { path: "/living/death-repatriation", title: "Death and repatriation to India", blurb: "Reporting a death, cremation, Embassy registration and sending the body or ashes to India.", category: "Family & Education" },
+  { path: "/living/moving-from-india", title: "Moving from India: checklist", blurb: "Permit and D visa, apostilled documents, duty-free shipping, pets, medicines and first steps.", category: "Moving & Settling" },
+  { path: "/living/seniors-wellbeing", title: "Seniors and wellbeing", blurb: "Visiting parents, AHV basics, mental health care, helplines and community.", category: "Family & Education" },
 ];
