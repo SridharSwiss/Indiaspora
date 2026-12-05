@@ -7,6 +7,7 @@ function getResend() {
 export async function sendWelcomeEmail(email: string, name: string) {
   return getResend().emails.send({
     from: "Indiaspora <hello@indiaspora.ch>",
+    replyTo: "hello@indiaspora.ch",
     to: email,
     subject: "Welcome to Indiaspora — Switzerland's Indian Community Hub 🪔",
     html: `
@@ -69,6 +70,7 @@ export async function sendWelcomeEmail(email: string, name: string) {
 export async function sendPendingEmail(email: string, name: string) {
   return getResend().emails.send({
     from: "Indiaspora <hello@indiaspora.ch>",
+    replyTo: "hello@indiaspora.ch",
     to: email,
     subject: "We received your Indiaspora application — you'll hear from us soon",
     html: `
@@ -109,6 +111,7 @@ export async function sendPendingEmail(email: string, name: string) {
 export async function sendApprovalEmail(email: string, name: string, tier: string) {
   return getResend().emails.send({
     from: "Indiaspora <hello@indiaspora.ch>",
+    replyTo: "hello@indiaspora.ch",
     to: email,
     subject: "Welcome to Indiaspora — your membership is approved! 🪔",
     html: `
@@ -143,6 +146,7 @@ export async function sendApprovalEmail(email: string, name: string, tier: strin
 export async function sendRejectionEmail(email: string, name: string, note?: string) {
   return getResend().emails.send({
     from: "Indiaspora <hello@indiaspora.ch>",
+    replyTo: "hello@indiaspora.ch",
     to: email,
     subject: "Update on your Indiaspora application",
     html: `
@@ -181,6 +185,7 @@ export async function sendRejectionEmail(email: string, name: string, note?: str
 export async function sendMembershipConfirmEmail(email: string, name: string, tier: string) {
   return getResend().emails.send({
     from: "Indiaspora <hello@indiaspora.ch>",
+    replyTo: "hello@indiaspora.ch",
     to: email,
     subject: `Your ${tier} membership is confirmed — Indiaspora`,
     html: `

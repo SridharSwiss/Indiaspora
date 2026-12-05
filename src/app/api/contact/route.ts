@@ -4,8 +4,8 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { CONTACT_TOPICS, CONTACT_ROLES, CONTACT_CITIES, CONTACT_METHODS } from "@/lib/contact";
 
-// Where contact messages are emailed. Override with CONTACT_TO_EMAIL in Vercel if it ever changes.
-const TO = process.env.CONTACT_TO_EMAIL || "Indiaspora.ch@proton.me";
+// Contact messages go to the team inbox; visitors reply to the same address.
+const TO = "hello@indiaspora.ch";
 const FROM = "Indiaspora <hello@indiaspora.ch>";
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

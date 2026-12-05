@@ -225,7 +225,7 @@ async function send(body: { type: string; subject: string; html: string; audienc
     const chunk = list.slice(i, i + 100).map(r => {
       const unsub = `${SITE}/unsubscribe?email=${encodeURIComponent(r.email)}`;
       return {
-        from: "Indiaspora <hello@indiaspora.ch>", to: r.email,
+        from: "Indiaspora <hello@indiaspora.ch>", replyTo: "hello@indiaspora.ch", to: r.email,
         subject: body.testOnly ? `[TEST] ${subject}` : subject,
         html: html.replace(/\{\{UNSUB\}\}/g, unsub).replace(/\{\{NAME\}\}/g, esc(r.name)),
         headers: { "List-Unsubscribe": `<${unsub}>` },
