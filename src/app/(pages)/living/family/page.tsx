@@ -16,7 +16,7 @@ import { rich } from "@/lib/i18n/rich";
 //  Basel-Stadt Kita Betreuungsbeiträge: https://www.bs.ch/ed/jfs/jfa/tagesbetreuung/kitas/beitraege
 //  About Switzerland, compulsory education: https://www.aboutswitzerland.eda.admin.ch/en/compulsory-education
 //  VFS Global, India in Switzerland, newborn passport & birth registration: https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/pdf/PASSPORT%20ISSUE%20NEWBORN%20&%20BIRTH%20REGISTRATION.pdf
-//  Embassy of India Berne, misc. consular services: https://indembassybern.gov.in/page/misc-services-information
+//  Embassy of India Berne, misc. consular services: https://www.indembassybern.gov.in/page/misc-services-information/
 //  Permanent Mission / Consulate of India Geneva, passport for a minor: https://pmindiaun.gov.in/pages/NzM,
 //  BAG premium comparison (age categories 0-18, 19-25, 26+; priminfo.ch): https://www.priminfo.admin.ch/
 
@@ -29,7 +29,7 @@ const S = {
   bsKita: "https://www.bs.ch/ed/jfs/jfa/tagesbetreuung/kitas/beitraege",
   school: "https://www.aboutswitzerland.eda.admin.ch/en/compulsory-education",
   vfsBirth: "https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/pdf/PASSPORT%20ISSUE%20NEWBORN%20&%20BIRTH%20REGISTRATION.pdf",
-  berne: "https://indembassybern.gov.in/page/misc-services-information",
+  berne: "https://www.indembassybern.gov.in/page/misc-services-information/",
   geneva: "https://pmindiaun.gov.in/pages/NzM,",
   prem: "https://www.priminfo.admin.ch/",
 };

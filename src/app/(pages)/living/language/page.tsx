@@ -15,10 +15,13 @@
  * https://www.gsi.be.ch/de/start/themen/integration.html
  * https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/bss/kompetenzzentrum-integration
  * https://www.ch.ch/en/foreign-nationals-in-switzerland/integration/
+ * KeyFacts sources (checked 2026-12-05): https://www.fedlex.admin.ch/eli/cc/2016/405/en, https://www.sem.admin.ch/dam/sem/de/data/rechtsgrundlagen/weisungen/auslaender/aufenthalt/mb-sprachkompetenzen-d.pdf.download.pdf/mb-sprachkompetenzen-d.pdf, https://www.sem.admin.ch/en/language-requirements
  */
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
@@ -119,6 +122,15 @@ export default async function LanguagePage() {
         ]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-3">
+        <KeyFacts checked="2026-12-05" facts={[
+        { text: "C permit (ordinary): the local national language at <b>A2 spoken</b> and <b>A1 written</b>.", source: "https://www.sem.admin.ch/dam/sem/de/data/rechtsgrundlagen/weisungen/auslaender/aufenthalt/mb-sprachkompetenzen-d.pdf.download.pdf/mb-sprachkompetenzen-d.pdf" },
+        { text: "Early C permit after 5 years: <b>B1 spoken</b> and A1 written.", source: "https://www.sem.admin.ch/dam/sem/de/data/rechtsgrundlagen/weisungen/auslaender/aufenthalt/mb-sprachkompetenzen-d.pdf.download.pdf/mb-sprachkompetenzen-d.pdf" },
+        { text: "Naturalisation: <b>B1 spoken</b> and <b>A2 written</b>; cantons may ask for more.", source: "https://www.fedlex.admin.ch/eli/cc/2016/405/en" },
+        { text: "Language levels are minimums, and the cantonal migration office checks them.", source: "https://www.sem.admin.ch/en/language-requirements" },
+        ]} />
+        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>moving from India</l0>, <l1>seniors and wellbeing</l1>."), { l0: (c) => <Link href={tr.href("/living/moving-from-india")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l1: (c) => <Link href={tr.href("/living/seniors-wellbeing")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
+      </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <section className="glass rounded-2xl p-6 border border-teal-500/30">
@@ -225,6 +237,7 @@ export default async function LanguagePage() {
       </div>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/living/permits", "/living/swiss-citizenship", "/living/education", "/living/welcome"]} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
         <p className="mt-3">{rich(tr("Related: <link>Permits L, B, C</link> · <link2>Education</link2> · <link3>First 30 days</link3>"), { link: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>

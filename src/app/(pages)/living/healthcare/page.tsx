@@ -12,42 +12,32 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/living/healthcare"),
-    title: tr("Best Health Insurance Switzerland Expat Family"),
-    description: tr("Best health insurance Switzerland expat family Zurich — compare Krankenkasse for Indians, franchise options, Helsana, CSS, Swica, Concordia family plans reviewed."),
-    keywords: [
-      "best health insurance Switzerland family",
-      "health insurance comparison expat Zurich",
-      "Krankenkasse India Switzerland",
-      "Swiss health insurance Indian expat",
-      "health insurance Switzerland family plan",
-      "Grundversicherung expat Switzerland",
-      "Swiss Krankenkasse best rates 2027",
-      "health insurance premiums 2027 Switzerland",
-      "health insurance franchise Switzerland expat",
-    ] as string[],
+    title: tr("Healthcare in Switzerland: Guide for Indians"),
+    description: tr("How Swiss healthcare works for Indians: compulsory basic insurance, deductibles, insurance models, maternity cover, mental health care and emergency numbers."),
     openGraph: { images: ["/opengraph-image.jpg"],
-      title: tr("Best Health Insurance Switzerland for Indian Expat Families"),
-      description: tr("Compare the best Krankenkasse (health insurance) options in Switzerland for Indian expat families in Zurich — franchise levels, insurer ratings, family plans, and how to switch."),
+      title: tr("Healthcare in Switzerland: Guide for Indians"),
+      description: tr("How Swiss healthcare works for Indians: compulsory basic insurance, deductibles, insurance models, maternity cover, mental health care and emergency numbers."),
     },
   };
 }
 
-const SEO_INTRO = "Choosing the best health insurance in Switzerland as an Indian expat family in Zurich means comparing Krankenkasse premiums across insurers like Helsana, CSS, Swica, and Concordia — premiums vary by up to 30% for identical coverage. All residents must enrol in Swiss Grundversicherung (LAMal/KVG) within 3 months of arrival, backdated to the arrival date, and families benefit from significantly lower children's premiums. Use the official FOPH calculator at priminfo.admin.ch to compare health insurance options across all approved Swiss insurers side by side."
 
 const insurers = [
-  { name: "CSS", url: "https://www.css.ch/en/private-customers.html", note: "One of the largest insurers; good English support and online tools." },
-  { name: "Helsana", url: "https://www.helsana.ch/en/individuals.html", note: "Wide network; strong supplementary (Zusatzversicherung) plans." },
-  { name: "Swica", url: "https://www.swica.ch/en", note: "Consistently highly rated for customer service and digital experience." },
-  { name: "Sanitas", url: "https://www.sanitas.com/en/private-customers.html", note: "Good digital app; popular among younger expats." },
-  { name: "Assura", url: "https://www.assura.ch", note: "Often the lowest premiums; more limited network. Good for healthy adults." },
-  { name: "Concordia", url: "https://www.concordia.ch", note: "Cooperative model; good value for families with children." },
+  { name: "CSS", url: "https://www.css.ch/en/private-customers.html", note: "Official website. Compare its basic-insurance premiums on priminfo.admin.ch." },
+  { name: "Helsana", url: "https://www.helsana.ch/en/individuals.html", note: "Official website. Compare its basic-insurance premiums on priminfo.admin.ch." },
+  { name: "Swica", url: "https://www.swica.ch/en", note: "Official website. Compare its basic-insurance premiums on priminfo.admin.ch." },
+  { name: "Sanitas", url: "https://www.sanitas.com/en/private-customers.html", note: "Official website. Compare its basic-insurance premiums on priminfo.admin.ch." },
+  { name: "Assura", url: "https://www.assura.ch", note: "Official website. Compare its basic-insurance premiums on priminfo.admin.ch." },
+  { name: "Concordia", url: "https://www.concordia.ch", note: "Official website. Compare its basic-insurance premiums on priminfo.admin.ch." },
 ];
 
+// Insurance models: BAG premiums & costs FAQ (checked 2026-12-05): https://www.bag.admin.ch/en/premiums-and-costs-answers-to-frequently-asked-questions
+// BAG gives no fixed discount for these models, so no percentages are shown.
 const models = [
-  { name: "Standard", desc: "Free choice of any doctor or specialist in Switzerland. Highest premium but maximum flexibility." },
-  { name: "HMO", desc: "Must use a specific group practice as your first point of contact (gatekeeper). Lower premium — savings of 15–25%." },
-  { name: "Telmed", desc: "Call a medical advice hotline first before seeing a doctor. Moderate savings of 10–20%." },
-  { name: "Family Doctor (Hausarzt)", desc: "Register with a GP who coordinates your care and refers you to specialists. Good savings and continuity of care." },
+  { name: "Standard", desc: "Free choice of doctor. The model without restrictions on your first point of contact." },
+  { name: "Practice (family doctor / HMO)", desc: "Your first point of contact for any health issue is always a specific medical practice, which refers you to specialists when needed." },
+  { name: "Telemedicine (Telmed)", desc: "Your first contact for any health issue is always by phone or online, usually a telemedicine centre or app." },
+  { name: "Pharmacy and flexible models", desc: "Some insurers make a partner pharmacy your first contact, or let you choose between a practice, telemedicine or a pharmacy." },
 ];
 
 const PAGE_FAQS: Faq[] = [
@@ -116,7 +106,8 @@ export default async function HealthcarePage() {
         </section>
 
         <section>
-          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Major Insurers")}</h2>
+          <h2 className="text-2xl font-bold mb-6" style={{ color: "var(--text)" }}>{tr("Examples of basic insurers")}</h2>
+          <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>{tr("Basic insurance benefits are the same at every approved insurer; only premiums and service differ. This list is not a ranking. Compare every approved insurer for your canton and age on the official calculator, priminfo.admin.ch.")}</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {insurers.map((ins) => (
               <a key={ins.name} href={ins.url} target="_blank" rel="noopener noreferrer" className="glass card-hover rounded-2xl p-4 block group">

@@ -11,10 +11,13 @@
  * https://www.lausanne.ch/vie-pratique/dechets-recyclage/foire-aux-questions/faq-usagers-prives.html
  * https://www.petrecycling.ch/en
  * https://www.bafu.admin.ch/bafu/en/home/topics/waste.html
+ * KeyFacts sources (checked 2026-12-05): https://www.bs.ch/en/topics/umwelt-und-bauen/abfall-und-sauberkeit/abfallabfuhr, https://www.ge.ch/dossier/reduisons-nos-dechets/mieux-trier-nos-dechets/tri-obligatoire, https://www.stadt-zuerich.ch/de/umwelt-und-energie/entsorgung/zueri-sack.html
  */
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
@@ -104,6 +107,15 @@ export default async function RecyclingPage() {
         ]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-3">
+        <KeyFacts checked="2026-12-05" facts={[
+        { text: "Zurich: household waste goes in the blue <b>Züri-Sack</b>, sold by most retailers; the shop sets the price, the city sets the disposal fee.", source: "https://www.stadt-zuerich.ch/de/umwelt-und-energie/entsorgung/zueri-sack.html" },
+        { text: "Basel: official Bebbi-Sack bags cost CHF 1.30 (17 L) and CHF 2.70 (35 L) since 1 January 2026.", source: "https://www.bs.ch/en/topics/umwelt-und-bauen/abfall-und-sauberkeit/abfallabfuhr" },
+        { text: "Basel: put bags out between 7 pm the evening before and 7 am on collection day; waste without an official bag can cost a CHF 200 fine.", source: "https://www.bs.ch/en/topics/umwelt-und-bauen/abfall-und-sauberkeit/abfallabfuhr" },
+        { text: "Geneva has <b>no bag tax</b>, but the canton asks residents to sort glass and electronics out of the black bag.", source: "https://www.ge.ch/dossier/reduisons-nos-dechets/mieux-trier-nos-dechets/tri-obligatoire" },
+        ]} />
+        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>moving from India</l0>."), { l0: (c) => <Link href={tr.href("/living/moving-from-india")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
+      </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <section className="glass rounded-2xl p-6 border border-emerald-500/30">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
@@ -218,6 +230,7 @@ export default async function RecyclingPage() {
       </div>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/living/housing", "/living/first-30-days", "/living/welcome"]} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
         <p className="mt-3">{rich(tr("Related: <link>Housing</link> · <link2>First 30 days</link2>"), { link: (chunk) => <Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>

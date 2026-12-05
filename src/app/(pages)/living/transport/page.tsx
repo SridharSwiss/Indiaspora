@@ -4,11 +4,14 @@
  * - https://www.sbb.ch/en/offers/ga-travelcard (GA adults 2nd class CHF 3,995; CHF 4,095 from 13 Dec 2026 per SBB price announcement)
  * - https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/ (foreign licence 12 months; test for most non-EU; eye test)
  * - Operator facts link to each operator's own website.
+ * KeyFacts sources (checked 2026-12-05): https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/, https://www.sbb.ch/en/offers/ga-travelcard, https://www.sbb.ch/en/offers/half-fare-travelcard
  */
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
@@ -114,6 +117,15 @@ export default async function TransportPage() {
         ]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-3">
+        <KeyFacts checked="2026-12-05" facts={[
+        { text: "Half Fare Travelcard for adults: <b>CHF 190</b> a year, <b>CHF 195</b> from 13 December 2026 (renewal CHF 170, then CHF 175).", source: "https://www.sbb.ch/en/offers/half-fare-travelcard" },
+        { text: "Half Fare for young people aged 16 to 24: CHF 120 a year (renewal CHF 100), unchanged on 13 December 2026.", source: "https://www.sbb.ch/en/offers/half-fare-travelcard" },
+        { text: "GA Travelcard, adults 2nd class: CHF 3,995 a year (check sbb.ch for prices from 13 December 2026).", source: "https://www.sbb.ch/en/offers/ga-travelcard" },
+        { text: "You can drive on an Indian licence for <b>12 months</b> after moving here; then exchange it, usually with a driving test and an eye test.", source: "https://www.ch.ch/en/documents-and-register-extracts/driving-licence/exchanging-your-driving-licence/" },
+        ]} />
+        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>moving from India</l0>."), { l0: (c) => <Link href={tr.href("/living/moving-from-india")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <div className="glass rounded-2xl p-6 border border-sky-500/30">
@@ -214,6 +226,7 @@ export default async function TransportPage() {
       </div>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/living/driving-license", "/living/first-30-days", "/travel", "/cities/zurich"]} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       </div>
