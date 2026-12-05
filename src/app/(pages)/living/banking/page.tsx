@@ -1,5 +1,5 @@
 /*
- * Sources (checked 28 November 2026):
+ * Sources (checked 28 November 2026; key facts re-checked 5 December 2026):
  * - https://www.admin.ch/de/newnsb/6ck3kzVxBNQ4 (Pillar 3a max: 2026 CHF 7,258 / 36,288; 2027 CHF 7,373 / 36,864)
  * - https://www.bsv.admin.ch/de/die-dritte-saeule (who can pay into 3a, 20% of income, early withdrawal incl. leaving Switzerland permanently, retroactive purchases up to 10 years)
  * - https://www.esisuisse.ch/en (deposit protection CHF 100,000 per client and bank)
@@ -9,6 +9,8 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
@@ -127,6 +129,16 @@ export default async function BankingPage() {
         ]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        <p className="text-base" style={{ color: "var(--text)" }}>{tr("As a resident with an Indian passport you can open a Swiss bank account with your passport, permit and Swiss address, either at a branch or in a banking app. Deposits are protected up to CHF 100,000 per bank. To send money to India, compare the rupees received, not just the fee.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+          { text: "Deposits are protected up to <b>CHF 100,000</b> per client and bank.", source: "https://www.esisuisse.ch/en" },
+          { text: "Check that a bank or provider is authorised on FINMA's list.", source: "https://www.finma.ch/en/finma-public/authorised-institutions-individuals-and-products/" },
+          { text: "Pillar 3a maximum with a pension fund: CHF 7,258 (2026), CHF 7,373 (2027).", source: "https://www.admin.ch/de/newnsb/6ck3kzVxBNQ4" },
+          { text: "Without a pension fund: 20% of earned income, up to CHF 36,288 (2026) or CHF 36,864 (2027).", source: "https://www.admin.ch/de/newnsb/6ck3kzVxBNQ4" },
+          { text: "Leaving Switzerland permanently allows early withdrawal of pillar 3a.", source: "https://www.bsv.admin.ch/de/die-dritte-saeule" },
+        ]} />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <div className="glass rounded-2xl p-6 border border-yellow-500/30">
@@ -252,6 +264,8 @@ export default async function BankingPage() {
       </div>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+
+      <RelatedGuides paths={["/living/sending-money-to-india", "/living/nri-india-matters", "/living/taxes", "/living/pension", "/living/first-30-days"]} />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       </div>

@@ -1,5 +1,5 @@
 /*
- * Sources (checked 28 November 2026):
+ * Sources (checked 28 November 2026; key facts re-checked 5 December 2026):
  * - Canton Zurich, persons subject to tax at source: https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html
  * - Canton Zurich, subsequent ordinary assessment (NOV): https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/nachtraegliche-ordentliche-veranlagung-oder-quellensteuerkorrekt.html
  * - Canton Thurgau tax practice StP 113 Nr. 3 (mandatory NOV, CHF 120,000): https://steuerpraxis.tg.ch/steuerpraxis/2026-09/stp-113-nr-3-obligatorische-nachtragliche-ordentliche-veranlagung
@@ -10,6 +10,8 @@
  */
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import type { Metadata } from "next";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
@@ -116,6 +118,16 @@ export default async function TaxesPage() {
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Taxes") }]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        <p className="text-base" style={{ color: "var(--text)" }}>{tr("On a B or L permit, your employer deducts tax at source (Quellensteuer) from your salary. If you earn CHF 120,000 or more a year, or have a C permit, you file a full tax return instead. Indian income and assets must be declared in Switzerland; the India–Switzerland tax treaty prevents most double taxation.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+          { text: "Tax at source applies to foreign employees without a C permit.", source: "https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/Quellensteuerpflichtige-Personen.html" },
+          { text: "A subsequent ordinary assessment (NOV) is mandatory from a gross salary of <b>CHF 120,000</b> a year.", source: "https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/nachtraegliche-ordentliche-veranlagung-oder-quellensteuerkorrekt.html" },
+          { text: "If you are below that, you can still apply for an NOV by <b>31 March</b> of the following year.", source: "https://www.zh.ch/de/steuern-finanzen/steuern/quellensteuer/nachtraegliche-ordentliche-veranlagung-oder-quellensteuerkorrekt.html" },
+          { text: "Under the India–Switzerland treaty, rent from Indian property is taxed in India and exempt in Switzerland, but may raise your Swiss tax rate.", source: "https://www.estv.admin.ch/en/india-en" },
+          { text: "Pillar 3a deduction with a pension fund: CHF 7,258 (2026) and CHF 7,373 (2027).", source: "https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" },
+        ]} />
+      </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
 
@@ -220,6 +232,8 @@ export default async function TaxesPage() {
       </div>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+
+      <RelatedGuides paths={["/living/nri-india-matters", "/living/pension", "/living/banking", "/living/sending-money-to-india", "/living/permits"]} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10 text-sm">
         <section>

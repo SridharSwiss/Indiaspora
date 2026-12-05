@@ -1,13 +1,15 @@
 "use client";
 
 /*
- * Sources (checked 28 November 2026): ahv-iv.ch/p/2.01.e; bsv.admin.ch/de/newnsb/BqB41FVYi5FB;
+ * Sources (checked 28 November 2026; key facts re-checked 5 December 2026): ahv-iv.ch/p/2.01.e; bsv.admin.ch/de/newnsb/BqB41FVYi5FB;
  * bsv.admin.ch/de/die-dritte-saeule; bsv.admin.ch kurzuebersicht-abkommen.pdf; zas.admin.ch/en/reimbursement-of-contributions;
  * faq.bsv.admin.ch/en/node/469; sfbvg.ch/en/tasks/cash-payment-on-departure-abroad
  */
 
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import { useState } from "react";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import PageHeader from "@/components/ui/PageHeader";
 import SeekAdviceForm from "@/components/ui/SeekAdviceForm";
 import { ExternalLink, Shield, Lightbulb, AlertTriangle } from "lucide-react";
@@ -312,6 +314,17 @@ export default function PensionPage() {
         ]}
       />
       {locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        <p className="text-base" style={{ color: "var(--text)" }}>{tr("Switzerland has three pension pillars: the state AHV pension, your employer's pension fund (BVG) and voluntary pillar 3a savings. India and Switzerland have a social security agreement since 2011. If you leave for India permanently, you can usually take your pension fund and 3a savings in cash.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+          { text: "Full AHV old-age pension: CHF 1,260 to 2,520 a month in 2026, CHF 1,280 to 2,560 from 2027.", source: "https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" },
+          { text: "BVG pension fund membership is compulsory from a salary of CHF 22,680 (2026) / CHF 23,040 (2027).", source: "https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" },
+          { text: "The India–Switzerland social security agreement has been in force since 29 January 2011.", source: "https://www.bsv.admin.ch/dam/en/sd-web/OxwRjwKRe289/kurzuebersicht-abkommen.pdf" },
+          { text: "Indian nationals can, under conditions, get an AHV refund after leaving Switzerland permanently (at least 1 year of contributions).", source: "https://www.zas.admin.ch/en/reimbursement-of-contributions" },
+          { text: "Moving to India permanently allows a cash payment of your 2nd-pillar vested benefits.", source: "https://faq.bsv.admin.ch/en/node/469" },
+          { text: "Pillar 3a maximum with a pension fund: CHF 7,258 (2026), CHF 7,373 (2027).", source: "https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB" },
+        ]} />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
 
@@ -428,6 +441,8 @@ export default function PensionPage() {
       </div>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: trHref(l.href) })) }))} />
+
+      <RelatedGuides paths={["/living/taxes", "/living/banking", "/living/sending-money-to-india", "/living/nri-india-matters", "/living/swiss-citizenship"]} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10 text-sm">
         <section>

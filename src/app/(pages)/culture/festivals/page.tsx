@@ -2,6 +2,10 @@ import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
+import Link from "next/link";
+import KeyFacts from "@/components/guide/KeyFacts";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
@@ -9,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     alternates: await seoAlternates("/culture/festivals"),
   title: tr("Indian Festivals in Switzerland: Diwali, Navratri"),
-  description: tr("Indian festivals in Switzerland 2026: Diwali in Zurich, Navratri Garba, SwissPuja Durga Puja, Holi in Lausanne and Pongal, with dates, venues and tickets."),
+  description: tr("Indian festivals in Switzerland: Diwali and Navratri Garba in Zurich, SwissPuja Durga Puja, Holi and Onam, with official 2027 dates and organisers."),
   keywords: ["Diwali Zurich 2026", "Navratri Garba Switzerland", "Durga Puja Switzerland 2026", "Indian festival calendar Switzerland 2026", "Holi party Lausanne", "Diwali celebration Zurich tickets", "Navratri Dandiya Geneva", "SwissPuja Durga Puja schedule"],
   openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Diwali Zurich, Navratri & Indian Festivals 2026"),
@@ -100,33 +104,18 @@ const festivals = [
     desc: "India Independence Day hosted by the Embassy of India in Berne. Flag hoisting ceremony, cultural programme, and reception for the Indian community. Indian Associations across Switzerland also hold their own Independence Day events.",
     type: "National",
   },
-  {
-    name: "Pongal Celebration",
-    date: "January 2026",
-    location: "Geneva & Zurich",
-    organiser: "Tamil Community Switzerland",
-    organiserUrl: "https://www.google.com/search?q=pongal%20tamil%20sangam%20switzerland",
-    desc: "Tamil harvest festival (Pongal / Thai Pongal) celebrated by the large Swiss-Tamil community. Traditional pongal cooking, kolam competitions, folk music, and cultural performances. Switzerland has one of the largest Tamil diaspora communities in Europe.",
-    type: "Festival",
-  },
-  {
-    name: "Lohri Night",
-    date: "January 13, 2026",
-    location: "Zurich",
-    organiser: "Punjabi & North Indian Community",
-    organiserUrl: "https://www.google.com/search?q=lohri%20zurich%20punjabi",
-    desc: "Traditional bonfire, bhangra, and gidda marking the end of winter. Rewri, popcorn, and festive food. Organised informally by Punjabi community groups across Swiss cities.",
-    type: "Festival",
-  },
-  {
-    name: "Eid & Iftar Gathering",
-    date: "March 2026",
-    location: "Zurich",
-    organiser: "Muslim Indian Community",
-    organiserUrl: "https://www.google.com/search?q=indian%20iftar%20zurich",
-    desc: "Community Iftar dinner open to all — celebrating Ramadan and India's shared cultural heritage with traditional food from India's Muslim culinary traditions.",
-    type: "Community",
-  },
+];
+
+// Official 2027 dates: Government of India DoPT holiday list 2027 (checked 2026-12-05)
+const DOPT_2027 = "https://dopt.gov.in/static/uploads/2026/08/2ffd159748162a48c025f7e6ca5807d5.pdf";
+
+const faqs: Faq[] = [
+  { q: "When is Diwali in 2027?", a: "Friday 29 October 2027, according to the Government of India's official holiday list. Swiss celebrations are usually on a nearby weekend.", links: [{ label: "Festival calendar 2027", href: "/culture/festival-calendar" }] },
+  { q: "When is Holi in 2027?", a: "Tuesday 23 March 2027, with Holika Dahan the evening before, on Monday 22 March." },
+  { q: "Are Indian festivals public holidays in Switzerland?", a: "No. They are normal working and school days, so associations hold their celebrations at weekends." },
+  { q: "Where is Durga Puja celebrated in Switzerland?", a: "SwissPuja organises Durga Puja for the Bengali community; dates and venues are published on swisspuja.org." },
+  { q: "Who organises Navratri Garba in Zurich?", a: "IAGZ lists Navratri Raas Garba and Dandiya among its yearly events on iagz.ch." },
+  { q: "Where can I find dates and tickets?", a: "Our events page lists celebrations once the organiser has published the date and venue.", links: [{ label: "Upcoming events", href: "/events" }] },
 ];
 
 const typeColors: Record<string, string> = {
@@ -210,8 +199,8 @@ export default async function FestivalsPage() {
       <PageHeader
 
         title={tr("Indian Festivals in Switzerland")}
-        subtitle={tr("India's vibrant festival calendar comes alive in Switzerland — from Diwali Mela in Zurich to Pongal in Geneva.")}
-        badge={tr("100+ Events / Year")}
+        subtitle={tr("Diwali, Navratri, Durga Puja, Holi and Onam: who celebrates them in Switzerland, and when.")}
+        badge={tr("Festivals & Events")}
         gradient="from-rose-500 to-pink-600"
         heroImage="/images/heroes/culture-festivals.webp"
         heroImageAlt={tr("Indian festival cultural event Switzerland")}
@@ -223,6 +212,16 @@ export default async function FestivalsPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div className="max-w-4xl mb-10 space-y-6">
+          <p style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{rich(tr("Diwali, Navratri, Durga Puja, Holi and Onam are all celebrated in Switzerland, mostly by community associations on weekends close to the date in India. For every 2027 date, see our <link>festival calendar</link>."), { link: (c) => <Link href={tr.href("/culture/festival-calendar")} style={{ color: "var(--in)", fontWeight: 700 }}>{c}</Link> })}</p>
+          <KeyFacts checked="2026-12-05" facts={[
+            { text: "Diwali 2027 is on Friday 29 October and Holi 2027 on Tuesday 23 March.", source: DOPT_2027, sourceLabel: "dopt.gov.in" },
+            { text: "Dussehra 2027 is on Saturday 9 October and Onam (Thiruvonam) on Sunday 12 September.", source: DOPT_2027, sourceLabel: "dopt.gov.in" },
+            { text: "IAGZ celebrates Holi, Navratri Raas Garba, Dandiya and Diwali in the Zurich area.", source: "https://iagz.ch" },
+            { text: "SwissPuja organises Durga Puja, Diwali and Holi for the Bengali community in Switzerland.", source: "https://www.swisspuja.org/" },
+            { text: "Keli Switzerland holds its Pononam (Onam) celebration each year; the 2026 edition was on 8 August.", source: "https://www.keliswiss.org/" },
+          ]} />
+        </div>
         <div className="grid md:grid-cols-2 gap-5">
           {festivals.map((f) => (
             <a key={f.name} href={f.organiserUrl!} target="_blank" rel="noopener noreferrer" className="glass rounded-2xl p-6 card-hover block group">
@@ -246,6 +245,8 @@ export default async function FestivalsPage() {
           </p>
         </div>
       </div>
+      <FaqSection faqs={faqs} />
+      <RelatedGuides paths={["/events", "/community/spiritual", "/community/associations", "/culture/arts"]} />
     </div>
     </>
   );

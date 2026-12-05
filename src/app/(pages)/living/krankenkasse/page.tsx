@@ -1,5 +1,5 @@
 /*
- * Sources (checked 28 November 2026):
+ * Sources (checked 28 November 2026; key facts re-checked 5 December 2026):
  * - https://www.bag.admin.ch/de/newnsb/BfuGvedj0OOX (2027 premiums: average CHF 412/month +5.0%; adults 487.60; young adults 338.80; children 128.10)
  * - https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen (30 Nov deadline, mid-year switch, deductibles, 10% co-pay caps 700/350, CHF 15/day hospital, models, premium reductions)
  * - https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland (3 months, backdated, late = surcharge, insurers must accept everyone, accident cover suspension)
@@ -8,6 +8,8 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
@@ -130,6 +132,17 @@ export default async function KrankenkassePage() {
           breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Health Insurance") }]}
         />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        <p className="text-base" style={{ color: "var(--text)" }}>{tr("Everyone living in Switzerland must take out basic health insurance (Krankenkasse) within 3 months of arrival. Cover is the same at every insurer; only the premium differs, so compare on priminfo.admin.ch. You can switch insurer for the next year by 30 November.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+          { text: "Insurance is compulsory within <b>3 months</b> of arrival; cover is backdated to your arrival date.", source: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
+          { text: "The 2027 average premium is <b>CHF 412 a month</b> (+5.0%); adults CHF 487.60, young adults CHF 338.80, children CHF 128.10.", source: "https://www.bag.admin.ch/de/newnsb/BfuGvedj0OOX" },
+          { text: "Adult deductibles (franchise) range from CHF 300 to CHF 2,500.", source: "https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen" },
+          { text: "After the deductible you pay 10% of costs, capped at CHF 700 a year for adults and CHF 350 for children.", source: "https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen" },
+          { text: "To change insurer for the next year, your notice must arrive by <b>30 November</b>.", source: "https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen" },
+          { text: "Insurers must accept everyone for basic insurance.", source: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
+        ]} />
+      </div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">
 
@@ -270,6 +283,8 @@ export default async function KrankenkassePage() {
         </div>
 
         <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+
+        <RelatedGuides paths={["/living/insurance", "/living/healthcare", "/living/parents-visiting", "/living/first-30-days", "/living/family"]} />
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
         </div>

@@ -1,5 +1,5 @@
 /*
- * Sources (checked 28 November 2026):
+ * Sources (checked 28 November 2026; key facts re-checked 5 December 2026):
  * - SEM ordinary naturalisation: https://www.sem.admin.ch/en/ordinary-naturalisation
  * - SEM becoming a Swiss citizen: https://www.sem.admin.ch/en/becoming-a-swiss-citizen
  * - ch.ch regular naturalisation: https://www.ch.ch/en/regular-naturalisation
@@ -12,6 +12,8 @@
  * - ch.ch rental agreements: https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/
  */
 import type { Metadata } from "next";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
@@ -93,6 +95,16 @@ export default async function LegalPage() {
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Legal & Citizenship") }]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        <p className="text-base" style={{ color: "var(--text)" }}>{tr("For tenancy and job disputes, start with your commune's free conciliation authority before going to court. For Swiss citizenship you need 10 years of residence and a C permit; India does not allow dual citizenship, so naturalised Indians surrender their passport and apply for OCI.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+          { text: "Ordinary naturalisation needs <b>10 years</b> of residence and a <b>C permit</b>.", source: "https://www.sem.admin.ch/en/ordinary-naturalisation" },
+          { text: "L permit years do not count towards naturalisation; years aged 8 to 18 count double.", source: "https://www.sem.admin.ch/en/ordinary-naturalisation" },
+          { text: "Conciliation is free of court costs for tenancy disputes and for job disputes up to CHF 30,000 (CPC Art. 113).", source: "https://www.fedlex.admin.ch/eli/cc/2010/262/en" },
+          { text: "To contest a rental termination you have 30 days.", source: "https://www.ch.ch/en/housing/rent/rental-and-leasing-agreements/" },
+          { text: "OCI applications in Switzerland go to VFS Global, Weststrasse 2, 3005 Bern, after the Indian passport is surrendered.", source: "https://www.indembassybern.gov.in/content/General-Instructions-for-New-OCI-Registration.pdf" },
+        ]} />
+      </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <Box title={tr("In short")}>
@@ -167,6 +179,8 @@ export default async function LegalPage() {
       </div>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+
+      <RelatedGuides paths={["/living/swiss-citizenship", "/living/permits", "/living/nri-india-matters", "/living/housing", "/living/indian-passport-renewal-switzerland"]} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-10 text-sm">
         <section>

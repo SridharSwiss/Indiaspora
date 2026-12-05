@@ -5,6 +5,8 @@
  * - Language levels (fide, on behalf of SEM): https://fide-info.ch/doc/707/fideEN_LanguageSkills.pdf
  * - SEM ordinary naturalisation: https://www.sem.admin.ch/en/ordinary-naturalisation
  * - SEM labour-market admission: https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market
+ * - SEM press release 19 Nov 2025, third-country quotas 2026 (4,500 B + 4,000 L = 8,500; ASEO amended from 1 Jan 2026):
+ *   https://www.sem.admin.ch/en/newnsb/7HwBjdg5HpBA  (checked 5 December 2026)
  * - ch.ch permits / family reunification / unemployment / divorce:
  *   https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/
  *   https://www.ch.ch/en/foreign-nationals-in-switzerland/living-in-switzerland/family-reunification/
@@ -14,6 +16,9 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import KeyFacts from "@/components/guide/KeyFacts";
+import HowToSchema from "@/components/guide/HowToSchema";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
@@ -29,6 +34,19 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const A = "text-orange-400 hover:underline";
 const FED = "https://www.fedlex.admin.ch/eli/cc/2007/758/en";
+
+const QUOTA = "https://www.sem.admin.ch/en/newnsb/7HwBjdg5HpBA";
+const SEM_ADM = "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market";
+const FAMILY = "https://www.ch.ch/en/foreign-nationals-in-switzerland/living-in-switzerland/family-reunification/";
+
+const HOWTO = [
+  { name: "Employer applies for your work permit", text: "Your Swiss employer applies to the cantonal labour market authority. For Indian nationals it must show that no suitable Swiss or EU/EFTA candidate was found." },
+  { name: "Enter and register with your commune", text: "Once the permit is approved and you have your visa, enter Switzerland and register with your commune before you start work." },
+  { name: "Receive and renew your permit card", text: "The canton issues your permit card. Renew it before the expiry date shown on the card." },
+  { name: "Bring your family", text: "Apply for family reunification within five years, or within 12 months for children over 12." },
+  { name: "Reach the required language level", text: "Get a recognised certificate (for example fide) in the local national language: A2 oral for the ordinary C permit, B1 oral for the early C permit." },
+  { name: "Apply for the C permit", text: "After 10 years in total (last 5 on B) or after 5 uninterrupted years on B with B1 oral, apply to your cantonal migration office." },
+];
 
 const PERMITS = [
   {
@@ -79,6 +97,7 @@ const RESOURCES: { group: string; items: [string, string, string][] }[] = [
     ["Ordinance VZAE / OASA", "Implementing ordinance with deadlines and details", "https://www.fedlex.admin.ch/eli/cc/2007/759/en"],
     ["ch.ch: permits for living in Switzerland", "Plain-language overview of applying for and renewing permits", "https://www.ch.ch/en/documents-and-register-extracts/permits-for-living-in-switzerland/"],
     ["SEM: admission to the labour market", "Why third-country (Indian) nationals need employer sponsorship", "https://www.sem.admin.ch/en/basis-for-admission-to-the-swiss-employment-market"],
+    ["SEM: 2026 quotas for non-EU/EFTA workers", "Federal Council decision of 19 November 2025", "https://www.sem.admin.ch/en/newnsb/7HwBjdg5HpBA"],
     ["SEM: FAQ on working in Switzerland", "Official answers on work permits", "https://www.sem.admin.ch/en/faq-working"],
   ]},
   { group: "Language & integration", items: [
@@ -121,6 +140,7 @@ export default async function PermitsPage() {
   const tr = await getTr();
   return (
     <div>
+      <HowToSchema name="From work permit to C permit in Switzerland (Indian nationals)" steps={HOWTO.map((s) => ({ ...s, url: FED }))} />
       <PageHeader
         title={tr("Swiss Residence Permits for Indians")}
         subtitle={tr("L, B, C and G permits explained from the Foreign Nationals Act: the 10-year and 5-year routes to a C permit, language levels, family reunification, changing canton and staying abroad.")}
@@ -134,6 +154,17 @@ export default async function PermitsPage() {
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
+
+        <p className="text-base" style={{ color: "var(--text)" }}>{tr("As an Indian national you need a job offer from a Swiss employer, who applies for your work permit; first permits for non-EU workers are capped by yearly quotas. Most people start on an L or B permit, renew it as long as they keep working and are integrated, and can apply for a C (settlement) permit after 10 years, or after 5 years with good language skills.")}</p>
+
+        <KeyFacts checked="2026-12-05" facts={[
+          { text: "For 2026 the Federal Council kept the quotas for non-EU/EFTA workers at <b>8,500</b>: 4,500 B permits and 4,000 L permits.", source: QUOTA },
+          { text: "Indian nationals are admitted only as managers, specialists or other qualified workers, and only if no suitable Swiss or EU/EFTA candidate is found.", source: SEM_ADM },
+          { text: "An L permit is for up to one year and can be extended to a total of two years.", source: FED, sourceLabel: "FNIA Art. 32" },
+          { text: "C permit: after <b>10 years</b> (last 5 on B), or after <b>5 years</b> on B with B1 oral language skills.", source: FED, sourceLabel: "FNIA Art. 34" },
+          { text: "A B or C permit expires after <b>6 months</b> abroad if you leave without deregistering.", source: FED, sourceLabel: "FNIA Art. 61" },
+          { text: "Family reunification: apply within 5 years; for children over 12, within 12 months.", source: FAMILY },
+        ]} />
 
         <Box title={tr("In short")}>
           <ul className="list-disc pl-5 space-y-1">
@@ -162,6 +193,7 @@ export default async function PermitsPage() {
               </div>
             ))}
           </div>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("First L and B permits for non-EU/EFTA workers count against yearly quotas set by the Federal Council (2026: 4,000 L and 4,500 B). Source: <link>SEM press release, 19 November 2025</link>."), { link: (c) => <a href={QUOTA} target="_blank" rel="noopener noreferrer" className={A}>{c}</a> })}</p>
           <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Ci permit holders: ask your cantonal migration office (in Geneva, the OCPM) about your rules. SEM counts time on a Ci permit fully towards naturalisation.")}</p>
         </section>
 
@@ -250,15 +282,9 @@ export default async function PermitsPage() {
         </section>
 
 
-        <section>
-          <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Related guides")}</h2>
-          <div className="flex flex-wrap gap-2">
-            {[["Legal & citizenship", "/living/legal"], ["Taxes", "/living/taxes"], ["Pension", "/living/pension"], ["Family", "/living/family"], ["First 30 days", "/living/first-30-days"], ["Housing", "/living/housing"]].map(([l, h]) => (
-              <a key={h} href={h} className="glass rounded-lg px-3 py-1.5 text-xs font-semibold" style={{ color: "var(--in)" }}>{tr(l)}</a>
-            ))}
-          </div>
-        </section>
+
       </div>
+      <RelatedGuides paths={["/living/swiss-citizenship", "/living/marriage-spouse-visa", "/business/working-in-switzerland", "/living/embassy-consulate-services", "/living/language", "/living/first-30-days"]} />
     </div>
   );
 }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
@@ -121,6 +123,16 @@ export default async function InsurancePage() {
         breadcrumbs={[{ label: tr("Living"), href: tr.href("/living") }, { label: tr("Insurance") }]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-6">
+        <p className="text-base" style={{ color: "var(--text)" }}>{tr("Two insurances are compulsory for almost everyone in Switzerland: basic health insurance and, for employees, accident insurance through the employer. Private liability and household contents insurance are voluntary in most cantons but widely expected, for example by landlords.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+          { text: "Basic health insurance is compulsory within 3 months of moving to Switzerland.", source: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
+          { text: "Employees are insured against accidents through the employer; non-occupational accidents are covered if you work at least 8 hours a week.", source: "https://www.bag.admin.ch/en/accident-insurance-who-is-subject-to-compulsory-insurance" },
+          { text: "In Vaud, fire and natural-hazard insurance of household contents with the ECA is compulsory.", source: "https://www.vd.ch/securite/pompiers/assurance-incendie" },
+          { text: "In Zurich, every dog needs liability insurance of at least CHF 1 million.", source: "https://www.zh.ch/de/umwelt-tiere/tiere/haustiere-heimtiere/hunde.html" },
+          { text: "You can withdraw from a new private insurance contract within 14 days, and cancel any contract after 3 years with 3 months' notice.", source: "https://fedlex.admin.ch/filestore/fedlex.data.admin.ch/eli/oc/2020/884/de/pdf-a/fedlex-data-admin-ch-eli-oc-2020-884-de-pdf-a.pdf" },
+        ]} />
+      </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)", lineHeight: 1.75 }}>
         <div className={card}>
@@ -237,6 +249,8 @@ export default async function InsurancePage() {
         </section>
 
         <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+
+        <RelatedGuides paths={["/living/krankenkasse", "/living/housing", "/living/healthcare", "/living/pension", "/living/banking"]} />
 
         <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Useful resources")}</h2>
