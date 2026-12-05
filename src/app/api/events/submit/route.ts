@@ -1,3 +1,4 @@
+import { cleanEventLocation } from "@/lib/eventClean";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
@@ -25,7 +26,7 @@ export async function POST(req: NextRequest) {
       title: title.trim(),
       organiser: organiser.trim(),
       date: formatDate(date),
-      location: location.trim(),
+      location: cleanEventLocation(location, title),
       category,
       description: description.trim(),
       url: url?.trim() || null,

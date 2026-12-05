@@ -1,3 +1,4 @@
+import { cleanEventLocation } from "@/lib/eventClean";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
       title: sub.title,
       organiser: sub.organiser,
       date: sub.date,
-      location: sub.location,
+      location: cleanEventLocation(sub.location, sub.title),
       category: sub.category,
       description: sub.description,
       color: CATEGORY_COLORS[sub.category] ?? "bg-violet-500",

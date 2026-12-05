@@ -1,3 +1,4 @@
+import { cleanEventLocation } from "@/lib/eventClean";
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -189,7 +190,7 @@ export async function POST(req: NextRequest) {
 
     const title       = extractTitle(rawText);
     const date        = eventDate ? formatIsoDate(eventDate) : extractDate(rawText);
-    const location    = extractLocation(rawText);
+    const location    = cleanEventLocation(extractLocation(rawText), title);
     const category    = detectCategory(rawText);
     const organiser   = extractOrganiser(rawText);
     const url         = extractUrl(rawText);
