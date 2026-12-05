@@ -8,12 +8,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/food/restaurants"),
-  title: tr("Indian Restaurants in Switzerland — South Indian, Buffet & Vegetarian"),
-  description: tr("Find the best Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne, Winterthur and beyond. South Indian restaurants Zurich, Indian lunch buffet Basel, vegetarian Indian restaurants Lucerne Interlaken, Indian food near Zurich HB — 60+ verified listings."),
+  title: tr("Indian Restaurants in Switzerland: City Guide"),
+  description: tr("Find Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne and beyond: South Indian, lunch buffets and vegetarian dining, with 60+ verified listings."),
   keywords: ["South Indian restaurant Zurich", "Indian lunch buffet Basel", "vegetarian Indian restaurant Switzerland", "Indian restaurant near Zurich HB", "best Indian restaurant Zurich"],
   openGraph: {
     title: tr("Indian Restaurants in Switzerland | Indiaspora"),
-    description: tr("South Indian dosas to Punjabi dhabas — find Indian restaurants near Zurich HB, Indian lunch buffets in Basel, and vegetarian Indian dining in Lucerne and Interlaken."),
+    description: tr("Find Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne and beyond: South Indian, lunch buffets and vegetarian dining, with 60+ verified listings."),
   },
 };
 }

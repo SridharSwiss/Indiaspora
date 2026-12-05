@@ -7,11 +7,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/community/students"),
-  title: tr("Indian Students in Switzerland — ETH, EPFL, Visa Guide"),
+  title: tr("Indian Students in Switzerland: ETH & EPFL Guide"),
   description: tr("Guide for Indian students in Switzerland — InSAZ ETH Zurich, EPFL Indian students, Swiss student visa blocked account, scholarships, and cost of living tips."),
   keywords: ["Indian students Switzerland", "InSAZ ETH Zurich", "EPFL Indian students", "Swiss student visa blocked account", "Indian student association Switzerland", "cost of living Lausanne EPFL Indian student"],
   openGraph: {
-    title: tr("Indian Students in Switzerland — ETH, EPFL, Visa Guide"),
+    title: tr("Indian Students in Switzerland: ETH & EPFL Guide"),
     description: tr("Guide for Indian students in Switzerland — InSAZ ETH Zurich, EPFL Indian students, Swiss student visa blocked account, scholarships, and cost of living tips."),
   },
   };

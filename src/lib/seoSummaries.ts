@@ -2,7 +2,7 @@
 export type SeoSummary = { title: string; heading: string; description: string; subtitle?: string; heroImage?: string; sections: string[] };
 export const SEO_SUMMARIES: Record<string, SeoSummary> = {
   "/business/jobs": {
-    "title": "IT & Pharma Jobs Switzerland for Indian Professionals",
+    "title": "IT & Pharma Jobs in Switzerland for Indians",
     "heading": "Jobs & Careers",
     "description": "Jobs in Switzerland for Indians — IT jobs Zurich English speakers, pharma jobs Basel, salary benchmarks, work permit guide, and top job portals.",
     "subtitle": "Switzerland is one of the world's highest-paying job markets. Here's everything you need to find and land your ideal role.",
@@ -15,9 +15,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/business/networking": {
-    "title": "Indian Business Networking Switzerland — SICC, TiE, TEPA",
+    "title": "Indian Business Networking in Switzerland",
     "heading": "Networking & Chambers",
-    "description": "Connect with Indian professionals via SICC, TiE Zurich, and networking groups in Geneva. India–Switzerland TEPA trade agreement resources and bilateral business events.",
+    "description": "Meet Indian professionals through SICC, TiE Zurich and Geneva networking groups, with India–Switzerland TEPA trade resources and bilateral business events.",
     "subtitle": "Switzerland's Indian professional community is built on strong bilateral institutions, elite startup networks, and active industry forums.",
     "heroImage": "/images/heroes/business-networking.webp",
     "sections": [
@@ -77,7 +77,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/cities/geneva": {
-    "title": "Indians in Geneva — Community & Professional Guide",
+    "title": "Indians in Geneva: Community & Careers Guide",
     "heading": "Indians in Geneva",
     "description": "Guide for Indians in Geneva — Indian association Geneva, UN jobs, professional networking groups, consulate, registration, and Indian community events.",
     "subtitle": "Switzerland's international city — home to the UN, WHO, and a thriving Indian professional community along the shores of Lac Léman.",
@@ -92,7 +92,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/cities/lausanne": {
-    "title": "Indians in Lausanne — EPFL Students & Community Guide",
+    "title": "Indians in Lausanne: EPFL & Community Guide",
     "heading": "Indians in Lausanne",
     "description": "Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources.",
     "subtitle": "Olympic capital on Lake Geneva — home to EPFL, YUVA, and a growing Indian student and professional community on the shores of Lac Léman.",
@@ -107,7 +107,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/cities/zurich": {
-    "title": "Indians in Zurich: Community Guide for Indians Living in Zürich",
+    "title": "Indians in Zurich: Community Guide",
     "heading": "Indians in Zurich",
     "description": "Guide for Indians in Zurich — IAGZ community, Indian restaurants Zurich, Indian grocery near Zurich HB, Diwali Zurich 2026, registration, and transport.",
     "subtitle": "Switzerland's largest city and financial hub — where Bahnhofstrasse meets the ETH hilltop, Lake Zurich shimmers at the city's heart, and a thriving Indian community calls Kreis 4, Oerlikon and Seefeld home.",
@@ -124,7 +124,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
   "/community/associations": {
     "title": "Indian Associations & Clubs in Switzerland",
     "heading": "Indian Associations & Clubs in Switzerland",
-    "description": "Complete directory of Indian associations in Switzerland — city associations, regional language groups, professional networks, student bodies, cultural organisations and civil society.",
+    "description": "Directory of Indian associations in Switzerland: city and regional language groups, professional and student bodies, cultural groups and civil society.",
     "subtitle": "The most complete directory of Indian associations in Switzerland — from city-level pan-Indian organisations to language communities, professional networks, student bodies, arts groups and civil society.",
     "heroImage": "/images/events/garba.webp",
     "sections": [
@@ -139,17 +139,17 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/community/hub": {
-    "title": "Swiss-Indian Daily Life Hub — Permits, Groceries, Driving License & More",
+    "title": "Swiss-Indian Daily Life Hub: Permits & Errands",
     "heading": "Swiss-Indian Daily Life Hub",
-    "description": "Your interactive daily life navigator for Indians in Switzerland. From Gemeinde registration (Day 1) to Pillar 3a, Indian driving license Kontrollfahrt, Zürisack guide, parents visiting visa, and Swiss supermarket decoder.",
+    "description": "Interactive guide for Indians in Switzerland: permits, groceries, driving license, parents visiting, taxes, and daily life errands by canton.",
     "subtitle": "From Day 1 at Zurich Airport to long-term wealth building — interactive guides, errands, and insider tips for every stage of your Swiss journey.",
     "heroImage": "/images/cities/gallery/zurich-2.webp",
     "sections": []
   },
   "/community/spiritual": {
-    "title": "Hindu Temples, Pandits & Spiritual Centres in Switzerland",
+    "title": "Hindu Temples & Pandits in Switzerland",
     "heading": "Hindu Temples, Pandits & Spiritual Centres in Switzerland",
-    "description": "Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland — Zurich, Basel, Bern, Geneva.",
+    "description": "Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland.",
     "subtitle": "Find Hindu temples, qualified pandits for home rituals (Gruhapravesha, Satyanarayan Puja), yoga ashrams, and satsang communities across Switzerland.",
     "heroImage": "/images/heroes/community-spiritual.webp",
     "sections": [
@@ -161,7 +161,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/community/students": {
-    "title": "Indian Students in Switzerland — ETH, EPFL, Visa Guide",
+    "title": "Indian Students in Switzerland: ETH & EPFL Guide",
     "heading": "Indian Students in Switzerland",
     "description": "Guide for Indian students in Switzerland — InSAZ ETH Zurich, EPFL Indian students, Swiss student visa blocked account, scholarships, and cost of living tips.",
     "subtitle": "Universities, scholarships, student associations and visa information for Indian students in Switzerland.",
@@ -178,7 +178,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
   "/community/women": {
     "title": "Women's Network in Switzerland",
     "heading": "Women's Network in Switzerland",
-    "description": "Professional networks, expat communities, government equality offices, NGO support, entrepreneurship, mentorship, and women in tech — verified organisations across Switzerland.",
+    "description": "Women's networks in Switzerland: professional and expat groups, equality offices, NGO support, entrepreneurship, mentorship and women in tech.",
     "subtitle": "Professional networks, expat communities, mentorship, entrepreneurship, tech, and official support — verified organisations across Switzerland.",
     "heroImage": "/images/heroes/community-women.webp",
     "sections": [
@@ -193,9 +193,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/culture/arts": {
-    "title": "Bharatanatyam & Bollywood Dance Classes for Kids in Switzerland — Zurich, Zug, Uster",
+    "title": "Bharatanatyam & Bollywood Dance in Switzerland",
     "heading": "Music & Dance",
-    "description": "Bharatanatyam and Bollywood dance classes for children and adults in Zurich, Zug, Uster, Basel, Geneva and Lausanne. Also Carnatic music, tabla, sitar, and Indian classical arts. Find the best Indian dance school near you in Switzerland.",
+    "description": "Bharatanatyam and Bollywood dance classes for kids and adults in Zurich, Zug, Uster, Basel, Geneva and Lausanne, plus Carnatic music, tabla and sitar.",
     "subtitle": "From Bharatanatyam to Bhangra — Switzerland's Indian arts community offers classical training, Bollywood fitness, and live music across all major cities.",
     "heroImage": "/images/heroes/culture-arts.webp",
     "sections": [
@@ -230,9 +230,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/culture/festivals": {
-    "title": "Indian Festivals in Switzerland 2026 — Diwali Zurich, Navratri, Durga Puja",
+    "title": "Indian Festivals in Switzerland: Diwali, Navratri",
     "heading": "Indian Festivals in Switzerland",
-    "description": "Indian festivals 2026: Diwali celebration Zurich, Navratri Garba night, Durga Puja SwissPuja Basel/Zurich, Holi Lausanne Lake Geneva, Pongal — dates, venues, and event tickets for the Swiss Indian community.",
+    "description": "Indian festivals in Switzerland 2026: Diwali in Zurich, Navratri Garba, SwissPuja Durga Puja, Holi in Lausanne and Pongal, with dates, venues and tickets.",
     "subtitle": "India's vibrant festival calendar comes alive in Switzerland — from Diwali Mela in Zurich to Pongal in Geneva.",
     "heroImage": "/images/heroes/culture-festivals.webp",
     "sections": []
@@ -252,9 +252,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/food/catering": {
-    "title": "Indian Catering for Birthday Parties, Weddings & Events in Switzerland",
+    "title": "Indian Catering in Switzerland: Parties & Events",
     "heading": "Catering & Tiffin Services",
-    "description": "Indian catering for birthday parties, weddings, Diwali celebrations, corporate events, and tiffin delivery in Zurich, Geneva, Basel, Bern, and Zug. Home chefs and full-service caterers available across Switzerland.",
+    "description": "Indian catering in Switzerland for birthdays, weddings, Diwali and corporate events, plus tiffin delivery in Zurich, Geneva, Basel, Bern and Zug.",
     "subtitle": "Miss home-cooked food? Dozens of home chefs across Switzerland offer authentic Indian tiffin delivery and event catering.",
     "heroImage": "/images/heroes/food-catering.webp",
     "sections": [
@@ -279,9 +279,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/food/grocery": {
-    "title": "Indian Grocery Stores in Switzerland: Find an Indian Grocery Near You",
+    "title": "Indian Grocery Stores in Switzerland",
     "heading": "Indian Grocery Stores in Switzerland",
-    "description": "Indian grocery stores near you in Zurich, Geneva, Basel, Bern, Lausanne and Winterthur: addresses, phone numbers, Google Maps links and what each shop sells, plus online Indian grocery delivery across Switzerland.",
+    "description": "Indian grocery stores near you in Zurich, Geneva, Basel, Bern, Lausanne and Winterthur: addresses, Maps links, what each sells, plus online delivery.",
     "subtitle": "Find the ingredients you need — from fresh curry leaves to atta flour — at Indian grocery stores across Switzerland.",
     "heroImage": "/images/heroes/food-grocery.webp",
     "sections": [
@@ -291,9 +291,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/food/restaurants": {
-    "title": "Indian Restaurants in Switzerland — South Indian, Buffet & Vegetarian",
+    "title": "Indian Restaurants in Switzerland: City Guide",
     "heading": "Indian Restaurants",
-    "description": "Find the best Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne, Winterthur and beyond. South Indian restaurants Zurich, Indian lunch buffet Basel, vegetarian Indian restaurants Lucerne Interlaken, Indian food near Zurich HB — 60+ verified listings.",
+    "description": "Find Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne and beyond: South Indian, lunch buffets and vegetarian dining, with 60+ verified listings.",
     "subtitle": "From crispy dosas to rich Mughlai curries — find the best Indian dining across Switzerland. 60+ verified restaurants.",
     "heroImage": "/hero-food.webp",
     "sections": [
@@ -301,15 +301,15 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/food/supermarket": {
-    "title": "Swiss Supermarket Decoder for Indians — Migros, Coop, Denner Guide",
+    "title": "Swiss Supermarket Guide for Indians: Migros, Coop",
     "heading": "Swiss Supermarket Decoder",
-    "description": "Decode Swiss supermarket labels, dairy, flour, spices and vegetables. A practical guide for Indians living in Switzerland — what to buy at Migros, Coop, Denner, Aldi and Lidl, with Indian cooking equivalents.",
+    "description": "Decode Swiss supermarket labels for dairy, flour, spices and vegetables: what to buy at Migros, Coop, Denner, Aldi and Lidl, with Indian equivalents.",
     "subtitle": "Decode labels, find Indian substitutes, and shop confidently at Migros, Coop, Denner, Aldi and Lidl.",
     "heroImage": "/hero-food.webp",
     "sections": []
   },
   "/living/banking": {
-    "title": "Bank Account & Pillar 3a in Switzerland for Indians",
+    "title": "Swiss Bank Account & Pillar 3a for Indians",
     "heading": "Banking & Finance",
     "description": "Open a Swiss bank account as an Indian, compare digital and traditional banks, send money to India, and use Pillar 3a: CHF 7,258 in 2026, CHF 7,373 in 2027.",
     "subtitle": "Opening an account, protecting your savings, Pillar 3a and sending money to India — for newcomers and long-term residents.",
@@ -326,9 +326,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/driving-license": {
-    "title": "Convert an Indian Driving Licence in Switzerland (Kontrollfahrt)",
+    "title": "Convert an Indian Driving Licence in Switzerland",
     "heading": "Converting Your Indian Driving Licence",
-    "description": "Exchange your Indian licence within 12 months: control drive (one attempt), eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud, plus checks from age 75.",
+    "description": "Exchange your Indian licence within 12 months: one-attempt control drive, eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud.",
     "subtitle": "12 months to exchange it, a control drive with one attempt, and what each canton asks for.",
     "heroImage": "/images/heroes/living-driving-license.webp",
     "sections": [
@@ -342,9 +342,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/education": {
-    "title": "Swiss School System Explained for Indian Parents (2026)",
+    "title": "Swiss School System Explained for Indian Parents",
     "heading": "Education in Switzerland",
-    "description": "Swiss school system for Indian families: compulsory school from age 4, free public schools by address, DaZ language support, Sek I tracks, Gymnasium vs apprenticeship.",
+    "description": "Swiss school system for Indian families: school from age 4, free public schools by address, DaZ German support, Sek I tracks, Gymnasium or apprenticeship.",
     "subtitle": "From nursery to university — navigating Swiss education as an Indian family.",
     "heroImage": "/images/heroes/living-education-zurich.webp",
     "sections": [
@@ -369,9 +369,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/family": {
-    "title": "Moving to Switzerland with Kids: Family Guide for Indians (2026)",
+    "title": "Moving to Switzerland with Kids: Family Guide",
     "heading": "Moving to Switzerland with Kids",
-    "description": "Moving to Switzerland with children: family allowances (CHF 215/268 minimum), childcare, maternity and paternity leave, child health insurance, and Indian birth registration.",
+    "description": "Moving to Switzerland with kids: family allowances (min. CHF 215/268), childcare, parental leave, child health insurance and Indian birth registration.",
     "subtitle": "A practical family guide: allowances, childcare, parental leave, health insurance, school and paperwork for a baby born here.",
     "heroImage": "/images/heroes/living-family.webp",
     "sections": [
@@ -386,7 +386,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/first-30-days": {
-    "title": "First 30 Days in Switzerland — Indian Expat Checklist",
+    "title": "First 30 Days in Switzerland: Indian Checklist",
     "heading": "First 30 Days in Switzerland",
     "description": "Checklist for Indians arriving in Switzerland: register at the commune within 14 days, health insurance within 3 months, bank, SIM, Serafe fee and transport.",
     "subtitle": "Your step-by-step settling-in checklist — from landing to your first month living like a local.",
@@ -411,9 +411,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/housing": {
-    "title": "How to Find an Apartment in Switzerland (2026): Guide for Indians",
+    "title": "How to Find an Apartment in Switzerland",
     "heading": "How to Find an Apartment in Switzerland",
-    "description": "Find a flat in Switzerland: vacancy rate 0.93%, where to search, the rental dossier and Betreibungsauszug, deposit max 3 months, notice periods, scams and tenant help.",
+    "description": "Find an apartment in Switzerland: 0.93% vacancy rate, where to search, the rental dossier and Betreibungsauszug, deposits, notice periods and scams.",
     "subtitle": "A step-by-step guide for Indians arriving in Switzerland: the market, the dossier, your lease rights, scams to avoid, and what changes when you stay long term.",
     "heroImage": "/images/heroes/living-housing.webp",
     "sections": [
@@ -428,9 +428,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/indian-passport-renewal-switzerland": {
-    "title": "Indian Passport Renewal in Switzerland (2026): Steps, Documents, Fees",
+    "title": "Indian Passport Renewal in Switzerland",
     "heading": "Indian Passport Renewal in Switzerland",
-    "description": "How to renew an Indian passport in Switzerland: online form on Global Passport Seva, documents, fees in CHF (from CHF 118 for an adult), processing time of 5–7 weeks, and where to submit in Bern (VFS Global) or Geneva.",
+    "description": "Renew an Indian passport in Switzerland: Passport Seva form, documents, fees from CHF 118 for adults, 5–7 weeks processing, and VFS Bern or Geneva.",
     "subtitle": "Steps, documents, fees in CHF and processing times for renewing (re-issuing) an Indian passport while living in Switzerland.",
     "heroImage": "/images/cities/gallery/bern-2.webp",
     "sections": [
@@ -443,9 +443,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/insurance": {
-    "title": "Insurance in Switzerland: What Is Compulsory and What You Need (2026)",
+    "title": "Insurance in Switzerland: What Is Compulsory",
     "heading": "Insurance in Switzerland",
-    "description": "Which insurances are compulsory in Switzerland: health, accident, car liability, contents in some cantons. Plus liability, legal protection, checklists and switching rules.",
+    "description": "Which insurance is compulsory in Switzerland: health, accident, car liability and contents in some cantons, plus liability cover, checklists and switching.",
     "subtitle": "What is compulsory, what is worth having, and how to arrange, compare and cancel it. For newcomers and long-term residents.",
     "heroImage": "/images/heroes/living-insurance.webp",
     "sections": [
@@ -459,7 +459,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/krankenkasse": {
-    "title": "Swiss Health Insurance (Krankenkasse) Guide for Indians 2027",
+    "title": "Swiss Health Insurance (Krankenkasse) for Indians",
     "heading": "Swiss Health Insurance (Krankenkasse) Guide",
     "description": "Krankenkasse for Indians in Switzerland: enrol within 3 months, 2027 average premium CHF 412/month, deductibles CHF 300–2,500, switch by 30 November.",
     "subtitle": "Deadlines, 2027 premiums, deductibles, models and switching — explained for Indians new to Switzerland and those already living here.",
@@ -476,9 +476,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/language": {
-    "title": "Language Requirements & Integration Courses in Switzerland for Indians",
+    "title": "Language Requirements in Switzerland for Indians",
     "heading": "Language Requirements & Courses",
-    "description": "Language levels for the C permit and Swiss citizenship, the fide test and its fees, subsidised German and French courses in Zurich, Basel, Geneva, Bern and Vaud.",
+    "description": "Language levels for the C permit and Swiss citizenship, the fide test and fees, and subsidised German and French courses in Zurich, Basel, Geneva and Bern.",
     "subtitle": "Which level you need for a C permit or Swiss citizenship, how the fide test works, and where to find subsidised courses.",
     "heroImage": "/images/heroes/living-language.webp",
     "sections": [
@@ -492,9 +492,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/legal": {
-    "title": "Swiss Citizenship, OCI and Legal Help for Indians in Switzerland",
+    "title": "Swiss Citizenship, OCI & Legal Help for Indians",
     "heading": "Legal, Citizenship & Indian Documents",
-    "description": "Swiss naturalisation for Indians (10 years, C permit, B1/A2), surrendering your Indian passport, OCI from Bern, and free conciliation for tenancy and job disputes.",
+    "description": "Swiss naturalisation for Indians (10 years, C permit, B1/A2), giving up your Indian passport, OCI from Bern, free conciliation for rent and job disputes.",
     "subtitle": "Swiss naturalisation, surrendering your Indian passport, OCI for you and your children, and where to get low-cost help with rent and job disputes.",
     "heroImage": "/images/heroes/living-legal.webp",
     "sections": [
@@ -504,9 +504,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/parents-visiting": {
-    "title": "Indian Parents Visiting Switzerland: Schengen Visa, Guarantee & Insurance",
+    "title": "Indian Parents Visiting Switzerland: Visa Guide",
     "heading": "Your Parents Visiting Switzerland",
-    "description": "Schengen visa for Indian parents: VFS application, 90/180-day rule, host guarantee (Verpflichtungserklärung) in Zurich and Bern, EUR 30,000 insurance and extensions.",
+    "description": "Schengen visa for Indian parents: VFS application, the 90/180-day rule, host guarantee (Verpflichtungserklärung), EUR 30,000 insurance and extensions.",
     "subtitle": "Schengen visa, host guarantee, travel insurance and what to do if they need to stay longer.",
     "heroImage": "/images/heroes/living-parents-visiting.webp",
     "sections": [
@@ -534,9 +534,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/permits": {
-    "title": "Swiss Residence Permits for Indians: L, B, C, G Permits, C Permit After 5 or 10 Years",
+    "title": "Swiss Residence Permits for Indians: L, B, C, G",
     "heading": "Swiss Residence Permits for Indians",
-    "description": "Swiss permits for Indian nationals: L, B, C and G rules from the Foreign Nationals Act, C permit after 10 or 5 years, language levels, family reunification and permit lapse.",
+    "description": "Swiss permits for Indian nationals: L, B, C and G rules, the C permit after 10 or 5 years, language levels, family reunification and when a permit lapses.",
     "subtitle": "L, B, C and G permits explained from the Foreign Nationals Act: the 10-year and 5-year routes to a C permit, language levels, family reunification, changing canton and staying abroad.",
     "heroImage": "/images/cities/gallery/bern-6.webp",
     "sections": [
@@ -547,7 +547,7 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/recycling": {
-    "title": "Waste & Recycling in Switzerland: Bag Fees, Sorting & Recycling Points",
+    "title": "Waste & Recycling in Switzerland: Bag Fees",
     "heading": "Waste & Recycling",
     "description": "How rubbish works in Zurich, Basel, Bern, Geneva and Lausanne: official fee bags (Züri-Sack, Bebbi-Sagg), what goes where, recycling points and waste apps.",
     "subtitle": "Fee bags, sorting rules and recycling points in Zurich, Basel, Bern, Geneva and Lausanne.",
@@ -564,9 +564,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/taxes": {
-    "title": "Swiss Taxes for Indians: Quellensteuer, NOV, India–Switzerland DTAA and Pillar 3a",
+    "title": "Swiss Taxes for Indians: Quellensteuer & DTAA",
     "heading": "Swiss Taxes for Indians",
-    "description": "Swiss tax guide for Indians: tax at source on a B permit, when the ordinary assessment (NOV) applies, the 31 March deadline, DTAA rules for Indian income, and pillar 3a.",
+    "description": "Swiss tax guide for Indians: tax at source on a B permit, when ordinary assessment (NOV) applies, the 31 March deadline, DTAA rules and pillar 3a.",
     "subtitle": "Tax at source on a B permit, when the ordinary assessment (NOV/TOU) applies, the India–Switzerland DTA income by income, and the pillar 3a deduction.",
     "heroImage": "/images/heroes/living-taxes.webp",
     "sections": [
@@ -581,9 +581,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/transport": {
-    "title": "Public Transport in Switzerland for Indians — Half Fare, GA, City Passes",
+    "title": "Public Transport in Switzerland for Indians",
     "heading": "Transport in Switzerland",
-    "description": "Swiss transport guide for Indians: Half Fare Travelcard CHF 190 (CHF 195 from 13 Dec 2026), GA CHF 3,995 (CHF 4,095 from 13 Dec 2026), city networks and driving with an Indian licence.",
+    "description": "Swiss public transport for Indians: Half Fare Travelcard CHF 190, GA CHF 3,995 (higher from 13 Dec 2026), city networks and driving with an Indian licence.",
     "subtitle": "Passes, city networks and driving with an Indian licence — for newcomers and long-term residents.",
     "heroImage": "/images/heroes/living-transport.webp",
     "sections": [

@@ -9,8 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/community"),
-  title: tr("Indian Community in Switzerland — Associations, Temples & Networks"),
-  description: tr("Find Indian community associations, temples, student groups, and women's networks across Switzerland: IAGZ, SICC, IAG Geneva, Indian Association Bern, TeluguSwiss, SwissPuja and more."),
+  title: tr("Indian Community & Associations in Switzerland"),
+  description: tr("Find the Indian community in Switzerland: associations, temples, student groups and women's networks, including IAGZ, SICC, IAG Geneva and TeluguSwiss."),
   keywords: ["Indian community Switzerland", "Indians in Switzerland", "Indian associations Switzerland", "Indian organisations Zurich", "IAGZ", "SICC Switzerland", "Indian expat community Switzerland"],
   openGraph: {
     title: tr("Indian Community in Switzerland"),

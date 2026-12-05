@@ -16,8 +16,8 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Public Transport in Switzerland for Indians — Half Fare, GA, City Passes"),
-    description: tr("Swiss transport guide for Indians: Half Fare Travelcard CHF 190 (CHF 195 from 13 Dec 2026), GA CHF 3,995 (CHF 4,095 from 13 Dec 2026), city networks and driving with an Indian licence."),
+    title: tr("Public Transport in Switzerland for Indians"),
+    description: tr("Swiss public transport for Indians: Half Fare Travelcard CHF 190, GA CHF 3,995 (higher from 13 Dec 2026), city networks and driving with an Indian licence."),
     alternates: await seoAlternates("/living/transport"),
     openGraph: {
       title: tr("Public Transport in Switzerland for Indians"),

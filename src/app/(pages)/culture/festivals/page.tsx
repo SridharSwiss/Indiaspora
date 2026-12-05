@@ -8,8 +8,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/culture/festivals"),
-  title: tr("Indian Festivals in Switzerland 2026 — Diwali Zurich, Navratri, Durga Puja"),
-  description: tr("Indian festivals 2026: Diwali celebration Zurich, Navratri Garba night, Durga Puja SwissPuja Basel/Zurich, Holi Lausanne Lake Geneva, Pongal — dates, venues, and event tickets for the Swiss Indian community."),
+  title: tr("Indian Festivals in Switzerland: Diwali, Navratri"),
+  description: tr("Indian festivals in Switzerland 2026: Diwali in Zurich, Navratri Garba, SwissPuja Durga Puja, Holi in Lausanne and Pongal, with dates, venues and tickets."),
   keywords: ["Diwali Zurich 2026", "Navratri Garba Switzerland", "Durga Puja Switzerland 2026", "Indian festival calendar Switzerland 2026", "Holi party Lausanne", "Diwali celebration Zurich tickets", "Navratri Dandiya Geneva", "SwissPuja Durga Puja schedule"],
   openGraph: {
     title: tr("Diwali Zurich, Navratri & Indian Festivals 2026"),

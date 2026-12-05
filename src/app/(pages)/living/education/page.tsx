@@ -35,8 +35,8 @@ const lnk = (href: string, label: string) => <a href={href} target="_blank" rel=
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Swiss School System Explained for Indian Parents (2026)"),
-    description: tr("Swiss school system for Indian families: compulsory school from age 4, free public schools by address, DaZ language support, Sek I tracks, Gymnasium vs apprenticeship."),
+    title: tr("Swiss School System Explained for Indian Parents"),
+    description: tr("Swiss school system for Indian families: school from age 4, free public schools by address, DaZ German support, Sek I tracks, Gymnasium or apprenticeship."),
     keywords: ["swiss school system", "school in switzerland for indian children", "harmos", "kindergarten switzerland age", "gymnasium zurich exam", "ETH admission indian degree"],
     alternates: await seoAlternates("/living/education"),
   };

@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
     default: tr("Indiaspora: Indian Community in Switzerland"),
     template: "%s | Indiaspora",
   },
-  description: tr("Indiaspora is the hub for Indians in Switzerland: Indian events, restaurants and grocery stores, associations and temples, and practical guides for permits, insurance, housing and taxes."),
+  description: tr("Indiaspora is the hub for Indians in Switzerland: events, restaurants, grocery stores, associations, temples and guides to permits, insurance and taxes."),
   keywords: [
     "Indians in Switzerland",
     "Swiss Indian community",

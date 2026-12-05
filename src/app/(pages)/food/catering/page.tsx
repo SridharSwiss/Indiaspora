@@ -7,8 +7,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/food/catering"),
-  title: tr("Indian Catering for Birthday Parties, Weddings & Events in Switzerland"),
-  description: tr("Indian catering for birthday parties, weddings, Diwali celebrations, corporate events, and tiffin delivery in Zurich, Geneva, Basel, Bern, and Zug. Home chefs and full-service caterers available across Switzerland."),
+  title: tr("Indian Catering in Switzerland: Parties & Events"),
+  description: tr("Indian catering in Switzerland for birthdays, weddings, Diwali and corporate events, plus tiffin delivery in Zurich, Geneva, Basel, Bern and Zug."),
   keywords: ["Indian catering Zurich", "Indian catering birthday party Zurich", "Indian wedding catering Switzerland", "Indian food for party Zurich", "tiffin delivery Zurich", "Indian home chef Zurich", "Indian caterer Basel", "Indian food delivery Switzerland"],
   openGraph: {
     title: tr("Indian Catering for Parties & Events in Switzerland"),

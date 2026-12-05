@@ -17,12 +17,12 @@ import { getTr, seoAlternates } from "@/lib/i18n/server";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("First 30 Days in Switzerland — Indian Expat Checklist"),
+    title: tr("First 30 Days in Switzerland: Indian Checklist"),
     description: tr("Checklist for Indians arriving in Switzerland: register at the commune within 14 days, health insurance within 3 months, bank, SIM, Serafe fee and transport."),
     keywords: ["first 30 days Switzerland Indian", "Gemeinde registration Switzerland", "Swiss SIM card new arrival", "health insurance Switzerland new expat", "Swiss bank account Indian passport", "register Switzerland new arrival", "Serafe fee newcomer", "Day 1 Switzerland checklist Indian"],
     alternates: await seoAlternates("/living/first-30-days"),
     openGraph: {
-      title: tr("First 30 Days in Switzerland — Indian Expat Checklist"),
+      title: tr("First 30 Days in Switzerland: Indian Checklist"),
       description: tr("Step-by-step checklist for your first month in Switzerland as an Indian expat."),
     },
   };

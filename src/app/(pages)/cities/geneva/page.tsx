@@ -11,11 +11,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/cities/geneva"),
-  title: tr("Indians in Geneva — Community & Professional Guide"),
+  title: tr("Indians in Geneva: Community & Careers Guide"),
   description: tr("Guide for Indians in Geneva — Indian association Geneva, UN jobs, professional networking groups, consulate, registration, and Indian community events."),
   keywords: ["Indians in Geneva", "Indian association Geneva", "Indian professional networking Geneva", "Indian community Geneva", "Indian consulate Geneva"],
   openGraph: {
-    title: tr("Indians in Geneva — Community & Professional Guide"),
+    title: tr("Indians in Geneva: Community & Careers Guide"),
     description: tr("Guide for Indians in Geneva — Indian association Geneva, UN jobs, professional networking groups, consulate, registration, and Indian community events."),
   },
   };

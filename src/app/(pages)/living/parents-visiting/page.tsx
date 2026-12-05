@@ -19,8 +19,8 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Indian Parents Visiting Switzerland: Schengen Visa, Guarantee & Insurance"),
-    description: tr("Schengen visa for Indian parents: VFS application, 90/180-day rule, host guarantee (Verpflichtungserklärung) in Zurich and Bern, EUR 30,000 insurance and extensions."),
+    title: tr("Indian Parents Visiting Switzerland: Visa Guide"),
+    description: tr("Schengen visa for Indian parents: VFS application, the 90/180-day rule, host guarantee (Verpflichtungserklärung), EUR 30,000 insurance and extensions."),
     keywords: ["Indian parents visiting Switzerland", "Schengen visa parents India", "Verpflichtungserklärung Zurich", "visitor insurance Switzerland 30000", "VFS Switzerland India", "extend Schengen visa Switzerland"],
     alternates: await seoAlternates("/living/parents-visiting"),
     openGraph: {

@@ -8,7 +8,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     title: tr("Get Your Business Listed and Verified"),
-    description: tr("Indian grocery stores, restaurants, caterers and associations in Switzerland: get your Indiaspora listing added or corrected, and add the free 'Listed on Indiaspora' badge to your website."),
+    description: tr("Indian grocery stores, restaurants, caterers and associations in Switzerland: get your Indiaspora listing added or corrected and add our free badge."),
     alternates: await seoAlternates("/get-verified"),
   };
 }

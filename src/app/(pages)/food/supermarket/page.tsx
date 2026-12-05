@@ -7,8 +7,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/food/supermarket"),
-  title: tr("Swiss Supermarket Decoder for Indians — Migros, Coop, Denner Guide"),
-  description: tr("Decode Swiss supermarket labels, dairy, flour, spices and vegetables. A practical guide for Indians living in Switzerland — what to buy at Migros, Coop, Denner, Aldi and Lidl, with Indian cooking equivalents."),
+  title: tr("Swiss Supermarket Guide for Indians: Migros, Coop"),
+  description: tr("Decode Swiss supermarket labels for dairy, flour, spices and vegetables: what to buy at Migros, Coop, Denner, Aldi and Lidl, with Indian equivalents."),
   keywords: ["Swiss supermarket guide Indians", "Swiss flour Indian equivalent", "Migros Coop Indian cooking", "Swiss spice names German", "Swiss dairy guide Indians", "supermarket decoder Switzerland"],
 };
 }

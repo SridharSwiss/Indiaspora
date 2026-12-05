@@ -11,11 +11,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/cities/lausanne"),
-  title: tr("Indians in Lausanne — EPFL Students & Community Guide"),
+  title: tr("Indians in Lausanne: EPFL & Community Guide"),
   description: tr("Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources."),
   keywords: ["Indians in Lausanne", "EPFL Indian students", "cost of living Lausanne", "Indian students EPFL", "Swiss student visa blocked account", "YUVA EPFL"],
   openGraph: {
-    title: tr("Indians in Lausanne — EPFL Students & Community Guide"),
+    title: tr("Indians in Lausanne: EPFL & Community Guide"),
     description: tr("Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources."),
   },
   };

@@ -36,8 +36,8 @@ const CHECKED = "28 November 2026";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Moving to Switzerland with Kids: Family Guide for Indians (2026)"),
-    description: tr("Moving to Switzerland with children: family allowances (CHF 215/268 minimum), childcare, maternity and paternity leave, child health insurance, and Indian birth registration."),
+    title: tr("Moving to Switzerland with Kids: Family Guide"),
+    description: tr("Moving to Switzerland with kids: family allowances (min. CHF 215/268), childcare, parental leave, child health insurance and Indian birth registration."),
     keywords: ["moving to switzerland with kids", "family allowance switzerland", "kinderzulagen", "maternity leave switzerland", "kita switzerland", "indian baby born in switzerland passport"],
     alternates: await seoAlternates("/living/family"),
   };

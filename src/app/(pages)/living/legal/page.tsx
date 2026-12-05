@@ -20,8 +20,8 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Swiss Citizenship, OCI and Legal Help for Indians in Switzerland"),
-    description: tr("Swiss naturalisation for Indians (10 years, C permit, B1/A2), surrendering your Indian passport, OCI from Bern, and free conciliation for tenancy and job disputes."),
+    title: tr("Swiss Citizenship, OCI & Legal Help for Indians"),
+    description: tr("Swiss naturalisation for Indians (10 years, C permit, B1/A2), giving up your Indian passport, OCI from Bern, free conciliation for rent and job disputes."),
     keywords: ["Swiss naturalisation Indian", "Swiss citizenship 10 years C permit", "surrender Indian passport Switzerland", "OCI Switzerland Bern VFS", "free legal advice Switzerland", "Schlichtungsbehörde tenancy dispute", "labour dispute Switzerland"],
     alternates: await seoAlternates("/living/legal"),
   };

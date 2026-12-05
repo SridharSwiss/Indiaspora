@@ -9,8 +9,8 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Contact Us"),
-    description: tr("Get in touch with the Indiaspora team: questions, events and listings, advertising, membership, feedback and takedown requests. We reply within two working days."),
+    title: tr("Contact Indiaspora: Questions, Listings & Ads"),
+    description: tr("Contact the Indiaspora team about questions, events, listings, advertising, membership, feedback or takedowns. We reply within two working days."),
     alternates: await seoAlternates("/contact"),
   };
 }

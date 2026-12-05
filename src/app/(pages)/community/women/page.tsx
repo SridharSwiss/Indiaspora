@@ -9,10 +9,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     alternates: await seoAlternates("/community/women"),
   title: tr("Women's Network in Switzerland"),
-  description: tr("Professional networks, expat communities, government equality offices, NGO support, entrepreneurship, mentorship, and women in tech — verified organisations across Switzerland."),
+  description: tr("Women's networks in Switzerland: professional and expat groups, equality offices, NGO support, entrepreneurship, mentorship and women in tech."),
   openGraph: {
     title: tr("Women's Network in Switzerland"),
-    description: tr("Professional networks, expat communities, government equality offices, NGO support, entrepreneurship, mentorship, and women in tech — verified organisations across Switzerland."),
+    description: tr("Women's networks in Switzerland: professional and expat groups, equality offices, NGO support, entrepreneurship, mentorship and women in tech."),
   },
   };
 }

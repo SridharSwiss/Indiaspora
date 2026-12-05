@@ -34,8 +34,8 @@ const CHECKED = "28 November 2026";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Insurance in Switzerland: What Is Compulsory and What You Need (2026)"),
-    description: tr("Which insurances are compulsory in Switzerland: health, accident, car liability, contents in some cantons. Plus liability, legal protection, checklists and switching rules."),
+    title: tr("Insurance in Switzerland: What Is Compulsory"),
+    description: tr("Which insurance is compulsory in Switzerland: health, accident, car liability and contents in some cantons, plus liability cover, checklists and switching."),
     keywords: ["insurance switzerland compulsory", "mandatory insurance switzerland", "household contents insurance switzerland", "liability insurance switzerland expat", "legal protection insurance switzerland", "cancel insurance switzerland", "insurance switzerland newcomers"],
     alternates: await seoAlternates("/living/insurance"),
   };

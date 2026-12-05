@@ -25,8 +25,8 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Convert an Indian Driving Licence in Switzerland (Kontrollfahrt)"),
-    description: tr("Exchange your Indian licence within 12 months: control drive (one attempt), eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud, plus checks from age 75."),
+    title: tr("Convert an Indian Driving Licence in Switzerland"),
+    description: tr("Exchange your Indian licence within 12 months: one-attempt control drive, eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud."),
     keywords: ["convert Indian driving license Switzerland", "Kontrollfahrt", "course de contrôle", "Indian license exchange Zurich", "échange permis Genève", "Führerausweis umtauschen"],
     alternates: await seoAlternates("/living/driving-license"),
     openGraph: {

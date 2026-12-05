@@ -51,9 +51,9 @@ const SBB = "https://www.sbb.ch/en";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("How to Find an Apartment in Switzerland (2026): Guide for Indians"),
+    title: tr("How to Find an Apartment in Switzerland"),
     description:
-      tr("Find a flat in Switzerland: vacancy rate 0.93%, where to search, the rental dossier and Betreibungsauszug, deposit max 3 months, notice periods, scams and tenant help."),
+      tr("Find an apartment in Switzerland: 0.93% vacancy rate, where to search, the rental dossier and Betreibungsauszug, deposits, notice periods and scams."),
     keywords: [
       "how to find an apartment in switzerland",
       "apartment hunting zurich indian",

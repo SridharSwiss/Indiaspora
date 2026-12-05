@@ -5,7 +5,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     title: tr("School System in Zurich: A Guide for Indian Families"),
-    description: tr("How the Zurich school system works for Indian families: Kindergarten, primary and secondary school, Gymnasium, apprenticeships, German support and international schools."),
+    description: tr("How Zurich schools work for Indian families: Kindergarten to secondary school, Gymnasium, apprenticeships, German support and international schools."),
     alternates: await seoAlternates("/living/education/zurich"),
   };
 }

@@ -10,12 +10,12 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-  title: tr("Indians in Zurich: Community Guide for Indians Living in Zürich"),
+  title: tr("Indians in Zurich: Community Guide"),
   description: tr("Guide for Indians in Zurich — IAGZ community, Indian restaurants Zurich, Indian grocery near Zurich HB, Diwali Zurich 2026, registration, and transport."),
   alternates: await seoAlternates("/cities/zurich"),
   keywords: ["Indians in Zurich", "Indian community Zurich", "Diwali Zurich", "Indian restaurants Zurich", "IAGZ Zurich", "Indian grocery near Zurich HB"],
   openGraph: {
-    title: tr("Indians in Zurich: Community Guide for Indians Living in Zürich"),
+    title: tr("Indians in Zurich: Community Guide"),
     description: tr("Guide for Indians in Zurich — IAGZ community, Indian restaurants Zurich, Indian grocery near Zurich HB, Diwali Zurich 2026, registration, and transport."),
   },
   };

@@ -6,7 +6,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
   title: tr("Terms of Use — Indiaspora"),
-  description: tr("Terms of use, disclaimer, and community advice policy for Indiaspora."),
+  description: tr("Indiaspora terms of use: the rules for using the site, our disclaimer on guides and listings, and the policy for community advice and submitted content."),
   alternates: await seoAlternates("/terms"),
   };
 }

@@ -8,12 +8,12 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/business/networking"),
-  title: tr("Indian Business Networking Switzerland — SICC, TiE, TEPA"),
-  description: tr("Connect with Indian professionals via SICC, TiE Zurich, and networking groups in Geneva. India–Switzerland TEPA trade agreement resources and bilateral business events."),
+  title: tr("Indian Business Networking in Switzerland"),
+  description: tr("Meet Indian professionals through SICC, TiE Zurich and Geneva networking groups, with India–Switzerland TEPA trade resources and bilateral business events."),
   keywords: ["India Switzerland TEPA trade agreement", "SICC Swiss Indian Chamber of Commerce", "TiE Zurich", "Indian professional networking Geneva", "Indian business networking Switzerland"],
   openGraph: {
-    title: tr("Indian Business Networking Switzerland — SICC, TiE, TEPA"),
-    description: tr("Connect with Indian professionals via SICC, TiE Zurich, and networking groups in Geneva. India–Switzerland TEPA trade agreement resources and bilateral business events."),
+    title: tr("Indian Business Networking in Switzerland"),
+    description: tr("Meet Indian professionals through SICC, TiE Zurich and Geneva networking groups, with India–Switzerland TEPA trade resources and bilateral business events."),
   },
 };
 }

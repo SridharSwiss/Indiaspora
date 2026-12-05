@@ -56,8 +56,8 @@ const PAGE_FAQS: Faq[] = [
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-  title: tr("Indian Community by City: Zurich, Geneva, Basel, Bern, Lausanne"),
-  description: tr("City guides for Indians in Switzerland: Indian associations, temples, Indian grocery stores and restaurants, events and practical tips in Zurich, Geneva, Basel, Bern and Lausanne."),
+  title: tr("Indian Community by City: Zurich, Geneva, Basel"),
+  description: tr("City guides for Indians in Switzerland: associations, temples, Indian grocery stores, restaurants and events in Zurich, Geneva, Basel, Bern and Lausanne."),
   alternates: await seoAlternates("/cities"),
   };
 }

@@ -16,7 +16,7 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Swiss Health Insurance (Krankenkasse) Guide for Indians 2027"),
+    title: tr("Swiss Health Insurance (Krankenkasse) for Indians"),
     description: tr("Krankenkasse for Indians in Switzerland: enrol within 3 months, 2027 average premium CHF 412/month, deductibles CHF 300–2,500, switch by 30 November."),
     keywords: ["Krankenkasse India Switzerland", "Swiss health insurance Indians", "Krankenkasse 2027 premiums", "Franchise Krankenkasse CHF 2500", "health insurance switch 30 November Switzerland", "priminfo premium calculator", "Prämienverbilligung", "mandatory health insurance Switzerland deadline"],
     alternates: await seoAlternates("/living/krankenkasse"),

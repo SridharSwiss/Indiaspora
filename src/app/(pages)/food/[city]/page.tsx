@@ -20,8 +20,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = storesIn(city as CityKey).length;
   const tr = await getTr();
   return {
-    title: n > 1 ? tr("Indian Grocery in {city}: {n} Indian Grocery Stores Near You", { city: c.en, n }) : tr("Indian Grocery in {city}: {n} Indian Grocery Store Near You", { city: c.en, n }),
-    description: tr("Indian grocery stores in {region}: addresses, phone numbers, Google Maps links and what each shop sells (spices, dals, atta, fresh vegetables, frozen food).", { region: c.region }) + ` Indischer Laden ${c.de} · Épicerie indienne ${c.fr}.`,
+    title: n > 1 ? tr("Indian Grocery in {city}: {n} Stores Near You", { city: c.en, n }) : tr("Indian Grocery in {city}: {n} Store Near You", { city: c.en, n }),
+    description: tr("Indian grocery stores in {region}: addresses, Maps links and what each sells.", { region: c.region }) + ` Indischer Laden ${c.de} · Épicerie indienne ${c.fr}.`,
     alternates: await seoAlternates(`/food/${city}`),
     keywords: [`indian grocery ${c.en.toLowerCase()}`, `indian grocery near me ${c.en.toLowerCase()}`, `indischer laden ${c.de.toLowerCase()}`, `épicerie indienne ${c.fr.toLowerCase()}`, "indian grocery near me"],
   };

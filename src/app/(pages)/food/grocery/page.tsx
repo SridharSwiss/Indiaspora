@@ -9,8 +9,8 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-  title: tr("Indian Grocery Stores in Switzerland: Find an Indian Grocery Near You"),
-  description: tr("Indian grocery stores near you in Zurich, Geneva, Basel, Bern, Lausanne and Winterthur: addresses, phone numbers, Google Maps links and what each shop sells, plus online Indian grocery delivery across Switzerland."),
+  title: tr("Indian Grocery Stores in Switzerland"),
+  description: tr("Indian grocery stores near you in Zurich, Geneva, Basel, Bern, Lausanne and Winterthur: addresses, Maps links, what each sells, plus online delivery."),
   keywords: ["indian grocery near me", "indian grocery", "indian grocery switzerland", "indischer laden", "épicerie indienne", "indian grocery zurich", "indian grocery geneva", "indian grocery basel", "indian grocery bern", "indian grocery lausanne"],
   alternates: await seoAlternates("/food/grocery"),
   openGraph: {

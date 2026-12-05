@@ -13,10 +13,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     alternates: await seoAlternates("/community/associations"),
   title: tr("Indian Associations & Clubs in Switzerland"),
-  description: tr("Complete directory of Indian associations in Switzerland — city associations, regional language groups, professional networks, student bodies, cultural organisations and civil society."),
+  description: tr("Directory of Indian associations in Switzerland: city and regional language groups, professional and student bodies, cultural groups and civil society."),
   openGraph: {
     title: tr("Indian Associations & Clubs in Switzerland"),
-    description: tr("Complete directory of Indian associations in Switzerland — city associations, regional language groups, professional networks, student bodies, cultural organisations and civil society."),
+    description: tr("Directory of Indian associations in Switzerland: city and regional language groups, professional and student bodies, cultural groups and civil society."),
   },
   };
 }

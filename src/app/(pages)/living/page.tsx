@@ -12,8 +12,8 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Moving to Switzerland from India: Complete Living Guide"),
-    description: tr("Step-by-step guide for Indians moving to Switzerland: permits, first 30 days, finding an apartment, health and household insurance, kids and schools, banking, taxes and pensions."),
+    title: tr("Moving to Switzerland from India: Living Guide"),
+    description: tr("Step-by-step guide for Indians moving to Switzerland: permits, the first 30 days, finding a flat, insurance, schools, banking, taxes and pensions."),
     keywords: ["moving to Switzerland from India", "living in Switzerland guide", "Indian expat Switzerland", "find apartment Switzerland", "health insurance Switzerland", "household insurance Switzerland", "schools in Switzerland for expats", "first steps Switzerland"],
     alternates: await seoAlternates("/living"),
     openGraph: {

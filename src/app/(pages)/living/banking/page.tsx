@@ -17,7 +17,7 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Bank Account & Pillar 3a in Switzerland for Indians"),
+    title: tr("Swiss Bank Account & Pillar 3a for Indians"),
     description: tr("Open a Swiss bank account as an Indian, compare digital and traditional banks, send money to India, and use Pillar 3a: CHF 7,258 in 2026, CHF 7,373 in 2027."),
     keywords: [
       "Pillar 3a Switzerland Indians",
@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     ] as string[],
     alternates: await seoAlternates("/living/banking"),
     openGraph: {
-      title: tr("Bank Account & Pillar 3a in Switzerland for Indians"),
+      title: tr("Swiss Bank Account & Pillar 3a for Indians"),
       description: tr("How to open a Swiss bank account, send money to India, and use Pillar 3a — with official 2026/2027 limits."),
     },
   };

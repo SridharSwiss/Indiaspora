@@ -9,9 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/travel"),
-  title: tr("Swiss Travel Guide for Indians — Day Trips, Alpine Excursions & Pass Advice"),
+  title: tr("Switzerland Travel Guide for Indians"),
   description:
-    tr("Curated Switzerland travel itineraries for Indians and visiting parents: Jungfraujoch, Mt. Titlis, Rhine Falls, Glacier 3000, Rigi, Stoos — with senior mobility notes, Indian vegetarian food stops, and Swiss Travel Pass vs Halbtax guidance. Departing from Zurich, Basel, Geneva, Lausanne, Bern, and Zug."),
+    tr("Switzerland day trips for Indians and visiting parents: Jungfraujoch, Titlis, Rhine Falls, Rigi, with senior tips, vegetarian food stops and pass advice."),
   keywords: [
     "Switzerland day trips for Indians",
     "Jungfraujoch from Zurich Indian guide",

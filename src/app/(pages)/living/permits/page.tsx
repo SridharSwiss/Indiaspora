@@ -20,8 +20,8 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Swiss Residence Permits for Indians: L, B, C, G Permits, C Permit After 5 or 10 Years"),
-    description: tr("Swiss permits for Indian nationals: L, B, C and G rules from the Foreign Nationals Act, C permit after 10 or 5 years, language levels, family reunification and permit lapse."),
+    title: tr("Swiss Residence Permits for Indians: L, B, C, G"),
+    description: tr("Swiss permits for Indian nationals: L, B, C and G rules, the C permit after 10 or 5 years, language levels, family reunification and when a permit lapses."),
     keywords: ["Swiss Permit B Indian", "C permit Switzerland Indian 10 years", "early C permit 5 years B1", "family reunification Switzerland B permit", "change canton B permit", "permit lapse 6 months abroad Switzerland", "SEM permit Switzerland Indians"],
     alternates: await seoAlternates("/living/permits"),
   };

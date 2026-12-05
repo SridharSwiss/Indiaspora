@@ -26,8 +26,8 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Language Requirements & Integration Courses in Switzerland for Indians"),
-    description: tr("Language levels for the C permit and Swiss citizenship, the fide test and its fees, subsidised German and French courses in Zurich, Basel, Geneva, Bern and Vaud."),
+    title: tr("Language Requirements in Switzerland for Indians"),
+    description: tr("Language levels for the C permit and Swiss citizenship, the fide test and fees, and subsidised German and French courses in Zurich, Basel, Geneva and Bern."),
     keywords: ["language requirement C permit Switzerland", "fide test", "A2 B1 Swiss citizenship", "subsidised German course Zurich", "French course Geneva integration", "Swiss German vs Standard German"],
     alternates: await seoAlternates("/living/language"),
     openGraph: {

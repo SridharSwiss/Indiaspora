@@ -48,8 +48,8 @@ const PAGE_FAQS: Faq[] = [
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-  title: tr("Indian Business Network in Switzerland: Jobs, Chambers, Startups"),
-  description: tr("Business resources for Indians in Switzerland: India–Swiss chambers of commerce and networks, jobs and work permits, Indian-founded startups and professional services."),
+  title: tr("Indian Business Network in Switzerland"),
+  description: tr("Business resources for Indians in Switzerland: India–Swiss chambers and networks, jobs and work permits, Indian-founded startups and professional services."),
   alternates: await seoAlternates("/business"),
 };
 }

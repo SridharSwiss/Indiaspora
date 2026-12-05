@@ -9,8 +9,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/events"),
-  title: tr("Indian Community Events in Switzerland 2026 — Diwali, Navratri, Puja & More"),
-  description: tr("Upcoming Indian cultural events in Switzerland 2026 — Diwali Zurich, Navratri Garba, Durga Puja, SICC networking evenings, and festivals across Zurich, Geneva, Basel and Bern."),
+  title: tr("Indian Community Events in Switzerland"),
+  description: tr("Upcoming Indian events in Switzerland: Diwali in Zurich, Navratri Garba, Durga Puja, SICC networking evenings and festivals in Geneva, Basel and Bern."),
   keywords: ["Indian events Switzerland 2026", "Diwali events Zurich 2026", "Navratri Switzerland", "Indian cultural events Zurich", "Durga Puja Switzerland", "Indian festival events Switzerland", "SICC events", "IAGZ events Zurich"],
   openGraph: {
     title: tr("Indian Community Events Switzerland 2026"),

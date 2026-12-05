@@ -7,8 +7,8 @@ import { CityStores, UpdatedNote, GroceryJsonLd } from "@/components/food/Grocer
 const ORDER: CityKey[] = ["geneva", "lausanne", "bern", "basel", "zurich"];
 
 export const metadata: Metadata = {
-  title: "Épicerie indienne en Suisse : Genève, Lausanne, Berne, Zurich",
-  description: "Trouvez une épicerie indienne près de chez vous à Genève, Lausanne, Berne, Bâle et Zurich : adresse, téléphone, lien Google Maps et produits. Plus les boutiques en ligne qui livrent dans toute la Suisse.",
+  title: "Épicerie indienne en Suisse : Genève, Lausanne",
+  description: "Trouvez une épicerie indienne près de chez vous à Genève, Lausanne, Berne, Bâle et Zurich : adresse, lien Google Maps, produits et boutiques en ligne.",
   keywords: ["épicerie indienne", "épicerie indienne genève", "épicerie indienne lausanne", "magasin indien suisse", "produits indiens suisse"],
   alternates: { canonical: "https://www.indiaspora.ch/fr/epicerie-indienne", languages: { en: "https://www.indiaspora.ch/food/grocery", "de-CH": "https://www.indiaspora.ch/de/indischer-laden", "fr-CH": "https://www.indiaspora.ch/fr/epicerie-indienne", "x-default": "https://www.indiaspora.ch/food/grocery" } },
   openGraph: { locale: "fr_CH", title: "Épicerie indienne en Suisse | Indiaspora", description: "Épiceries indiennes par ville, avec adresses et liens Maps." },

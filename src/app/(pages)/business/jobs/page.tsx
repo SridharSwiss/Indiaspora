@@ -8,11 +8,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/business/jobs"),
-  title: tr("IT & Pharma Jobs Switzerland for Indian Professionals"),
+  title: tr("IT & Pharma Jobs in Switzerland for Indians"),
   description: tr("Jobs in Switzerland for Indians — IT jobs Zurich English speakers, pharma jobs Basel, salary benchmarks, work permit guide, and top job portals."),
   keywords: ["IT jobs Zurich Indians", "IT jobs Zurich English speakers", "pharma jobs Basel", "Indian professionals Switzerland", "jobs Switzerland Indian nationals", "work permit Switzerland India"],
   openGraph: {
-    title: tr("IT & Pharma Jobs Switzerland for Indian Professionals"),
+    title: tr("IT & Pharma Jobs in Switzerland for Indians"),
     description: tr("Jobs in Switzerland for Indians — IT jobs Zurich English speakers, pharma jobs Basel, salary benchmarks, work permit guide, and top job portals."),
   },
 };

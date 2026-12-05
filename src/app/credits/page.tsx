@@ -6,7 +6,7 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    alternates: await seoAlternates("/credits"), title: tr("Image credits") };
+    alternates: await seoAlternates("/credits"), title: tr("Image credits"), description: tr("Image credits for Indiaspora: the photographers, licences and sources behind the photos used across our guides for Indians in Switzerland.") };
 }
 
 export default async function CreditsPage() {
