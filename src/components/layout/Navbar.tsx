@@ -182,7 +182,8 @@ export default function Navbar() {
   // Admin pages have their own chrome — hide the public nav
   if (pathname.startsWith("/admin")) return null;
   // On the home page with transparent nav, text must be LIGHT (dark hero behind)
-  const lightNav = mounted && (pathname === "/" || darkHero) && !scrolled;
+  const isHome = pathname === "/" || /^\/(de|fr|it|rm|hi|ta|te|ml|bn|gu|mr|kn|pa)\/?$/.test(pathname);
+  const lightNav = mounted && (isHome || darkHero) && !scrolled;
 
   return (
     <>
@@ -258,9 +259,9 @@ export default function Navbar() {
           {/* Logo */}
           <Link
             href={href("/")}
-            className="nav-logo z-10 flex items-center gap-2 min-w-0"
+            className="nav-logo z-10 flex items-center gap-2"
             aria-label={tr("Indiaspora home")}
-            style={{ textDecoration: "none" }}
+            style={{ textDecoration: "none", flexShrink: 0 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           >
             <img
@@ -273,7 +274,7 @@ export default function Navbar() {
               }}
             />
             <span style={{
-              fontSize: 18, fontWeight: 700,
+              fontSize: 18, fontWeight: 700, whiteSpace: "nowrap", wordBreak: "keep-all",
               fontFamily: "'Playfair Display', Georgia, serif",
               letterSpacing: "-0.01em",
               color: lightNav ? "rgba(245,237,224,0.95)" : "var(--text)",

@@ -1,3 +1,4 @@
+import { siteOrigin } from "@/lib/siteOrigin";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { LOCALES, LOCALE_COOKIE, NATIVE_LOCALIZED_PATHS, DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
@@ -36,11 +37,11 @@ export async function updateSession(request: NextRequest) {
   // Protect /admin routes
   if (pathname.startsWith("/admin")) {
     if (!user) {
-      return NextResponse.redirect(new URL(`/login?redirect=/admin`, request.url));
+      return NextResponse.redirect(new URL(`/login?redirect=/admin`, siteOrigin(request)));
     }
     const adminEmail = process.env.ADMIN_EMAIL;
     if (adminEmail && user.email !== adminEmail) {
-      return NextResponse.redirect(new URL("/", request.url));
+      return NextResponse.redirect(new URL("/", siteOrigin(request)));
     }
   }
 

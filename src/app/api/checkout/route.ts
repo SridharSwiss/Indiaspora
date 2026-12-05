@@ -1,3 +1,4 @@
+import { siteOrigin } from "@/lib/siteOrigin";
 import { NextRequest, NextResponse } from "next/server";
 import { TIERS } from "@/lib/tiers";
 
@@ -16,7 +17,7 @@ export async function POST(req: NextRequest) {
 
   // Billing period follows the price label shown to visitors ("/mth" = monthly, otherwise yearly).
   const interval = /\/\s*(mth|mo|month)/i.test(tier.price) ? "month" : "year";
-  const origin = process.env.NEXT_PUBLIC_SITE_URL || req.nextUrl.origin;
+  const origin = siteOrigin(req);
   const p = new URLSearchParams({
     mode: "subscription",
     customer_email: email,
