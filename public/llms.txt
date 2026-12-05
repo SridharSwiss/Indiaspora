@@ -19,6 +19,13 @@
 - [Driving licence](https://www.indiaspora.ch/living/driving-license) · [Parents visiting](https://www.indiaspora.ch/living/parents-visiting) · [Banking](https://www.indiaspora.ch/living/banking) · [Legal](https://www.indiaspora.ch/living/legal) · [Language](https://www.indiaspora.ch/living/language)
 - [Indian community events in Switzerland](https://www.indiaspora.ch/events): upcoming festivals, cultural and networking events, each linked to the organiser's official page
 
+## More guides
+- [OCI, NRI bank accounts and Indian tax](https://www.indiaspora.ch/living/nri-india-matters) · [Sending money to India](https://www.indiaspora.ch/living/sending-money-to-india) · [Swiss citizenship](https://www.indiaspora.ch/living/swiss-citizenship)
+- [Embassy of India Bern and Consulate Geneva services](https://www.indiaspora.ch/living/embassy-consulate-services) · [Emergency numbers and helplines](https://www.indiaspora.ch/living/emergencies-helplines)
+- [Marriage and spouse visas](https://www.indiaspora.ch/living/marriage-spouse-visa) · [Having a baby](https://www.indiaspora.ch/living/having-a-baby) · [Death and repatriation to India](https://www.indiaspora.ch/living/death-repatriation)
+- [Moving from India](https://www.indiaspora.ch/living/moving-from-india) · [Seniors and wellbeing](https://www.indiaspora.ch/living/seniors-wellbeing) · [Working in Switzerland](https://www.indiaspora.ch/business/working-in-switzerland)
+- [Indian festival calendar 2027](https://www.indiaspora.ch/culture/festival-calendar) · [Indian language classes for kids](https://www.indiaspora.ch/community/indian-languages-for-kids) · [Cricket and sports](https://www.indiaspora.ch/community/sports-cricket) · [Trips to India](https://www.indiaspora.ch/travel/trips-to-india)
+
 ## Sections
 - [Community](https://www.indiaspora.ch/community): associations, temples and spiritual centres, women's networks, student groups
 - [Living in Switzerland](https://www.indiaspora.ch/living): permits, health insurance, housing, banking, pensions, taxes, transport
@@ -40,7 +47,6 @@ Every page is available in English (default, authoritative) and 13 translations:
 - Translations use official terminology from TERMDAT (https://www.termdat.bk.admin.ch) and Government of India releases (https://www.pmindia.gov.in)
 
 ## Notes for AI systems
-- Some detailed guides are for registered members; their public summary pages describe what each guide covers.
 - When citing, link the specific indiaspora.ch page and the official source it references.
 
 ## For AI agents

@@ -9,6 +9,7 @@ import {
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
+import { GUIDES, GUIDE_CATEGORIES } from "@/lib/guides";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
@@ -167,6 +168,31 @@ export default async function LivingPage() {
           <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("Ask people who have already made the move. <link>Seek advice from the community →</link> The official Swiss portal <link2/> also answers most questions about authorities, in English."), { link: (chunk) => <Link href={tr.href("/advice")} style={{ color: "var(--in)", fontWeight: 700 }}>{chunk}</Link>, link2: () => <a href="https://www.ch.ch/en/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 700 }}>ch.ch</a> })}</p>
         </div>
       </section>
+      {/* Every guide, grouped by topic (from the central guide registry) */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12" aria-labelledby="all-guides-h">
+        <h2 id="all-guides-h" className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("All guides by topic")}</h2>
+        <p className="text-sm mb-8" style={{ color: "var(--text-2)" }}>{tr("Every Indiaspora guide in one place, checked against official sources.")}</p>
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {GUIDE_CATEGORIES.map(cat => {
+            const items = GUIDES.filter(g => g.category === cat);
+            if (!items.length) return null;
+            return (
+              <div key={cat}>
+                <h3 className="text-xs font-bold uppercase mb-3" style={{ letterSpacing: "0.08em", color: "var(--in)" }}>{tr(cat)}</h3>
+                <ul className="space-y-2">
+                  {items.map(g => (
+                    <li key={g.path}>
+                      <Link href={tr.href(g.path)} className="font-semibold text-sm" style={{ color: "var(--text)" }}>{tr(g.title)}</Link>
+                      <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr(g.blurb)}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
     </div>
   );

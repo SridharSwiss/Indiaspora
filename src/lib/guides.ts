@@ -72,4 +72,5 @@ export const GUIDES: Guide[] = [
   { path: "/living/emergencies-helplines", title: "Emergency numbers and helplines", blurb: "112, 117, 118, 144, 145, 1414, helplines 143, 147 and 142, and the Embassy emergency line.", category: "Moving & Settling" },
   { path: "/living/marriage-spouse-visa", title: "Marriage and spouse visas", blurb: "Marrying in Switzerland with Indian documents, bringing your spouse, and visas or OCI for a Swiss spouse.", category: "Family & Education" },
   { path: "/business/working-in-switzerland", title: "Working in Switzerland", blurb: "Work permits and quotas, contract rights, salaries from official statistics, and unemployment insurance.", category: "Work & Business" },
+  { path: "/travel/trips-to-india", title: "Trips to India from Switzerland", blurb: "Direct flights from Zurich, e-Visa for family members, OCI, Air Suvidha and Swiss customs on return.", category: "Culture & Events" },
 ];

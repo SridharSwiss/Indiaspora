@@ -8,7 +8,6 @@ import PageHeader from "@/components/ui/PageHeader";
 import { rich } from "@/lib/i18n/rich";
 const networks = [
   { name: "Swiss Indian Chamber of Commerce (SICC)", url: "https://sicc.ch", desc: "Business network connecting Indian and Swiss businesses. Events, trade missions, member directory.", tag: "Chamber" },
-  { name: "TiE Zurich – The Indus Entrepreneurs", url: "https://tie.org/chapter/tie-zurich/", desc: "The Indus Entrepreneurs — mentorship, funding connections, startup events. Strong chapter in Zurich.", tag: "Startups" },
   { name: "Swissnex India", url: "https://swissnex.org/india/", desc: "Swiss government innovation hub bridging Switzerland and India — startup programs, research, and talent exchange.", tag: "Innovation" },
   { name: "NASSCOM Switzerland", url: "https://nasscom.in", desc: "IT industry body with Switzerland chapter for tech professionals", tag: "Tech" },
   { name: "SICC Events & Forums", url: "https://sicc.ch/events", desc: "Annual Swiss-India Business Forums connecting Swiss and Indian business leaders across sectors", tag: "Networking" },
@@ -180,7 +179,6 @@ export default async function BusinessPage() {
               <div>
                 <h3 className="font-semibold text-teal-400 mb-3">{tr("Resources for Indian Entrepreneurs")}</h3>
                 <ul className="space-y-2 text-sm" style={{ color: "var(--text-2)" }}>
-                  <li>{rich(tr("• TiE Zurich — angel network, mentorship (<link/>)"), { link: () => <a href="https://tie.org/chapter/tie-zurich/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">tie.org</a> })}</li>
                   <li>{tr("• SICC — India-Switzerland trade connections")}</li>
                   <li>{rich(tr("• <link/> — Swiss-India innovation bridge"), { link: () => <a href="https://swissnex.org/india/" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">Swissnex India</a> })}</li>
                   <li>{rich(tr("• <link/> — bilateral programme"), { link: () => <a href="https://startupindia.gov.in/content/sih/en/international/india-swiss_startup_bridge.html" target="_blank" rel="noopener noreferrer" className="text-teal-400 hover:text-teal-300 underline">India-Swiss Startup Bridge</a> })}</li>

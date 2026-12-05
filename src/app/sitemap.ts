@@ -67,6 +67,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/living/permits`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.9 },
     { url: `${base}/living/taxes`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.9 },
     { url: `${base}/living/education/zurich`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+    // New guides (Dec 2026)
+    { url: `${base}/living/swiss-citizenship`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/living/nri-india-matters`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/living/sending-money-to-india`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/living/embassy-consulate-services`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/living/emergencies-helplines`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/living/marriage-spouse-visa`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/living/having-a-baby`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/living/death-repatriation`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/living/moving-from-india`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/living/seniors-wellbeing`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/business/working-in-switzerland`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/culture/festival-calendar`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/community/indian-languages-for-kids`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/community/sports-cricket`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
+    { url: `${base}/travel/trips-to-india`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     // Travel
     { url: `${base}/travel`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
     // Other

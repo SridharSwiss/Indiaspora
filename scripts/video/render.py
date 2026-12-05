@@ -22,10 +22,9 @@ def esc(s):
     return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace(",", "\\,").replace("%", "\\%")
 
 def card(path, lines, sub, secs):
-    tf = path + ".txt"
-    open(tf, "w").write("\n".join(lines))
-    vf = (f"[1:v]scale=-1:150[lg];[0:v][lg]overlay=(W-w)/2:120,"
-          f"drawtext=fontfile={SERIF_B}:textfile={tf}:fontcolor={GOLD}:fontsize=52:line_spacing=14:x=(w-text_w)/2:y=330,"
+    y0 = 330 if len(lines) > 1 else 350
+    dt = "".join(f"drawtext=fontfile={SERIF_B}:text='{esc(l)}':fontcolor={GOLD}:fontsize=52:x=(w-text_w)/2:y={y0 + k*68}," for k, l in enumerate(lines))
+    vf = (f"[1:v]scale=-1:150[lg];[0:v][lg]overlay=(W-w)/2:120,{dt}"
           f"drawbox=x=(iw-160)/2:y=ih-170:w=160:h=2:color={GOLD}@0.8:t=fill,"
           f"drawtext=fontfile={SERIF}:text='{esc(sub)}':fontcolor={CREAM}:fontsize=30:x=(w-text_w)/2:y=h-140,"
           f"fade=in:0:12,fade=out:st={secs-0.5}:d=0.5,format=yuv420p")
