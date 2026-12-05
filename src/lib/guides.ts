@@ -1,0 +1,60 @@
+// Central guide registry: drives RelatedGuides, the Guides hub and sitemap dates.
+// category is one of the IA groups; title/blurb are English tr() keys.
+export type Guide = { path: string; title: string; blurb: string; category: string; updated?: string };
+
+export const GUIDE_CATEGORIES = ["Moving & Settling", "Money & Legal", "Family & Education", "Community & Faith", "Food", "Culture & Events", "Work & Business", "Cities"] as const;
+
+export const GUIDES: Guide[] = [
+  // Moving & Settling
+  { path: "/living/first-30-days", title: "First 30 days in Switzerland", blurb: "Registration, insurance, bank, phone and transport in the right order.", category: "Moving & Settling" },
+  { path: "/living/permits", title: "Swiss residence permits", blurb: "L, B, C and G permits, renewals and the C permit after 5 or 10 years.", category: "Moving & Settling" },
+  { path: "/living/housing", title: "Finding a flat", blurb: "Where to search, the rental dossier, deposits and notice periods.", category: "Moving & Settling" },
+  { path: "/living/transport", title: "Public transport", blurb: "Half Fare Travelcard, GA and city passes explained.", category: "Moving & Settling" },
+  { path: "/living/driving-license", title: "Converting an Indian driving licence", blurb: "The 12-month rule, control drive and documents.", category: "Moving & Settling" },
+  { path: "/living/language", title: "Learning German or French", blurb: "Language levels for permits and citizenship, and subsidised courses.", category: "Moving & Settling" },
+  { path: "/living/recycling", title: "Waste and recycling", blurb: "Bag fees, collection days and what goes where.", category: "Moving & Settling" },
+  { path: "/living/welcome", title: "Welcome to Switzerland", blurb: "A friendly overview for newcomers from India.", category: "Moving & Settling" },
+  // Money & Legal
+  { path: "/living/krankenkasse", title: "Health insurance (Krankenkasse)", blurb: "Compulsory cover, deductibles, premium subsidies and switching.", category: "Money & Legal" },
+  { path: "/living/insurance", title: "Insurance overview", blurb: "What is compulsory and what is worth having.", category: "Money & Legal" },
+  { path: "/living/taxes", title: "Swiss taxes", blurb: "Tax at source, ordinary assessment and the India–Switzerland treaty.", category: "Money & Legal" },
+  { path: "/living/pension", title: "Pensions: AHV, BVG and pillar 3a", blurb: "The three pillars, contributions and refunds when leaving.", category: "Money & Legal" },
+  { path: "/living/banking", title: "Banking and sending money", blurb: "Opening an account and transferring money to India.", category: "Money & Legal" },
+  { path: "/living/legal", title: "Legal help and citizenship", blurb: "Naturalisation, conciliation and where to get legal advice.", category: "Money & Legal" },
+  { path: "/living/indian-passport-renewal-switzerland", title: "Indian passport renewal", blurb: "Documents, fees and VFS appointments in Bern and Geneva.", category: "Money & Legal" },
+  // Family & Education
+  { path: "/living/family", title: "Family life", blurb: "Childcare, allowances, parental leave and birth registration.", category: "Family & Education" },
+  { path: "/living/education", title: "Swiss school system", blurb: "From Kindergarten to Gymnasium or apprenticeship.", category: "Family & Education" },
+  { path: "/living/education/zurich", title: "Schools in Zurich", blurb: "How the Zurich school system works for Indian families.", category: "Family & Education" },
+  { path: "/living/parents-visiting", title: "Parents visiting", blurb: "Schengen visa, invitation letter and travel insurance.", category: "Family & Education" },
+  { path: "/living/healthcare", title: "Healthcare", blurb: "Finding a GP, emergencies and Indian-speaking doctors.", category: "Family & Education" },
+  // Community & Faith
+  { path: "/community/associations", title: "Indian associations", blurb: "Regional, language, professional and student groups.", category: "Community & Faith" },
+  { path: "/community/spiritual", title: "Temples and spiritual centres", blurb: "Hindu temples, gurdwaras and meditation centres.", category: "Community & Faith" },
+  { path: "/community/students", title: "Indian students", blurb: "Student associations at Swiss universities.", category: "Community & Faith" },
+  { path: "/community/women", title: "Women's networks", blurb: "Professional, support and community groups.", category: "Community & Faith" },
+  // Food
+  { path: "/food/restaurants", title: "Indian restaurants", blurb: "Verified Indian restaurants by city.", category: "Food" },
+  { path: "/food/grocery", title: "Indian grocery stores", blurb: "Shops by city with Maps links, plus online delivery.", category: "Food" },
+  { path: "/food/supermarket", title: "Swiss supermarket guide", blurb: "Indian equivalents at Migros, Coop and others.", category: "Food" },
+  { path: "/food/catering", title: "Indian catering", blurb: "Caterers for parties, weddings and Diwali.", category: "Food" },
+  { path: "/food/cooking", title: "Indian cooking classes", blurb: "Classes and workshops across Switzerland.", category: "Food" },
+  // Culture & Events
+  { path: "/events", title: "Upcoming events", blurb: "Festivals, cultural evenings and networking across Switzerland.", category: "Culture & Events" },
+  { path: "/culture/festivals", title: "Indian festivals in Switzerland", blurb: "Diwali, Navratri, Durga Puja, Holi and more.", category: "Culture & Events" },
+  { path: "/culture/arts", title: "Dance and music", blurb: "Bharatanatyam, Bollywood dance and music schools.", category: "Culture & Events" },
+  { path: "/culture/cinema", title: "Indian cinema", blurb: "Screenings, venues and streaming.", category: "Culture & Events" },
+  { path: "/culture/fashion", title: "Indian fashion", blurb: "Sarees, jewellery and ethnic wear in Switzerland.", category: "Culture & Events" },
+  { path: "/travel", title: "Day trips in Switzerland", blurb: "Mountains, lakes and tips for visiting parents.", category: "Culture & Events" },
+  // Work & Business
+  { path: "/business/jobs", title: "Jobs and careers", blurb: "Job portals, sectors, salaries and work permits.", category: "Work & Business" },
+  { path: "/business/networking", title: "Business networking", blurb: "SICC, TiE and professional networks.", category: "Work & Business" },
+  { path: "/business/startups", title: "Indian-founded startups", blurb: "Startup hubs and founders in Switzerland.", category: "Work & Business" },
+  { path: "/business/services", title: "Professional services", blurb: "Advisers who serve the Indian community.", category: "Work & Business" },
+  // Cities
+  { path: "/cities/zurich", title: "Indians in Zurich", blurb: "Community, temples, food and events in Zurich.", category: "Cities" },
+  { path: "/cities/geneva", title: "Indians in Geneva", blurb: "International Geneva, community and careers.", category: "Cities" },
+  { path: "/cities/basel", title: "Indians in Basel", blurb: "Pharma city life, community and food.", category: "Cities" },
+  { path: "/cities/bern", title: "Indians in Bern", blurb: "The capital, the Embassy and community life.", category: "Cities" },
+  { path: "/cities/lausanne", title: "Indians in Lausanne", blurb: "EPFL, Vaud and the community on Lake Geneva.", category: "Cities" },
+];

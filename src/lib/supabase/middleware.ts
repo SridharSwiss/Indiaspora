@@ -45,15 +45,12 @@ export async function updateSession(request: NextRequest) {
     }
   }
 
-  // Members-only sub-pages: signed-out visitors (and search engines) get an open SEO summary
-  // rendered by app/(pages)/gated-preview (a rewrite, so the full page is never sent); members get the full page. SEO target pages stay fully open.
-  const GATED_ROOTS = ["/community", "/living", "/food", "/business", "/culture", "/events", "/cities", "/resources"];
-  const FULLY_PUBLIC = [
-    "/food/grocery", "/food/zurich", "/food/geneva", "/food/basel", "/food/bern", "/food/lausanne",
-    "/living/indian-passport-renewal-switzerland", "/cities/zurich",
-  ];
+  // Guides and directories are public (search engines and AI assistants can read them).
+  // Only member tools stay behind login; signed-out visitors get the open summary at /gated-preview.
+  const MEMBERS_ONLY = ["/community/hub", "/events/submit"];
+  const FULLY_PUBLIC: string[] = [];
   const path = pathname.replace(/\/$/, "");
-  const isSubPage = GATED_ROOTS.some(root => path.startsWith(root + "/"));
+  const isSubPage = MEMBERS_ONLY.some(p => path === p || path.startsWith(p + "/"));
   if (isSubPage && !user && !FULLY_PUBLIC.includes(path) && process.env.I18N_EXTRACT !== "1") {
     const url = request.nextUrl.clone();
     url.pathname = "/gated-preview";
