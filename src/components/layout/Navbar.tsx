@@ -168,6 +168,9 @@ export default function Navbar() {
   const NAV_ICONS: Record<string, React.ReactNode> = {
     Community: <Users size={16} />,
     Living:    <Home size={16} />,
+    Guides:    <Home size={16} />,
+    Work:      <Briefcase size={16} />,
+    "Events & Culture": <CalendarDays size={16} />,
     Food:      <UtensilsCrossed size={16} />,
     Business:  <Briefcase size={16} />,
     Culture:   <Palette size={16} />,
@@ -376,8 +379,9 @@ export default function Navbar() {
                       style={{
                         position: "absolute",
                         top: "calc(100% + 4px)",
-                        left: "50%",
-                        transform: "translateX(-50%)",
+                        ...(item.children.some(c => c.group)
+                          ? { left: 0, transform: "none", maxWidth: "calc(100vw - 32px)" }
+                          : { left: "50%", transform: "translateX(-50%)" }),
                         minWidth: 200,
                         zIndex: 60,
                         paddingTop: 8,
@@ -389,18 +393,29 @@ export default function Navbar() {
                         borderRadius: 2, padding: 8,
                         boxShadow: "0 8px 32px rgba(0,0,0,0.10)",
                       }}>
-                        {item.children.map((child) => {
-                          const childActive = pathname === child.href || pathname.startsWith(child.href + "/");
+                        {(() => {
+                          const kids = item.children!;
+                          const groups = [...new Set(kids.map(c => c.group).filter(Boolean))] as string[];
+                          const link = (child: (typeof kids)[number]) => {
+                            const childActive = pathname === child.href || pathname.startsWith(child.href + "/");
+                            return (
+                              <Link key={child.href + child.label} href={href(child.href)} className={`nav-child-link${childActive ? " active" : ""}`}>
+                                {tr(child.label)}
+                              </Link>
+                            );
+                          };
+                          if (!groups.length) return kids.map(link);
                           return (
-                            <Link
-                              key={child.label}
-                              href={href(child.href)}
-                              className={`nav-child-link${childActive ? " active" : ""}`}
-                            >
-                              {tr(child.label)}
-                            </Link>
+                            <div className="nav-mega" style={{ display: "grid", gridTemplateColumns: `repeat(${groups.length}, minmax(180px, 1fr))`, gap: "4px 12px" }}>
+                              {groups.map(g => (
+                                <div key={g}>
+                                  <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--in)", padding: "8px 12px 4px" }}>{tr(g)}</p>
+                                  {kids.filter(c => c.group === g).map(link)}
+                                </div>
+                              ))}
+                            </div>
                           );
-                        })}
+                        })()}
                       </div>
                     </div>
                   )}
@@ -725,11 +740,14 @@ export default function Navbar() {
                         paddingLeft: 10,
                       }}>
                         <div className="mn-sub-grid">
-                          {item.children.map((child) => {
+                          {item.children.map((child, i, arr) => {
+                            const heading = child.group && child.group !== arr[i - 1]?.group
+                              ? <p key={"g-" + child.group} style={{ gridColumn: "1 / -1", fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--in)", margin: i ? "8px 0 2px" : "0 0 2px" }}>{tr(child.group)}</p>
+                              : null;
                             const childActive = pathname === child.href || pathname.startsWith(child.href + "/");
-                            return (
+                            return [heading,
                               <Link
-                                key={child.label}
+                                key={child.href + child.label}
                                 href={href(child.href)}
                                 onClick={() => setIsOpen(false)}
                                 className="mn-sub-link"
@@ -740,8 +758,7 @@ export default function Navbar() {
                                 }}
                               >
                                 {tr(child.label)}
-                              </Link>
-                            );
+                              </Link>];
                           })}
                         </div>
                       </div>
