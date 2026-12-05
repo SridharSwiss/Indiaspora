@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Swiss-Indian Daily Life Hub: Permits & Errands"),
   description: tr("Interactive guide for Indians in Switzerland: permits, groceries, driving license, parents visiting, taxes, and daily life errands by canton."),
   keywords: ["Indians in Switzerland daily life", "register Gemeinde Switzerland Indian", "Kontrollfahrt Indian driving license", "Zürisack guide Indians", "Indian grocery Switzerland decoder", "parents visiting Switzerland Schengen visa", "Indian expat Switzerland guide", "Swiss B permit C permit guide", "Pillar 3a Indians Switzerland", "OCI renewal VFS Zurich"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Swiss-Indian Daily Life Hub"),
     description: tr("Interactive guide for Indians in Switzerland: permits, groceries, driving license, parents visiting, taxes, and daily life errands by canton."),
   },

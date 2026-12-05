@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: tr("Exchange your Indian licence within 12 months: one-attempt control drive, eye test, documents and fees in Zurich, Geneva, Basel, Bern and Vaud."),
     keywords: ["convert Indian driving license Switzerland", "Kontrollfahrt", "course de contrôle", "Indian license exchange Zurich", "échange permis Genève", "Führerausweis umtauschen"],
     alternates: await seoAlternates("/living/driving-license"),
-    openGraph: {
+    openGraph: { images: ["/opengraph-image.jpg"],
       title: tr("Convert an Indian Driving Licence in Switzerland"),
       description: tr("12-month deadline, one-attempt control drive, documents and fees by canton."),
     },

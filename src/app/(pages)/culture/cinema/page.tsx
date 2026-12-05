@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: await seoAlternates("/culture/cinema"),
   title: tr("Indian Cinema & Entertainment in Switzerland"),
   description: tr("Watch Bollywood and Indian regional films in Switzerland — screenings, film festivals, streaming platforms, and community events."),
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Cinema & Entertainment in Switzerland"),
     description: tr("Watch Bollywood and Indian regional films in Switzerland — screenings, film festivals, streaming platforms, and community events."),
   },

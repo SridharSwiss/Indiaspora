@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: tr("Language levels for the C permit and Swiss citizenship, the fide test and fees, and subsidised German and French courses in Zurich, Basel, Geneva and Bern."),
     keywords: ["language requirement C permit Switzerland", "fide test", "A2 B1 Swiss citizenship", "subsidised German course Zurich", "French course Geneva integration", "Swiss German vs Standard German"],
     alternates: await seoAlternates("/living/language"),
-    openGraph: {
+    openGraph: { images: ["/opengraph-image.jpg"],
       title: tr("Language Requirements & Integration Courses in Switzerland"),
       description: tr("C permit and naturalisation language levels, the fide test and subsidised courses by canton."),
     },

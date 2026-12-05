@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Hindu Temples & Pandits in Switzerland"),
   description: tr("Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland."),
   keywords: ["Hindu temples Switzerland", "pandit Switzerland", "Hindu priest Switzerland", "Gruhapravesha Switzerland", "puja ceremony Zurich", "Satyanarayan puja Switzerland", "Hindu priest Zurich", "Gurdwara Switzerland", "Gurdwara Langenthal", "ISKCON Zurich Sunday feast", "Hindu temple Bern", "Hindu temple Lucerne", "Sivananda yoga Geneva"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Hindu Temples & Pandits in Switzerland"),
     description: tr("Hindu temples, pandit services for Gruhapravesha, Satyanarayan Puja and rituals, yoga ashrams, and satsang groups across Switzerland."),
   },

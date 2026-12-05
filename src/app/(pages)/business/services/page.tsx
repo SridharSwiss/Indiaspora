@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: await seoAlternates("/business/services"),
   title: tr("Professional Services for Indians in Switzerland"),
   description: tr("Find Indian-background lawyers, accountants, relocation consultants, and financial advisors in Switzerland."),
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Professional Services for Indians in Switzerland"),
     description: tr("Find Indian-background lawyers, accountants, relocation consultants, and financial advisors in Switzerland."),
   },

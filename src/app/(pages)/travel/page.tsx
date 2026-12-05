@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     "Swiss rail pass Indians",
     "Lindt Home of Chocolate tour",
   ],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Switzerland Travel Guide for Indians | Indiaspora"),
     description:
       tr("Curated day trips and Alpine excursions from all Swiss hub cities — with senior mobility notes, Indian food stops, and official pass advice."),

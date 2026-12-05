@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: tr("How rubbish works in Zurich, Basel, Bern, Geneva and Lausanne: official fee bags (Züri-Sack, Bebbi-Sagg), what goes where, recycling points and waste apps."),
     keywords: ["Züri-Sack", "Bebbi-Sagg price", "recycling Switzerland", "taxe au sac Lausanne", "waste Geneva", "recycling Zurich Indians"],
     alternates: await seoAlternates("/living/recycling"),
-    openGraph: {
+    openGraph: { images: ["/opengraph-image.jpg"],
       title: tr("Waste & Recycling in Switzerland"),
       description: tr("Fee bags, sorting and recycling points in Zurich, Basel, Bern, Geneva and Lausanne."),
     },

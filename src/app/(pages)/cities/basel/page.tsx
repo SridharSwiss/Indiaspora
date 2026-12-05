@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indians in Basel — Community & Pharma Jobs Guide"),
   description: tr("Guide for Indians in Basel — pharma jobs Basel (Novartis, Roche), Indian community, InBa festival, registration, transport, and emergency contacts."),
   keywords: ["Indians in Basel", "Indian community Basel", "pharma jobs Basel", "Indian professionals Basel", "Novartis Roche Indian employees", "InBa Basel"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indians in Basel — Community & Pharma Jobs Guide"),
     description: tr("Guide for Indians in Basel — pharma jobs Basel (Novartis, Roche), Indian community, InBa festival, registration, transport, and emergency contacts."),
     type: "website",

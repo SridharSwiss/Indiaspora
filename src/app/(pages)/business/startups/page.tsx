@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: await seoAlternates("/business/startups"),
   title: tr("Indian Startups & Entrepreneurship in Switzerland"),
   description: tr("Swiss startup ecosystem for Indian entrepreneurs — incubators, investors, visa options, and India-Switzerland bridge programmes."),
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Startups & Entrepreneurship in Switzerland"),
     description: tr("Swiss startup ecosystem for Indian entrepreneurs — incubators, investors, visa options, and India-Switzerland bridge programmes."),
   },

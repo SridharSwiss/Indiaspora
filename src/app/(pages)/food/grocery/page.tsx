@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   description: tr("Indian grocery stores near you in Zurich, Geneva, Basel, Bern, Lausanne and Winterthur: addresses, Maps links, what each sells, plus online delivery."),
   keywords: ["indian grocery near me", "indian grocery", "indian grocery switzerland", "indischer laden", "épicerie indienne", "indian grocery zurich", "indian grocery geneva", "indian grocery basel", "indian grocery bern", "indian grocery lausanne"],
   alternates: await seoAlternates("/food/grocery"),
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Grocery Stores in Switzerland | Indiaspora"),
     description: tr("Indian grocery shops by city with addresses, Maps links and online delivery options."),
   },

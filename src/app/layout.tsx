@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
     "Swiss Indian portal",
     "Indian community hub Switzerland",
   ],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indiaspora: Indian Community in Switzerland"),
     description: tr("Your guide to Indian community life in Switzerland"),
     type: "website",
@@ -56,7 +56,7 @@ export async function generateMetadata(): Promise<Metadata> {
     siteName: "Indiaspora",
     url: "https://www.indiaspora.ch",
   },
-  twitter: {
+  twitter: { images: ["/twitter-image.jpg"],
     card: "summary_large_image",
     title: tr("Indiaspora: Indian Community in Switzerland"),
     description: tr("Your guide to Indian community life in Switzerland"),

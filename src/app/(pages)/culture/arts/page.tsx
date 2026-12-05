@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Bharatanatyam & Bollywood Dance in Switzerland"),
   description: tr("Bharatanatyam and Bollywood dance classes for kids and adults in Zurich, Zug, Uster, Basel, Geneva and Lausanne, plus Carnatic music, tabla and sitar."),
   keywords: ["Bharatanatyam classes Zurich", "Bollywood dance classes kids Switzerland", "Indian dance school Zurich", "Bharatanatyam Uster", "Bollywood dance Zug", "Indian classical dance Switzerland", "Carnatic music Switzerland", "tabla classes Zurich", "Indian music school Switzerland"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Bharatanatyam & Bollywood Dance Classes in Switzerland"),
     description: tr("Find Bharatanatyam and Bollywood dance classes for kids and adults in Zurich, Zug, Uster, Basel and Geneva."),
   },

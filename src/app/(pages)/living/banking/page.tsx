@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "Swiss banking guide Indian expat",
     ] as string[],
     alternates: await seoAlternates("/living/banking"),
-    openGraph: {
+    openGraph: { images: ["/opengraph-image.jpg"],
       title: tr("Swiss Bank Account & Pillar 3a for Indians"),
       description: tr("How to open a Swiss bank account, send money to India, and use Pillar 3a — with official 2026/2027 limits."),
     },

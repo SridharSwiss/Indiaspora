@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Welcome to Switzerland — First Steps for Indians"),
     description: tr("Arriving in Switzerland from India? Register at your commune within 14 days, get health insurance within 3 months, open a bank account, SIM card and transport pass."),
     alternates: await seoAlternates("/living/welcome"),
-    openGraph: {
+    openGraph: { images: ["/opengraph-image.jpg"],
       title: tr("Welcome to Switzerland — First Steps for Indians"),
       description: tr("Step-by-step arrival guide: commune registration, health insurance, bank account, SIM card, transport and the Indian Embassy."),
     },

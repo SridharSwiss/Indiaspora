@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: tr("Step-by-step guide for Indians moving to Switzerland: permits, the first 30 days, finding a flat, insurance, schools, banking, taxes and pensions."),
     keywords: ["moving to Switzerland from India", "living in Switzerland guide", "Indian expat Switzerland", "find apartment Switzerland", "health insurance Switzerland", "household insurance Switzerland", "schools in Switzerland for expats", "first steps Switzerland"],
     alternates: await seoAlternates("/living"),
-    openGraph: {
+    openGraph: { images: ["/opengraph-image.jpg"],
       title: tr("Moving to Switzerland from India: Living Guide"),
       description: tr("Permits, housing, insurance, family and schools, banking, taxes: every step of moving to Switzerland."),
     },

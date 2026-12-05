@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indians in Bern — Community Guide"),
   description:
     "Complete guide for Indians in Bern — registration, utilities, transport, Indian Embassy, federal employment, hospitals, UNESCO Old Town, and emergency contacts.",
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indians in Bern — Community Guide | Indiaspora"),
     description:
       "Complete guide for Indians in Bern — registration, utilities, transport, Indian Embassy, federal employment, hospitals, UNESCO Old Town, and emergency contacts.",

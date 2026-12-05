@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indian Restaurants in Switzerland: City Guide"),
   description: tr("Find Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne and beyond: South Indian, lunch buffets and vegetarian dining, with 60+ verified listings."),
   keywords: ["South Indian restaurant Zurich", "Indian lunch buffet Basel", "vegetarian Indian restaurant Switzerland", "Indian restaurant near Zurich HB", "best Indian restaurant Zurich"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Restaurants in Switzerland | Indiaspora"),
     description: tr("Find Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne and beyond: South Indian, lunch buffets and vegetarian dining, with 60+ verified listings."),
   },

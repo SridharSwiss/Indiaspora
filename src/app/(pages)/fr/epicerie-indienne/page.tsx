@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Trouvez une épicerie indienne près de chez vous à Genève, Lausanne, Berne, Bâle et Zurich : adresse, lien Google Maps, produits et boutiques en ligne.",
   keywords: ["épicerie indienne", "épicerie indienne genève", "épicerie indienne lausanne", "magasin indien suisse", "produits indiens suisse"],
   alternates: { canonical: "https://www.indiaspora.ch/fr/epicerie-indienne", languages: { en: "https://www.indiaspora.ch/food/grocery", "de-CH": "https://www.indiaspora.ch/de/indischer-laden", "fr-CH": "https://www.indiaspora.ch/fr/epicerie-indienne", "x-default": "https://www.indiaspora.ch/food/grocery" } },
-  openGraph: { locale: "fr_CH", title: "Épicerie indienne en Suisse | Indiaspora", description: "Épiceries indiennes par ville, avec adresses et liens Maps." },
+  openGraph: { images: ["/opengraph-image.jpg"], locale: "fr_CH", title: "Épicerie indienne en Suisse | Indiaspora", description: "Épiceries indiennes par ville, avec adresses et liens Maps." },
 };
 
 export default function EpicerieIndienne() {

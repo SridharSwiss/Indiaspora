@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indian Festivals in Switzerland: Diwali, Navratri"),
   description: tr("Indian festivals in Switzerland 2026: Diwali in Zurich, Navratri Garba, SwissPuja Durga Puja, Holi in Lausanne and Pongal, with dates, venues and tickets."),
   keywords: ["Diwali Zurich 2026", "Navratri Garba Switzerland", "Durga Puja Switzerland 2026", "Indian festival calendar Switzerland 2026", "Holi party Lausanne", "Diwali celebration Zurich tickets", "Navratri Dandiya Geneva", "SwissPuja Durga Puja schedule"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Diwali Zurich, Navratri & Indian Festivals 2026"),
     description: tr("Diwali Zurich 2026, Navratri Garba night, SwissPuja Durga Puja, Holi Lausanne — dates, venues, and event info for the Swiss Indian community."),
   },

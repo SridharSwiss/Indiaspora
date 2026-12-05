@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Indischer Laden in Ihrer Nähe: indische Lebensmittelgeschäfte in Zürich, Basel, Bern, Genf und Lausanne mit Adresse, Maps-Link, Sortiment und Online-Shops.",
   keywords: ["indischer laden", "indischer laden zürich", "indischer laden basel", "indischer laden bern", "indische lebensmittel schweiz", "indischer supermarkt"],
   alternates: { canonical: "https://www.indiaspora.ch/de/indischer-laden", languages: { en: "https://www.indiaspora.ch/food/grocery", "de-CH": "https://www.indiaspora.ch/de/indischer-laden", "fr-CH": "https://www.indiaspora.ch/fr/epicerie-indienne", "x-default": "https://www.indiaspora.ch/food/grocery" } },
-  openGraph: { locale: "de_CH", title: "Indischer Laden in der Schweiz | Indiaspora", description: "Indische Lebensmittelgeschäfte nach Stadt, mit Adressen und Maps-Links." },
+  openGraph: { images: ["/opengraph-image.jpg"], locale: "de_CH", title: "Indischer Laden in der Schweiz | Indiaspora", description: "Indische Lebensmittelgeschäfte nach Stadt, mit Adressen und Maps-Links." },
 };
 
 export default function IndischerLaden() {

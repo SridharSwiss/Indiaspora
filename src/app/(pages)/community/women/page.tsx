@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: await seoAlternates("/community/women"),
   title: tr("Women's Network in Switzerland"),
   description: tr("Women's networks in Switzerland: professional and expat groups, equality offices, NGO support, entrepreneurship, mentorship and women in tech."),
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Women's Network in Switzerland"),
     description: tr("Women's networks in Switzerland: professional and expat groups, equality offices, NGO support, entrepreneurship, mentorship and women in tech."),
   },

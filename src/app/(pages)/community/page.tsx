@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indian Community & Associations in Switzerland"),
   description: tr("Find the Indian community in Switzerland: associations, temples, student groups and women's networks, including IAGZ, SICC, IAG Geneva and TeluguSwiss."),
   keywords: ["Indian community Switzerland", "Indians in Switzerland", "Indian associations Switzerland", "Indian organisations Zurich", "IAGZ", "SICC Switzerland", "Indian expat community Switzerland"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Community in Switzerland"),
     description: tr("Indian associations, temples, student groups, and women's networks across Switzerland."),
   },

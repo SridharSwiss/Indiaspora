@@ -23,8 +23,12 @@ function handle(file) {
   const parts = route.split("/").filter(Boolean);
   if (parts.length < 2 || !GATED.includes(parts[0]) || route.includes("[")) return;
   const src = readFileSync(file, "utf8");
-  const mi = Math.max(0, src.search(/generateMetadata|export const metadata/));
-  const meta = src.slice(mi, mi + 3000);
+  // Metadata may live in the page or, for client pages, in a sibling layout.tsx
+  const layoutFile = file.replace(/page\.tsx$/, "layout.tsx");
+  let metaSrc = src;
+  if (!/generateMetadata|export const metadata/.test(src)) { try { metaSrc = readFileSync(layoutFile, "utf8"); } catch { /* none */ } }
+  const mi = Math.max(0, metaSrc.search(/generateMetadata|export const metadata/));
+  const meta = metaSrc.slice(mi, mi + 3000);
   const R = (pre) => new RegExp(pre + "(?:\\{?\\s*tr\\(\\s*)?" + Q);
   const title = str(meta, R("title:\\s*")) ?? str(src, R("PageHeader[\\s\\S]*?\\btitle="));
   const description = str(meta, R("description:\\s*")) ?? str(src, R("\\bsubtitle="));

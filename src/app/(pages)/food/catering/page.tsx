@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indian Catering in Switzerland: Parties & Events"),
   description: tr("Indian catering in Switzerland for birthdays, weddings, Diwali and corporate events, plus tiffin delivery in Zurich, Geneva, Basel, Bern and Zug."),
   keywords: ["Indian catering Zurich", "Indian catering birthday party Zurich", "Indian wedding catering Switzerland", "Indian food for party Zurich", "tiffin delivery Zurich", "Indian home chef Zurich", "Indian caterer Basel", "Indian food delivery Switzerland"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Catering for Parties & Events in Switzerland"),
     description: tr("Indian catering for birthday parties, weddings, Diwali events, and daily tiffin in Zurich, Geneva, Basel and Bern."),
   },

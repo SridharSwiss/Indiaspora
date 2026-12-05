@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
       "health insurance premiums 2027 Switzerland",
       "health insurance franchise Switzerland expat",
     ] as string[],
-    openGraph: {
+    openGraph: { images: ["/opengraph-image.jpg"],
       title: tr("Best Health Insurance Switzerland for Indian Expat Families"),
       description: tr("Compare the best Krankenkasse (health insurance) options in Switzerland for Indian expat families in Zurich — franchise levels, insurer ratings, family plans, and how to switch."),
     },

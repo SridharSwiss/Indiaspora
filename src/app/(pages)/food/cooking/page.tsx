@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: await seoAlternates("/food/cooking"),
   title: tr("Indian Cooking Classes in Switzerland"),
   description: tr("Learn regional Indian cooking — classes, workshops, community events, and YouTube resources."),
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Cooking Classes in Switzerland"),
     description: tr("Learn regional Indian cooking — classes, workshops, community events, and YouTube resources."),
   },

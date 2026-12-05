@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indian Students in Switzerland: ETH & EPFL Guide"),
   description: tr("Guide for Indian students in Switzerland — InSAZ ETH Zurich, EPFL Indian students, Swiss student visa blocked account, scholarships, and cost of living tips."),
   keywords: ["Indian students Switzerland", "InSAZ ETH Zurich", "EPFL Indian students", "Swiss student visa blocked account", "Indian student association Switzerland", "cost of living Lausanne EPFL Indian student"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Students in Switzerland: ETH & EPFL Guide"),
     description: tr("Guide for Indian students in Switzerland — InSAZ ETH Zurich, EPFL Indian students, Swiss student visa blocked account, scholarships, and cost of living tips."),
   },

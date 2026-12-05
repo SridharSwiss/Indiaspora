@@ -11,7 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indian Business Networking in Switzerland"),
   description: tr("Meet Indian professionals through SICC, TiE Zurich and Geneva networking groups, with India–Switzerland TEPA trade resources and bilateral business events."),
   keywords: ["India Switzerland TEPA trade agreement", "SICC Swiss Indian Chamber of Commerce", "TiE Zurich", "Indian professional networking Geneva", "Indian business networking Switzerland"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Business Networking in Switzerland"),
     description: tr("Meet Indian professionals through SICC, TiE Zurich and Geneva networking groups, with India–Switzerland TEPA trade resources and bilateral business events."),
   },

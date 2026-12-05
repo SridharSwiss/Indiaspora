@@ -23,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description: tr("Schengen visa for Indian parents: VFS application, the 90/180-day rule, host guarantee (Verpflichtungserklärung), EUR 30,000 insurance and extensions."),
     keywords: ["Indian parents visiting Switzerland", "Schengen visa parents India", "Verpflichtungserklärung Zurich", "visitor insurance Switzerland 30000", "VFS Switzerland India", "extend Schengen visa Switzerland"],
     alternates: await seoAlternates("/living/parents-visiting"),
-    openGraph: {
+    openGraph: { images: ["/opengraph-image.jpg"],
       title: tr("Indian Parents Visiting Switzerland: Schengen Visa Guide"),
       description: tr("VFS application, host guarantee, insurance, 90/180 rule and extensions."),
     },

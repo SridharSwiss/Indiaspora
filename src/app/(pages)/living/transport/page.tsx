@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: tr("Public Transport in Switzerland for Indians"),
     description: tr("Swiss public transport for Indians: Half Fare Travelcard CHF 190, GA CHF 3,995 (higher from 13 Dec 2026), city networks and driving with an Indian licence."),
     alternates: await seoAlternates("/living/transport"),
-    openGraph: {
+    openGraph: { images: ["/opengraph-image.jpg"],
       title: tr("Public Transport in Switzerland for Indians"),
       description: tr("Half Fare Travelcard, GA, city networks and driving with an Indian licence."),
     },

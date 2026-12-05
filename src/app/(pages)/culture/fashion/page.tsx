@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: await seoAlternates("/culture/fashion"),
   title: tr("Indian Fashion & Boutiques in Switzerland"),
   description: tr("Find Indian sarees, lehengas, designer wear, and jewellery in Switzerland — physical boutiques and online options."),
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Fashion & Boutiques in Switzerland"),
     description: tr("Find Indian sarees, lehengas, designer wear, and jewellery in Switzerland — physical boutiques and online options."),
   },

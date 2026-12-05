@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indians in Lausanne: EPFL & Community Guide"),
   description: tr("Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources."),
   keywords: ["Indians in Lausanne", "EPFL Indian students", "cost of living Lausanne", "Indian students EPFL", "Swiss student visa blocked account", "YUVA EPFL"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indians in Lausanne: EPFL & Community Guide"),
     description: tr("Guide for Indians in Lausanne — EPFL Indian students, cost of living Lausanne, YUVA association, Swiss student visa, blocked account, and community resources."),
   },

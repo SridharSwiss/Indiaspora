@@ -359,9 +359,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/education/zurich": {
-    "title": "Zurich Education Navigator",
+    "title": "School System in Zurich: A Guide for Indian Families",
     "heading": "Zurich Education Navigator",
-    "description": "A strategic guide to the Zurich cantonal education system — from kindergarten to PhD. Master the pathways, understand permeability, and make informed decisions for your family.",
+    "description": "How Zurich schools work for Indian families: Kindergarten to secondary school, Gymnasium, apprenticeships, German support and international schools.",
     "subtitle": "A strategic guide to the Zurich cantonal education system — from kindergarten to PhD. Master the pathways, understand permeability, and make informed decisions for your family.",
     "heroImage": "/images/heroes/living-education-zurich.webp",
     "sections": [
@@ -521,9 +521,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/pension": {
-    "title": "Tax on the payout",
+    "title": "Swiss Pension System Explained: AHV, Pension Fund and Pillar 3a (2027)",
     "heading": "Tax on the payout",
-    "description": "The three-pillar system explained — state pension (AHV), occupational pension (BVG), and private savings (Pillar 3). Your complete guide as an Indian in Switzerland.",
+    "description": "The three Swiss pension pillars for Indians in Switzerland: AHV contributions, BVG pension fund thresholds, pillar 3a limits for 2026 and 2027, and refunds or withdrawals when leaving.",
     "subtitle": "The three-pillar system explained — state pension (AHV), occupational pension (BVG), and private savings (Pillar 3). Your complete guide as an Indian in Switzerland.",
     "heroImage": "/images/heroes/living-pension.webp",
     "sections": [

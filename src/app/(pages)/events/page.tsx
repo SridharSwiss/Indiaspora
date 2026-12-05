@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   title: tr("Indian Community Events in Switzerland"),
   description: tr("Upcoming Indian events in Switzerland: Diwali in Zurich, Navratri Garba, Durga Puja, SICC networking evenings and festivals in Geneva, Basel and Bern."),
   keywords: ["Indian events Switzerland 2026", "Diwali events Zurich 2026", "Navratri Switzerland", "Indian cultural events Zurich", "Durga Puja Switzerland", "Indian festival events Switzerland", "SICC events", "IAGZ events Zurich"],
-  openGraph: {
+  openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Community Events Switzerland 2026"),
     description: tr("Diwali, Navratri Garba, Durga Puja, and Indian cultural events across Zurich, Geneva, Basel and Bern."),
   },
