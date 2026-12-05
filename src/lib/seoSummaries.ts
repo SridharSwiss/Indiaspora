@@ -521,9 +521,9 @@ export const SEO_SUMMARIES: Record<string, SeoSummary> = {
     ]
   },
   "/living/pension": {
-    "title": "Swiss Pension System Explained: AHV, Pension Fund and Pillar 3a (2027)",
+    "title": "Swiss Pensions for Indians: AHV, BVG & Pillar 3a",
     "heading": "Tax on the payout",
-    "description": "The three Swiss pension pillars for Indians in Switzerland: AHV contributions, BVG pension fund thresholds, pillar 3a limits for 2026 and 2027, and refunds or withdrawals when leaving.",
+    "description": "The three Swiss pension pillars for Indians: AHV contributions, BVG pension fund, pillar 3a limits for 2026 and 2027, and refunds when leaving Switzerland.",
     "subtitle": "The three-pillar system explained — state pension (AHV), occupational pension (BVG), and private savings (Pillar 3). Your complete guide as an Indian in Switzerland.",
     "heroImage": "/images/heroes/living-pension.webp",
     "sections": [
