@@ -68,4 +68,8 @@ export const GUIDES: Guide[] = [
   { path: "/living/death-repatriation", title: "Death and repatriation to India", blurb: "Reporting a death, cremation, Embassy registration and sending the body or ashes to India.", category: "Family & Education" },
   { path: "/living/moving-from-india", title: "Moving from India: checklist", blurb: "Permit and D visa, apostilled documents, duty-free shipping, pets, medicines and first steps.", category: "Moving & Settling" },
   { path: "/living/seniors-wellbeing", title: "Seniors and wellbeing", blurb: "Visiting parents, AHV basics, mental health care, helplines and community.", category: "Family & Education" },
+  { path: "/living/embassy-consulate-services", title: "Embassy of India Bern and Consulate Geneva", blurb: "Which office covers you, VFS Bern, and fees for passport, OCI, visa, PCC and attestations.", category: "Money & Legal" },
+  { path: "/living/emergencies-helplines", title: "Emergency numbers and helplines", blurb: "112, 117, 118, 144, 145, 1414, helplines 143, 147 and 142, and the Embassy emergency line.", category: "Moving & Settling" },
+  { path: "/living/marriage-spouse-visa", title: "Marriage and spouse visas", blurb: "Marrying in Switzerland with Indian documents, bringing your spouse, and visas or OCI for a Swiss spouse.", category: "Family & Education" },
+  { path: "/business/working-in-switzerland", title: "Working in Switzerland", blurb: "Work permits and quotas, contract rights, salaries from official statistics, and unemployment insurance.", category: "Work & Business" },
 ];

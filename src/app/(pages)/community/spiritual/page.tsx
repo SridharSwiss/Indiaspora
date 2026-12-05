@@ -1,6 +1,8 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
@@ -98,6 +100,15 @@ export default async function SpiritualPage() {
         heroImagePosition="center 25%"
         breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Temples & Spiritual") }]}
       />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-6">
+        <p style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{tr("There are Hindu temples in and around Zurich, Bern and Lucerne, a Krishna (ISKCON) temple in central Zurich, and gurdwaras for the Sikh community. Most welcome visitors; take off your shoes and check each temple's timings before you go.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+            { text: "The Krishna temple at Bergstrasse 54, Zurich, opens daily from 04:30, until 19:15 Monday to Saturday and until 21:30 on Sundays.", source: "https://www.krishna.ch" },
+            { text: "The Shiva temple in the Haus der Religionen, Europaplatz 1, Bern, is open daily 09:00–20:30, with prayers from 19:00.", source: "https://haus-der-religionen.ch/hindus/" },
+            { text: "Visitors are welcome at the Bern temple: remove shoes and hats, bring no meat, do not touch the statues, and walk clockwise.", source: "https://haus-der-religionen.ch/hindus/" }
+        ]} />
+      </div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <section className="mb-12">
           <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Hindu Priests & Pandit Services")}</h2>
@@ -142,6 +153,7 @@ export default async function SpiritualPage() {
         <p className="text-xs mb-4" style={{ color: "var(--text-2)" }}>{tr("Haus der Religionen in Bern also houses a mosque, a Buddhist centre and a church:")} <a href="https://haus-der-religionen.ch/" target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:text-purple-300">haus-der-religionen.ch</a></p>
       </div>
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/community/associations", "/culture/festival-calendar", "/culture/festivals", "/events"]} />
     </div>
   );
 }

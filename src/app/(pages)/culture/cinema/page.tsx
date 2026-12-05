@@ -1,6 +1,9 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
@@ -42,14 +45,6 @@ const screenings = [
     desc: "Three-day cultural festival combining Indian film screenings with classical music and dance performances, organised by the Embassy of India in collaboration with the Swiss India Fine Arts Association (SIFAA). Held in December 2024 (6–8 Dec).",
     org: "Embassy of India & SIFAA",
   },
-  {
-    name: "Tamil Film Screenings",
-    url: "https://www.google.com/search?q=tamil+film+screening+switzerland",
-    timing: "Periodic",
-    location: "Zurich & Geneva",
-    desc: "Tamil blockbusters and recent releases screened for the Swiss-Tamil community. Announced via Tamil community groups. The Tamil diaspora is one of the largest Indian subgroups in Switzerland.",
-    org: "Tamil Community Groups",
-  },
 ];
 
 const streaming = [
@@ -65,6 +60,12 @@ const radio = [
   { name: "Radio Salaam Namaste", url: "https://www.radiosalaamnamaste.com", desc: "Online Hindi radio — Bollywood music, RJ chat, and community news. Streams globally." },
   { name: "Red FM India (Online)", url: "https://www.redfm.in", desc: "Popular Indian FM station available as online stream. Latest Bollywood hits and RJ shows." },
   { name: "Spotify — Indian Music", url: "https://open.spotify.com/genre/bollywood-page", desc: "Bollywood playlists, Carnatic classical, Punjabi, Tamil, and all regional Indian music genres." },
+];
+
+const ENRICH_FAQS: Faq[] = [
+  { q: "Where can I watch new Indian films in a Swiss cinema?", a: "Screenings of big Hindi, Tamil and Telugu releases are announced by community groups and on event platforms; check our events page and the Embassy of India's diaspora events page." },
+  { q: "Which streaming services have Indian films in Switzerland?", a: "Several services listed above offer Indian films, but the catalogue in Switzerland differs from India, so check each title on the service itself." },
+  { q: "Why are so many Indian films shot in Switzerland?", a: "Swiss landscapes have featured in Indian cinema for decades, and the University of Basel has researched this link in its FilmInd project." },
 ];
 
 export default async function CinemaPage() {
@@ -84,6 +85,13 @@ export default async function CinemaPage() {
           { label: tr("Cinema & Entertainment") },
         ]}
       />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-6">
+        <p style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{tr("New Hindi, Tamil and Telugu films are shown in Switzerland mostly through special screenings announced by community groups and the Embassy of India. Many people also watch Indian films on streaming services.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+            { text: "FilmInd, a research project coordinated by the University of Basel (2019–2022), studied how Indian cinema is filmed in and watched across Europe.", source: "https://filmind.philhist.unibas.ch/en/" }
+        ]} />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
@@ -137,6 +145,8 @@ export default async function CinemaPage() {
           </div>
         </section>
       </div>
+      <FaqSection faqs={ENRICH_FAQS} />
+      <RelatedGuides paths={["/culture/festivals", "/culture/arts", "/events", "/travel"]} />
     </div>
   );
 }

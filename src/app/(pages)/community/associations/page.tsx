@@ -1,6 +1,8 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import SectionTabs from "@/components/ui/SectionTabs";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
@@ -184,6 +186,18 @@ export default async function AssociationsPage() {
         breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Associations & Clubs") }]}
       />
 
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-6">
+        <p style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{tr("Switzerland has dozens of Indian associations: city-wide groups such as IAGZ in Zurich and the Indian Association Geneva, and language communities for Tamil, Marathi, Malayalam, Bengali and more. Joining one is the quickest way to find festivals, friends and practical tips.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+            { text: "The Indian Association Geneva was founded in 1947 and says it is probably the world's oldest Indian association running without interruption.", source: "https://indianassociationgeneva.com" },
+            { text: "More than 500 members and non-members take part in Indian Association Geneva activities in Geneva and the surrounding area.", source: "https://indianassociationgeneva.com" },
+            { text: "IAGZ (Indian Association of Greater Zurich) holds Holi, Navratri Raas Garba, Dandiya and Diwali events.", source: "https://iagz.ch" },
+            { text: "Keli Switzerland, a Malayali Indo-Swiss cultural association, was inaugurated in Zurich on 24 October 1998.", source: "https://www.keliswiss.org/" },
+            { text: "Bruhan Maharashtra Mandal Switzerland runs HSK-recognised Marathi classes for children.", source: "https://bruhan-mms.org/" },
+            { text: "Tamil Education Service Switzerland, founded in 1995, coordinates about 100 Tamil schools in 23 cantons.", source: "https://www.tamilschool.ch/" }
+        ]} />
+      </div>
+
       <SectionTabs tabs={[
         { id: "umbrella", label: tr("City Associations") },
         { id: "regional", label: tr("Regional & Language") },
@@ -284,6 +298,7 @@ export default async function AssociationsPage() {
         </div>
       </div>
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/community/spiritual", "/community/students", "/community/women", "/events"]} />
     </div>
   );
 }

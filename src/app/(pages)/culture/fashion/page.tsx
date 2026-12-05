@@ -1,6 +1,9 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -59,7 +62,7 @@ const online = [
   { name: "Utsav Fashion", url: "https://www.utsavfashion.com", desc: "Designer ethnic wear with international shipping — sarees, lehengas, and salwars. Popular with the Indian diaspora in Europe." },
   { name: "Craftsvilla", url: "https://www.craftsvilla.com", desc: "Authentic Indian handicrafts and ethnic wear. Handloom sarees, block print fabric, and artisan products shipped internationally." },
   { name: "Myntra (India)", url: "https://www.myntra.com", desc: "India's largest fashion platform. Ships internationally; check Swiss customs duties before ordering. Good for designer and fast-fashion ethnic wear." },
-  { name: "BAZG Swiss Customs", url: "https://www.bazg.admin.ch/bazg/en/home.html", desc: "Check Swiss customs duties before ordering from India — clothing imports above CHF 300 may attract duty and VAT. Always declare on arrival." },
+  { name: "BAZG Swiss Customs", url: "https://www.bazg.admin.ch/bazg/en/home/information-individuals/travel-and-purchases--allowances-and-duty-free-limit/importation-into-switzerland/tax-free-limit.html", desc: "Check Swiss customs rules before ordering or bringing goods from India. Since 2025 the VAT-free allowance for travellers is CHF 150 per person; declare anything above it." },
 ];
 
 const community = [
@@ -72,7 +75,13 @@ const community = [
 const jewellery = [
   { name: "Gold in Switzerland", note: "22K gold jewellery is harder to find in Switzerland than in India. SKT Nathan (Josefstrasse 137, Zurich) and some shops in the city centre carry Indian-style gold. Families often bring gold on trips to India." },
   { name: "Rukkumani — Jewellery Section", note: "Rukkumani (rukkumani.ch) stocks Indian jewellery alongside ethnic wear, including temple jewellery and traditional pieces for weddings and festivals." },
-  { name: "Tanishq (India Duty-Free)", note: "Many Indians purchase Tanishq jewellery at Indian airports and bring it to Switzerland duty-free within the personal allowance limits (currently up to CHF 300 for goods from non-EU countries)." },
+  { name: "Tanishq (India Duty-Free)", note: "Many Indians purchase Tanishq jewellery at Indian airports and bring it to Switzerland. Swiss VAT applies above the CHF 150 per-person allowance, so declare it at customs." },
+];
+
+const ENRICH_FAQS: Faq[] = [
+  { q: "How much can I bring from India without paying Swiss VAT?", a: "Goods worth up to CHF 150 per person, once a day. Above that, declare the goods at customs and pay VAT." },
+  { q: "Do I pay VAT on gold jewellery bought in India?", a: "If the total value is above CHF 150 per person, or a single piece is worth more than CHF 150, you must declare it and pay VAT." },
+  { q: "Do I pay extra when I order Indian clothes online?", a: "Parcels from India can incur Swiss VAT and handling fees; check the Swiss customs (BAZG) rules for postal consignments before ordering." },
 ];
 
 export default async function FashionPage() {
@@ -92,6 +101,14 @@ export default async function FashionPage() {
           { label: tr("Fashion & Boutiques") },
         ]}
       />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-6">
+        <p style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{tr("You can buy sarees, kurtas and Indian jewellery in Switzerland from a few specialist shops, or order from India. If you bring or ship clothes and jewellery from India, Swiss VAT applies above a value of CHF 150 per person.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+            { text: "Since 1 January 2025, travellers can bring goods worth up to CHF 150 per person into Switzerland free of VAT, once per person per day.", source: "https://www.bazg.admin.ch/bazg/en/home/information-individuals/travel-and-purchases--allowances-and-duty-free-limit/importation-into-switzerland/tax-free-limit.html" },
+            { text: "A single item worth more than CHF 150 is always subject to VAT, however many people are travelling.", source: "https://www.bazg.admin.ch/bazg/en/home/information-individuals/travel-and-purchases--allowances-and-duty-free-limit/importation-into-switzerland/tax-free-limit.html" }
+        ]} />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
@@ -153,6 +170,8 @@ export default async function FashionPage() {
           </div>
         </section>
       </div>
+      <FaqSection faqs={ENRICH_FAQS} />
+      <RelatedGuides paths={["/food/grocery", "/culture/festivals", "/living/first-30-days", "/events"]} />
     </div>
   );
 }

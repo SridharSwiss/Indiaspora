@@ -25,7 +25,7 @@ const categories = [
     desc: "Swiss immigration law is complex — a qualified lawyer helps with permit renewals, family reunification, naturalization, and appeals. Annual quotas for non-EU/EFTA nationals make specialist advice essential.",
     items: [
       { name: "Probst Partner AG – India Desk", url: "https://www.probstpartner.ch/en/international/india-desk", note: "Swiss law firm in Winterthur and Zurich with a dedicated India Desk. Advises Indian companies investing in Switzerland, handles cross-border transactions, Indian stock exchange matters, and double-taxation questions. Active SICC member." },
-      { name: "KPMG Legal Switzerland", url: "https://kpmg.com/ch/en/home/services/legal.html", note: "Big4-backed immigration law practice. Experienced with Indian corporate transfers, senior executive permits, and publishes the annual Swiss Immigration Law Outlook." },
+      { name: "KPMG Legal Switzerland", url: "https://kpmg.com/ch/en/insights/law/swiss-immigration-outlook.html", note: "Big4-backed immigration law practice. Experienced with Indian corporate transfers, senior executive permits, and publishes the annual Swiss Immigration Law Outlook." },
       { name: "Kellerhals Carrard", url: "https://www.kellerhals-carrard.ch/en", note: "Leading independent Swiss law firm with immigration and employment law expertise across Zurich, Basel, Bern, Lausanne, and Geneva." },
       { name: "SEM – State Secretariat for Migration", url: "https://www.sem.admin.ch/en", note: "For straightforward cases, the official SEM website provides permit application forms, quota updates, and the definitive guide to Swiss immigration law." },
     ],
@@ -48,8 +48,7 @@ const categories = [
     color: "text-purple-400",
     desc: "Specialist relocation firms help Indian expats find housing, enrol children in schools, and navigate Swiss municipality registration (Anmeldung) within the required 14 days of arrival.",
     items: [
-      { name: "Crown Relocations Switzerland", url: "https://www.crownrelo.com/ch/en-ch", note: "Full relocation from India to Switzerland — household goods shipping, housing search, Gemeinde registration assistance, and school placement support." },
-      { name: "Packimpex Relocation", url: "https://www.packimpex.ch/en", note: "Swiss-based relocation specialist with 40+ years experience. Strong in Zurich, Geneva, and Basel. Frequently used by pharma and finance firms for Indian transfers." },
+      { name: "Crown World Mobility", url: "https://www.crownworldmobility.com", note: "Full relocation from India to Switzerland — household goods shipping, housing search, Gemeinde registration assistance, and school placement support." },
       { name: "BGRS / Weichert Workforce Mobility", url: "https://www.bgrs.com", note: "Corporate mobility provider used by large multinationals for Indian executive transfers to Switzerland. Full end-to-end relocation management." },
     ],
   },

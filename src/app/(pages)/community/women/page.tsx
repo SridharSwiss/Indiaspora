@@ -1,6 +1,9 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import SectionTabs from "@/components/ui/SectionTabs";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
@@ -44,7 +47,7 @@ const entrepreneurship: Org[] = [
   { name: "SwissFintech Ladies", url: "https://swissfintechladies.com/", city: "Nationwide", desc: "Winner of the Global Award as Women's Financial Network of the Year 2024/2025. Promotes women as employees, entrepreneurs, and investors in Swiss fintech and finance. Active community with regular events." },
   { name: "Female Founders Switzerland", url: "https://female-founders.ch/ecosystem/", city: "Nationwide", desc: "Platform mapping and supporting the Swiss ecosystem for female founders. Directory of founders, investors, and organisations backing women entrepreneurs." },
   { name: "Swiss Startup Association — Female Founders", url: "https://swissstartupassociation.ch/topics/female/", city: "Nationwide", desc: "Dedicated focus area within the Swiss Startup Association. Partners on the State of Gender Diversity in European Venture report and runs initiatives to close the funding gap for women founders." },
-  { name: "Swiss Government SME Portal — Women Entrepreneurs", url: "https://www.kmu.admin.ch/kmu/en/home/concrete-know-how/useful-addresses-and-links/for-women.html", city: "Nationwide", desc: "The official federal SME portal's curated directory of contacts, funding resources, and networks for women entrepreneurs — a useful official entry point." },
+  { name: "Swiss Government SME Portal — Women Entrepreneurs", url: "https://www.kmu.admin.ch/", city: "Nationwide", desc: "The official federal SME portal's curated directory of contacts, funding resources, and networks for women entrepreneurs — a useful official entry point." },
 ];
 
 // Mentorship & leadership — verified Aug 2026
@@ -59,7 +62,7 @@ const tech: Org[] = [
   { name: "Women in Digital Switzerland (WDS)", url: "https://www.womenindigitalswitzerland.com/", city: "Nationwide", desc: "Community of 1,500+ members advocating for diversity in Switzerland's digital economy. Mentoring programmes, peer networks, expert-led events, and skills development for women in digital roles." },
   { name: "Women in Tech Switzerland (Global Chapter)", url: "https://women-in-tech.org/ch/", city: "Nationwide", desc: "Official Swiss chapter of Women in Tech Global (HQ: Paris). Dedicated to closing the gender gap in STEAM sectors. Founded in Switzerland in 2021 with corporate partners." },
   { name: "Girls in Tech Switzerland", url: "https://switzerland.girlsintech.org/", city: "Nationwide", desc: "Swiss chapter of the global Girls in Tech organisation, originally launched in Geneva. Shares stories of inspiring women in tech and partners with employers on attracting and retaining women in technology." },
-  { name: "WiDS Zürich — Women in Data Science", url: "https://www.wids.ch/mentorship-session-2025", city: "Zurich", desc: "Zurich chapter of the global WiDS initiative. Mentorship sessions and events connecting women working in data science, machine learning, and AI." },
+  { name: "WiDS Zürich — Women in Data Science", url: "https://www.wids.ch/", city: "Zurich", desc: "Zurich chapter of the global WiDS initiative. Mentorship sessions and events connecting women working in data science, machine learning, and AI." },
 ];
 
 // Official government bodies — verified Aug 2026
@@ -115,6 +118,14 @@ function Section({ id, title, desc, items, accent, cols = 2, tr }: {
   );
 }
 
+const ENRICH_FAQS: Faq[] = [
+  { q: "What number do I call for help with domestic violence?", a: "Call 117 in an emergency. For advice and support, call 142, the nationwide victim support number, which is free and anonymous." },
+  { q: "Can I get victim support if I am not Swiss?", a: "Victim support is for anyone harmed by a criminal act in Switzerland and is free and anonymous. Ask the counselling centre about your situation." },
+  { q: "Where can I meet other international women in Zurich?", a: "ZIWA in Zurich and ZIWC in Zug are long-running international women's clubs with many activities and interest groups." },
+  { q: "Is there help for accompanying partners looking for work?", a: "The International Dual Career Network (IDCN) supports partners of international employees with networking and job-market re-entry." },
+  { q: "Are there networks for women founders?", a: "Yes, see the entrepreneurship section above, including Female Founders Switzerland and SwissFintech Ladies." },
+];
+
 export default async function WomenPage() {
   const tr = await getTr();
   return (
@@ -128,6 +139,16 @@ export default async function WomenPage() {
         heroImagePosition="center 35%"
         breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Women's Network") }]}
       />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-6">
+        <p style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{tr("Women arriving in Switzerland, including on a dependant permit, can find career networks, international women's clubs and mentoring programmes in every major city. If you face violence, help is free and confidential: call 142 for victim support, or 117 in an emergency.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+            { text: "Since 1 May 2026, the number 142 connects you to victim support (Opferhilfe) anywhere in Switzerland. It is not an emergency number.", source: "https://www.opferhilfe-schweiz.ch/en/" },
+            { text: "Victim support is free of charge and anonymous, and also open to family members and close friends of victims.", source: "https://www.opferhilfe-schweiz.ch/en/" },
+            { text: "In an emergency call the police on 117 or an ambulance on 144.", source: "https://www.ebg.admin.ch/en/get-help-violence" },
+            { text: "The Federal Office for Gender Equality lists confidential help for forced marriage and female genital cutting.", source: "https://www.ebg.admin.ch/en/get-help-violence" }
+        ]} />
+      </div>
 
       <SectionTabs tabs={[
         { id: "professional", label: tr("Professional") },
@@ -154,9 +175,8 @@ export default async function WomenPage() {
             <div className="space-y-2">
               <p>{tr("Police (all cantons):")} <strong style={{ color: "var(--text)" }}>117</strong></p>
               <p>{tr("Ambulance:")} <strong style={{ color: "var(--text)" }}>144</strong></p>
-              <p>{tr("Domestic violence helpline:")} <strong style={{ color: "var(--text)" }}>0800 060 060</strong></p>
-              <p>{tr("Dargebotene Hand (emotional support):")} <strong style={{ color: "var(--text)" }}>143</strong></p>
-              <p>{tr("Victim support (Opferhilfe):")} <strong style={{ color: "var(--text)" }}>0800 040 040</strong></p>
+                            <p>{tr("Dargebotene Hand (emotional support):")} <strong style={{ color: "var(--text)" }}>143</strong></p>
+              <p>{tr("Victim support (Opferhilfe), nationwide:")} <strong style={{ color: "var(--text)" }}>142</strong></p>
             </div>
             <div>
               <p className="mb-1">{tr("Embassy of India, Bern:")}</p>
@@ -167,6 +187,8 @@ export default async function WomenPage() {
           </div>
         </div>
       </div>
+      <FaqSection faqs={ENRICH_FAQS} />
+      <RelatedGuides paths={["/community/associations", "/living/permits", "/living/healthcare", "/business/networking"]} />
     </div>
   );
 }

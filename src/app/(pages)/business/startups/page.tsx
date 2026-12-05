@@ -18,14 +18,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const ecosystem = [
-  { name: "ETH Zurich Pioneer Fellowship", url: "https://ethz.ch/en/industry/entrepreneurship/pioneer-fellowship.html", category: "University", desc: "ETH's flagship startup programme. Fellows receive CHF 150,000 and two years to build a deep-tech company from ETH research. Strong pipeline for Indian PhD students at ETH." },
+  { name: "ETH Zurich Pioneer Fellowship", url: "https://ethz-foundation.ch/en/projects/topics/entrepreneurship/pioneer-fellowships/", category: "University", desc: "ETH Zurich startup programme offering starting capital of up to CHF 150,000, coaching and infrastructure to 10 to 15 Pioneer Fellows a year." },
   { name: "EPFL Innovation Park", url: "https://www.epfl-innovationpark.ch", category: "University", desc: "Lausanne-based tech park hosting 180+ startups from EPFL research. Strong in robotics, medtech, and biotech. Large Indian student-founder community from EPFL PhD programmes." },
   { name: "Venturelab", url: "https://www.venturelab.swiss", category: "Training", desc: "Switzerland's leading entrepreneurship training organisation. Runs the annual AIT India programme (with Swissnex and ZHAW), helping Swiss science-based startups explore and validate the Indian market." },
   { name: "Swissnex in India", url: "https://swissnex.org/india", category: "Government", desc: "Swiss government's science and innovation network in India. Has supported 65+ Swiss startups exploring the Indian market since 2010. Facilitates the Indo-Swiss Startup Connect and Innovation Platform." },
   { name: "India-Switzerland Startup Bridge", url: "https://www.startupindia.gov.in/content/sih/en/international/india-swiss_startup_bridge.html", category: "Government", desc: "Formal bilateral startup bridge under Startup India and Switzerland Global Enterprise. Enables Indian startups to soft-land in Switzerland and Swiss startups to access the Indian ecosystem." },
   { name: "Innosuisse", url: "https://www.innosuisse.ch/inno/en/home.html", category: "Government", desc: "Swiss federal innovation agency. Grants up to CHF 2M for R&D collaboration between startups and Swiss universities. Open to Swiss-based companies regardless of founders' nationality." },
   { name: "Switzerland Global Enterprise (S-GE)", url: "https://www.s-ge.com/en", category: "Government", desc: "Promotes Swiss startups internationally and helps Indian companies soft-land in Switzerland. Primary gateway for Indian businesses seeking a Swiss base." },
-  { name: "Swiss Startup Association", url: "https://www.swissstartups.ch", category: "Association", desc: "Switzerland's largest startup lobby. Advocacy, networking, and the annual Swiss Startup Map — a key directory for ecosystem navigation." },
   { name: "Venture Kick", url: "https://www.venturekick.ch", category: "Funding", desc: "Pre-seed grants of up to CHF 130,000 for Swiss-based tech startups. Three-stage jury process. Open to founders of any nationality with a registered Swiss entity." },
 ];
 
@@ -38,14 +37,13 @@ const hubs = [
 
 const visa = [
   { type: "Startup Visa (Cantonal)", eligibility: "Business plan approved by cantonal authority; typically requires CHF 100K+ funding and demonstrated economic benefit", note: "Cantons Zurich, Vaud, and Geneva have active startup visa tracks. Requirements vary — engage a Swiss immigration lawyer before applying." },
-  { type: "B Permit via Own Swiss Entity", eligibility: "Self-employed or employed as director of your own Swiss GmbH or AG", note: "You need a genuine employer-employee structure and must meet salary thresholds set by the canton. SICC and TiE Zurich can refer experienced immigration lawyers." },
+  { type: "B Permit via Own Swiss Entity", eligibility: "Self-employed or employed as director of your own Swiss GmbH or AG", note: "You need a genuine employer-employee structure and must meet salary thresholds set by the canton. SICC can refer experienced immigration lawyers." },
   { type: "C Permit (Long-term Settlement)", eligibility: "After 10 years of legal residence in Switzerland", note: "Settlement permit unlocks full employment rights including unrestricted self-employment and right to change cantons freely." },
 ];
 
 const events = [
   { name: "Swiss-Indian Entrepreneurship Day", timing: "February", url: "https://www.venturelab.swiss/SWISS_INDIAN_DAY", desc: "Annual event co-organised by Venturelab, SICC, ZHAW, and Swissnex India. Features startup pitches from the AIT India cohort, power talks, and the Swiss-Indian Ambassador of Innovation award." },
   { name: "Indo-Swiss Startup Connect", timing: "Annual", url: "https://swissnex.org/india/event/indoswiss-startup-connect/", desc: "Swissnex India event connecting Swiss and Indian startups, investors, and industry. Pitches from 20 sciencepreneurs across both ecosystems." },
-  { name: "TiEcon Switzerland", timing: "Autumn", url: "https://zurich.tie.org", desc: "Annual conference for Indian-origin entrepreneurs in Zurich. Investor panels, startup pitches, and mentoring sessions organised by TiE Zurich." },
 ];
 
 export default async function StartupsPage() {
@@ -133,7 +131,7 @@ export default async function StartupsPage() {
             ))}
           </div>
           <div className="mt-4 p-4 rounded-xl bg-teal-500/10 border border-teal-500/20">
-            <p className="text-sm text-teal-300">{rich(tr("Startup permit rules vary by canton. Consult a Swiss immigration lawyer before applying. SICC (<link/>) and TiE Zurich (<link2/>) can refer you to experienced advisors with Indian-founder experience."), { link: () => <a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">sicc.ch</a>, link2: () => <a href="https://zurich.tie.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">zurich.tie.org</a> })}</p>
+            <p className="text-sm text-teal-300">{rich(tr("Startup permit rules vary by canton. Consult a Swiss immigration lawyer before applying. SICC (<link/>) can refer you to experienced advisors."), { link: () => <a href="https://sicc.ch" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">sicc.ch</a> })}</p>
           </div>
         </section>
       </div>

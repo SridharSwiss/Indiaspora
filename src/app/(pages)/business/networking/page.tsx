@@ -9,11 +9,11 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     alternates: await seoAlternates("/business/networking"),
   title: tr("Indian Business Networking in Switzerland"),
-  description: tr("Meet Indian professionals through SICC, TiE Zurich and Geneva networking groups, with India–Switzerland TEPA trade resources and bilateral business events."),
-  keywords: ["India Switzerland TEPA trade agreement", "SICC Swiss Indian Chamber of Commerce", "TiE Zurich", "Indian professional networking Geneva", "Indian business networking Switzerland"],
+  description: tr("Meet Indian professionals through SICC, SIPN and Geneva networking groups, with India–Switzerland TEPA trade resources and bilateral business events."),
+  keywords: ["India Switzerland TEPA trade agreement", "SICC Swiss Indian Chamber of Commerce", "Indian professional networking Geneva", "Indian business networking Switzerland"],
   openGraph: { images: ["/opengraph-image.jpg"],
     title: tr("Indian Business Networking in Switzerland"),
-    description: tr("Meet Indian professionals through SICC, TiE Zurich and Geneva networking groups, with India–Switzerland TEPA trade resources and bilateral business events."),
+    description: tr("Meet Indian professionals through SICC, SIPN and Geneva networking groups, with India–Switzerland TEPA trade resources and bilateral business events."),
   },
 };
 }
@@ -26,14 +26,6 @@ const chambers = [
     members: "400+ members",
     desc: "The premier bilateral trade chamber celebrating its 40th anniversary in 2025. Offices in Zurich and Mumbai. Hosts 50+ events annually and played a pivotal role in getting the EFTA–India Trade Agreement signed in 2024.",
     tag: "Chamber",
-  },
-  {
-    name: "TiE Zurich",
-    url: "https://zurich.tie.org",
-    founded: "2000s",
-    members: "Global 15,000+",
-    desc: "The Indus Entrepreneurs — connecting Indian-origin founders, investors, and mentors in Switzerland. Monthly events, annual TiECon, and 1:1 mentoring for startups.",
-    tag: "Startups",
   },
   {
     name: "Swiss India Professional Network (SIPN)",
@@ -59,13 +51,11 @@ const events = [
   { name: "Rumours vs Facts: Manufacturing in India", timing: "23 Sep 2026", desc: "SICC roundtable addressing common misconceptions about setting up manufacturing operations in India.", url: "https://sicc.ch/events/" },
   { name: "Swiss-Indian Entrepreneurship Day", timing: "February (Annual)", desc: "Annual event by SICC, Venturelab, ZHAW, and Swissnex India featuring 20 Swiss and Indian startup pitches and the Swiss-Indian Ambassador of Innovation award.", url: "https://www.venturelab.swiss/swiss_indian_day" },
   { name: "Indo-Swiss Sustainability Awards 2026", timing: "28 Nov 2026", desc: "SICC flagship sustainability awards recognising outstanding examples of Swiss-Indian cooperation in sustainable business.", url: "https://sicc.ch/events/" },
-  { name: "TiEcon Switzerland", timing: "Autumn (Annual)", desc: "Annual conference for Indian-origin entrepreneurs. Startup pitches, investor panels, and networking across Zurich.", url: "https://zurich.tie.org" },
 ];
 
 const linkedin = [
   { name: "Indian Association of Greater Zurich (IAGZ)", url: "https://iagz.ch", members: "100+ families", desc: "Formed in 2010, IAGZ is the main social and cultural platform for the Indian community in the Greater Zurich Area. Non-political, open to all age groups and regions of India." },
   { name: "Indian Association Geneva", url: "https://indianassociationgeneva.com", members: "500+ members", desc: "The largest and most active Indian association in Switzerland. Serves as a social and cultural forum for Indians in Geneva and fosters friendship with the Swiss and international community." },
-  { name: "Swiss-Indian Chamber of Commerce", url: "https://www.linkedin.com/company/swiss---indian-chamber-of-commerce/", members: "4,800+ LinkedIn followers", desc: "Official SICC LinkedIn page — announcements, events, trade mission updates, and member spotlights." },
 ];
 
 export default async function NetworkingPage() {

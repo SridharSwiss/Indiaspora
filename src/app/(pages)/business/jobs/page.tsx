@@ -156,7 +156,7 @@ export default async function JobsPage() {
             ))}
           </div>
           <div className="mt-4 p-4 rounded-xl bg-teal-500/10 border border-teal-500/20">
-            <p className="text-sm text-teal-300">{rich(tr("Official permit information and application portal: <link/>. For KPMG Legal's Swiss immigration outlook see <link2/>."), { link: () => <a href="https://www.sem.admin.ch/sem/en/home/themen/arbeit.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">sem.admin.ch/arbeit</a>, link2: () => <a href="https://kpmg.com/ch/en/insights/law/swiss-immigration-outlook.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">kpmg.com/ch</a> })}</p>
+            <p className="text-sm text-teal-300">{rich(tr("Official permit information and application portal: <link/>. For KPMG Legal's Swiss immigration outlook see <link2/>."), { link: () => <a href="https://www.sem.admin.ch/en" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">sem.admin.ch</a>, link2: () => <a href="https://kpmg.com/ch/en/insights/law/swiss-immigration-outlook.html" target="_blank" rel="noopener noreferrer" className="underline hover:text-teal-200">kpmg.com/ch</a> })}</p>
           </div>
         </section>
 

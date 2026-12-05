@@ -685,5 +685,110 @@ export const IMAGE_CREDITS = [
     "photographer": "rawpixel",
     "site": "rawpixel (CC0)",
     "source": "https://www.rawpixel.com/image/5969541/house-keys"
+  },
+  {
+    "event": "Living guide: NRI matters in India",
+    "file": "/images/heroes/living-nri-india-matters.webp",
+    "photographer": "Shruti Sona",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/55463b324a/"
+  },
+  {
+    "event": "Living guide: sending money to India",
+    "file": "/images/heroes/living-sending-money.webp",
+    "photographer": "Nirmit Patel",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/8006856fef/"
+  },
+  {
+    "event": "Living guide: Swiss citizenship",
+    "file": "/images/heroes/living-swiss-citizenship.webp",
+    "photographer": "Nilo Velez",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/79267da82d/"
+  },
+  {
+    "event": "Living guide: embassy & consular services",
+    "file": "/images/heroes/living-embassy-services.webp",
+    "photographer": "Sadie-Michaela Harris",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/97864f47dd/"
+  },
+  {
+    "event": "Living guide: marriage & spouse visa",
+    "file": "/images/heroes/living-marriage-visa.webp",
+    "photographer": "Yoseph Tamang",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/77664bf5ea/"
+  },
+  {
+    "event": "Living guide: moving from India",
+    "file": "/images/heroes/living-moving-from-india.webp",
+    "photographer": "Nilo Velez",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/3766638730/"
+  },
+  {
+    "event": "Living guide: seniors",
+    "file": "/images/heroes/living-seniors.webp",
+    "photographer": "Jos Velasco",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/71765c934d/"
+  },
+  {
+    "event": "Culture: festival calendar",
+    "file": "/images/heroes/culture-festival-calendar.webp",
+    "photographer": "Ronak Hapaliya",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/146616d91c/"
+  },
+  {
+    "event": "Community: sports & cricket",
+    "file": "/images/heroes/community-sports-cricket.webp",
+    "photographer": "Hiral Solanki",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/73569d3f38/"
+  },
+  {
+    "event": "Travel: trips to India",
+    "file": "/images/heroes/travel-trips-to-india.webp",
+    "photographer": "Bigul Malayi",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/828658097a/"
+  },
+  {
+    "event": "Business guide: working in Switzerland",
+    "file": "/images/heroes/business-working.webp",
+    "photographer": "Pooja Patil",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/441659dff7/"
+  },
+  {
+    "event": "Living guide: death & repatriation",
+    "file": "/images/heroes/living-death-repatriation.webp",
+    "photographer": "Roy Tanck",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/718636f685/"
+  },
+  {
+    "event": "Living guide: emergencies",
+    "file": "/images/heroes/living-emergencies.webp",
+    "photographer": "sreejagroups",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/8266470866/"
+  },
+  {
+    "event": "Living guide: having a baby",
+    "file": "/images/heroes/living-having-a-baby.webp",
+    "photographer": "Shahana",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/79765bf821/"
+  },
+  {
+    "event": "Community: Indian languages for kids",
+    "file": "/images/heroes/community-languages-kids.webp",
+    "photographer": "Faisal Ahammad",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/667aedd41a/"
   }
 ] as const;

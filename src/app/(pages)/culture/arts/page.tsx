@@ -1,6 +1,9 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
+import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -70,13 +73,6 @@ const danceSchools = [
 
 const musicGroups = [
   {
-    name: "Peter Huber — Tabla & Sitar School",
-    genre: "Tabla, Sitar, Surbahar",
-    city: "Zurich & Küttigen/AG",
-    url: "https://www.tabla-schule.ch/",
-    desc: "Tabla, sitar, and surbahar instruction by Peter Huber, who studied tabla with Pandit Arvind Mulgaonkar in Mumbai from 1988–2018. Teaching Indian classical music in Switzerland since 1992."
-  },
-  {
     name: "Hans Wettstein — Sitar & Dhrupad Vocal",
     genre: "Sitar, Dhrupad & Khyal Vocal",
     city: "Zurich",
@@ -100,10 +96,26 @@ const musicGroups = [
 ];
 
 const yogaStudios = [
-  { name: "Art of Living Switzerland", url: "https://www.artofliving.org/ch-en", city: "Nationwide", desc: "Sudarshan Kriya, Sahaj Samadhi meditation, and yoga courses by Sri Sri Ravi Shankar." },
+  { name: "Art of Living Switzerland", url: "https://www.artofliving.org/", city: "Nationwide", desc: "Sudarshan Kriya, Sahaj Samadhi meditation, and yoga courses by Sri Sri Ravi Shankar." },
   { name: "Isha Foundation Switzerland", url: "https://isha.sadhguru.org", city: "Zurich / Online", desc: "Inner Engineering, Hatha Yoga, and online programmes by Sadhguru." },
-  { name: "Brahma Kumaris Switzerland", url: "https://www.brahmakumaris.org/ch-en", city: "Zurich / Geneva", desc: "Meditation and spiritual study centres. Free Raja Yoga meditation courses." },
+  { name: "Brahma Kumaris Switzerland", url: "https://www.brahmakumaris.ch", city: "Zurich / Geneva", desc: "Meditation and spiritual study centres. Free Raja Yoga meditation courses." },
 ];
+
+const ENRICH_FAQS: Faq[] = [
+  { q: "Where can my child learn Bharatanatyam in Switzerland?", a: "Several teachers run Bharatanatyam schools around Zurich, Basel and Geneva; see the dance schools listed above and contact them for trial classes." },
+  { q: "Can I learn Hindustani classical singing in Geneva?", a: "Yes. ADEM in Geneva offers Hindustani vocal, bhajan and mantra classes for adults and children, in person or online." },
+  { q: "Are there Indian music and dance performances in Switzerland?", a: "Yes. For example, Bharatheeya Kalalayam's Swaralayam 2027 takes place on 23 January 2027 in Uster; our events page lists more." },
+  { q: "Are there Indian language classes for children too?", a: "Yes. Tamil, Marathi, Telugu and Malayalam classes are run by associations; see our guide to Indian languages for kids." },
+];
+
+const SWARALAYAM_LD = {
+  "@context": "https://schema.org", "@type": "Event",
+  name: "Swaralayam 2027", startDate: "2027-01-23",
+  eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  location: { "@type": "Place", name: "Stadthofsaal Uster", address: { "@type": "PostalAddress", streetAddress: "Theaterstrasse 1", postalCode: "8610", addressLocality: "Uster", addressCountry: "CH" } },
+  organizer: { "@type": "Organization", name: "Bharatheeya Kalalayam", url: "https://bharatheeyakalalayam.org/" },
+  url: "https://bharatheeyakalalayam.org/index.php/swaralaya-2027/",
+};
 
 export default async function ArtsPage() {
   const tr = await getTr();
@@ -122,6 +134,14 @@ export default async function ArtsPage() {
           { label: tr("Music & Dance") },
         ]}
       />
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-6">
+        <p style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{tr("You can learn Bharatanatyam, Kathak, Hindustani and Carnatic music, tabla and sitar in Switzerland, mostly from teachers based around Zurich, Basel and Geneva. Community music and dance evenings are held through the year.")}</p>
+        <KeyFacts checked="2026-12-05" facts={[
+            { text: "ADEM in Geneva offers Hindustani classical vocal classes for adults and children, in person or online; in person costs CHF 70 per hour for adults and CHF 45 for children.", source: "https://adem.ch/en/classes/hindustani-vocal" },
+            { text: "Bharatheeya Kalalayam holds Swaralayam 2027, a music and dance night, on Saturday 23 January 2027 at Stadthofsaal Uster.", source: "https://bharatheeyakalalayam.org/index.php/swaralaya-2027/" }
+        ]} />
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
@@ -187,6 +207,9 @@ export default async function ArtsPage() {
           </div>
         </section>
       </div>
+      <FaqSection faqs={ENRICH_FAQS} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(SWARALAYAM_LD) }} />
+      <RelatedGuides paths={["/culture/festivals", "/events", "/community/associations", "/culture/cinema"]} />
     </div>
   );
 }

@@ -1,0 +1,212 @@
+[
+ {
+  "slug": "first-30-days",
+  "title": "Your first 30 days in Switzerland",
+  "voice": "en-IN-NeerjaNeural",
+  "scenes": [
+   {
+    "img": "public/images/heroes/living-first-30-days.webp",
+    "cap": "Your first 30 days",
+    "text": "Just arrived in Switzerland from India? Here is your checklist for the first month."
+   },
+   {
+    "img": "public/images/cities/zurich.webp",
+    "cap": "Register within 14 days",
+    "text": "First, register at your commune's residents' office, generally within 14 days of moving in. Bring your passport and rental contract. Some cities, like Zurich, need an appointment, so book early."
+   },
+   {
+    "img": "public/images/heroes/living-welcome.webp",
+    "cap": "Your permit card",
+    "text": "After you register, the cantonal migration office issues your residence permit card."
+   },
+   {
+    "img": "public/images/heroes/living-krankenkasse.webp",
+    "cap": "Health insurance within 3 months",
+    "text": "Within three months, take out basic health insurance for every family member. On time, your cover runs from your arrival date. Late, you pay a surcharge."
+   },
+   {
+    "img": "public/images/heroes/living-banking.webp",
+    "cap": "SIM card and bank account",
+    "text": "In week one or two, get a Swiss SIM card and a Swiss bank account. You need a Swiss IBAN for salary and rent."
+   },
+   {
+    "img": "public/images/heroes/living-transport.webp",
+    "cap": "Serafe fee and Half Fare card",
+    "text": "Expect the Serafe radio and TV fee of 335 francs per household per year. And for trains, the Half Fare Travelcard costs 190 francs for adults."
+   },
+   {
+    "img": "public/images/heroes/living-driving-license.webp",
+    "cap": "Driving licence: 12 months",
+    "text": "Want to keep driving? Exchange your Indian driving licence within 12 months. More at indiaspora.ch."
+   }
+  ]
+ },
+ {
+  "slug": "health-insurance-krankenkasse",
+  "title": "Krankenkasse in 90 seconds",
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+   {
+    "img": "public/images/heroes/living-krankenkasse.webp",
+    "cap": "Basic insurance is compulsory",
+    "text": "Everyone living in Switzerland must take out basic health insurance, the Krankenkasse, within three months of arrival."
+   },
+   {
+    "img": "public/images/heroes/living-family.webp",
+    "cap": "Every family member, within 3 months",
+    "text": "Each family member needs their own policy. On time, cover is backdated to your arrival date. Late, cover only starts on enrolment, and you pay a surcharge."
+   },
+   {
+    "img": "public/images/heroes/living-healthcare.webp",
+    "cap": "Same cover at every insurer",
+    "text": "Basic cover is set by law and is the same at every insurer. Only the premium differs, so compare all insurers for your postcode on priminfo dot admin dot ch."
+   },
+   {
+    "img": "public/images/heroes/living-insurance.webp",
+    "cap": "Deductible: CHF 300 to 2,500",
+    "text": "Adults choose a deductible between 300 and 2,500 francs a year. A higher deductible means a lower premium, but more paid out of pocket. After that, you pay a 10 percent co-pay, up to 700 francs a year."
+   },
+   {
+    "img": "public/images/heroes/advice.webp",
+    "cap": "Choose a model",
+    "text": "Pick a model: standard, with free choice of doctor, or an alternative model with a fixed first contact."
+   },
+   {
+    "img": "public/images/heroes/living-taxes.webp",
+    "cap": "Switch by 30 November",
+    "text": "Already living here? Review every autumn. To switch insurer from the first of January, your cancellation must arrive by 30 November."
+   },
+   {
+    "img": "public/images/heroes/living-welcome.webp",
+    "cap": "Premium reductions",
+    "text": "On a modest income, your canton may reduce your premiums. More at indiaspora.ch."
+   }
+  ]
+ },
+ {
+  "slug": "swiss-permits-l-b-c",
+  "title": "L, B and C permits explained",
+  "voice": "en-IN-NeerjaNeural",
+  "scenes": [
+   {
+    "img": "public/images/cities/bern.webp",
+    "cap": "Swiss residence permits",
+    "text": "Moving to Switzerland from India? Here is how the L, B and C permits work."
+   },
+   {
+    "img": "public/images/heroes/business-jobs.webp",
+    "cap": "Your employer applies",
+    "text": "Your Swiss employer applies for your work permit. For Indian nationals, it must show that no suitable Swiss or EU candidate was found."
+   },
+   {
+    "img": "public/images/heroes/business-working.webp",
+    "cap": "L permit: short stays",
+    "text": "The L permit is for up to one year, and can be extended up to a total of two years. It is granted for a specific purpose."
+   },
+   {
+    "img": "public/images/cities/zurich.webp",
+    "cap": "B permit: more than a year",
+    "text": "The B permit is for stays of more than one year. It is time-limited and can be extended. Renew it before the expiry date on your card."
+   },
+   {
+    "img": "public/images/heroes/living-language.webp",
+    "cap": "C permit: 10 years, or 5 with B1",
+    "text": "The C permit comes after 10 years in total, with the last five on a B permit. Or after five years, with good language skills at B1 oral level."
+   },
+   {
+    "img": "public/images/heroes/living-moving-from-india.webp",
+    "cap": "Six months abroad",
+    "text": "The C permit has no time limit, but it expires after six months abroad without deregistering, unless you ask beforehand to keep it."
+   },
+   {
+    "img": "public/images/heroes/living-swiss-citizenship.webp",
+    "cap": "The path to citizenship",
+    "text": "And a C permit is required before you can apply for Swiss naturalisation. More at indiaspora.ch."
+   }
+  ]
+ },
+ {
+  "slug": "indian-passport-renewal",
+  "title": "Renew your Indian passport in Switzerland",
+  "voice": "en-IN-PrabhatNeural",
+  "scenes": [
+   {
+    "img": "public/images/cities/bern.webp",
+    "cap": "Indian passport renewal",
+    "text": "Need to renew your Indian passport while living in Switzerland? Here is how."
+   },
+   {
+    "img": "public/images/heroes/advice.webp",
+    "cap": "Apply online first",
+    "text": "Fill in the re-issue form online on the Global Passport Seva portal. Then print and sign it."
+   },
+   {
+    "img": "public/images/heroes/living-legal.webp",
+    "cap": "Collect your documents",
+    "text": "Collect your documents: your current passport and copies, photos, a copy of your Swiss residence permit, address proof, and the declaration form."
+   },
+   {
+    "img": "public/images/heroes/living-embassy-services.webp",
+    "cap": "VFS Bern or Geneva",
+    "text": "Submit everything to VFS Global in Bern, for the Embassy of India. Residents of French-speaking areas can use the Consulate General in Geneva instead."
+   },
+   {
+    "img": "public/images/heroes/living-sending-money.webp",
+    "cap": "Adult 36 pages: CHF 118",
+    "text": "An adult 36-page passport with ten-year validity costs 118 francs in total. A 60-page passport costs 157 francs. Fees are non-refundable."
+   },
+   {
+    "img": "public/images/heroes/living-taxes.webp",
+    "cap": "5 to 7 weeks",
+    "text": "Processing takes about five to seven weeks from receipt of all documents. There is no Tatkal service in Switzerland, but you can renew up to a year before expiry. If you lose your passport, report it to the Swiss police first."
+   },
+   {
+    "img": "public/images/heroes/travel-trips-to-india.webp",
+    "cap": "Plan ahead",
+    "text": "So plan ahead before your next trip home. More at indiaspora.ch."
+   }
+  ]
+ },
+ {
+  "slug": "indian-festivals-switzerland",
+  "title": "Diwali to Holi: Indian festivals in Switzerland",
+  "voice": "en-IN-NeerjaNeural",
+  "scenes": [
+   {
+    "img": "public/images/heroes/culture-festival-calendar.webp",
+    "cap": "Indian festivals in Switzerland",
+    "text": "Diwali, Navratri, Durga Puja, Holi and Onam are all celebrated in Switzerland."
+   },
+   {
+    "img": "public/images/events/garba.webp",
+    "cap": "Celebrated on weekends",
+    "text": "They are normal working and school days here, so community associations celebrate on weekends close to the date in India. IAGZ's annual Dandiya and Garba night is one of Switzerland's largest Navratri celebrations, with live music and community dancing."
+   },
+   {
+    "img": "public/images/events/diwali.webp",
+    "cap": "Diwali: 29 October 2027",
+    "text": "Diwali 2027 falls on Friday the 29th of October. In the Zurich area, IAGZ celebrates Holi, Navratri Garba, Dandiya and Diwali."
+   },
+   {
+    "img": "public/images/events/durga.webp",
+    "cap": "Durga Puja with SwissPuja",
+    "text": "SwissPuja organises Durga Puja, Diwali and Holi for the Bengali community in Switzerland."
+   },
+   {
+    "img": "public/images/events/onam.webp",
+    "cap": "Onam: 12 September 2027",
+    "text": "Dussehra 2027 is on Saturday the 9th of October. Onam, Thiruvonam, is on Sunday the 12th of September 2027, and Keli Switzerland holds its Pononam celebration every year."
+   },
+   {
+    "img": "public/hero-culture.webp",
+    "cap": "Holi: 23 March 2027",
+    "text": "Holi 2027 is on Tuesday the 23rd of March, with Holika Dahan the evening before."
+   },
+   {
+    "img": "public/hero-events.webp",
+    "cap": "Find dates on our events page",
+    "text": "Our events page lists celebrations once the organiser publishes the date and venue. More at indiaspora.ch."
+   }
+  ]
+ }
+]

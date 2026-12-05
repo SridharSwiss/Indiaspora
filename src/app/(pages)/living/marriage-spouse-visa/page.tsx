@@ -47,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     title: tr("Marriage in Switzerland & Spouse Visas"),
-    description: tr("Marrying in Switzerland as an Indian: civil registry steps, apostilled Indian documents, bringing your spouse on a B or C permit, and India visa or OCI for a Swiss spouse."),
+    description: tr("Marrying in Switzerland as an Indian: civil registry steps, apostilled documents, bringing your spouse here, and India visa or OCI for a Swiss spouse."),
     alternates: await seoAlternates("/living/marriage-spouse-visa"),
   };
 }
