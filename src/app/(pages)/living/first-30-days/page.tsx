@@ -11,6 +11,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
+import { rich } from "@/lib/i18n/rich";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
@@ -152,6 +155,13 @@ export default async function First30DaysPage() {
         ]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-3">
+        <KeyFacts checked="2026-12-05" facts={[
+        { text: "Register with your commune within <b>14 days</b> of arrival; you cannot start work before that.", source: "https://www.ch.ch/en/foreign-nationals-in-switzerland/working-in-switzerland/" },
+        { text: "Take out basic health insurance within <b>3 months</b>; if you are late, cover starts only on enrolment, with a surcharge.", source: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
+        ]} />
+        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>moving from India</l0>."), { l0: (c) => <Link href={tr.href("/living/moving-from-india")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
+      </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
         <div className="glass rounded-2xl p-5 mb-10 border border-orange-500/20">
           <h2 className="font-bold mb-3 text-orange-400">{tr("In short")}</h2>
@@ -240,6 +250,7 @@ export default async function First30DaysPage() {
       </div>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/living/permits", "/living/krankenkasse", "/living/housing", "/living/banking", "/living/transport", "/living/welcome"]} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
       </div>

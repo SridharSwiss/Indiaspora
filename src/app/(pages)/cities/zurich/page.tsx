@@ -22,7 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const quickActions = [
-  { emoji: "🏛️", label: "Register Address", sub: "Einwohnerkontrolle", href: "https://www.stadt-zuerich.ch/pd/de/index/stadtpolizei_zuerich/einwohnerkon.html" },
+  { emoji: "🏛️", label: "Register Address", sub: "Einwohnerkontrolle", href: "https://www.stadt-zuerich.ch/zuzug" },
   { emoji: "🚊", label: "ZVV Transport", sub: "Trams, buses & S-Bahn", href: "https://www.zvv.ch/en/home.html" },
   { emoji: "🗑️", label: "Waste Calendar", sub: "Abfuhrtermine", href: "https://www.stadt-zuerich.ch/ted/de/index/entsorgung_recycling/abfuhrtermine.html" },
   { emoji: "💻", label: "City Services", sub: "stadt-zuerich.ch", href: "https://www.stadt-zuerich.ch" },
@@ -114,7 +114,7 @@ export default async function ZurichPage() {
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Office:</b> Kreisbüro — 12 district offices across Zurich"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Deadline:</b> Within 14 days of moving in"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
                 <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Documents:</b> Valid passport/ID, signed rental contract, residence permit (L/B/C/G), birth/marriage certificates for families, Abmeldung from previous Swiss municipality"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li><a href="https://www.stadt-zuerich.ch/pd/de/index/stadtpolizei_zuerich/einwohnerkon.html" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--acc-orange)", textDecoration: "underline" }}>{tr("→ Official registration page")}</a></li>
+                <li><a href="https://www.stadt-zuerich.ch/zuzug" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--acc-orange)", textDecoration: "underline" }}>{tr("→ Official registration page")}</a></li>
               </ul>
             </div>
 
@@ -262,7 +262,7 @@ export default async function ZurichPage() {
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>
             {tr("Indian Restaurants & Grocery")}
           </h2>
-          <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 24 }}>{tr("Well-established Indian restaurants and grocery stores in Zurich — all links open in Google Maps.")}</p>
+          <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 24 }}>{tr("Well-established Indian restaurants and grocery stores in Zurich — see our verified lists.")}</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
 
             {/* Restaurants */}
@@ -270,11 +270,7 @@ export default async function ZurichPage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>{tr("Restaurants")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("India Garden"), note: "Limmatquai — long-standing North Indian classic", href: "https://maps.google.com/?q=India+Garden+Restaurant+Zurich" },
-                  { name: tr("Shaan"), note: "Tandoori specialties, Kreis 4", href: "https://maps.google.com/?q=Shaan+Indian+Restaurant+Zurich" },
-                  { name: tr("Meera Indian Restaurant"), note: "Seefeld quarter, South Indian dishes", href: "https://maps.google.com/?q=Meera+Indian+Restaurant+Zurich" },
-                  { name: tr("Rajasthan Flavors"), note: "Vegetarian-friendly North Indian", href: "https://maps.google.com/?q=Rajasthan+Flavors+Zurich" },
-                  { name: tr("Goa Grill"), note: "Goan and coastal cuisine", href: "https://maps.google.com/?q=Goa+Grill+Restaurant+Zurich" },
+                  { name: tr("Verified Indian restaurants →"), note: "Our checked list with official websites and Maps links", href: tr.href("/food/restaurants") },
                   { name: tr("More on Maps →"), note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Zurich+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
@@ -290,10 +286,6 @@ export default async function ZurichPage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>{tr("Indian & Asian Groceries")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("Asia House Zurich"), note: "Weststrasse 178 — Indian & Asian grocery", href: "https://maps.google.com/?q=Asia+House+Weststrasse+178+Zurich" },
-                  { name: tr("Bollywood Supermarket"), note: "Langstrasse area — spices, dal, frozen goods", href: "https://maps.google.com/?q=Bollywood+Supermarket+Zurich" },
-                  { name: tr("Desi Kirana"), note: "Indian spices, lentils, pickles, snacks", href: "https://maps.google.com/?q=Desi+Kirana+Zurich" },
-                  { name: tr("Asia Food Oerlikon"), note: "Oerlikon — Indian and SE Asian products", href: "https://maps.google.com/?q=Asia+Food+Oerlikon+Zurich" },
                   { name: tr("All Indian grocery stores in Zurich →"), note: "Addresses, Maps links and what each shop sells", href: tr.href("/food/zurich") },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>

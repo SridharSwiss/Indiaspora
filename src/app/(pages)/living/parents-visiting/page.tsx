@@ -12,6 +12,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
@@ -94,6 +96,15 @@ export default async function ParentsVisitingPage() {
         ]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-3">
+        <KeyFacts checked="2026-12-05" facts={[
+        { text: "A Schengen visa allows visits of up to <b>90 days in any 180-day period</b>.", source: "https://www.schweiz-indien.eda.admin.ch/en/schengen-visa" },
+        { text: "Travel medical insurance of at least <b>EUR 30,000</b> per person must cover the whole stay.", source: "https://www.schweiz-indien.eda.admin.ch/dam/en/eda-cms/Ge-fqqWRnxrs/Checklist_Tourist-EN.pdf" },
+        { text: "Family members travelling together should submit their visa applications together.", source: "https://www.schweiz-indien.eda.admin.ch/dam/en/eda-cms/Ge-fqqWRnxrs/Checklist_Tourist-EN.pdf" },
+        { text: "Visitors may bring up to one month's supply of non-narcotic medicines for their own use.", source: "https://www.swissmedic.ch/swissmedic/en/home/news/focus.html" },
+        ]} />
+        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>seniors and wellbeing</l0>, <l1>when someone dies</l1>."), { l0: (c) => <Link href={tr.href("/living/seniors-wellbeing")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l1: (c) => <Link href={tr.href("/living/death-repatriation")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
+      </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <section className="glass rounded-2xl p-6 border border-rose-500/30">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
@@ -193,6 +204,7 @@ export default async function ParentsVisitingPage() {
       </div>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/living/healthcare", "/travel", "/community/spiritual", "/community/associations"]} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
         <p className="mt-3">{rich(tr("Related: <link>Family</link> · <link2>Insurance</link2> · <link3>Permits</link3>"), { link: (chunk) => <Link href={tr.href("/living/family")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/insurance")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>

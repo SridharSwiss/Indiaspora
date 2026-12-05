@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
@@ -8,10 +10,17 @@ import { rich } from "@/lib/i18n/rich";
 //  VFS Global, India in Switzerland, passport services: https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/index.html
 //  Consulate General of India Geneva (Permanent Mission of India): https://pmindiaun.gov.in/pages/NTE,
 //  Global Passport Seva portal: https://mportal.passportindia.gov.in/gpsp/
+// Added 5 Dec 2026:
+//  Embassy consular jurisdiction (whole of Switzerland; French-speaking areas may use CGI Geneva): https://www.indembassybern.gov.in/page/consular-jurisdiction/
+//  Embassy contact (Kirchenfeldstrasse 28, 3005 Bern; after-hours emergency +41 76 699 6224): https://www.indembassybern.gov.in/page/contact-us/
+//  Lost passport notice (police report, affidavit, emergency certificate or re-issue): https://www.indembassybern.gov.in/page/notice-for-indian-national-who-have-lost-their-passport/
+//  VFS passport page: Emergency Certificate CHF 32; birth registration mandatory on indiancitizenshiponline.nic.in for a child's first passport (same VFS URL as above)
+//  VFS OCI page (re-issue mandatory with each new passport up to age 20; update online within 3 months for 21-50): https://www.vfsglobal.com/one-pager/india/switzerland/oci-services/index.html
+const JUR = "https://www.indembassybern.gov.in/page/consular-jurisdiction/";
+const LOST = "https://www.indembassybern.gov.in/page/notice-for-indian-national-who-have-lost-their-passport/";
 const VFS = "https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/index.html";
 const GENEVA = "https://pmindiaun.gov.in/pages/NTE,";
 const GPSP = "https://mportal.passportindia.gov.in/gpsp/";
-const EMBASSY = "https://www.indembassybern.gov.in/";
 const CHECKED = "24 November 2026";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -35,11 +44,13 @@ const FEES: [string, number, number][] = [
 ];
 
 const FAQ: [string, string][] = [
-  ["Where do I renew my Indian passport in Switzerland?", "The Embassy of India in Bern handles passport applications through VFS Global (India Visa Application Centre). Residents in the Geneva consulate's area apply to the Consulate General of India in Geneva (Chambésy). Check with the embassy or consulate which office covers your canton."],
+  ["Where do I renew my Indian passport in Switzerland?", "The Embassy of India in Bern covers the whole of Switzerland and takes passport applications through VFS Global in Bern. Residents of the French-speaking areas (such as Geneva, Vaud, Valais and Neuchâtel) can apply instead at the Consulate General of India in Geneva (Chambésy)."],
   ["How much does Indian passport renewal cost in Switzerland?", "For an adult 36-page passport with 10-year validity, the total published by VFS Global is CHF 118: CHF 98 mission fee, CHF 2 consular surcharge and CHF 18 VFS service fee. A 60-page passport costs CHF 157. Fees are non-refundable."],
   ["How long does it take?", "VFS Global states 5 to 7 weeks from receipt of all documents, and at least one month; the embassy decides and timelines are not guaranteed."],
   ["When can I renew?", "You can apply for re-issue up to one year before your passport expires."],
   ["Is Tatkal available in Switzerland?", "No. Tatkal passport service is not offered in Switzerland."],
+  ["I lost my passport in Switzerland. What do I do?", "Report the loss to the Swiss police and get a written report. Then either apply for a new passport (re-issue for lost passport, CHF 216 for 36 pages via VFS) or, if you only need to fly home, an Emergency Certificate (CHF 32 via VFS) valid for a one-way trip to India."],
+  ["Do I need to renew my OCI card for my child's new passport?", "Yes, up to age 20 the OCI card must be re-issued every time a new passport is issued. Between 21 and 50 you only update the new passport details online on the OCI portal within three months."],
   ["Do I need an Indian address?", "Yes. An Indian address with proof is required for police verification; an address in a parent's or spouse's name is accepted."],
 ];
 
@@ -86,11 +97,21 @@ export default async function PassportRenewalPage() {
           <p className="text-xs mt-3" style={{ color: "var(--text-3)" }}>{tr("Information checked {CHECKED} against the official VFS Global and Consulate General of India Geneva pages. Fees and rules change: always confirm on the official pages linked below before applying.", { CHECKED })}</p>
         </div>
 
+        <KeyFacts checked="2026-12-05" facts={[
+          { text: "Adult re-issue, 36 pages, 10 years: <b>CHF 118</b> in total (60 pages: CHF 157).", source: VFS },
+          { text: "Processing takes about <b>5 to 7 weeks</b> from receipt of all documents. There is no Tatkal service in Switzerland.", source: VFS },
+          { text: "The Embassy of India in Bern has consular jurisdiction over the whole of Switzerland; French-speaking areas can use the Consulate General in Geneva.", source: JUR },
+          { text: "Lost or damaged passport, 36 pages: CHF 216. One-way Emergency Certificate: CHF 32.", source: VFS },
+          { text: "A child born in Switzerland needs birth registration on indiancitizenshiponline.nic.in before the first passport.", source: VFS },
+          { text: "Embassy after-hours emergency number: +41 76 699 6224.", source: "https://www.indembassybern.gov.in/page/contact-us/" },
+        ]} />
+
         <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Who handles Indian passport renewal in Switzerland?")}</h2>
           <p>{rich(tr("<b>Embassy of India, Bern:</b> passport applications are processed through <link>VFS Global (India Visa Application Centre)</link>. The embassy decides on each application; VFS collects documents and fees."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <a href={VFS} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
           <p className="mt-3">{rich(tr("<b>Consulate General of India, Geneva:</b> handles passport services for its jurisdictional area. Address: Appia 21, 1292 Chambésy. Phone +41 22 717 0600 (general) or +41 22 717 0672 (visa and consular). Open 9:00–17:30, closed weekends and public holidays. <link>Official page</link>."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <a href={GENEVA} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
-          <p className="mt-3">{rich(tr("Not sure which office covers your canton? Check the <link>Embassy of India Bern website</link> or ask the Geneva consulate before you apply."), { link: (chunk) => <a href={EMBASSY} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
+          <p className="mt-3">{rich(tr("<b>Which office?</b> The Embassy in Bern has <link>consular jurisdiction over the whole of Switzerland</link>. For practical reasons, residents of the French-speaking areas (for example Geneva, Vaud, Valais, Neuchâtel, Lausanne, Nyon and Montreux) can go to the Consulate General in Geneva. Everyone else applies through VFS Global in Bern (Weststrasse 2, 3005 Bern)."), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <a href={JUR} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
+          <p className="mt-3">{rich(tr("For OCI, visas, police clearance certificates and document attestation, see our <link>Embassy and consulate services guide</link>."), { link: (chunk) => <Link href={tr.href("/living/embassy-consulate-services")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
         </section>
 
         <section>
@@ -143,14 +164,25 @@ export default async function PassportRenewalPage() {
         </section>
 
         <section>
+          <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Lost or stolen passport")}</h2>
+          <ol className="space-y-2 list-decimal pl-5">
+            <li>{tr("Report the loss to the Swiss police and ask for a written report that names the lost Indian passport and its details.")}</li>
+            <li>{tr("Decide what you need: a new passport (re-issue for a lost passport) or, if you only need to travel to India, a one-way Emergency Certificate.")}</li>
+            <li>{tr("Apply online on the passport portal, sign an affidavit before the consular officer, and bring photos, the police report, a copy of the lost passport if you have one, and your flight booking for an Emergency Certificate.")}</li>
+          </ol>
+          <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Source: <link>Embassy of India notice on lost passports</link>. Current fees are on the VFS Global page (Emergency Certificate CHF 32). Out of office hours, the Embassy emergency number is +41 76 699 6224."), { link: (chunk) => <a href={LOST} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
+        </section>
+
+        <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Frequently asked questions")}</h2>
           <div className="space-y-4">
             {FAQ.map(([q, a]) => <div key={q}><h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr(q)}</h3><p className="mt-1">{tr(a)}</p></div>)}
           </div>
         </section>
 
-        <p className="mt-3">{rich(tr("Related: <link>Swiss permits L → B → C</link> · <link2>Legal & immigration</link2> · <link3>Ask the community</link3>"), { link: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/legal")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/advice")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
+
       </div>
+      <RelatedGuides paths={["/living/embassy-consulate-services", "/living/nri-india-matters", "/living/permits", "/living/emergencies-helplines", "/living/having-a-baby"]} />
     </div>
   );
 }

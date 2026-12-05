@@ -101,7 +101,7 @@ export default async function GenevaPage() {
           `}</style>
           <div className="geneva-quick-grid">
             {[
-              { emoji: "🏛️", label: tr("Register Address"), sub: "OCPM — ge.ch", href: "https://www.ge.ch/population-genevoise-population/annonce-arrivee-commune" },
+              { emoji: "🏛️", label: tr("Register Address"), sub: "OCPM — ge.ch", href: "https://www.ge.ch/en/announcing-my-arrival-ocpm" },
               { emoji: "🚎", label: tr("TPG Transport"), sub: "Trams & buses", href: "https://www.tpg.ch/en" },
               { emoji: "🇮🇳", label: tr("Indian Consulate"), sub: "cgigeneva.gov.in", href: "https://www.cgigeneva.gov.in" },
               { emoji: "💻", label: tr("Canton Services"), sub: "ge.ch", href: "https://www.ge.ch" },
@@ -335,11 +335,7 @@ export default async function GenevaPage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>{tr("Restaurants")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("Indian Summer"), note: "Rue de Rive area — popular lunch and dinner", href: "https://maps.google.com/?q=Indian+Summer+Restaurant+Geneva" },
-                  { name: tr("Gandhi Restaurant"), note: "Traditional North Indian, city centre", href: "https://maps.google.com/?q=Gandhi+Restaurant+Geneva+Switzerland" },
-                  { name: tr("Namaste Geneva"), note: "Pâquis quarter — friendly neighbourhood spot", href: "https://maps.google.com/?q=Namaste+Restaurant+Geneva+Switzerland" },
-                  { name: tr("Bollywood Geneva"), note: "Bollywood-themed, generous portions", href: "https://maps.google.com/?q=Bollywood+Restaurant+Geneva+Switzerland" },
-                  { name: tr("Le Taj Mahal"), note: "Classic Indian near Cornavin station", href: "https://maps.google.com/?q=Taj+Mahal+Restaurant+Geneva+Switzerland" },
+                  { name: tr("Verified Indian restaurants →"), note: "Our checked list with official websites and Maps links", href: tr.href("/food/restaurants") },
                   { name: tr("More on Maps →"), note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Geneva+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
@@ -354,9 +350,7 @@ export default async function GenevaPage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>{tr("Indian & Asian Groceries")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("Asia Shop Geneva"), note: "Pâquis — Indian spices, rice, dal, frozen goods", href: "https://maps.google.com/?q=Asia+Shop+Geneva+Switzerland" },
-                  { name: tr("Exotic Bazaar Geneva"), note: "South Asian and tropical products", href: "https://maps.google.com/?q=Exotic+Bazaar+Geneva+Switzerland" },
-                  { name: tr("Sri Lanka Food Shop"), note: "Sri Lankan and Indian groceries, Pâquis", href: "https://maps.google.com/?q=Sri+Lanka+Food+Shop+Geneva+Switzerland" },
+                  { name: tr("Verified Indian grocery stores →"), note: "Shops by city with Maps links", href: tr.href("/food/grocery") },
                   { name: tr("More on Maps →"), note: "Browse all Indian grocery stores", href: "https://www.google.com/maps/search/Indian+grocery+store+Geneva+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>

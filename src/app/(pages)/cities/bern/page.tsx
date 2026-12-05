@@ -34,7 +34,7 @@ const quickActions = [
     emoji: "🏛️",
     label: "Register Address",
     sub: "Einwohnerdienste Bern",
-    href: "https://www.bern.ch/themen/bevolkerung-und-einwohnerdienste",
+    href: "https://www.bern.ch/en/topics/personal-family-matters/moving-house-change-of-address-identity",
     external: true,
   },
   {
@@ -172,7 +172,7 @@ export default async function BernPage() {
                 </p>
                 <p style={{ color: "var(--text-2)", fontSize: 14 }}>
                   <strong style={{ color: "var(--text)" }}>{tr("Website:")}</strong>{" "}
-                  <a href="https://www.bern.ch/themen/bevolkerung-und-einwohnerdienste" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>
+                  <a href="https://www.bern.ch/en/topics/personal-family-matters/moving-house-change-of-address-identity" target="_blank" rel="noopener noreferrer" style={{ color: "#f97316" }}>
                     bern.ch/themen/bevolkerung-und-einwohnerdienste
                   </a>
                 </p>
@@ -419,10 +419,7 @@ export default async function BernPage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>{tr("Restaurants")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("Namaste Bern"), note: "Central Bern — classic North Indian menu", href: "https://maps.google.com/?q=Namaste+Restaurant+Bern" },
-                  { name: tr("Rajasthan Restaurant"), note: "Vegetarian and meat dishes, city centre", href: "https://maps.google.com/?q=Rajasthan+Restaurant+Bern" },
-                  { name: tr("Taj Mahal Bern"), note: "Tandoor specialties near Bahnhof", href: "https://maps.google.com/?q=Taj+Mahal+Restaurant+Bern" },
-                  { name: tr("Curry House Bern"), note: "Affordable curries and thalis", href: "https://maps.google.com/?q=Curry+House+Bern+Switzerland" },
+                  { name: tr("Verified Indian restaurants →"), note: "Our checked list with official websites and Maps links", href: tr.href("/food/restaurants") },
                   { name: tr("More on Maps →"), note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Bern+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
@@ -437,9 +434,7 @@ export default async function BernPage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>{tr("Indian & Asian Groceries")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("Asia Shop Bern"), note: "Indian spices, lentils, basmati rice", href: "https://maps.google.com/?q=Asia+Shop+Bern+Switzerland" },
-                  { name: tr("Exotic Food Bern"), note: "South Asian and tropical groceries", href: "https://maps.google.com/?q=Exotic+Food+Bern+Switzerland" },
-                  { name: tr("Sri Lanka Supermarket"), note: "Sri Lankan and Indian products", href: "https://maps.google.com/?q=Sri+Lanka+Supermarket+Bern" },
+                  { name: tr("Verified Indian grocery stores →"), note: "Shops by city with Maps links", href: tr.href("/food/grocery") },
                   { name: tr("More on Maps →"), note: "Browse all Indian grocery stores", href: "https://www.google.com/maps/search/Indian+grocery+Bern+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>

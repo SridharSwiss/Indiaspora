@@ -1,6 +1,9 @@
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
+import Link from "next/link";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
@@ -74,6 +77,16 @@ export default async function HealthcarePage() {
         ]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-3">
+        <KeyFacts checked="2026-12-05" facts={[
+        { text: "Basic health insurance is compulsory; enrol within <b>3 months</b> of arrival and cover is backdated.", source: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
+        { text: "Maternity services are free of deductible and co-payment under basic insurance.", source: "https://www.ch.ch/en/family-and-partnership/maternity-and-paternity/pregnancy-and-birth/health-insurance-benefits/" },
+        { text: "Psychotherapy by a psychologist is covered on a doctor's order, up to <b>15 sessions</b> per order (since July 2022).", source: "https://www.bag.admin.ch/de/neuregelung-der-psychologischen-psychotherapie-ab-1-juli-2022" },
+        { text: "Helpline <b>143</b> listens day and night, anonymously; English line 0800 143 000 daily 6–11 pm.", source: "https://www.143.ch/en/terms-of-use/" },
+        { text: "You may bring up to one month's supply of non-narcotic medicines for your own use into Switzerland.", source: "https://www.swissmedic.ch/swissmedic/en/home/news/focus.html" },
+        ]} />
+        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>having a baby</l0>, <l1>seniors and wellbeing</l1>, <l2>moving from India</l2>."), { l0: (c) => <Link href={tr.href("/living/having-a-baby")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l1: (c) => <Link href={tr.href("/living/seniors-wellbeing")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l2: (c) => <Link href={tr.href("/living/moving-from-india")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
+      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-16">
         <section>
@@ -150,6 +163,7 @@ export default async function HealthcarePage() {
         </div>
       </div>
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/living/krankenkasse", "/living/insurance", "/living/family", "/living/parents-visiting"]} />
     </div>
   );
 }

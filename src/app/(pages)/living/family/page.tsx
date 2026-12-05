@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
@@ -103,6 +105,17 @@ export default async function FamilyPage() {
         breadcrumbs={[{ label: tr("Living"), href: tr.href("/living") }, { label: tr("Family") }]}
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-3">
+        <KeyFacts checked="2026-12-05" facts={[
+        { text: "Child allowance: at least <b>CHF 215</b> a month per child up to age 16; education allowance at least <b>CHF 268</b> up to age 25.", source: "https://www.bsv.admin.ch/en/family-allowances-benefits-and-conditions" },
+        { text: "Maternity leave: <b>14 weeks</b> at 80% of earnings, up to CHF 220 a day.", source: "https://www.bsv.admin.ch/en/income-compensation-parents" },
+        { text: "The other parent gets <b>2 weeks</b> of paid leave within 6 months of the birth.", source: "https://www.bsv.admin.ch/en/income-compensation-parents" },
+        { text: "A birth in Switzerland is reported to the civil register office of the place of birth within <b>3 days</b>.", source: "https://www.ch.ch/en/family-and-partnership/maternity-and-paternity/pregnancy-and-birth/registering-a-birth/" },
+        { text: "Newborns must be insured within <b>3 months</b> of birth; cover is then backdated.", source: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
+        { text: "The Indian passport for a newborn takes about 5 to 7 weeks after VFS Bern receives all documents.", source: "https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/pdf/PASSPORT%20ISSUE%20NEWBORN%20&%20BIRTH%20REGISTRATION.pdf" },
+        ]} />
+        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>having a baby</l0>, <l1>seniors and wellbeing</l1>, <l2>when someone dies</l2>."), { l0: (c) => <Link href={tr.href("/living/having-a-baby")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l1: (c) => <Link href={tr.href("/living/seniors-wellbeing")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l2: (c) => <Link href={tr.href("/living/death-repatriation")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
+      </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)", lineHeight: 1.75 }}>
         <div className={card}>
@@ -236,6 +249,7 @@ export default async function FamilyPage() {
       </section>
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/living/education", "/living/healthcare", "/living/krankenkasse", "/living/parents-visiting", "/living/indian-passport-renewal-switzerland"]} />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-6 text-sm" style={{ color: "var(--text-2)" }}>
         <p>{rich(tr("Related: <link>Education</link> · <link2>Krankenkasse</link2> · <link3>Permits</link3> · <link4>Housing</link4> · <link5>Taxes</link5> · <link6>First 30 days</link6>"), { link: (chunk) => <Link href={tr.href("/living/education")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/krankenkasse")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link4: (chunk) => <Link href={tr.href("/living/housing")} style={{ color: "var(--in)" }}>{chunk}</Link>, link5: (chunk) => <Link href={tr.href("/living/taxes")} style={{ color: "var(--in)" }}>{chunk}</Link>, link6: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>

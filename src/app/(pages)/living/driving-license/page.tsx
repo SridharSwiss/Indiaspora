@@ -12,13 +12,18 @@
  * https://www.bs.ch/jsd/polizei/unsere-hauptabteilungen/verkehr/motorfahrzeugkontrolle/antworten-auf-haeufige-fragen-der-mfk
  * https://www.bs.ch/en/node/13813
  * https://www.svsa.sid.be.ch/
+ * https://www.svsa.sid.be.ch/de/start/fuehrerausweise/rund-um-fuehrerausweis/umtausch-fuehrerausweis-ausland.html
+ *   (checked 5 Dec 2026: exchange within 12 months of entry date on permit; fee CHF 120; eye test on form valid 24 months;
+ *    first submission in person at SVSA, the Gemeinde residents' office or a cantonal police station; control drive per ASTRA directive annex 2)
  * https://www.asa.ch/
  * https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de (VZV)
  */
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
+import KeyFacts from "@/components/guide/KeyFacts";
+import HowToSchema from "@/components/guide/HowToSchema";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
 import { rich } from "@/lib/i18n/rich";
@@ -48,7 +53,7 @@ const SRC = {
   bs: "https://www.bs.ch/en/node/13809",
   bsFaq: "https://www.bs.ch/jsd/polizei/unsere-hauptabteilungen/verkehr/motorfahrzeugkontrolle/antworten-auf-haeufige-fragen-der-mfk",
   bs75: "https://www.bs.ch/en/node/13813",
-  be: "https://www.svsa.sid.be.ch/",
+  be: "https://www.svsa.sid.be.ch/de/start/fuehrerausweise/rund-um-fuehrerausweis/umtausch-fuehrerausweis-ausland.html",
   asa: "https://www.asa.ch/",
   vzv: "https://www.fedlex.admin.ch/eli/cc/1976/2423_2423_2423/de",
 };
@@ -57,7 +62,7 @@ const cantons = [
   { canton: "Zurich (ZH)", office: "Strassenverkehrsamt", url: SRC.zh, facts: "12 months from entry. Identity check CHF 20 at your Gemeinde or the office. Control drive only once. Licence by post in 10–14 working days if no drive is needed." },
   { canton: "Geneva (GE)", office: "Office cantonal des véhicules (OCV)", url: SRC.ge, facts: "12 months from taking up residence. Fee CHF 150 (CHF 200 for C, C1, D). Optician certificate under 24 months old. Apply in person." },
   { canton: "Basel-Stadt (BS)", office: "Motorfahrzeugkontrolle (MFK)", url: SRC.bs, facts: "Apply in person at the MFK counter (Clarastrasse 38, 2nd floor). Original foreign licence is kept. After 5 years in CH, a driving-record extract from the issuing country is also needed." },
-  { canton: "Bern (BE)", office: "Strassenverkehrs- und Schifffahrtsamt (SVSA)", url: SRC.be, facts: "Check SVSA for the current form, fees and whether a control drive applies to your licence." },
+  { canton: "Bern (BE)", office: "Strassenverkehrs- und Schifffahrtsamt (SVSA)", url: SRC.be, facts: "12 months from the entry date on your permit. Exchange fee CHF 120. Eye test on the form, valid 24 months. First application in person at the SVSA, your Gemeinde or a cantonal police station. Whether a control drive is needed follows the federal ASTRA list." },
   { canton: "Vaud (VD)", office: "Service des automobiles et de la navigation (SAN)", url: SRC.vd, facts: "12 months from arrival. Licences from countries without a mutual-recognition agreement: control drive and/or medical exam." },
 ];
 
@@ -103,6 +108,13 @@ export default async function DrivingLicensePage() {
   const tr = await getTr();
   return (
     <div>
+      <HowToSchema name="Convert an Indian driving licence in Switzerland" steps={[
+        { name: "Check your deadline", text: "You have 12 months from entry into Switzerland to exchange your Indian licence.", url: SRC.zh },
+        { name: "Do an eye test", text: "Have an eye test done by an optician or doctor on the official form.", url: SRC.zh },
+        { name: "Submit the application", text: "Submit the form, photo, original Indian licence, ID or residence permit and a translation if needed to your cantonal road traffic office.", url: SRC.zh },
+        { name: "Take the control drive if asked", text: "If the office requires a control drive, you have one attempt only.", url: SRC.zhPrep },
+        { name: "Receive your Swiss licence", text: "The Swiss licence is sent to you by post.", url: SRC.zh },
+      ]} />
       <PageHeader
         title={tr("Converting Your Indian Driving Licence")}
         subtitle={tr("12 months to exchange it, a control drive with one attempt, and what each canton asks for.")}
@@ -118,6 +130,16 @@ export default async function DrivingLicensePage() {
       />
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
+        <p className="text-base" style={{ color: "var(--text)" }}>{tr("You can drive in Switzerland on your Indian licence for 12 months after you arrive. Before that, apply to your cantonal road traffic office to exchange it for a Swiss licence. Because India has no recognition agreement with Switzerland, you may have to pass a control drive, and you get only one attempt.")}</p>
+
+        <KeyFacts checked="2026-12-05" facts={[
+          { text: "Deadline: <b>12 months</b> from entry into Switzerland.", source: SRC.zh },
+          { text: "The control drive can be taken <b>only once</b>. If you fail, you must get a Swiss licence from scratch.", source: SRC.zh },
+          { text: "Geneva charges CHF 150 for the exchange (CHF 200 for C, C1, D).", source: SRC.ge },
+          { text: "Bern charges CHF 120 for the exchange; the eye test on the form is valid 24 months.", source: SRC.be },
+          { text: "From age 75, drivers need a medical check every two years.", source: SRC.zh75 },
+        ]} />
+
         <section className="glass rounded-2xl p-6 border border-red-500/30">
           <h2 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr("In short")}</h2>
           <ul className="space-y-2" style={{ color: "var(--text-2)" }}>
@@ -212,9 +234,7 @@ export default async function DrivingLicensePage() {
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm">
-        <p className="mt-3">{rich(tr("Related: <link>Permits</link> · <link2>Insurance</link2> · <link3>First 30 days</link3>"), { link: (chunk) => <Link href={tr.href("/living/permits")} style={{ color: "var(--in)" }}>{chunk}</Link>, link2: (chunk) => <Link href={tr.href("/living/insurance")} style={{ color: "var(--in)" }}>{chunk}</Link>, link3: (chunk) => <Link href={tr.href("/living/first-30-days")} style={{ color: "var(--in)" }}>{chunk}</Link> })}</p>
-      </div>
+      <RelatedGuides paths={["/living/transport", "/living/insurance", "/living/first-30-days", "/living/permits", "/living/moving-from-india"]} />
     </div>
   );
 }

@@ -63,7 +63,7 @@ const quickActions = [
     emoji: "🏛️",
     label: "Register Address",
     sub: "Contrôle des habitants",
-    href: "https://www.lausanne.ch/vie-pratique/population/arriver-a-lausanne.html",
+    href: "https://www.lausanne.ch/en/prestations/controle-des-habitants/arrivee-inscription-autre-nationalite-letr.html",
   },
   {
     emoji: "🚇",
@@ -396,7 +396,7 @@ export default async function LausannePage() {
               </h3>
               <p style={{ fontSize: 14, color: "var(--text-2)", marginBottom: 12 }}>
                 {rich(tr("<b>Office:</b> <link>Contrôle des habitants de Lausanne</link> · <b>Deadline:</b> Within 8 days of arrival (Vaud canton — stricter than most cantons)"), { b: (chunk) => <strong>{chunk}</strong>, link: (chunk) => <a
-                  href="https://www.lausanne.ch/vie-pratique/population/arriver-a-lausanne.html"
+                  href="https://www.lausanne.ch/en/prestations/controle-des-habitants/arrivee-inscription-autre-nationalite-letr.html"
                   target="_blank"
                   rel="noopener noreferrer"
                   style={{ color: "#f97316" }}
@@ -893,10 +893,7 @@ export default async function LausannePage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>{tr("Restaurants")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("Bollywood Lausanne"), note: "Flon district — generous curries, popular with EPFL crowd", href: "https://maps.google.com/?q=Bollywood+Restaurant+Lausanne" },
-                  { name: tr("India Gate Lausanne"), note: "Near the train station, classic tandoori menu", href: "https://maps.google.com/?q=India+Gate+Restaurant+Lausanne" },
-                  { name: tr("Namaste Lausanne"), note: "Vegetarian-friendly, south of the lake", href: "https://maps.google.com/?q=Namaste+Restaurant+Lausanne+Switzerland" },
-                  { name: tr("Taj Mahal Lausanne"), note: "Classic North Indian near city centre", href: "https://maps.google.com/?q=Taj+Mahal+Restaurant+Lausanne+Switzerland" },
+                  { name: tr("Verified Indian restaurants →"), note: "Our checked list with official websites and Maps links", href: tr.href("/food/restaurants") },
                   { name: tr("More on Maps →"), note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Lausanne+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
@@ -911,9 +908,7 @@ export default async function LausannePage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>{tr("Indian & Asian Groceries")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("Asia Market Lausanne"), note: "Rue de Genève — Indian spices, basmati, lentils", href: "https://maps.google.com/?q=Asia+Market+Lausanne+Switzerland" },
-                  { name: tr("Exotic Food Lausanne"), note: "South Asian and tropical products", href: "https://maps.google.com/?q=Exotic+Food+Lausanne+Switzerland" },
-                  { name: tr("Sri Lanka Supermarket"), note: "Indian and Sri Lankan groceries, central Lausanne", href: "https://maps.google.com/?q=Sri+Lanka+Supermarket+Lausanne+Switzerland" },
+                  { name: tr("Verified Indian grocery stores →"), note: "Shops by city with Maps links", href: tr.href("/food/grocery") },
                   { name: tr("More on Maps →"), note: "Browse all Indian grocery stores", href: "https://www.google.com/maps/search/Indian+grocery+store+Lausanne+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>

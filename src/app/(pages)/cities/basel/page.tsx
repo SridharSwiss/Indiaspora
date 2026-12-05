@@ -27,7 +27,7 @@ const quickActions = [
     emoji: "🏛️",
     label: "Register Address",
     sub: "Einwohneramt Basel-Stadt",
-    href: "https://www.bs.ch/themen/einwohneramt",
+    href: "https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt",
   },
   {
     emoji: "🚋",
@@ -234,7 +234,7 @@ export default async function BaselPage() {
                 <dt style={dt}>{tr("Official Portal")}</dt>
                 <dd style={{ ...dd, marginBottom: 4 }}>
                   <a
-                    href="https://www.bs.ch/themen/einwohneramt"
+                    href="https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt"
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ color: "#f97316", textDecoration: "none" }}
@@ -636,10 +636,7 @@ export default async function BaselPage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>{tr("Restaurants")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("Little India Basel"), note: "Established North Indian near the Marktplatz", href: "https://maps.google.com/?q=Little+India+Restaurant+Basel" },
-                  { name: tr("Bombay Dreams Basel"), note: "Bollywood atmosphere, broad menu", href: "https://maps.google.com/?q=Bombay+Dreams+Restaurant+Basel" },
-                  { name: tr("Goa Restaurant Basel"), note: "Goan and coastal Indian cuisine", href: "https://maps.google.com/?q=Goa+Restaurant+Basel+Switzerland" },
-                  { name: tr("Namaste Basel"), note: "Friendly neighbourhood Indian, Gundeldingen", href: "https://maps.google.com/?q=Namaste+Restaurant+Basel+Switzerland" },
+                  { name: tr("Verified Indian restaurants →"), note: "Our checked list with official websites and Maps links", href: tr.href("/food/restaurants") },
                   { name: tr("More on Maps →"), note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Basel+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
@@ -654,9 +651,7 @@ export default async function BaselPage() {
               <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>{tr("Indian & Asian Groceries")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
-                  { name: tr("Asia Market Basel"), note: "Lange Gasse — Indian spices, lentils, rice", href: "https://maps.google.com/?q=Asia+Market+Basel+Switzerland" },
-                  { name: tr("Exotic Food Basel"), note: "South Asian and tropical products, Gundeldingen", href: "https://maps.google.com/?q=Exotic+Food+Basel+Switzerland" },
-                  { name: tr("Indian Spice Shop Basel"), note: "Spices, dals, frozen Indian snacks", href: "https://maps.google.com/?q=Indian+Spice+Shop+Basel+Switzerland" },
+                  { name: tr("Verified Indian grocery stores →"), note: "Shops by city with Maps links", href: tr.href("/food/grocery") },
                   { name: tr("More on Maps →"), note: "Browse all Indian grocery stores", href: "https://www.google.com/maps/search/Indian+grocery+store+Basel+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>

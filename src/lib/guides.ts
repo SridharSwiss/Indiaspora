@@ -57,4 +57,11 @@ export const GUIDES: Guide[] = [
   { path: "/cities/basel", title: "Indians in Basel", blurb: "Pharma city life, community and food.", category: "Cities" },
   { path: "/cities/bern", title: "Indians in Bern", blurb: "The capital, the Embassy and community life.", category: "Cities" },
   { path: "/cities/lausanne", title: "Indians in Lausanne", blurb: "EPFL, Vaud and the community on Lake Geneva.", category: "Cities" },
+  // New guides (Dec 2026)
+  { path: "/living/swiss-citizenship", title: "Swiss citizenship", blurb: "10 years, C permit, language levels, then giving up Indian citizenship and applying for OCI.", category: "Money & Legal" },
+  { path: "/living/nri-india-matters", title: "NRI and OCI: India matters", blurb: "NRE, NRO and FCNR accounts, Indian tax return, property, OCI and voting from Switzerland.", category: "Money & Legal" },
+  { path: "/living/sending-money-to-india", title: "Sending money to India", blurb: "Compare fees and exchange-rate margins, choose NRE or NRO, and the tax points.", category: "Money & Legal" },
+  { path: "/culture/festival-calendar", title: "Indian festival calendar 2027", blurb: "Official dates for Diwali, Holi, Navratri, Onam and more, and where the community celebrates.", category: "Culture & Events" },
+  { path: "/community/indian-languages-for-kids", title: "Indian language classes for kids", blurb: "Tamil, Marathi, Telugu and Malayalam classes, and how cantonal mother-tongue courses work.", category: "Family & Education" },
+  { path: "/community/sports-cricket", title: "Cricket and sports clubs", blurb: "Cricket Switzerland clubs by region, leagues, youth cricket and badminton.", category: "Community & Faith" },
 ];
