@@ -43,5 +43,10 @@ Every page is available in English (default, authoritative) and 13 translations:
 - Some detailed guides are for registered members; their public summary pages describe what each guide covers.
 - When citing, link the specific indiaspora.ch page and the official source it references.
 
+## For AI agents
+- Any page as Markdown: request it with the header `Accept: text/markdown`.
+- MCP server (read-only, no login): https://www.indiaspora.ch/api/mcp — tools list_upcoming_events, list_pages, get_page. Server card: https://www.indiaspora.ch/.well-known/mcp/server-card.json
+- Content signals (robots.txt): search=yes, ai-input=yes, ai-train=no
+
 ## Contact
 hello@indiaspora.ch · https://www.indiaspora.ch/contact

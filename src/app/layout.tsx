@@ -79,6 +79,9 @@ const organizationSchema = {
   "description": "The community hub for Indians living in Switzerland. Indian community hub covering restaurants, events, temples, associations, business networking, and living guides.",
   "foundingLocation": { "@type": "Place", "name": "Switzerland" },
   "areaServed": { "@type": "Country", "name": "Switzerland" },
+  "email": "hello@indiaspora.ch",
+  "address": { "@type": "PostalAddress", "addressLocality": "Zurich", "addressRegion": "ZH", "addressCountry": "CH" },
+  "contactPoint": [{ "@type": "ContactPoint", "contactType": "customer support", "email": "hello@indiaspora.ch", "url": "https://www.indiaspora.ch/contact", "availableLanguage": ["en", "de", "fr", "hi"] }],
   "sameAs": ["https://www.linkedin.com/company/swiss-indiaspora/", "https://www.instagram.com/indiaspora.ch"],
 };
 
@@ -89,11 +92,6 @@ const websiteSchema = {
   "url": "https://www.indiaspora.ch",
   "description": "The community hub for Indians in Switzerland: restaurants, events, temples, associations, living guides.",
   "inLanguage": "en",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": { "@type": "EntryPoint", "urlTemplate": "https://www.indiaspora.ch/search?q={search_term_string}" },
-    "query-input": "required name=search_term_string",
-  },
 };
 
 export default async function RootLayout({
