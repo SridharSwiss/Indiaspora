@@ -92,7 +92,7 @@ export default async function EmergenciesPage() {
         subtitle={tr("Save these numbers now: ambulance, police, fire, poisoning, mental health support, help for victims of violence and the Embassy of India.")}
         badge={tr("Keep this handy")}
         gradient="from-red-600 to-rose-600"
-        heroImage="/images/heroes/living-healthcare.webp"
+        heroImage="/images/heroes/living-emergencies.webp"
         heroImageAlt={tr("Healthcare and emergency help in Switzerland")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Emergencies and helplines") }]}
       />

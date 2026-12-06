@@ -13,6 +13,7 @@
  *   https://www.ch.ch/en/insurance/unemployment-insurance/
  *   https://www.ch.ch/en/right-to-reside-in-switzerland-after-death-or-divorce
  */
+import GuideVideo from "@/components/guide/GuideVideo";
 import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
@@ -165,6 +166,7 @@ export default async function PermitsPage() {
           { text: "A B or C permit expires after <b>6 months</b> abroad if you leave without deregistering.", source: FED, sourceLabel: "FNIA Art. 61" },
           { text: "Family reunification: apply within 5 years; for children over 12, within 12 months.", source: FAMILY },
         ]} />
+          <div className="mt-6"><GuideVideo slug="swiss-permits-l-b-c" /></div>
 
         <Box title={tr("In short")}>
           <ul className="list-disc pl-5 space-y-1">

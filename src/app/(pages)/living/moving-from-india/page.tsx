@@ -86,7 +86,7 @@ export default async function MovingFromIndiaPage() {
         subtitle={tr("A pre-departure checklist: permit and visa, documents, shipping, pets, medicines and money.")}
         badge={tr("Moving Guide")}
         gradient="from-orange-500 to-red-500"
-        heroImage="/images/heroes/living-first-30-days.webp"
+        heroImage="/images/heroes/living-moving-from-india.webp"
         heroImageAlt={tr("Moving from India to Switzerland")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Moving from India") }]}
       />

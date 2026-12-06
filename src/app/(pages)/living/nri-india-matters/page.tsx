@@ -66,7 +66,7 @@ export default async function NriIndiaMattersPage() {
         subtitle={tr("Bank accounts, Indian tax, property, OCI and voting when you live in Switzerland.")}
         badge={tr("Money & Legal")}
         gradient="from-orange-500 to-amber-600"
-        heroImage="/images/heroes/living-taxes.webp"
+        heroImage="/images/heroes/living-nri-india-matters.webp"
         heroImageAlt={tr("Managing Indian finances from Switzerland")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("NRI and OCI matters") }]}
       />

@@ -104,7 +104,7 @@ export default async function EmbassyConsulatePage() {
         subtitle={tr("Which office covers you, what goes through VFS Global, and the fees for passports, OCI, visas, PCC and attestations.")}
         badge={tr("Official services")}
         gradient="from-orange-500 to-amber-600"
-        heroImage="/images/cities/gallery/bern-2.webp"
+        heroImage="/images/heroes/living-embassy-services.webp"
         heroImageAlt={tr("Bern old town, home of the Embassy of India in Switzerland")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Embassy and consulate") }]}
       />

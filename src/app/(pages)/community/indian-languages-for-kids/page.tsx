@@ -55,7 +55,7 @@ export default async function LanguagesForKidsPage() {
         title={tr("Indian language classes for kids")}
         subtitle={tr("Where children in Switzerland can learn Tamil, Marathi, Telugu, Malayalam and other Indian languages.")}
         badge={tr("Family & languages")}
-        heroImage="/images/heroes/living-education.webp"
+        heroImage="/images/heroes/community-languages-kids.webp"
         heroImageAlt={tr("Children learning in a classroom in Switzerland")}
         breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Indian languages for kids") }]}
       />

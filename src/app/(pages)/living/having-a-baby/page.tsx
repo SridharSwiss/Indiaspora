@@ -86,7 +86,7 @@ export default async function HavingABabyPage() {
         subtitle={tr("Pregnancy care, leave, birth registration in Switzerland and with India, and your baby's first passport.")}
         badge={tr("Family Guide")}
         gradient="from-pink-500 to-rose-500"
-        heroImage="/images/heroes/living-family.webp"
+        heroImage="/images/heroes/living-having-a-baby.webp"
         heroImageAlt={tr("Indian family with a newborn in Switzerland")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Having a baby") }]}
       />

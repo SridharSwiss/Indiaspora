@@ -77,7 +77,7 @@ export default async function DeathRepatriationPage() {
         subtitle={tr("A calm, practical checklist for families: Swiss formalities, cremation, the Indian Embassy and repatriation to India.")}
         badge={tr("Family Guide")}
         gradient="from-slate-600 to-slate-800"
-        heroImage="/images/heroes/living-legal.webp"
+        heroImage="/images/heroes/living-death-repatriation.webp"
         heroImageAlt={tr("Quiet lakeside in Switzerland")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Death and repatriation") }]}
       />

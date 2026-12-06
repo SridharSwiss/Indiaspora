@@ -64,7 +64,7 @@ export default async function SendingMoneyPage() {
         subtitle={tr("How to compare costs, which Indian account to use and the rules that matter.")}
         badge={tr("Finance Guide")}
         gradient="from-yellow-500 to-amber-500"
-        heroImage="/images/heroes/living-banking.webp"
+        heroImage="/images/heroes/living-sending-money.webp"
         heroImageAlt={tr("Sending money from Switzerland to India")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Sending money to India") }]}
       />

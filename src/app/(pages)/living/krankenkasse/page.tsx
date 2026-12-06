@@ -5,6 +5,7 @@
  * - https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland (3 months, backdated, late = surcharge, insurers must accept everyone, accident cover suspension)
  * - https://www.priminfo.admin.ch/en/praemien (official premium calculator)
  */
+import GuideVideo from "@/components/guide/GuideVideo";
 import OrgLogo from "@/components/ui/OrgLogo";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -142,6 +143,7 @@ export default async function KrankenkassePage() {
           { text: "To change insurer for the next year, your notice must arrive by <b>30 November</b>.", source: "https://www.bag.admin.ch/de/praemien-und-kosten-antworten-auf-haeufige-fragen" },
           { text: "Insurers must accept everyone for basic insurance.", source: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
         ]} />
+          <div className="mt-6"><GuideVideo slug="health-insurance-krankenkasse" /></div>
       </div>
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-14">

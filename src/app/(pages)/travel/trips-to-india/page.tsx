@@ -73,7 +73,7 @@ export default async function TripsToIndiaPage() {
         subtitle={tr("Flights, visas for family members, OCI, arrival forms and what you can bring back.")}
         badge={tr("Travel")}
         breadcrumbs={[{ label: tr("Travel"), href: "/travel" }, { label: tr("Trips to India") }]}
-        heroImage="/images/heroes/living-parents-visiting.webp"
+        heroImage="/images/heroes/travel-trips-to-india.webp"
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">

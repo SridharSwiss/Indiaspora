@@ -88,7 +88,7 @@ export default async function MarriageSpousePage() {
         subtitle={tr("Getting married in Switzerland with Indian documents, bringing your spouse here, and visas or OCI for a Swiss spouse travelling to India.")}
         badge={tr("Family Guide")}
         gradient="from-rose-500 to-orange-500"
-        heroImage="/images/heroes/living-family.webp"
+        heroImage="/images/heroes/living-marriage-visa.webp"
         heroImageAlt={tr("Family life in Switzerland")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Marriage and spouse visas") }]}
       />

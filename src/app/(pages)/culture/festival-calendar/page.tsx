@@ -1,3 +1,4 @@
+import GuideVideo from "@/components/guide/GuideVideo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
@@ -96,7 +97,7 @@ export default async function FestivalCalendarPage() {
         subtitle={tr("Official 2027 festival dates, and where the community in Switzerland celebrates them.")}
         badge={tr("2027 dates")}
         gradient="from-rose-500 to-pink-600"
-        heroImage="/images/heroes/culture-festivals.webp"
+        heroImage="/images/heroes/culture-festival-calendar.webp"
         heroImageAlt={tr("Indian festival celebration in Switzerland")}
         heroImagePosition="center 20%"
         breadcrumbs={[{ label: tr("Culture & Arts"), href: tr.href("/culture") }, { label: tr("Festival calendar") }]}
@@ -116,6 +117,7 @@ export default async function FestivalCalendarPage() {
           { text: "Id-ul-Fitr is listed for Wednesday 10 March 2027; Islamic festival dates can change with the moon sighting.", source: DOPT_2027, sourceLabel: "dopt.gov.in" },
           { text: "Bruhan Maharashtra Mandal Switzerland celebrates Makar Sankranti in Basel on Saturday 23 January 2027.", source: "https://bruhan-mms.org/" },
         ]} />
+          <div className="mt-6"><GuideVideo slug="indian-festivals-switzerland" /></div>
 
         <section>
           <h2 className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("2027 festival dates")}</h2>

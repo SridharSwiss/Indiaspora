@@ -8,6 +8,7 @@
  * - https://www.sbb.ch/en/offers/half-fare-travelcard (CHF 190 → 195 from 13 Dec 2026; youth CHF 120)
  * - https://www.serafe.ch/en/ (CHF 335/household; CHF 312 planned from 2027)
  */
+import GuideVideo from "@/components/guide/GuideVideo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
@@ -160,6 +161,7 @@ export default async function First30DaysPage() {
         { text: "Register with your commune within <b>14 days</b> of arrival; you cannot start work before that.", source: "https://www.ch.ch/en/foreign-nationals-in-switzerland/working-in-switzerland/" },
         { text: "Take out basic health insurance within <b>3 months</b>; if you are late, cover starts only on enrolment, with a surcharge.", source: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
         ]} />
+          <div className="mt-6"><GuideVideo slug="first-30-days" /></div>
         <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>moving from India</l0>."), { l0: (c) => <Link href={tr.href("/living/moving-from-india")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
       </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">

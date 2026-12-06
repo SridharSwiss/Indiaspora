@@ -53,7 +53,7 @@ export default async function SportsCricketPage() {
         title={tr("Cricket and community sports")}
         subtitle={tr("Cricket clubs, leagues and other sports for the Indian community in Switzerland.")}
         badge={tr("Sports")}
-        heroImage="/images/heroes/living-welcome.webp"
+        heroImage="/images/heroes/community-sports-cricket.webp"
         heroImageAlt={tr("Sports and community life in Switzerland")}
         breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Cricket and sports") }]}
       />

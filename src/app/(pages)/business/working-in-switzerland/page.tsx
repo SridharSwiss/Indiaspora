@@ -90,7 +90,7 @@ export default async function WorkingInSwitzerlandPage() {
         subtitle={tr("Work permits for Indian nationals, your rights as an employee, salaries from official statistics, and what to do if you lose your job.")}
         badge={tr("Work & Business")}
         gradient="from-teal-600 to-cyan-600"
-        heroImage="/images/heroes/business-jobs.webp"
+        heroImage="/images/heroes/business-working.webp"
         heroImageAlt={tr("Working in Switzerland")}
         breadcrumbs={[{ label: tr("Business"), href: tr.href("/business") }, { label: tr("Working in Switzerland") }]}
       />

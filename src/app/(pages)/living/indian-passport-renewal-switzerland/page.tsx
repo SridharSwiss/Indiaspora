@@ -1,3 +1,4 @@
+import GuideVideo from "@/components/guide/GuideVideo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
@@ -105,6 +106,7 @@ export default async function PassportRenewalPage() {
           { text: "A child born in Switzerland needs birth registration on indiancitizenshiponline.nic.in before the first passport.", source: VFS },
           { text: "Embassy after-hours emergency number: +41 76 699 6224.", source: "https://www.indembassybern.gov.in/page/contact-us/" },
         ]} />
+          <div className="mt-6"><GuideVideo slug="indian-passport-renewal" /></div>
 
         <section>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Who handles Indian passport renewal in Switzerland?")}</h2>

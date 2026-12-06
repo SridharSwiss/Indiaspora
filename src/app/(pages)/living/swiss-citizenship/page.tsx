@@ -73,7 +73,7 @@ export default async function SwissCitizenshipPage() {
         subtitle={tr("From C permit to Swiss passport, and what happens to your Indian citizenship, passport and OCI.")}
         badge={tr("Legal Guide")}
         gradient="from-red-500 to-rose-600"
-        heroImage="/images/heroes/living-legal.webp"
+        heroImage="/images/heroes/living-swiss-citizenship.webp"
         heroImageAlt={tr("Swiss citizenship for Indians")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Swiss citizenship") }]}
       />

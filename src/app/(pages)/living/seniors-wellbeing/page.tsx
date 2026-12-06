@@ -66,7 +66,7 @@ export default async function SeniorsWellbeingPage() {
         subtitle={tr("Caring for elderly parents, retirement basics, mental health and staying connected in Switzerland.")}
         badge={tr("Family Guide")}
         gradient="from-emerald-500 to-teal-600"
-        heroImage="/images/heroes/living-parents-visiting.webp"
+        heroImage="/images/heroes/living-seniors.webp"
         heroImageAlt={tr("Indian parents visiting Switzerland")}
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Seniors and wellbeing") }]}
       />

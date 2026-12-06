@@ -10,7 +10,7 @@ OUT = os.path.join(ROOT, "public/videos")
 SERIF_B = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
 SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"
 GOLD, CREAM, DARK = "0xD4B47A", "0xF5EDE0", "0x140f0a"
-FPS, TITLE_S, END_S = 25, 3.5, 4.0
+FPS, TITLE_S, END_S = 25, 3.0, 3.5
 
 def run(cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
@@ -69,7 +69,7 @@ def build(v):
     for i, s in enumerate(v["scenes"]):
         mp3, srt = f"{w}/s{i}.mp3", f"{w}/s{i}.srt"
         if not os.path.exists(mp3):
-            run([TTS, "--voice", v["voice"], "--rate=-4%", "--text", s["text"], "--write-media", mp3, "--write-subtitles", srt])
+            run([TTS, "--voice", v["voice"], "--rate=+0%", "--text", s["text"], "--write-media", mp3, "--write-subtitles", srt])
         a = dur(mp3); secs = round(a + 0.6, 2)
         cues += srt_cues(srt, t + 0.2)
         scene(f"{w}/c{i}.mp4", s["img"], s["cap"], secs, i); clips.append(f"{w}/c{i}.mp4")
