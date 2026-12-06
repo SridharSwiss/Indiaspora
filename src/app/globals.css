@@ -964,3 +964,14 @@ main li a:not([class])[style*="padding"] { text-decoration: none; }
 #main-content p a:not([class*="rounded"]):not([class*="btn"]),
 #main-content li a:not([class*="rounded"]):not([class*="btn"]),
 #main-content td a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* Member gate: locked sections are hidden for signed-out visitors (content stays in HTML, marked as paywalled for search engines) */
+main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link) ~ :not(script,style,link) { display: none !important; }
+main[data-gated] { flex: 0 0 auto; }
+.mg-cta { max-width: 44rem; margin: 1rem auto 4rem; width: calc(100% - 2rem); padding: 2rem 1.5rem; text-align: center; border-radius: 1rem; border: 1px solid var(--border, rgba(0,0,0,.12)); background: var(--glass-bg, var(--bg)); box-shadow: 0 -40px 60px -20px var(--bg); position: relative; }
+.mg-cta h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); margin: .25rem 0 .75rem; text-wrap: balance; }
+.mg-cta p { color: var(--text-2); }
+.mg-eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--gold, #b8862f) !important; }
+.mg-btn { display: inline-block; margin-top: 1.25rem; padding: .75rem 1.5rem; border-radius: 999px; font-weight: 600; background: var(--gold, #b8862f); color: #fff !important; text-decoration: none !important; }
+.mg-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link) { max-height: 560px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }

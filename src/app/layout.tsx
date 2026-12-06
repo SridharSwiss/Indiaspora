@@ -12,6 +12,7 @@ import Footer from "@/components/layout/Footer";
 import BottomNav from "@/components/layout/BottomNav";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import CookieBanner from "@/components/CookieBanner";
+import { isGatedPath } from "@/lib/gating";
 import TableEnhancer from "@/components/ui/TableEnhancer";
 import BannerManager from "@/components/ui/BannerManager";
 import DiwaliGreeting from "@/components/ui/DiwaliGreeting";
@@ -105,6 +106,10 @@ export default async function RootLayout({
   const rawPath = (await headers()).get("x-pathname") ?? "/";
   const basePath = locale === "en" ? rawPath : rawPath.replace(new RegExp(`^/${locale}(?=/|$)`), "") || "/";
   const font = LOCALE_INFO[locale].font;
+  const hdrs = await headers();
+  const gated = isGatedPath(basePath) && hdrs.get("x-signed-in") !== "1" && process.env.I18N_EXTRACT !== "1";
+  const loginHref = localizeHref("/login", locale) + "?redirect=" + encodeURIComponent(rawPath);
+  const paywallSchema = gated ? { "@context": "https://schema.org", "@type": "WebPage", isAccessibleForFree: false, hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: "main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link) ~ :not(script,style,link)" } } : null;
   return (
     <html lang={LOCALE_INFO[locale].hreflang} className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
@@ -128,9 +133,18 @@ export default async function RootLayout({
         <TableEnhancer />
         <AnalyticsTracker />
         <div className="app-chrome"><Navbar /></div>
-        <main id="main-content" tabIndex={-1} className="flex-1">
+        <main id="main-content" tabIndex={-1} className="flex-1" data-gated={gated ? "1" : undefined}>
           {children}
         </main>
+        {gated && (
+          <div className="mg-cta" role="region" aria-label={tr("Members only")}>
+            <p className="mg-eyebrow">{tr("Members only · free")}</p>
+            <h2>{tr("Sign in to read the full guide")}</h2>
+            <p>{tr("The rest of this page is for Indiaspora members. Joining is free and takes a minute with Google or your email.")}</p>
+            <a className="mg-btn" href={loginHref}>{tr("Sign in or join free")}</a>
+          </div>
+        )}
+        {paywallSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(paywallSchema) }} />}
         <div className="app-chrome"><Footer /></div>
         <div className="app-chrome"><BottomNav /></div>
         <div className="app-chrome"><BannerManager /></div>

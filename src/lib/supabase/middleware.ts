@@ -55,13 +55,13 @@ export async function updateSession(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/gated-preview";
     url.search = `?path=${encodeURIComponent(path)}`;
-    const res = NextResponse.rewrite(url, { request: { headers: withLocale(request, locale, rawPath) } });
+    const res = NextResponse.rewrite(url, { request: { headers: withLocale(request, locale, rawPath, !!user) } });
     supabaseResponse.cookies.getAll().forEach(c => res.cookies.set(c));
     return res;
   }
 
   // Pass the language to the app; rewrite prefixed URLs to their English route
-  const headers = withLocale(request, locale, rawPath);
+  const headers = withLocale(request, locale, rawPath, !!user);
   let res: NextResponse;
   if (prefixed) {
     const url = request.nextUrl.clone();
@@ -75,9 +75,10 @@ export async function updateSession(request: NextRequest) {
   return res;
 }
 
-function withLocale(request: NextRequest, locale: Locale, rawPath: string) {
+function withLocale(request: NextRequest, locale: Locale, rawPath: string, signedIn = false) {
   const h = new Headers(request.headers);
   h.set("x-locale", locale);
   h.set("x-pathname", rawPath);
+  h.set("x-signed-in", signedIn ? "1" : "0");
   return h;
 }
