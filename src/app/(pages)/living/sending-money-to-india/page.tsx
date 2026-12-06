@@ -49,7 +49,7 @@ const PAGE_FAQS: Faq[] = [
   { q: "Should I send money to an NRE or NRO account?", a: "Money sent from abroad can go to an NRE account, which is fully repatriable and whose interest is tax-free in India. NRO accounts are for income earned in India, and only up to USD 1 million per financial year can be sent back abroad from them." },
   { q: "Does the LRS limit of USD 250,000 apply to me?", a: "No, not for sending money into India. The Liberalised Remittance Scheme is the limit for residents of India sending money out of India. It matters if your parents in India send money to you." },
   { q: "Is the interest on my Indian deposits taxed in Switzerland?", a: "If you are tax-resident in Switzerland, you declare worldwide income and assets, including Indian accounts. The India–Switzerland tax treaty decides how interest is shared between the two countries." },
-  { q: "Is a transfer service as safe as a bank?", a: "Check that the provider is authorised on FINMA's list. Swiss bank deposits are protected up to CHF 100,000 per client and bank by esisuisse For a payment service, check its own terms on how customer money is protected." },
+  { q: "Is a transfer service as safe as a bank?", a: "Check that the provider is authorised on FINMA's list. Swiss bank deposits are protected up to CHF 100,000 per client and bank by esisuisse. For a payment service, check its own terms on how customer money is protected." },
   { q: "Why does the amount in India differ from what I expected?", a: "Fees, the exchange-rate margin and sometimes charges by intermediary or receiving banks for SWIFT transfers reduce the amount. Ask your bank which charges apply." },
 ];
 
