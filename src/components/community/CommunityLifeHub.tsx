@@ -227,7 +227,7 @@ const LANGUAGE_COMMUNITIES: Record<LanguagePillar, { association: string; url: s
   ALL: null,
   Hindi: { association: "IAGZ — Indian Association Greater Zurich", url: "https://www.iagz.ch", cities: "Zurich, Bern, Basel" },
   Tamil: { association: "TASC — Tamil Association of Switzerland", url: "https://www.tasc.ch", cities: "Zurich, Geneva, Basel" },
-  Telugu: { association: "TeluguSwiss Association", url: "https://www.teluguswiss.ch", cities: "Zurich, Basel, Zug" },
+  Telugu: { association: "TeluguSwiss Association", url: "https://teluguswiss.org", cities: "Zurich, Basel, Zug" },
   Gujarati: { association: "Gujarati Samaj Switzerland", url: "https://www.iagz.ch", cities: "Zurich, Basel" },
   Marathi: { association: "Marathi Mandal Switzerland", url: "https://www.iagz.ch", cities: "Zurich, Bern" },
   Bengali: { association: "Bengali Association Switzerland", url: "https://www.iagz.ch", cities: "Zurich, Geneva" },

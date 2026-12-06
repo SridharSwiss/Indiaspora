@@ -520,7 +520,7 @@ export const LIVING_GUIDE = [
 
 export const RESOURCES = [
   { title: "Embassy of India, Berne", url: "https://www.indembassybern.gov.in", category: "Official", description: "Consular services, OCI cards, passport renewal, diaspora events — Kirchenfeldstrasse 28, 3005 Berne. Tel: +41 31 350 1130" },
-  { title: "Indian Consulate General, Geneva", url: "https://www.cgigeneva.gov.in", category: "Official", description: "Consular services for Indians in French-speaking Switzerland — 21 Route Appia, 1292 Chambesy, Geneva. Tel: +41 22 717 0600" },
+  { title: "Indian Consulate General, Geneva", url: "https://pmindiaun.gov.in", category: "Official", description: "Consular services for Indians in French-speaking Switzerland — 21 Route Appia, 1292 Chambesy, Geneva. Tel: +41 22 717 0600" },
   { title: "Comparis.ch", url: "https://www.comparis.ch", category: "Living", description: "Compare health insurance, mortgages, cars, and internet plans" },
   { title: "SBB Swiss Railways", url: "https://www.sbb.ch", category: "Transport", description: "Public transport timetables, GA Travelcard (from CHF 2,780/yr) and Half-Fare Card (CHF 190/yr)" },
   { title: "IAGZ – Indian Association Zurich", url: "https://iagz.ch", category: "Community", description: "Events, networking and community support in the Greater Zurich area" },

@@ -182,7 +182,7 @@ export default async function WomenPage() {
               <p className="mb-1">{tr("Embassy of India, Bern:")}</p>
               <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">indembassybern.gov.in</a>
               <p className="mt-3 mb-1">{tr("Consulate General of India, Geneva:")}</p>
-              <a href="https://www.cgigeneva.gov.in" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">cgigeneva.gov.in</a>
+              <a href="https://pmindiaun.gov.in" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:text-orange-300">pmindiaun.gov.in</a>
             </div>
           </div>
         </div>

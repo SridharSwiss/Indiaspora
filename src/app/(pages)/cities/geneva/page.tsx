@@ -104,7 +104,7 @@ export default async function GenevaPage() {
             {[
               { emoji: "🏛️", label: tr("Register Address"), sub: "OCPM — ge.ch", href: "https://www.ge.ch/en/announcing-my-arrival-ocpm" },
               { emoji: "🚎", label: tr("TPG Transport"), sub: "Trams & buses", href: "https://www.tpg.ch/en" },
-              { emoji: "🇮🇳", label: tr("Indian Consulate"), sub: "cgigeneva.gov.in", href: "https://www.cgigeneva.gov.in" },
+              { emoji: "🇮🇳", label: tr("Indian Consulate"), sub: "pmindiaun.gov.in", href: "https://pmindiaun.gov.in" },
               { emoji: "💻", label: tr("Canton Services"), sub: "ge.ch", href: "https://www.ge.ch" },
             ].map((item) => (
               <a
@@ -231,7 +231,7 @@ export default async function GenevaPage() {
           <div style={{ marginBottom: 24 }}>
             <p style={subLabel}>{tr("Indian Community")}</p>
             <div style={{ ...card, marginTop: 8 }}>
-              <p style={bodyText}>{rich(tr("<b>Indian Consulate General Geneva — <link/></b> — Handles OCI, passport, visa, and attestation for Western Switzerland (Romandy + Ticino); appointment-based."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.cgigeneva.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>cgigeneva.gov.in</a> })}</p>
+              <p style={bodyText}>{rich(tr("<b>Indian Consulate General Geneva — <link/></b> — Handles OCI, passport, visa, and attestation for Western Switzerland (Romandy + Ticino); appointment-based."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://pmindiaun.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>pmindiaun.gov.in</a> })}</p>
               <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>Indian Association Geneva (IAG) — <link/></b> — Festivals, cultural programs, and community networking."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>indianassociationgeneva.com</a> })}</p>
               <p style={{ ...bodyText, marginTop: 6 }}>{tr("Many Indians are employed at CERN, WHO, WTO, UN Geneva, and international NGOs, making Geneva one of the most professionally connected Indian communities in Europe.")}</p>
             </div>
@@ -406,7 +406,7 @@ export default async function GenevaPage() {
               {[
                 { name: tr("Police cantonale Geneva"), url: "https://www.police.ge.ch", detail: "police.ge.ch" },
                 { name: tr("City Hall (Hôtel de Ville)"), url: "https://www.geneve.ch", detail: "Rue de l'Hôtel-de-Ville 2, 1204 Geneva — geneve.ch" },
-                { name: tr("Indian Consulate General Geneva"), url: "https://www.cgigeneva.gov.in", detail: "cgigeneva.gov.in — OCI, passport, visa, attestation" },
+                { name: tr("Indian Consulate General Geneva"), url: "https://pmindiaun.gov.in", detail: "pmindiaun.gov.in — OCI, passport, visa, attestation" },
                 { name: tr("Indian Embassy Berne"), url: "https://www.indembassybern.gov.in", detail: "indembassybern.gov.in — overall diplomatic mission" },
               ].map((c) => (
                 <a key={c.name} href={c.url} target="_blank" rel="noopener noreferrer" style={{ ...card, textDecoration: "none", display: "block" }}>

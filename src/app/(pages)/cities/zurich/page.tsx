@@ -345,7 +345,7 @@ export default async function ZurichPage() {
                   {rich(tr("<b>Embassy of India, Berne</b><br/><link/><span>Kirchenfeldstrasse 28, 3005 Bern</span>"), { b: (chunk) => <strong style={{ color: "#d1d5db" }}>{chunk}</strong>, br: () => <br />, link: () => <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "underline" }}>indembassybern.gov.in</a>, span: (chunk) => <span style={{ display: "block", marginTop: 2 }}>{chunk}</span> })}
                 </li>
                 <li style={{ fontSize: 13, color: "#9ca3af" }}>
-                  {rich(tr("<b>Indian Consulate General, Geneva</b><br/><link/>"), { b: (chunk) => <strong style={{ color: "#d1d5db" }}>{chunk}</strong>, br: () => <br />, link: () => <a href="https://www.cgigeneva.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "underline" }}>cgigeneva.gov.in</a> })}
+                  {rich(tr("<b>Indian Consulate General, Geneva</b><br/><link/>"), { b: (chunk) => <strong style={{ color: "#d1d5db" }}>{chunk}</strong>, br: () => <br />, link: () => <a href="https://pmindiaun.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "underline" }}>pmindiaun.gov.in</a> })}
                 </li>
               </ul>
             </div>

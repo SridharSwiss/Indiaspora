@@ -178,7 +178,7 @@ const community = [
   },
   {
     name: "Indian Consulate General Geneva",
-    url: "https://www.cgigeneva.gov.in",
+    url: "https://pmindiaun.gov.in",
     note: "Nearest Indian consular office — 45 min by train. OCI, passport, visa for Vaud/Romandy.",
   },
   {
@@ -238,7 +238,7 @@ const emergencyNumbers = [
 const emergencyContacts = [
   { label: "Police cantonale Vaud", value: "police.vd.ch", url: "https://www.police.vd.ch" },
   { label: "City Hall", value: "Place de la Palud 2, 1003 Lausanne", url: "https://www.lausanne.ch" },
-  { label: "Indian Consulate General Geneva", value: "cgigeneva.gov.in", url: "https://www.cgigeneva.gov.in" },
+  { label: "Indian Consulate General Geneva", value: "pmindiaun.gov.in", url: "https://pmindiaun.gov.in" },
   { label: "Indian Embassy Berne", value: "indembassybern.gov.in", url: "https://www.indembassybern.gov.in" },
 ];
 
