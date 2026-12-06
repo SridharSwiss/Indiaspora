@@ -2,7 +2,7 @@
 // category is one of the IA groups; title/blurb are English tr() keys.
 export type Guide = { path: string; title: string; blurb: string; category: string; updated?: string };
 
-export const GUIDE_CATEGORIES = ["Moving & Settling", "Money & Legal", "Family & Education", "Community & Faith", "Food", "Culture & Events", "Work & Business", "Cities"] as const;
+export const GUIDE_CATEGORIES = ["Moving & Settling", "Money & Legal", "Family & Education", "Community & Faith", "Food", "Culture & Events", "Travel", "Work & Business", "Cities"] as const;
 
 export const GUIDES: Guide[] = [
   // Moving & Settling
@@ -45,7 +45,6 @@ export const GUIDES: Guide[] = [
   { path: "/culture/arts", title: "Dance and music", blurb: "Bharatanatyam, Bollywood dance and music schools.", category: "Culture & Events" },
   { path: "/culture/cinema", title: "Indian cinema", blurb: "Screenings, venues and streaming.", category: "Culture & Events" },
   { path: "/culture/fashion", title: "Indian fashion", blurb: "Sarees, jewellery and ethnic wear in Switzerland.", category: "Culture & Events" },
-  { path: "/travel", title: "Day trips in Switzerland", blurb: "Mountains, lakes and tips for visiting parents.", category: "Culture & Events" },
   // Work & Business
   { path: "/business/jobs", title: "Jobs and careers", blurb: "Job portals, sectors, salaries and work permits.", category: "Work & Business" },
   { path: "/business/networking", title: "Business networking", blurb: "SICC, TiE and professional networks.", category: "Work & Business" },
@@ -72,5 +71,11 @@ export const GUIDES: Guide[] = [
   { path: "/living/emergencies-helplines", title: "Emergency numbers and helplines", blurb: "112, 117, 118, 144, 145, 1414, helplines 143, 147 and 142, and the Embassy emergency line.", category: "Moving & Settling" },
   { path: "/living/marriage-spouse-visa", title: "Marriage and spouse visas", blurb: "Marrying in Switzerland with Indian documents, bringing your spouse, and visas or OCI for a Swiss spouse.", category: "Family & Education" },
   { path: "/business/working-in-switzerland", title: "Working in Switzerland", blurb: "Work permits and quotas, contract rights, salaries from official statistics, and unemployment insurance.", category: "Work & Business" },
-  { path: "/travel/trips-to-india", title: "Trips to India from Switzerland", blurb: "Direct flights from Zurich, e-Visa for family members, OCI, Air Suvidha and Swiss customs on return.", category: "Culture & Events" },
+  // Travel
+  { path: "/travel/day-trips", title: "Day trips in Switzerland", blurb: "Mountains, lakes and towns by train from Zurich, Geneva, Basel, Bern and Lausanne.", category: "Travel" },
+  { path: "/travel/itineraries-for-visiting-family", title: "Itineraries for visiting family", blurb: "3, 5, 7 and 10-day Switzerland plans at a senior-friendly pace, with vegetarian food on the way.", category: "Travel" },
+  { path: "/travel/swiss-travel-passes", title: "Swiss travel passes and tickets", blurb: "Half Fare, GA, Saver Day Pass and the Swiss Travel Pass for visitors, compared.", category: "Travel" },
+  { path: "/travel/winter-snow-trips", title: "Winter and first snow trips", blurb: "Beginner-friendly snow, sledging and ski schools reachable by train.", category: "Travel" },
+  { path: "/travel/europe-from-switzerland", title: "Travelling in Europe from Switzerland", blurb: "Schengen rules with a Swiss permit, UK and US visas, and weekend trips by train.", category: "Travel" },
+  { path: "/travel/trips-to-india", title: "Trips to India from Switzerland", blurb: "Flights from Zurich and Geneva, OCI and e-Visa, and Swiss customs on return.", category: "Travel" },
 ];

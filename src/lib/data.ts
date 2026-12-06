@@ -71,8 +71,19 @@ export const NAV_ITEMS: NavItem[] = [
       { group: "Culture", label: "Music & Dance", href: "/culture/arts" },
       { group: "Culture", label: "Cinema & Film", href: "/culture/cinema" },
       { group: "Culture", label: "Fashion & Boutiques", href: "/culture/fashion" },
-      { group: "Travel", label: "Day Trips in Switzerland", href: "/travel" },
-      { group: "Travel", label: "Trips to India", href: "/travel/trips-to-india" },
+    ],
+  },
+  {
+    label: "Travel",
+    href: "/travel",
+    children: [
+      { label: "Travel Hub", href: "/travel" },
+      { label: "Day Trips in Switzerland", href: "/travel/day-trips" },
+      { label: "Itineraries for Visiting Family", href: "/travel/itineraries-for-visiting-family" },
+      { label: "Swiss Travel Passes", href: "/travel/swiss-travel-passes" },
+      { label: "Winter & Snow Trips", href: "/travel/winter-snow-trips" },
+      { label: "Europe from Switzerland", href: "/travel/europe-from-switzerland" },
+      { label: "Trips to India", href: "/travel/trips-to-india" },
     ],
   },
   {

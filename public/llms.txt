@@ -33,7 +33,7 @@
 - [Business](https://www.indiaspora.ch/business): networking and chambers, jobs, startups, services
 - [Culture](https://www.indiaspora.ch/culture): festivals, arts, fashion, cinema
 - [Cities](https://www.indiaspora.ch/cities): Zurich, Geneva, Basel, Bern, Lausanne
-- [Travel](https://www.indiaspora.ch/travel): day trips across Switzerland
+- [Travel](https://www.indiaspora.ch/travel): travel hub — [day trips](https://www.indiaspora.ch/travel/day-trips), [itineraries for visiting family](https://www.indiaspora.ch/travel/itineraries-for-visiting-family), [Swiss travel passes](https://www.indiaspora.ch/travel/swiss-travel-passes), [winter and snow trips](https://www.indiaspora.ch/travel/winter-snow-trips), [Europe from Switzerland](https://www.indiaspora.ch/travel/europe-from-switzerland), [trips to India](https://www.indiaspora.ch/travel/trips-to-india)
 
 ## Languages
 Every page is available in English (default, authoritative) and 13 translations: German, French, Italian and Romansh, plus Hindi, Tamil, Telugu, Malayalam, Bengali, Gujarati, Marathi, Kannada and Punjabi. URL pattern: https://www.indiaspora.ch/<lang>/<path> (for example https://www.indiaspora.ch/de/living/permits, https://www.indiaspora.ch/hi/events). Each page declares hreflang alternates. For legal and official information the English version is authoritative.

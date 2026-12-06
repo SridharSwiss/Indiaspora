@@ -757,6 +757,41 @@ export const IMAGE_CREDITS = [
     "source": "https://wordpress.org/photos/photo/828658097a/"
   },
   {
+    "event": "Travel hub",
+    "file": "/images/heroes/travel-hub.webp",
+    "photographer": "Bigul Malayi",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/3767d34377/"
+  },
+  {
+    "event": "Travel: itineraries for visiting family",
+    "file": "/images/heroes/travel-itineraries.webp",
+    "photographer": "Bigul Malayi",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/9646a2beac/"
+  },
+  {
+    "event": "Travel: Swiss travel passes",
+    "file": "/images/heroes/travel-passes.webp",
+    "photographer": "robbymccullough",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/4176622bf3/"
+  },
+  {
+    "event": "Travel: winter and snow trips",
+    "file": "/images/heroes/travel-winter.webp",
+    "photographer": "stefanvelthuys",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/7446961678/"
+  },
+  {
+    "event": "Travel: Europe from Switzerland",
+    "file": "/images/heroes/travel-europe.webp",
+    "photographer": "jdaraya",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/6876affe43/"
+  },
+  {
     "event": "Business guide: working in Switzerland",
     "file": "/images/heroes/business-working.webp",
     "photographer": "Pooja Patil",

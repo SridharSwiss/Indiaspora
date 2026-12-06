@@ -85,6 +85,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/travel/trips-to-india`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     // Travel
     { url: `${base}/travel`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
+    ...["day-trips", "itineraries-for-visiting-family", "swiss-travel-passes", "winter-snow-trips", "europe-from-switzerland"].map((p) => ({ url: `${base}/travel/${p}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 })),
     // Other
     { url: `${base}/events`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/events/submit`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
