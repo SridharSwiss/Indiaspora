@@ -3,7 +3,7 @@ export type NavChild = { label: string; href: string; group?: string };
 export type NavItem = { label: string; href: string; children?: NavChild[] };
 export const NAV_ITEMS: NavItem[] = [
   {
-    label: "Settle In",
+    label: "Welcome",
     href: "/guides/settling-in",
     children: [
       { label: "Overview", href: "/guides/settling-in" },

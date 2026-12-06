@@ -13,7 +13,7 @@ export type Topic = {
 const H = "/images/heroes/";
 export const TOPICS: Topic[] = [
   {
-    slug: "settling-in", menu: "Settle In", title: "Moving & Settling in Switzerland",
+    slug: "settling-in", menu: "Welcome", title: "Moving & Settling in Switzerland",
     metaTitle: "Moving to Switzerland from India",
     metaDescription: "Guides for Indians moving to Switzerland: first 30 days, permits, finding a flat, transport, driving licence, language courses and recycling rules.",
     subtitle: "Everything for your first months: from the D visa and permit to your flat, transport pass and language course.",
