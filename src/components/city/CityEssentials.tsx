@@ -132,12 +132,6 @@ export default async function CityEssentials({ city }: { city: CityKey }) {
       <FaqSection faqs={faqs} />
       <RelatedGuides paths={["/living/first-30-days", "/living/permits", "/living/housing", "/community/associations", "/food/grocery", "/travel/trips-to-india"]} />
 
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-        <ul className="text-sm space-y-1" style={p}>
-          {[BFS, d.officeUrl, ...d.universities.map((u) => u.url)].map((u) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" style={link}>{u}</a></li>)}
-        </ul>
-      </section>
     </>
   );
 }

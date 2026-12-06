@@ -147,14 +147,6 @@ export default async function NriIndiaMattersPage() {
       <FaqSection faqs={PAGE_FAQS.map((f) => ({ ...f, q: tr(f.q), a: tr(f.a) }))} />
       <RelatedGuides paths={["/living/taxes", "/living/banking", "/living/legal", "/living/indian-passport-renewal-switzerland", "/living/pension"]} />
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 text-sm">
-        <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-        <ul className="space-y-1">
-          {[[RBI_ACC, "RBI — Accounts in India by non-residents (FAQ)"], [RBI_PROP, "RBI — Immovable property (FAQ)"], [ITD_NRI, "Income Tax Department — Non-resident individual"], [ITD_FAQ, "Income Tax Department — Non-resident FAQ"], [MHA_OCI, "Ministry of Home Affairs — OCI"], [OCI_BERN, "Embassy of India Bern — OCI instructions"], [EOCI, "Embassy of India Bern — e-OCI cards"], [ECI, "Election Commission of India — Form 6A guidelines"], [ESTV, "Swiss Federal Tax Administration — India"]].map(([u, l]) => (
-            <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className={A}>{tr(l)} ↗</a></li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

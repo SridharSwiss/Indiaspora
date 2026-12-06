@@ -126,14 +126,6 @@ export default async function SendingMoneyPage() {
       <FaqSection faqs={PAGE_FAQS.map((f) => ({ ...f, q: tr(f.q), a: tr(f.a) }))} />
       <RelatedGuides paths={["/living/banking", "/living/taxes", "/living/pension", "/living/parents-visiting"]} />
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 text-sm">
-        <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-        <ul className="space-y-1">
-          {[[RBI_ACC, "RBI — Accounts in India by non-residents (FAQ)"], [RBI_LRS, "RBI — Liberalised Remittance Scheme (FAQ)"], [FINMA, "FINMA — Authorised institutions"], [ESI, "esisuisse — Deposit protection"], [ESTV, "Swiss Federal Tax Administration — India"]].map(([u, l]) => (
-            <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className={A}>{tr(l)} ↗</a></li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

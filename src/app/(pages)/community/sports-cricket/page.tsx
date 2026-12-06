@@ -114,13 +114,6 @@ export default async function SportsCricketPage() {
           </ul>
         </section>
 
-        <section className="text-sm" style={{ color: "var(--text-2)" }}>
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-          <ul className="list-disc pl-5 space-y-1">
-            <li><a href="https://cricketswitzerland.ch/" {...a}>cricketswitzerland.ch</a> · <a href="https://cricketswitzerland.ch/about/history/" {...a}>{tr("History of Cricket in Switzerland")}</a></li>
-            <li><a href="https://www.swiss-badminton.ch/" {...a}>swiss-badminton.ch</a> · <a href="https://www.zg.ch/" {...a}>zg.ch</a></li>
-          </ul>
-        </section>
       </div>
 
       <FaqSection faqs={faqs} />

@@ -161,13 +161,6 @@ export default async function FestivalCalendarPage() {
           </ol>
         </section>
 
-        <section className="text-sm" style={{ color: "var(--text-2)" }}>
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-          <ul className="list-disc pl-5 space-y-1">
-            <li><a href={DOPT_2027} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("Government of India, DoPT: list of holidays for the year 2027")}</a></li>
-            <li><a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>iagz.ch</a> · <a href="https://www.swisspuja.org/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>swisspuja.org</a> · <a href="https://www.keliswiss.org/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>keliswiss.org</a> · <a href="https://bruhan-mms.org/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>bruhan-mms.org</a></li>
-          </ul>
-        </section>
       </div>
 
       <FaqSection faqs={faqs} />

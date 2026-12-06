@@ -157,21 +157,6 @@ export default async function TripsToIndiaPage() {
       <FaqSection faqs={faqs} />
       <RelatedGuides paths={["/living/parents-visiting", "/living/indian-passport-renewal-switzerland", "/living/krankenkasse", "/travel"]} />
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
-        <h2 className="text-lg font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-        <ul className="text-sm space-y-1" style={p}>
-          {[
-            "https://newsroom.lufthansagroup.com/en/swiss-expands-india-network-with-new-nonstop-bengaluruzurich-service/",
-            "https://newsroom.lufthansagroup.com/en/swiss-to-introduce-airbus-a350-service-to-mumbai-from-mid-december/",
-            "https://www.airindia.com/en/book-flights/zurich-to-india-flights",
-            "https://indianvisaonline.gov.in/evisa/tvoa.html",
-            "https://www.indembassybern.gov.in/page/general-instruction-for-re-issue-of-oci-card",
-            "https://airsuvidha.civilaviation.gov.in/",
-            "https://www.bazg.admin.ch/en/general-information-on-duty-free-allowances-and-value-limits",
-            "https://www.bag.admin.ch/de/leistungen-im-ausland-fuer-versicherte-mit-wohnsitz-in-der-schweiz",
-          ].map((u) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" style={link}>{u}</a></li>)}
-        </ul>
-      </section>
     </div>
   );
 }

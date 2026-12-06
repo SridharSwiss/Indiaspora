@@ -194,12 +194,6 @@ export default async function MovingFromIndiaPage() {
       <FaqSection faqs={PAGE_FAQS.map((f) => ({ ...f, q: tr(f.q), a: tr(f.a) }))} />
       <RelatedGuides paths={["/living/first-30-days", "/living/permits", "/living/housing", "/living/krankenkasse", "/living/welcome", "/living/driving-license"]} />
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 text-sm">
-        <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-        <ul className="space-y-1 list-disc list-inside" style={{ color: "var(--text-2)" }}>
-          {Object.values(S).map((u) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className={A}>{u.replace(/^https:\/\/(www\.)?/, "").slice(0, 70)}</a></li>)}
-        </ul>
-      </section>
     </div>
   );
 }

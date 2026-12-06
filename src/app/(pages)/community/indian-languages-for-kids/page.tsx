@@ -112,14 +112,6 @@ export default async function LanguagesForKidsPage() {
           <p>{rich(tr("Geneva, Bern, Vaud and the other cantons also support mother-tongue courses, but the providers differ. Ask your school or Gemeinde (commune), and see our <link>Swiss school system guide</link> for how school works."), { link: (c) => <Link href={tr.href("/living/education")} style={{ color: "var(--in)", fontWeight: 700 }}>{c}</Link> })}</p>
         </section>
 
-        <section className="text-sm" style={{ color: "var(--text-2)" }}>
-          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-          <ul className="list-disc pl-5 space-y-1">
-            <li><a href="https://www.zh.ch/de/bildung/schulen/volksschule/volksschule-ergaenzende-unterrichtsangebote/heimatliche-sprache-und-kultur-hsk.html" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("Canton of Zurich: Heimatliche Sprache und Kultur (HSK)")}</a></li>
-            <li><a href="https://www.bs.ch/ed/volksschulen/hsk" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{tr("Canton of Basel-Stadt: HSK courses")}</a></li>
-            <li><a href="https://www.tamilschool.ch/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>tamilschool.ch</a> · <a href="https://bruhan-mms.org/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>bruhan-mms.org</a> · <a href="https://www.keliswiss.org/aksharakeli/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>keliswiss.org</a></li>
-          </ul>
-        </section>
       </div>
 
       <FaqSection faqs={faqs} />

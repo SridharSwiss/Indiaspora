@@ -240,12 +240,6 @@ export default async function EmbassyConsulatePage() {
       <FaqSection faqs={FAQS.map((f) => ({ ...f, q: tr(f.q), a: tr(f.a) }))} />
       <RelatedGuides paths={["/living/indian-passport-renewal-switzerland", "/living/nri-india-matters", "/living/marriage-spouse-visa", "/living/having-a-baby", "/living/emergencies-helplines", "/living/permits"]} />
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 text-sm">
-        <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-        <ul className="space-y-1 list-disc list-inside" style={{ color: "var(--text-2)" }}>
-          {[S.jur, S.contact, S.home, S.misc, S.visa, S.lost, S.vfsPass, S.vfsOci, S.cgi, S.cgiVisa, S.evisa].map((u) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className={A}>{u.replace(/^https:\/\/(www\.)?/, "").slice(0, 80)}</a></li>)}
-        </ul>
-      </section>
     </div>
   );
 }

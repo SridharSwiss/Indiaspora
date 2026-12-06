@@ -149,14 +149,6 @@ export default async function SwissCitizenshipPage() {
       <FaqSection faqs={PAGE_FAQS.map((f) => ({ ...f, q: tr(f.q), a: tr(f.a) }))} />
       <RelatedGuides paths={["/living/permits", "/living/language", "/living/legal", "/living/indian-passport-renewal-switzerland", "/living/taxes"]} />
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 text-sm">
-        <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-        <ul className="space-y-1">
-          {[[SEM, "SEM — Ordinary naturalisation"], [CHCH, "ch.ch — Regular naturalisation"], [OLN, "Citizenship Ordinance (SR 141.01)"], [VFS, "VFS / Embassy of India — Renunciation and surrender checklist"], [OCI_BERN, "Embassy of India Bern — OCI instructions"], [MHA_OCI, "Ministry of Home Affairs — OCI cardholder"]].map(([u, l]) => (
-            <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className={A}>{tr(l)} ↗</a></li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }

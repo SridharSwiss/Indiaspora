@@ -181,12 +181,6 @@ export default async function HavingABabyPage() {
       <FaqSection faqs={PAGE_FAQS.map((f) => ({ ...f, q: tr(f.q), a: tr(f.a) }))} />
       <RelatedGuides paths={["/living/family", "/living/krankenkasse", "/living/healthcare", "/living/indian-passport-renewal-switzerland", "/living/education"]} />
 
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 text-sm">
-        <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Sources")}</h2>
-        <ul className="space-y-1 list-disc list-inside" style={{ color: "var(--text-2)" }}>
-          {[S.ins, S.bag, S.reg, S.cert, S.kvg, S.leave, S.famz, S.vfs, S.embPdf].map((u) => <li key={u}><a href={u} target="_blank" rel="noopener noreferrer" className={A}>{new URL(u).hostname.replace(/^www\./, "")}</a></li>)}
-        </ul>
-      </section>
     </div>
   );
 }
