@@ -3,7 +3,55 @@ import type { Metadata } from "next";
 import PageHeader from "@/components/ui/PageHeader";
 import SwissTourismExplorer from "@/components/tourism/SwissTourismExplorer";
 import PassCalculator from "@/components/tourism/PassCalculator";
+import Link from "next/link";
+import KeyFacts from "@/components/guide/KeyFacts";
+import RelatedGuides from "@/components/guide/RelatedGuides";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
+import { rich } from "@/lib/i18n/rich";
+
+/*
+ * Sources (checked 6 December 2026):
+ * - Journey times: SBB timetable 2027 via transport.opendata.ch (fastest direct/1-change connection, weekday mid-morning). Check sbb.ch for your date.
+ * - Saver Day Pass from CHF 29 (with Half Fare) / CHF 52 (without), 2nd class, booked 1 day to 6 months ahead, quotas: https://www.sbb.ch/en/tickets-offers/tickets/day-passes/saver-day-pass
+ * - Day Pass for the Half Fare Travelcard: CHF 78 (2nd) until 12 Dec 2026, CHF 81 from 13 Dec 2026: https://www.sbb.ch/en/tickets-offers/tickets/day-passes/day-pass-for-the-half-fare-travelcard.html
+ * - Jungfraujoch 3,454 m, ~1 h 30 from Interlaken Ost via Eiger Express, Bollywood restaurant: https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/
+ * - Gornergrat 3,089 m, 33 min from Zermatt, 365 days a year: https://www.zermatt.ch/en/Media/Attractions/Valley-station-Gornergrat
+ * - Titlis: TITLIS Tower top station 3,020 m: https://www.titlis.ch/en
+ * - Swiss Travel Pass includes Rigi, Stanserhorn and Stoos: https://www.myswitzerland.com/en/planning/transport-accommodation/tickets-public-transport/swiss-travel-pass
+ */
+const SBB_SAVER = "https://www.sbb.ch/en/tickets-offers/tickets/day-passes/saver-day-pass";
+const SBB_HF_DAY = "https://www.sbb.ch/en/tickets-offers/tickets/day-passes/day-pass-for-the-half-fare-travelcard.html";
+const JUNGFRAU = "https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/";
+const GORNERGRAT = "https://www.zermatt.ch/en/Media/Attractions/Valley-station-Gornergrat";
+const SBB_TT = "https://www.sbb.ch/en";
+
+// [from, to, time, note] — SBB timetable 2027 (transport.opendata.ch), fastest connection
+const JOURNEYS: [string, string, string, string][] = [
+  ["Zurich", "Lucerne (Rigi, Pilatus, lake boats)", "41 min", "Direct"],
+  ["Zurich", "Schaffhausen (Rhine Falls)", "about 40 min", "Direct"],
+  ["Zurich", "Arth-Goldau (Rigi cogwheel railway)", "40 min", "Direct"],
+  ["Zurich", "Engelberg (Titlis)", "1 h 43 min", "1 change in Lucerne"],
+  ["Zurich", "Interlaken Ost (Jungfrau region)", "1 h 57 min", "Direct"],
+  ["Zurich", "Zermatt (Gornergrat)", "3 h 12 min", "1–2 changes"],
+  ["Bern", "Interlaken Ost", "55 min", "Direct"],
+  ["Bern", "Lucerne", "1 h 1 min", "Direct"],
+  ["Bern", "Zermatt", "2 h 7 min", "1 change in Visp"],
+  ["Basel", "Lucerne", "1 h 1 min", "Direct"],
+  ["Basel", "Interlaken Ost", "1 h 58 min", "Direct"],
+  ["Geneva", "Lausanne", "39 min", "Direct"],
+  ["Geneva", "Montreux (Chillon, Rochers-de-Naye)", "1 h 4 min", "Direct"],
+  ["Geneva", "Zermatt", "3 h 42 min", "1 change in Visp"],
+  ["Lausanne", "Montreux", "about 20 min", "Direct"],
+  ["Lausanne", "Zermatt", "3 h", "1 change in Visp"],
+];
+
+const SEASONS: [string, string][] = [
+  ["Winter (Dec–Mar)", "Snow on the high summits and in many resorts. Short days: start early and plan to be back down before dark. See our winter snow trips guide."],
+  ["Spring (Apr–May)", "Valleys turn green while summits still have snow. Some lifts and boats run reduced timetables between seasons, so check the operator's website."],
+  ["Summer (Jun–Sep)", "Best time for lakes, boats and high-altitude walks. Popular summits get crowded in the middle of the day, so go early."],
+  ["Autumn (Oct–Nov)", "Clear days and autumn colours, but many mountain railways close for maintenance in November. Always check before you travel."],
+];
+
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
@@ -44,7 +92,7 @@ const travelSchema = {
   name: "Switzerland — Indian Diaspora Travel Guide",
   description:
     "Comprehensive travel guide for Indians visiting or living in Switzerland, covering Alpine excursions, Swiss Travel Pass advice, senior-friendly routes, and Indian dining near mountain destinations.",
-  url: "https://www.indiaspora.ch/travel",
+  url: "https://www.indiaspora.ch/travel/day-trips",
   touristType: ["Family", "Indian diaspora", "Senior travellers", "First-time visitors"],
   includesAttraction: [
     {
@@ -104,17 +152,14 @@ const GOLDEN_RULES = [
   },
   {
     number: "04",
-    title: "For Visiting Parents: Book the Electric Shuttle at Oeschinensee",
-    body: "Many Swiss mountain areas now have electric shuttle carts for seniors. Oeschinensee (near Kandersteg) runs an electric cart from the gondola station directly to the lake every 30 mins — no walking needed. Always call ahead to confirm seasonal availability.",
-    link: {
-      label: "Oeschinensee Electric Shuttle Info",
-      url: "https://www.oeschinensee.ch/en/",
-    },
+    title: "For Visiting Parents: Pick Summits You Reach Without Walking",
+    body: "The Gornergrat railway from Zermatt runs 365 days a year and takes 33 minutes to 3,089 m, with the viewing platform next to the station. Rigi, Stoos and Stanserhorn are also reached entirely by train or cable car.",
+    link: { label: "Gornergrat (Zermatt official)", url: "https://www.zermatt.ch/en/Media/Attractions/Valley-station-Gornergrat" },
   },
   {
     number: "05",
     title: "Indian Food at the Summit? Bollywood Restaurant at Jungfraujoch",
-    body: "The Bollywood Restaurant at Jungfraujoch (3,454m) serves a full Indian buffet at the highest railway station in Europe. Also: hot Indian vegetarian buffet at Titlis Panorama Restaurant (3,020m). Both are real — both are remarkable.",
+    body: "The self-service Bollywood restaurant at Jungfraujoch (3,454 m) serves Indian curries and vegetarian dishes with a view of the glacier. Elsewhere in the mountains, pack theplas, parathas or sandwiches for the journey.",
     link: {
       label: "Jungfraujoch Official",
       url: "https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/",
@@ -123,6 +168,10 @@ const GOLDEN_RULES = [
 ];
 
 const PAGE_FAQS: Faq[] = [
+  { q: "Is Jungfraujoch worth it for visiting parents?", a: "It is the highest railway station in Europe (3,454 m) and has snow all year, but it is the most expensive and longest trip. Go only on a clear day; if budget or altitude is a worry, Rigi, Pilatus or Gornergrat give big views for less." },
+  { q: "What is the cheapest way to do day trips if I live in Switzerland?", a: "With a Half Fare Travelcard, book a Saver Day Pass early: from CHF 29 in 2nd class (CHF 52 without Half Fare). It covers trains, buses and boats for a whole day, with quotas, so prices rise as the date gets closer." },
+  { q: "What can we do on a rainy day?", a: "Choose indoor or lake-level trips: the Swiss Museum of Transport in Lucerne, the Lindt Home of Chocolate in Kilchberg near Zurich, Chillon Castle near Montreux, or a city walk in Bern's covered arcades." },
+  { q: "Which mountains are good for seniors who cannot walk much?", a: "Gornergrat, Rigi, Stoos and Stanserhorn are reached entirely by train or cable car, with viewpoints close to the station. Avoid long walks at high altitude and take breaks." },
   { q: "What are the best day trips in Switzerland from Zurich, Geneva or Basel?", a: "Use the hub filter on this page to see day trips from Zürich, Basel, Geneva, Lausanne, Bern and Zug, with travel times and tips for each trip." },
   { q: "Which Swiss travel pass should I buy?", a: "It depends on how much you travel: the pass calculator on this page compares options such as the Half Fare Card and day passes against your planned trips." },
   { q: "Is Switzerland travel suitable for parents visiting from India?", a: "Yes. Many trips need little walking thanks to trains, cable cars and boats. See our Parents Visiting guide for visas, insurance and practical tips.", links: [{ label: "Parents visiting", href: "/living/parents-visiting" }] },
@@ -148,6 +197,59 @@ export default async function TravelPage() {
         heroImagePosition="center 40%"
           breadcrumbs={[{ label: tr("Travel & Excursions") }]}
         />
+
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)" }}>
+          <p className="text-base" style={{ color: "var(--text)" }}>{tr("Switzerland is made for day trips: from Zurich, Bern, Basel, Geneva or Lausanne you can reach a lake, a castle or a mountain summit by train in one to three hours and be home for dinner. Pick the summit on the morning of the trip based on the webcam, and save money with a Saver Day Pass or the Half Fare Travelcard.")}</p>
+
+          <KeyFacts checked="2026-12-06" facts={[
+            { text: "Zurich to Lucerne takes 41 minutes and Zurich to Interlaken Ost 1 h 57 min by direct train (2027 timetable).", source: SBB_TT },
+            { text: "With a Half Fare Travelcard, a 2nd-class <b>Saver Day Pass</b> starts at CHF 29 (CHF 52 without); book 1 day to 6 months ahead, limited quotas.", source: SBB_SAVER },
+            { text: "The regular 2nd-class Day Pass for Half Fare holders costs CHF 78, rising to CHF 81 from 13 December 2026.", source: SBB_HF_DAY },
+            { text: "Jungfraujoch is at 3,454 m, about 1 h 30 from Interlaken Ost via the Eiger Express, and has an Indian self-service restaurant.", source: JUNGFRAU },
+            { text: "The Gornergrat railway takes 33 minutes from Zermatt to 3,089 m and runs 365 days a year.", source: GORNERGRAT },
+          ]} />
+
+          <section>
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Train times from the main cities")}</h2>
+            <p className="mb-3">{tr("Fastest connections on a weekday morning in the 2027 timetable. Times vary by departure, so check the SBB app for your date.")}</p>
+            <table className="w-full text-sm">
+              <thead><tr style={{ borderBottom: "2px solid var(--border)" }}>{["From", "To", "Journey time", "Changes"].map((h) => <th key={h} className="text-left py-2 pr-3" style={{ color: "var(--text)" }}>{tr(h)}</th>)}</tr></thead>
+              <tbody>{JOURNEYS.map(([f, t, d, n]) => <tr key={f + t} style={{ borderBottom: "1px solid var(--border)" }}><td className="py-2 pr-3 font-semibold" style={{ color: "var(--text)" }}>{f}</td><td className="py-2 pr-3">{tr(t)}</td><td className="py-2 pr-3">{tr(d)}</td><td className="py-2">{tr(n)}</td></tr>)}</tbody>
+            </table>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Which season for which trip")}</h2>
+            <ul className="glass rounded-2xl p-6 space-y-2 list-disc list-inside">
+              {SEASONS.map(([h, t]) => <li key={h}><strong style={{ color: "var(--text)" }}>{tr(h)}:</strong> {tr(t)}</li>)}
+            </ul>
+            <p className="mt-3">{rich(tr("First snow with children or parents? See <link>winter and first snow trips</link>."), { link: (c) => <Link href={tr.href("/travel/winter-snow-trips")} className="text-orange-400 hover:underline">{c}</Link> })}</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Budget tips")}</h2>
+            <ul className="glass rounded-2xl p-6 space-y-2 list-disc list-inside">
+              <li>{tr("Residents: the Half Fare Travelcard halves most train, bus, boat and many mountain railway fares, and unlocks the cheapest Saver Day Passes.")}</li>
+              <li>{tr("Book Saver Day Passes and Supersaver tickets early; they are limited and cannot be refunded.")}</li>
+              <li>{tr("Visitors from India: the Swiss Travel Pass includes Rigi, Stanserhorn and Stoos, so plan those on pass days.")}</li>
+              <li>{tr("Carry home-made food and a water bottle; mountain restaurants are expensive and fountain water is free.")}</li>
+              <li>{tr("Choose a lower summit on cloudy days instead of paying for a view you will not see.")}</li>
+            </ul>
+            <p className="mt-3">{rich(tr("Which ticket to buy is explained in <link>Swiss travel passes and tickets</link>."), { link: (c) => <Link href={tr.href("/travel/swiss-travel-passes")} className="text-orange-400 hover:underline">{c}</Link> })}</p>
+          </section>
+
+          <section>
+            <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Rainy-day options")}</h2>
+            <ul className="glass rounded-2xl p-6 space-y-2 list-disc list-inside">
+              <li>{rich(tr("<link>Swiss Museum of Transport</link>, Lucerne: trains, planes and a planetarium, good for all ages."), { link: (c) => <a href="https://www.verkehrshaus.ch/en" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">{c}</a> })}</li>
+              <li>{rich(tr("<link>Lindt Home of Chocolate</link>, Kilchberg near Zurich: chocolate museum and shop."), { link: (c) => <a href="https://lindt-home-of-chocolate.com/en" target="_blank" rel="noopener noreferrer" className="text-orange-400 hover:underline">{c}</a> })}</li>
+              <li>{tr("Bern old town: walk under the covered arcades and visit the Parliament building area.")}</li>
+              <li>{tr("A lake boat with an indoor deck: you still see the scenery when the summits are in cloud.")}</li>
+            </ul>
+          </section>
+
+          <p>{rich(tr("Parents visiting for a week or more? Use our <link>itineraries for visiting family</link>."), { link: (c) => <Link href={tr.href("/travel/itineraries-for-visiting-family")} className="text-orange-400 hover:underline">{c}</Link> })}</p>
+        </div>
 
         <SwissTourismExplorer />
 
@@ -189,6 +291,7 @@ export default async function TravelPage() {
         </div>
       </div>
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
+      <RelatedGuides paths={["/travel/itineraries-for-visiting-family", "/travel/swiss-travel-passes", "/travel/winter-snow-trips", "/living/parents-visiting", "/living/transport", "/food/restaurants"]} />
     </>
   );
 }

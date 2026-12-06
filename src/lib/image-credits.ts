@@ -411,8 +411,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: living-welcome",
     "file": "/images/heroes/living-welcome.webp",
-    "photographer": "JESHOOTS-com",
-    "source": "https://pixabay.com/photos/airport-woman-flight-boarding-2373727/"
+    "photographer": "mbigul",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/9646a2beac/"
   },
   {
     "event": "Page header: living-first-30-days",
@@ -459,8 +460,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: living-transport",
     "file": "/images/heroes/living-transport.webp",
-    "photographer": "chris_muschard",
-    "source": "https://pixabay.com/photos/subway-metro-train-city-night-6955069/"
+    "photographer": "mielbu",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/5546426adb/"
   },
   {
     "event": "Page header: living-recycling",
@@ -471,8 +473,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: living-language",
     "file": "/images/heroes/living-language.webp",
-    "photographer": "BiljaST",
-    "source": "https://pixabay.com/photos/english-english-language-language-2724442/"
+    "photographer": "lovemarshall",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/54368a4c04/"
   },
   {
     "event": "Page header: living-legal",
@@ -489,14 +492,16 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: living-pension",
     "file": "/images/heroes/living-pension.webp",
-    "photographer": "geralt",
-    "source": "https://pixabay.com/photos/elderly-couple-garden-conversation-10186248/"
+    "photographer": "mbigul",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/9406691a5f/"
   },
   {
     "event": "Page header: living-driving-license",
     "file": "/images/heroes/living-driving-license.webp",
-    "photographer": "Pexels",
-    "source": "https://pixabay.com/photos/vw-beetle-car-classic-car-forest-1835506/"
+    "photographer": "blorjo",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/6796ab709e/"
   },
   {
     "event": "Page header: living-parents-visiting",
@@ -513,8 +518,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: community-women",
     "file": "/images/heroes/community-women.webp",
-    "photographer": "BasaltAB",
-    "source": "https://pixabay.com/photos/basalt-christmas-community-women-7612347/"
+    "photographer": "utsavsinghrathour",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/1676a21225/"
   },
   {
     "event": "Page header: community-spiritual",
@@ -531,8 +537,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: culture-cinema",
     "file": "/images/heroes/culture-cinema.webp",
-    "photographer": "wernerredlich",
-    "source": "https://pixabay.com/photos/theater-noordwijk-cinema-8569119/"
+    "photographer": "topher1kenobe",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/26622784b4/"
   },
   {
     "event": "Page header: culture-fashion",
@@ -543,8 +550,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: culture-festivals",
     "file": "/images/heroes/culture-festivals.webp",
-    "photographer": "Pexels",
-    "source": "https://pixabay.com/photos/new-years-eve-sparkler-sparks-1283521/"
+    "photographer": "awais986",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/98869f886e/"
   },
   {
     "event": "Page header: business-networking",
@@ -567,8 +575,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: business-jobs",
     "file": "/images/heroes/business-jobs.webp",
-    "photographer": "geralt",
-    "source": "https://pixabay.com/photos/business-meeting-handshake-managers-10448876/"
+    "photographer": "yusufmudagal",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/82269f4fab/"
   },
   {
     "event": "Page header: advice",
@@ -579,8 +588,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: food-grocery",
     "file": "/images/heroes/food-grocery.webp",
-    "photographer": "katetrysh",
-    "source": "https://pixabay.com/photos/spice-market-dubai-souq-9060102/"
+    "photographer": "mbigul",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/465691c27d/"
   },
   {
     "event": "Page header: food-catering",
@@ -689,9 +699,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Living guide: NRI matters in India",
     "file": "/images/heroes/living-nri-india-matters.webp",
-    "photographer": "Shruti Sona",
+    "photographer": "dilip2615",
     "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/55463b324a/"
+    "source": "https://wordpress.org/photos/photo/6706a7ed83/"
   },
   {
     "event": "Living guide: sending money to India",
@@ -703,9 +713,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Living guide: Swiss citizenship",
     "file": "/images/heroes/living-swiss-citizenship.webp",
-    "photographer": "Nilo Velez",
+    "photographer": "pastelito",
     "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/79267da82d/"
+    "source": "https://wordpress.org/photos/photo/6576a21455/"
   },
   {
     "event": "Living guide: embassy & consular services",
@@ -738,9 +748,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Culture: festival calendar",
     "file": "/images/heroes/culture-festival-calendar.webp",
-    "photographer": "Ronak Hapaliya",
+    "photographer": "tejwanihemant",
     "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/146616d91c/"
+    "source": "https://wordpress.org/photos/photo/61165c4ad4/"
   },
   {
     "event": "Community: sports & cricket",
@@ -773,30 +783,30 @@ export const IMAGE_CREDITS = [
   {
     "event": "Travel: Swiss travel passes",
     "file": "/images/heroes/travel-passes.webp",
-    "photographer": "robbymccullough",
+    "photographer": "juvardz",
     "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/4176622bf3/"
+    "source": "https://wordpress.org/photos/photo/7069e50f02/"
   },
   {
     "event": "Travel: winter and snow trips",
     "file": "/images/heroes/travel-winter.webp",
-    "photographer": "stefanvelthuys",
+    "photographer": "dbrenes120994",
     "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/7446961678/"
+    "source": "https://wordpress.org/photos/photo/2876b0d8ea/"
   },
   {
     "event": "Travel: Europe from Switzerland",
     "file": "/images/heroes/travel-europe.webp",
-    "photographer": "jdaraya",
+    "photographer": "olgakuligina",
     "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/6876affe43/"
+    "source": "https://wordpress.org/photos/photo/64569aeaab/"
   },
   {
     "event": "Business guide: working in Switzerland",
     "file": "/images/heroes/business-working.webp",
-    "photographer": "Pooja Patil",
+    "photographer": "mkrndmane",
     "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/441659dff7/"
+    "source": "https://wordpress.org/photos/photo/9406aa8f5f/"
   },
   {
     "event": "Living guide: death & repatriation",
@@ -815,9 +825,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Living guide: having a baby",
     "file": "/images/heroes/living-having-a-baby.webp",
-    "photographer": "Shahana",
+    "photographer": "mbigul",
     "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/79765bf821/"
+    "source": "https://wordpress.org/photos/photo/7896b09bbe/"
   },
   {
     "event": "Community: Indian languages for kids",

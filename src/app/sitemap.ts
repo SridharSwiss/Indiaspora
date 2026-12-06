@@ -84,6 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/community/sports-cricket`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/travel/trips-to-india`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     // Travel
+    ...["settling-in", "money-legal", "family-life", "india-services"].map((p) => ({ url: `${base}/guides/${p}`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 })),
     { url: `${base}/travel`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
     ...["day-trips", "itineraries-for-visiting-family", "swiss-travel-passes", "winter-snow-trips", "europe-from-switzerland"].map((p) => ({ url: `${base}/travel/${p}`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 })),
     // Other

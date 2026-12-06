@@ -295,7 +295,7 @@ export default function Navbar() {
 
           {/* Desktop nav — left-aligned after logo */}
           <ul
-            className="hidden lg:flex items-center gap-0"
+            className="hidden xl:flex items-center gap-0"
             role="list"
             style={{
               listStyle: "none", margin: 0, padding: 0,
@@ -492,7 +492,7 @@ export default function Navbar() {
             {/* Advertise — gold accent CTA */}
             <Link
               href={href("/advertise")}
-              className="hidden xl:inline-flex items-center"
+              className="hidden min-[1440px]:inline-flex items-center"
               style={{
                 padding: "0 14px", height: 32,
                 fontSize: 10, fontWeight: 700, letterSpacing: "0.10em", textTransform: "uppercase",
@@ -612,7 +612,7 @@ export default function Navbar() {
 
             {/* Mobile hamburger — labeled "Menu" per NNG guidance */}
             <button
-              className="flex lg:hidden nav-icon-btn"
+              className="flex xl:hidden nav-icon-btn"
               style={{
                 alignItems: "center", gap: 4, flexShrink: 0,
                 padding: "0 8px", height: 34, borderRadius: 10,
