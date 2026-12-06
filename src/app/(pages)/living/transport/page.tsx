@@ -40,11 +40,11 @@ const IN_SHORT = [
 const passes = [
   { name: "Half Fare Travelcard (Halbtax)", url: "https://www.sbb.ch/en/offers/half-fare-travelcard", price: "Adults CHF 190 (from 13 Dec 2026: CHF 195) · renewal CHF 170 (→ 175) · 16–24: CHF 120", desc: "Reduces most public transport fares in Switzerland. The usual first purchase for new residents.", recommended: true },
   { name: "GA Travelcard", url: "https://www.sbb.ch/en/offers/ga-travelcard", price: "Adults 2nd class: CHF 3,995 · CHF 4,095 from 13 Dec 2026 (1st class: see sbb.ch)", desc: "Unlimited travel on most public transport. Check the SBB page for prices from 13 December 2026.", recommended: false },
-  { name: "Local zone passes", url: "https://www.zvv.ch/zvv/en/home.html", price: "Prices set by each network", desc: "Monthly or annual passes for your fare zones — e.g. ZVV (Zurich), Unireso (Geneva), TNW (Basel), Mobilis (Vaud), Libero (Bern). See links below.", recommended: false },
+  { name: "Local zone passes", url: "https://www.zvv.ch/en/home.html/home.html", price: "Prices set by each network", desc: "Monthly or annual passes for your fare zones — e.g. ZVV (Zurich), Unireso (Geneva), TNW (Basel), Mobilis (Vaud), Libero (Bern). See links below.", recommended: false },
 ];
 
 const cities = [
-  { city: "Zurich", network: "ZVV", url: "https://www.zvv.ch/zvv/en/home.html", note: "Integrated fare network for trams, buses, S-Bahn and boats in the canton of Zurich." },
+  { city: "Zurich", network: "ZVV", url: "https://www.zvv.ch/en/home.html/home.html", note: "Integrated fare network for trams, buses, S-Bahn and boats in the canton of Zurich." },
   { city: "Geneva", network: "TPG / Unireso", url: "https://www.unireso.com/", note: "TPG runs trams and buses; Unireso is the Geneva fare network." },
   { city: "Basel", network: "BVB / TNW", url: "https://www.tnw.ch/", note: "BVB runs Basel's city trams and buses; TNW is the regional fare network." },
   { city: "Bern", network: "BERNMOBIL / Libero", url: "https://www.bernmobil.ch", note: "BERNMOBIL runs city trams and buses; Libero is the Bern fare network." },
@@ -66,7 +66,7 @@ const RESOURCES: { group: string; items: { name: string; what: string; href: str
     { name: "SBB timetable and tickets", what: "Journey planner and online tickets", href: "https://www.sbb.ch/en" },
   ] },
   { group: "Local networks by canton", items: [
-    { name: "Zurich — ZVV", what: "Zone passes and tickets, canton of Zurich", href: "https://www.zvv.ch/zvv/en/home.html" },
+    { name: "Zurich — ZVV", what: "Zone passes and tickets, canton of Zurich", href: "https://www.zvv.ch/en/home.html/home.html" },
     { name: "Geneva — Unireso", what: "Geneva fare network", href: "https://www.unireso.com/" },
     { name: "Geneva — TPG", what: "Geneva public transport operator", href: "https://www.tpg.ch/en" },
     { name: "Basel — TNW", what: "Northwestern Switzerland fare network", href: "https://www.tnw.ch/" },

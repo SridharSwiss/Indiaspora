@@ -2,7 +2,7 @@
  * Sources (checked 5 December 2026):
  * - ch.ch, health insurance benefits in pregnancy (no deductible/co-pay for maternity services; from week 13 to 8 weeks after birth no co-pay; 2 ultrasounds; CHF 150 antenatal class):
  *   https://www.ch.ch/en/family-and-partnership/maternity-and-paternity/pregnancy-and-birth/health-insurance-benefits/
- * - BAG, health insurance maternity benefits: https://www.bag.admin.ch/bag/en/home/versicherungen/krankenversicherung/krankenversicherung-leistungen-tarife/Leistungen-bei-Mutterschaft.html
+ * - BAG, health insurance maternity benefits: https://www.bag.admin.ch/de/krankenversicherung-leistungen-bei-mutterschaft
  * - ch.ch, registering a birth (within 3 days, civil register office of place of birth, hospital usually reports):
  *   https://www.ch.ch/en/family-and-partnership/maternity-and-paternity/pregnancy-and-birth/registering-a-birth/
  * - ch.ch, civil status certificates (CHF 30 plus postage): https://www.ch.ch/en/documents-and-register-extracts/civil-status-certificates/
@@ -30,7 +30,7 @@ import { rich } from "@/lib/i18n/rich";
 
 const S = {
   ins: "https://www.ch.ch/en/family-and-partnership/maternity-and-paternity/pregnancy-and-birth/health-insurance-benefits/",
-  bag: "https://www.bag.admin.ch/bag/en/home/versicherungen/krankenversicherung/krankenversicherung-leistungen-tarife/Leistungen-bei-Mutterschaft.html",
+  bag: "https://www.bag.admin.ch/de/krankenversicherung-leistungen-bei-mutterschaft",
   reg: "https://www.ch.ch/en/family-and-partnership/maternity-and-paternity/pregnancy-and-birth/registering-a-birth/",
   cert: "https://www.ch.ch/en/documents-and-register-extracts/civil-status-certificates/",
   kvg: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland",

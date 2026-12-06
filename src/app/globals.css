@@ -959,3 +959,8 @@ main li a:not([class])[style*="padding"] { text-decoration: none; }
 /* Indian scripts: put the matching Noto font first so Latin text still uses the site fonts' look */
 .i18n-script, .i18n-script * { font-family: var(--script-font), "Plus Jakarta Sans", system-ui, sans-serif !important; }
 .i18n-script h1, .i18n-script h2, .i18n-script h3 { font-family: var(--script-font), "Playfair Display", Georgia, serif !important; }
+
+/* Links inside running text are underlined, not only coloured (WCAG 1.4.1) */
+#main-content p a:not([class*="rounded"]):not([class*="btn"]),
+#main-content li a:not([class*="rounded"]):not([class*="btn"]),
+#main-content td a { text-decoration: underline; text-underline-offset: 2px; }

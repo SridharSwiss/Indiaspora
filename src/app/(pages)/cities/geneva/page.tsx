@@ -231,7 +231,7 @@ export default async function GenevaPage() {
           <div style={{ marginBottom: 24 }}>
             <p style={subLabel}>{tr("Indian Community")}</p>
             <div style={{ ...card, marginTop: 8 }}>
-              <p style={bodyText}>{rich(tr("<b>Indian Consulate General Geneva — <link/></b> — Handles OCI, passport, visa, and attestation for Western Switzerland (Romandy + Ticino); appointment-based."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://pmindiaun.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>pmindiaun.gov.in</a> })}</p>
+              <p style={bodyText}>{rich(tr("<b>Indian Consulate General Geneva — <link/></b> — Consular services for residents of the cantons of Geneva, Vaud, Valais and Neuchâtel; everyone else applies through the Embassy in Bern."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://pmindiaun.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>pmindiaun.gov.in</a> })}</p>
               <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>Indian Association Geneva (IAG) — <link/></b> — Festivals, cultural programs, and community networking."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.indianassociationgeneva.com" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>indianassociationgeneva.com</a> })}</p>
               <p style={{ ...bodyText, marginTop: 6 }}>{tr("Many Indians are employed at CERN, WHO, WTO, UN Geneva, and international NGOs, making Geneva one of the most professionally connected Indian communities in Europe.")}</p>
             </div>

@@ -33,7 +33,7 @@ const resources = [
     items: [
       { name: "Indian passport renewal in Switzerland (Indiaspora guide)", url: "/living/indian-passport-renewal-switzerland", desc: "Steps, documents, CHF fees and processing times for renewing an Indian passport in Bern or Geneva" },
       { name: "Embassy of India, Berne", url: "https://www.indembassybern.gov.in", desc: "Passport, OCI, visa, attestation, diaspora services. Kirchenfeldstrasse 28, 3005 Berne. Tel: +41 31 350 1130" },
-      { name: "Consulate General of India, Geneva", url: "https://pmindiaun.gov.in", desc: "Consular services for French-speaking Switzerland. 21 Route Appia, 1292 Chambesy, Geneva. Tel: +41 22 717 0600" },
+      { name: "Consulate General of India, Geneva", url: "https://pmindiaun.gov.in", desc: "Consular services for residents of Geneva, Vaud, Valais and Neuchâtel. 9 Rue du Valais, 1202 Geneva. Tel: +41 22 906 86 86" },
       { name: "OCI Card Services", url: "https://ociservices.gov.in", desc: "Apply and track Overseas Citizen of India card online" },
       { name: "Passport Seva (Renewal)", url: "https://www.passportindia.gov.in", desc: "Renew Indian passport from Switzerland" },
     ],
@@ -53,7 +53,7 @@ const resources = [
     color: "from-cyan-500 to-blue-500",
     items: [
       { name: "SBB – Swiss Federal Railways", url: "https://www.sbb.ch/en", desc: "Train timetables, tickets, GA and Half-Fare passes" },
-      { name: "ZVV – Zurich Public Transport", url: "https://www.zvv.ch/zvv/en", desc: "Zurich network trams, buses, S-Bahn passes" },
+      { name: "ZVV – Zurich Public Transport", url: "https://www.zvv.ch/en/home.html", desc: "Zurich network trams, buses, S-Bahn passes" },
       { name: "TPG – Geneva Public Transport", url: "https://www.tpg.ch", desc: "Geneva buses and trams, tourist passes" },
       { name: "Mobility Car-Sharing", url: "https://www.mobility.ch/en", desc: "Switzerland's largest car-sharing network — no car ownership needed" },
     ],

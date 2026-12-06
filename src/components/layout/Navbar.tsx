@@ -194,6 +194,12 @@ export default function Navbar() {
         .nav-dropdown {
           animation: dropIn 0.18s cubic-bezier(0.16,1,0.3,1) both;
         }
+        .nav-dropdown.nav-dropdown-mega { animation-name: dropInMega; }
+        @keyframes dropInMega {
+          from { opacity: 0; transform: translateY(-8px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+        .nav-mega .nav-child-link { white-space: normal; }
         @keyframes dropIn {
           from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
           to   { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -373,7 +379,7 @@ export default function Navbar() {
                   {item.children && open && (
                     <div
                       id={`nav-sub-${item.label}`}
-                      className="nav-dropdown"
+                      className={`nav-dropdown${item.children.some(c => c.group) ? " nav-dropdown-mega" : ""}`}
                       onMouseEnter={cancelClose}
                       onMouseLeave={scheduleClose}
                       style={{
@@ -406,7 +412,7 @@ export default function Navbar() {
                           };
                           if (!groups.length) return kids.map(link);
                           return (
-                            <div className="nav-mega" style={{ display: "grid", gridTemplateColumns: `repeat(${groups.length}, minmax(180px, 1fr))`, gap: "4px 12px" }}>
+                            <div className="nav-mega" style={{ display: "grid", gridTemplateColumns: `repeat(${groups.length}, minmax(170px, 210px))`, gap: "4px 12px" }}>
                               {groups.map(g => (
                                 <div key={g}>
                                   <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--in)", padding: "8px 12px 4px" }}>{tr(g)}</p>
