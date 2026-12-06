@@ -73,7 +73,7 @@ const MODELS = [
 const PROVIDERS = [
   { name: "CSS", url: "https://www.css.ch/en" },
   { name: "Helsana", url: "https://www.helsana.ch/en" },
-  { name: "Concordia", url: "https://www.concordia.ch/en" },
+  { name: "Concordia", url: "https://www.concordia.ch/en.html" },
   { name: "Swica", url: "https://www.swica.ch/en" },
   { name: "Atupri", url: "https://www.atupri.ch/" },
   { name: "Assura", url: "https://www.assura.ch/" },

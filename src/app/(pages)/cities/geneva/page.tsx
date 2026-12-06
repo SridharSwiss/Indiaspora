@@ -154,9 +154,9 @@ export default async function GenevaPage() {
           <div style={{ marginBottom: 24 }}>
             <p style={subLabel}>{tr("Registration — OCPM")}</p>
             <div style={{ ...card, marginTop: 8 }}>
-              <p style={bodyText}>{rich(tr("<b>Office:</b> Office cantonal de la population et des migrations (OCPM) — <link/>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.ge.ch/population" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>ge.ch/population</a> })}</p>
+              <p style={bodyText}>{rich(tr("<b>Office:</b> Office cantonal de la population et des migrations (OCPM) — <link/>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.ge.ch/demarches/arriver-installer-partir" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>ge.ch/population</a> })}</p>
               <p style={{ ...bodyText, marginTop: 6 }}>{rich(tr("<b>Deadline:</b> Within <b2>8 days of arrival</b2> — stricter than most Swiss cantons."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, b2: (chunk) => <strong style={{ color: "#f97316" }}>{chunk}</strong> })}</p>
-              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("Online form:")}</strong> <a href="https://www.ge.ch/s-annoncer-dans-commune-genevoise" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>ge.ch/s-annoncer-dans-commune-genevoise</a></p>
+              <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("Online form:")}</strong> <a href="https://www.ge.ch/demarches/arriver-installer-partir" target="_blank" rel="noopener noreferrer" style={{ color: "#3b82f6" }}>ge.ch/s-annoncer-dans-commune-genevoise</a></p>
               <p style={{ ...bodyText, marginTop: 6 }}><strong style={{ color: "var(--text)" }}>{tr("Documents needed:")}</strong> {tr("Valid passport/ID, signed lease or accommodation proof, residence permit (L/B/C/G/F), passport photos, birth/marriage certificates for families.")}</p>
             </div>
           </div>

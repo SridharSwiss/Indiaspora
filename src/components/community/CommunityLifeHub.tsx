@@ -76,7 +76,7 @@ const ERRANDS_DATA: ErrandItem[] = [
     lifeStages: ["New Arrival (0–12m)"],
     deadline: "14 days from arrival",
     microTip: "In Zurich, register at the Kreisbüro for your district (not the central city hall). Book online — walk-ins often have 2-hour waits.",
-    officialLink: { label: "Zurich Kreisbüro", url: "https://www.stadt-zuerich.ch/pd/de/index/bevoelkerungsamt/einwohnerkontrolle.html" },
+    officialLink: { label: "Zurich Kreisbüro", url: "https://www.stadt-zuerich.ch/de.html" },
   },
   {
     id: "krankenkasse",
@@ -86,7 +86,7 @@ const ERRANDS_DATA: ErrandItem[] = [
     cantons: ["ALL", "ZH", "BS", "GE", "VD", "ZG", "BE", "LU", "AG", "SG"],
     lifeStages: ["New Arrival (0–12m)", "Settled (1–8y)"],
     microTip: "Use comparis.ch to compare premiums by PLZ. Tiers payant (Geneva/Vaud standard) means the insurer pays the doctor directly — preferred for frequent doctor visits. Tiers garant means you pay, then claim back.",
-    officialLink: { label: "Federal Health Insurance Guide", url: "https://www.bag.admin.ch/bag/en/home/versicherungen/krankenversicherung.html" },
+    officialLink: { label: "Federal Health Insurance Guide", url: "https://www.bag.admin.ch/en/health-insurance" },
   },
   {
     id: "grocery-decoder",
@@ -105,7 +105,7 @@ const ERRANDS_DATA: ErrandItem[] = [
     cantons: ["ZH", "BS", "GE", "VD", "ZG", "BE"],
     lifeStages: ["New Arrival (0–12m)"],
     microTip: "Basel uses 'Müllsack Basel' (orange). Geneva/Vaud use 'Sacs poubelles officiels' (grey). Never use regular plastic bags — they will be left uncollected with a notice.",
-    officialLink: { label: "Zurich Waste Guide", url: "https://www.stadt-zuerich.ch/gudv/de/index/entsorgung_recycling.html" },
+    officialLink: { label: "Zurich Waste Guide", url: "https://www.stadt-zuerich.ch/de/umwelt-und-energie/entsorgung.html" },
   },
   {
     id: "kontrollfahrt",
@@ -116,7 +116,7 @@ const ERRANDS_DATA: ErrandItem[] = [
     lifeStages: ["New Arrival (0–12m)", "Settled (1–8y)"],
     deadline: "12 months from arrival — HARD DEADLINE",
     microTip: "Take 5–8 lessons with an instructor who knows your specific Strassenverkehrsamt test route. Examiners look for mirror-checks at exact Swiss intervals, not Indian style.",
-    officialLink: { label: "ASTRA Official Guide", url: "https://www.astra.admin.ch/astra/en/home/topics/drivers--vehicles/fahrzeugfuehrerausweise/auslaendische-ausweise.html" },
+    officialLink: { label: "ASTRA Official Guide", url: "https://www.astra.admin.ch/en" },
   },
   {
     id: "permit-transitions",
@@ -126,7 +126,7 @@ const ERRANDS_DATA: ErrandItem[] = [
     cantons: ["ALL", "ZH", "BS", "GE", "VD", "ZG", "BE", "LU", "AG", "SG"],
     lifeStages: ["Settled (1–8y)", "New Arrival (0–12m)"],
     microTip: "Your B permit is tied to your employer for the first 12 months. After that, you can switch jobs freely. Notify the Ausländeramt within 14 days of any employer change.",
-    officialLink: { label: "SEM Permits Guide", url: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht_eu_efta.html" },
+    officialLink: { label: "SEM Permits Guide", url: "https://www.sem.admin.ch/en/non-eu-efta-nationals" },
   },
   {
     id: "waschkueche",
@@ -155,7 +155,7 @@ const ERRANDS_DATA: ErrandItem[] = [
     cantons: ["ALL", "ZH", "BS", "GE", "VD", "ZG", "BE", "LU", "AG", "SG"],
     lifeStages: ["Settled (1–8y)", "New Arrival (0–12m)"],
     microTip: "Indian parents: the Gymiprüfung (Gymnasium exam) is at Grade 5/6. Swiss maths at this level is weaker than Indian curriculum — your child will likely excel. German language and essay-writing are the gap to close.",
-    officialLink: { label: "Zurich Kita Subsidies", url: "https://www.stadt-zuerich.ch/sd/de/index/kinderbetreuung/kitanet.html" },
+    officialLink: { label: "Zurich Kita Subsidies", url: "https://www.stadt-zuerich.ch/de.html" },
   },
   {
     id: "taxes",
@@ -165,7 +165,7 @@ const ERRANDS_DATA: ErrandItem[] = [
     cantons: ["ALL", "ZH", "BS", "GE", "VD", "ZG", "BE", "LU", "AG", "SG"],
     lifeStages: ["Settled (1–8y)", "New Arrival (0–12m)"],
     microTip: "Declare Indian NRE/NRO bank accounts on your Swiss tax return (Schedule E1). Failure to declare foreign assets is a criminal offence in Switzerland, not a civil one. NRE interest is tax-free in India but taxable in Switzerland.",
-    officialLink: { label: "Swiss Federal Tax Administration", url: "https://www.estv.admin.ch/estv/en/home.html" },
+    officialLink: { label: "Swiss Federal Tax Administration", url: "https://www.estv.admin.ch/en" },
   },
   {
     id: "pillar3a",
@@ -187,7 +187,7 @@ const ERRANDS_DATA: ErrandItem[] = [
     lifeStages: ["New Arrival (0–12m)", "Settled (1–8y)"],
     deadline: "210 days minimum lead time from rabies titer test",
     microTip: "Use a IATA-certified pet relocation service (PetAir, IPATA members). Swiss customs at Zurich airport has a dedicated animal import desk — book an appointment via BLV (Federal Food Safety and Veterinary Office) at least 2 weeks before travel.",
-    officialLink: { label: "BLV Pet Import Guide", url: "https://www.blv.admin.ch/blv/en/home/tiere/reisen-mit-tieren/aus-drittlaendern.html" },
+    officialLink: { label: "BLV Pet Import Guide", url: "https://www.blv.admin.ch/en/travelling-with-pets" },
   },
   {
     id: "oci-renewal",
@@ -207,7 +207,7 @@ const ERRANDS_DATA: ErrandItem[] = [
     cantons: ["ZH", "VD", "GE", "BS", "BE"],
     lifeStages: ["Student"],
     microTip: "ETH Zurich and EPFL both have dedicated international student offices. Swiss student permits cannot be changed to work permits without leaving Switzerland and re-applying — plan the employment transition 6 months ahead.",
-    officialLink: { label: "SEM Student Permit", url: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/nicht_eu_efta/ausweis-b--jahresaufenthaltsbewilligung-.html" },
+    officialLink: { label: "SEM Student Permit", url: "https://www.sem.admin.ch/en/non-eu-efta-nationals" },
   },
   {
     id: "mother-tongue",

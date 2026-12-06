@@ -27,7 +27,7 @@ const cantonal: { name: string; url: string; city: string; rank: string; desc: s
   { name: "University of Geneva (UNIGE)", url: "https://www.unige.ch/en", city: "Geneva", rank: "Top 100 QS", desc: "International relations, law, sciences, and global health. Adjacent to UN and WHO." },
   { name: "University of Basel", url: "https://www.unibas.ch/en.html", city: "Basel", rank: "Top 150 QS", desc: "Oldest Swiss university — life sciences and pharma cluster next door (Novartis, Roche)." },
   { name: "University of Bern", url: "https://www.unibe.ch/index_eng.html", city: "Bern", rank: "Top 150 QS", desc: "Medicine, veterinary, law, and natural sciences in the federal capital." },
-  { name: "University of Lausanne (UNIL)", url: "https://www.unil.ch/central/en/home.html", city: "Lausanne", rank: "Top 200 QS", desc: "Business (HEC Lausanne), biology, geosciences. Shares campus with EPFL." },
+  { name: "University of Lausanne (UNIL)", url: "https://www.unil.ch/unil/en/home.html", city: "Lausanne", rank: "Top 200 QS", desc: "Business (HEC Lausanne), biology, geosciences. Shares campus with EPFL." },
   { name: "University of St. Gallen (HSG)", url: "https://www.unisg.ch/en/", city: "St. Gallen", rank: "Top 100 Finance", desc: "Europe's top business school for management, law, and finance." },
   { name: "University of Fribourg", url: "https://www.unifr.ch/home/en.html", city: "Fribourg", rank: "Bilingual", desc: "Bilingual French/German — law, humanities, sciences, and theology." },
   { name: "University of Lucerne", url: "https://www.unilu.ch/en/", city: "Lucerne", rank: "Specialist", desc: "Law, economics, humanities, health sciences, and theology." },

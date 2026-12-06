@@ -81,7 +81,7 @@ const youtubeChannels = [
   { name: "Ranveer Brar", focus: "Restaurant-style cooking, food history, and regional Indian deep dives", url: "https://www.youtube.com/@RanveerBrar" },
   { name: "Nisha Madhulika", focus: "Hindi vegetarian recipes for home cooks — large archive", url: "https://www.youtube.com/@nishamadhulika" },
   { name: "Manjula's Kitchen", focus: "Pure vegetarian Indian cooking in English — great for diaspora cooks", url: "https://www.youtube.com/@ManjulasKitchen" },
-  { name: "VahChef / Sanjay Thumma", focus: "Telugu and Hyderabadi recipes; strong biryani content", url: "https://www.youtube.com/@vahchef" },
+  { name: "VahChef / Sanjay Thumma", focus: "Telugu and Hyderabadi recipes; strong biryani content", url: "https://www.youtube.com/@VahRehVah" },
 ];
 
 export default async function CookingPage() {

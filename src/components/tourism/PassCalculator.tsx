@@ -183,7 +183,7 @@ export default function PassCalculator() {
         ))}
       </div>
       <p className="mt-4 text-xs" style={{ color: "var(--text-3)" }}>
-        {rich(tr("* Approximate costs based on 2025/26 prices. Verify exact fares at <link/> and <link2/>."), { link: () => <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--text)" }}>sbb.ch</a>, link2: () => <a href="https://www.swisstravelsystem.com/en/" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--text)" }}>swisstravelsystem.com</a> })}</p>
+        {rich(tr("* Approximate costs based on 2025/26 prices. Verify exact fares at <link/> and <link2/>."), { link: () => <a href="https://www.sbb.ch/en" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--text)" }}>sbb.ch</a>, link2: () => <a href="https://www.swisstravelsystem.com/" target="_blank" rel="noopener noreferrer" className="underline" style={{ color: "var(--text)" }}>swisstravelsystem.com</a> })}</p>
     </div>
   );
 }

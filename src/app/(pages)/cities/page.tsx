@@ -110,7 +110,7 @@ export default async function CitiesPage() {
         <div className="glass rounded-2xl p-8 text-center">
           <h3 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Indians in All 26 Cantons")}</h3>
           <p className="mb-4 max-w-2xl mx-auto" style={{ color: "var(--text-2)" }}>{tr("Beyond the main cities, Indian communities exist in Zug (crypto/finance), Lugano (Italian-speaking), St. Gallen, Winterthur, and across all 26 Swiss cantons. Each canton has its own integration office to help new residents settle in.")}</p>
-          <a href="https://www.ch.ch/en/cantons/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300">
+          <a href="https://www.ch.ch/en/political-system/cantons/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-blue-400 hover:text-blue-300">
             {tr("Find your canton's integration office at ch.ch →")}
           </a>
         </div>

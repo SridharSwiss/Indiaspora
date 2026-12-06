@@ -25,7 +25,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const quickActions = [
   { emoji: "🏛️", label: "Register Address", sub: "Einwohnerkontrolle", href: "https://www.stadt-zuerich.ch/zuzug" },
   { emoji: "🚊", label: "ZVV Transport", sub: "Trams, buses & S-Bahn", href: "https://www.zvv.ch/en/home.html" },
-  { emoji: "🗑️", label: "Waste Calendar", sub: "Abfuhrtermine", href: "https://www.stadt-zuerich.ch/ted/de/index/entsorgung_recycling/abfuhrtermine.html" },
+  { emoji: "🗑️", label: "Waste Calendar", sub: "Abfuhrtermine", href: "https://www.stadt-zuerich.ch/de/umwelt-und-energie/entsorgung.html" },
   { emoji: "💻", label: "City Services", sub: "stadt-zuerich.ch", href: "https://www.stadt-zuerich.ch" },
 ];
 

@@ -36,7 +36,7 @@ const categories = [
     color: "text-green-400",
     desc: "Swiss taxation differs significantly from Indian and international norms — source tax, wealth tax, and the India–Switzerland Double Taxation Avoidance Agreement (DTAA) all require specialist advice.",
     items: [
-      { name: "TaXperts Switzerland", url: "https://taxperts.ch/en/", note: "Expat-focused tax advisory firm with offices in Zurich, Basel, Zug, and Lucerne. Specialises 100% in individual taxes for expats including Indian nationals dealing with Swiss source tax and cross-border income." },
+      { name: "TaXperts Switzerland", url: "https://taxperts.ch/en/home", note: "Expat-focused tax advisory firm with offices in Zurich, Basel, Zug, and Lucerne. Specialises 100% in individual taxes for expats including Indian nationals dealing with Swiss source tax and cross-border income." },
       { name: "PwC Switzerland", url: "https://www.pwc.ch/en", note: "Full tax advisory for Indian expats — personal tax, corporate structuring, and India–Switzerland DTAA optimisation. Global mobility practice with India expertise." },
       { name: "Deloitte Switzerland", url: "https://www2.deloitte.com/ch/en.html", note: "Strong in expatriate tax, global mobility, and NRI tax planning for Indians on B and C permits." },
       { name: "EY Switzerland", url: "https://www.ey.com/en_ch", note: "Mobility tax, family office, and cross-border India–Switzerland tax structuring. Well-regarded for pharma-sector Indian expats in Basel." },

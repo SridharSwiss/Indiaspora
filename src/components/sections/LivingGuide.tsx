@@ -23,14 +23,14 @@ const TAB_ACCENT = [
 ];
 
 const QUICK_LINKS = [
-  { label: "Residence Permits", img: "/images/quick/permits.webp", href: "https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta.html" },
-  { label: "Health Insurance",  img: "/images/quick/health.webp", href: "https://www.bag.admin.ch/bag/en/home/versicherungen/krankenversicherung.html" },
-  { label: "Swiss Banking",     img: "/images/quick/banking.webp", href: "https://www.comparis.ch/bank/kontokorrent/info/konto-eroeffnen" },
-  { label: "Schools & Kita",    img: "/images/quick/schools.webp", href: "https://www.edk.ch/en/education-system/cantonal-school-structures" },
-  { label: "Language Courses",  img: "/images/quick/language.webp", href: "https://www.ch.ch/en/education/language-courses-in-switzerland/" },
-  { label: "Tax Returns",       img: "/images/quick/tax.webp", href: "https://www.estv.admin.ch/estv/en/home/direct-federal-tax/individuals.html" },
-  { label: "Driving Licence",   img: "/images/quick/driving.webp", href: "https://www.astra.admin.ch/astra/en/home/themen/fuehrerausweise-und-fahrzeugausweis/fuehrerausweis.html" },
-  { label: "Emergency Numbers", img: "/images/quick/emergency.webp", href: "https://www.ch.ch/en/safety-and-justice/police/emergency-numbers/" },
+  { label: "Residence Permits", img: "/images/quick/permits.webp", href: "https://www.sem.admin.ch/en/eu-efta-citizens-living-and-working-in-switzerland" },
+  { label: "Health Insurance",  img: "/images/quick/health.webp", href: "https://www.bag.admin.ch/en/health-insurance" },
+  { label: "Swiss Banking",     img: "/images/quick/banking.webp", href: "https://www.comparis.ch/" },
+  { label: "Schools & Kita",    img: "/images/quick/schools.webp", href: "https://www.edk.ch/en" },
+  { label: "Language Courses",  img: "/images/quick/language.webp", href: "https://www.ch.ch/en/foreign-nationals-in-switzerland/" },
+  { label: "Tax Returns",       img: "/images/quick/tax.webp", href: "https://www.estv.admin.ch/en" },
+  { label: "Driving Licence",   img: "/images/quick/driving.webp", href: "https://www.astra.admin.ch/en" },
+  { label: "Emergency Numbers", img: "/images/quick/emergency.webp", href: "https://www.ch.ch/en/" },
 ];
 
 export default function LivingGuide() {

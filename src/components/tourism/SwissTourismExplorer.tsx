@@ -276,7 +276,7 @@ const TOUR_PLANS: TourPlan[] = [
       "17:00: Return to Lauterbrunnen → Bern direct BLS train.",
     ],
     officialLinks: [
-      { label: "Schilthorn Piz Gloria Tickets", url: "https://www.schilthorn.ch/en/", type: "ticket" },
+      { label: "Schilthorn Piz Gloria Tickets", url: "https://schilthorn.ch/en/Welcome", type: "ticket" },
       { label: "Jungfrau Region Official", url: "https://www.jungfrau.ch/en-gb/", type: "info" },
     ],
   },
@@ -369,7 +369,7 @@ export default function SwissTourismExplorer() {
           {[
             { icon: "🚆", label: "SBB Official Tickets", url: "https://www.sbb.ch/en" },
             { icon: "🇨🇭", label: "MySwitzerland Official", url: "https://www.myswitzerland.com/en-ch/" },
-            { icon: "🎫", label: "Swiss Travel Pass", url: "https://www.swisstravelsystem.com/en/" },
+            { icon: "🎫", label: "Swiss Travel Pass", url: "https://www.swisstravelsystem.com/" },
             { icon: "☀️", label: "MeteoSwiss Webcams", url: "https://www.meteoswiss.admin.ch/" },
           ].map((link) => (
             <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer"

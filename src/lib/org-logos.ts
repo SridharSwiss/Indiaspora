@@ -350,14 +350,14 @@ export const ORG_LOGO_SOURCES = [
  },
  {
   "name": "KPMG",
-  "website": "https://kpmg.com/ch/en/home/services/legal.html",
-  "logoPage": "https://kpmg.com/ch/en/home/services/legal.html",
+  "website": "https://kpmg.com/ch/en/insights/law.html",
+  "logoPage": "https://kpmg.com/ch/en/insights/law.html",
   "file": "/logos/kpmg.webp"
  },
  {
   "name": "TaXperts Switzerland",
-  "website": "https://taxperts.ch/en/",
-  "logoPage": "https://taxperts.ch/en/",
+  "website": "https://taxperts.ch/en/home",
+  "logoPage": "https://taxperts.ch/en/home",
   "file": "/logos/taxperts-switzerland.webp"
  },
  {

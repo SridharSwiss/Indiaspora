@@ -14,8 +14,8 @@
  * https://www.vd.ch/population/integration-des-etrangers-et-prevention-du-racisme
  * https://www.gsi.be.ch/de/start/themen/integration.html
  * https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/bss/kompetenzzentrum-integration
- * https://www.ch.ch/en/foreign-nationals-in-switzerland/integration/
- * KeyFacts sources (checked 2026-12-05): https://www.fedlex.admin.ch/eli/cc/2016/405/en, https://www.sem.admin.ch/dam/sem/de/data/rechtsgrundlagen/weisungen/auslaender/aufenthalt/mb-sprachkompetenzen-d.pdf.download.pdf/mb-sprachkompetenzen-d.pdf, https://www.sem.admin.ch/en/language-requirements
+ * https://www.ch.ch/en/foreign-nationals-in-switzerland/
+ * KeyFacts sources (checked 2026-12-05): https://www.fedlex.admin.ch/eli/cc/2016/405/en, https://www.sem.admin.ch/en/language-requirements, https://www.sem.admin.ch/en/language-requirements
  */
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -56,7 +56,7 @@ const SRC = {
   vd: "https://www.vd.ch/population/integration-des-etrangers-et-prevention-du-racisme",
   beCanton: "https://www.gsi.be.ch/de/start/themen/integration.html",
   beCity: "https://www.bern.ch/politik-und-verwaltung/stadtverwaltung/bss/kompetenzzentrum-integration",
-  chch: "https://www.ch.ch/en/foreign-nationals-in-switzerland/integration/",
+  chch: "https://www.ch.ch/en/foreign-nationals-in-switzerland/",
 };
 
 const levels = [
@@ -124,8 +124,8 @@ export default async function LanguagePage() {
       {tr.locale !== "en" && <p className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 text-xs italic" style={{ color: "var(--text-2)" }}>{tr("This guide is translated for convenience. The English version is authoritative for legal and official information.")}</p>}
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-3">
         <KeyFacts checked="2026-12-05" facts={[
-        { text: "C permit (ordinary): the local national language at <b>A2 spoken</b> and <b>A1 written</b>.", source: "https://www.sem.admin.ch/dam/sem/de/data/rechtsgrundlagen/weisungen/auslaender/aufenthalt/mb-sprachkompetenzen-d.pdf.download.pdf/mb-sprachkompetenzen-d.pdf" },
-        { text: "Early C permit after 5 years: <b>B1 spoken</b> and A1 written.", source: "https://www.sem.admin.ch/dam/sem/de/data/rechtsgrundlagen/weisungen/auslaender/aufenthalt/mb-sprachkompetenzen-d.pdf.download.pdf/mb-sprachkompetenzen-d.pdf" },
+        { text: "C permit (ordinary): the local national language at <b>A2 spoken</b> and <b>A1 written</b>.", source: "https://www.sem.admin.ch/en/language-requirements" },
+        { text: "Early C permit after 5 years: <b>B1 spoken</b> and A1 written.", source: "https://www.sem.admin.ch/en/language-requirements" },
         { text: "Naturalisation: <b>B1 spoken</b> and <b>A2 written</b>; cantons may ask for more.", source: "https://www.fedlex.admin.ch/eli/cc/2016/405/en" },
         { text: "Language levels are minimums, and the cantonal migration office checks them.", source: "https://www.sem.admin.ch/en/language-requirements" },
         ]} />

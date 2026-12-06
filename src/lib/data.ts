@@ -344,7 +344,7 @@ export const UPCOMING_EVENTS = [
     description: "Authentic Durga Puja over five days with pandal, ashtami anjali, prasad, and cultural programs by SwissPuja.",
     organiser: "SwissPuja",
     color: "bg-rose-500",
-    url: "https://www.swisspuja.org/durga-puja.php",
+    url: "https://www.swisspuja.org/",
     image: "/images/events/durga.webp",
   },
   {
