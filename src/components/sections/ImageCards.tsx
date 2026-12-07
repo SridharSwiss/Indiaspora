@@ -110,7 +110,7 @@ export default function ImageCards() {
             padding: "4px 14px", borderRadius: 999,
             background: "var(--sf-bg)",
             border: "1px solid rgba(184,154,98,0.25)",
-            fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
+            fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
             color: "var(--sf-hi)",
           }}>
             <span style={{ width: 6, height: 6, borderRadius: "50%", background: card.accent, flexShrink: 0, transition: "background 0.5s" }} aria-hidden />
@@ -184,7 +184,7 @@ export default function ImageCards() {
               <span style={{
                 display: "inline-block", padding: "3px 12px", borderRadius: 999,
                 background: card.accent, color: "#111",
-                fontSize: 11, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase",
+                fontSize: 12, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase",
                 marginBottom: 10,
               }}>{tr(card.label)}</span>
               <h3 style={{
@@ -203,7 +203,7 @@ export default function ImageCards() {
                   display: "inline-flex", alignItems: "center", gap: 8,
                   padding: "10px 22px", borderRadius: 999,
                   background: card.accent, color: "#111",
-                  fontSize: 11, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase",
+                  fontSize: 12, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase",
                   textDecoration: "none", transition: "opacity 0.2s",
                 }}
                 onMouseEnter={(e) => { (e.currentTarget as HTMLElement).style.opacity = "0.85"; }}
@@ -247,7 +247,7 @@ export default function ImageCards() {
             {/* Dot progress */}
             <div style={{
               position: "absolute", bottom: 16, right: 20,
-              display: "flex", gap: 6, alignItems: "center",
+              display: "flex", gap: 0, alignItems: "center",
             }}>
               {CARDS.map((_, i) => (
                 <button
@@ -257,7 +257,8 @@ export default function ImageCards() {
                   style={{
                     width: i === active ? 22 : 6, height: 6, borderRadius: 99,
                     background: i === active ? card.accent : "rgba(255,255,255,0.35)",
-                    border: "none", cursor: "pointer", padding: 0,
+                    border: "none", cursor: "pointer", padding: "9px",
+                    boxSizing: "content-box", backgroundClip: "content-box",
                     transition: "width 0.3s, background 0.3s",
                   }}
                 />
@@ -310,7 +311,7 @@ export default function ImageCards() {
                 }} />
                 <span style={{
                   position: "absolute", bottom: 6, left: 8,
-                  fontSize: 11, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase",
+                  fontSize: 12, fontWeight: 800, letterSpacing: "0.08em", textTransform: "uppercase",
                   color: i === active ? c.accent : "rgba(255,255,255,0.75)",
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   transition: "color 0.3s",

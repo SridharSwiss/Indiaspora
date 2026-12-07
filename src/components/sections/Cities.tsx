@@ -96,7 +96,7 @@ export default function Cities() {
                 <div style={{ position: "relative" }}>
                   <div style={{
                     display: "flex", alignItems: "center", gap: 6, marginBottom: 12,
-                    fontSize: 11, fontWeight: 600, letterSpacing: "0.1em",
+                    fontSize: 12, fontWeight: 600, letterSpacing: "0.1em",
                     textTransform: "uppercase",
                     color: "var(--text-2)",
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
@@ -121,7 +121,7 @@ export default function Cities() {
                     display: "inline-flex", alignItems: "center", gap: 6,
                     padding: "5px 12px", borderRadius: 999,
                     background: `${pal.accent}18`, border: `1px solid ${pal.accent}33`,
-                    fontSize: 11, fontWeight: 700, color: "var(--text)",
+                    fontSize: 12, fontWeight: 700, color: "var(--text)",
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   }}>
                     <Users style={{ width: 11, height: 11 }} />
@@ -133,7 +133,7 @@ export default function Cities() {
               {/* Highlights */}
               <div style={{ padding: "clamp(16px,3vw,28px) clamp(16px,3.5vw,32px)" }}>
                 <div style={{
-                  fontSize: 11, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase",
+                  fontSize: 12, fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase",
                   color: "var(--text-2)", marginBottom: 18,
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 }}>
@@ -164,7 +164,7 @@ export default function Cities() {
                     display: "inline-flex", alignItems: "center", gap: 8,
                     padding: "11px 22px", borderRadius: 999,
                     background: pal.accent, color: "#1A1410",
-                    fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
+                    fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                     textDecoration: "none",
                     transition: "opacity 0.2s, transform 0.2s",
@@ -178,7 +178,7 @@ export default function Cities() {
                     padding: "11px 22px", borderRadius: 999,
                     background: "var(--surface-2)",
                     color: "var(--text-2)",
-                    fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase",
+                    fontSize: 12, fontWeight: 600, letterSpacing: "0.08em", textTransform: "uppercase",
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                     border: "1px solid var(--border-2)", textDecoration: "none",
                     transition: "border-color 0.2s, color 0.2s",
@@ -223,7 +223,7 @@ export default function Cities() {
                       }}>
                         {c.name}
                       </div>
-                      <div style={{ fontSize: 11, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                      <div style={{ fontSize: 12, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                         {tr(c.population)}
                       </div>
                     </div>

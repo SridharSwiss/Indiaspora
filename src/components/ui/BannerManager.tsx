@@ -337,11 +337,11 @@ export default function BannerManager() {
                 <label style={{ display: "flex", alignItems: "flex-start", gap: 8, cursor: "pointer" }}>
                   <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)}
                     style={{ marginTop: 2, accentColor: "#B08D57", flexShrink: 0 }} />
-                  <span style={{ fontSize: 11, color: "var(--text-3, rgba(200,185,165,0.6))", lineHeight: 1.5 }}>
+                  <span style={{ fontSize: 12, color: "var(--text-3, rgba(200,185,165,0.6))", lineHeight: 1.5 }}>
                     {tr("I agree to receive the weekly Indiaspora newsletter. I can unsubscribe at any time.")}
                   </span>
                 </label>
-                {nlError && <p style={{ margin: "8px 0 0", fontSize: 11, color: "#f87171" }}>{nlError}</p>}
+                {nlError && <p style={{ margin: "8px 0 0", fontSize: 12, color: "#f87171" }}>{nlError}</p>}
               </form>
             </>
           )}

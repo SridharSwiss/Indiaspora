@@ -198,7 +198,7 @@ export default function SearchOverlay({ open, onClose }: Props) {
               >
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 13.5, fontWeight: 600, color: "var(--text)", marginBottom: 1 }}>{tr(r.label)}</div>
-                  <div style={{ fontSize: 11, color: "var(--text-3)" }}>{tr(r.group)}</div>
+                  <div style={{ fontSize: 12, color: "var(--text-3)" }}>{tr(r.group)}</div>
                 </div>
                 <ArrowRight
                   className="sr-arrow"
@@ -216,8 +216,8 @@ export default function SearchOverlay({ open, onClose }: Props) {
           display: "flex", gap: 16, alignItems: "center",
         }}>
           {[["↑↓", "navigate"], ["↵", "go"], ["esc", "close"]].map(([key, action]) => (
-            <span key={key} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 11, color: "var(--text-3)" }}>
-              <kbd style={{ padding: "2px 6px", borderRadius: 5, background: "var(--surface-2)", border: "1px solid var(--border-2)", fontSize: 10, fontFamily: "monospace", color: "var(--text-2)" }}>{key}</kbd>
+            <span key={key} style={{ display: "flex", alignItems: "center", gap: 5, fontSize: 12, color: "var(--text-3)" }}>
+              <kbd style={{ padding: "2px 6px", borderRadius: 5, background: "var(--surface-2)", border: "1px solid var(--border-2)", fontSize: 12, fontFamily: "monospace", color: "var(--text-2)" }}>{key}</kbd>
               {tr(action)}
             </span>
           ))}

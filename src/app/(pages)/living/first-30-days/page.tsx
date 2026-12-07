@@ -183,7 +183,7 @@ export default async function First30DaysPage() {
                   <div key={i} className="glass rounded-xl p-5">
                     <div className="flex items-start justify-between gap-3 mb-2">
                       <h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr(t.task)}</h3>
-                      <span className="shrink-0 text-xs font-mono px-2 py-0.5 rounded bg-white/5" style={{ color: "var(--text-3)" }}>🇨🇭 {tr(t.swissTerm)}</span>
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-white/5 max-w-full break-words" style={{ color: "var(--text-3)" }}>🇨🇭 {tr(t.swissTerm)}</span>
                     </div>
                     <p className="text-sm" style={{ color: "var(--text-2)" }}>
                       {tr(t.detail)}{" "}

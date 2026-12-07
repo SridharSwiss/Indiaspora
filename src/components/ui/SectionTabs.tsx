@@ -67,7 +67,7 @@ export default function SectionTabs({ tabs, accentColor = "var(--in)" }: { tabs:
               style={{
                 flexShrink: 0,
                 padding: "14px 18px",
-                fontSize: 11, fontWeight: isActive ? 700 : 500,
+                fontSize: 12, fontWeight: isActive ? 700 : 500,
                 letterSpacing: "0.08em", textTransform: "uppercase",
                 fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 color: isActive ? accentColor : "var(--text-3)",

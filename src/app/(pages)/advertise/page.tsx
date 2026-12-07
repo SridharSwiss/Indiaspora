@@ -39,7 +39,7 @@ const BUDGETS = [
 function FieldLabel({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) {
   return (
     <label htmlFor={htmlFor} style={{
-      fontSize: 11, fontWeight: 700, color: "var(--text-3)",
+      fontSize: 12, fontWeight: 700, color: "var(--text-3)",
       letterSpacing: "0.06em", textTransform: "uppercase", display: "block", marginBottom: 6,
       fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
     }}>{children}</label>
@@ -253,7 +253,7 @@ export default function AdvertisePage() {
 
                 <div style={{ padding: "10px 14px", borderRadius: 10, background: "rgba(100,100,120,0.06)", border: "1px solid var(--border)", display: "flex", gap: 10, alignItems: "flex-start" }}>
                   <Shield size={14} style={{ color: "var(--text-3)", marginTop: 1, flexShrink: 0 }} />
-                  <p style={{ fontSize: 11, color: "var(--text-3)", margin: 0, lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                  <p style={{ fontSize: 12, color: "var(--text-3)", margin: 0, lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                     {tr("Data is stored securely and processed in compliance with Swiss data protection law (nDSG) and EU GDPR principles.")}{" "}
                     {tr("Indiaspora is operated from Switzerland.")}
                   </p>

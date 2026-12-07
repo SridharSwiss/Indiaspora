@@ -103,7 +103,7 @@ export default function LivingGuide() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={link.img} alt="" loading="lazy" width={56} height={56} style={{ width: 56, height: 56, borderRadius: 14, objectFit: "cover" }} />
                 <span style={{
-                  fontSize: 11, textAlign: "center", lineHeight: 1.3, fontWeight: 600,
+                  fontSize: 12, textAlign: "center", lineHeight: 1.3, fontWeight: 600,
                   color: "var(--text-2)",
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   letterSpacing: "0.02em",
@@ -157,7 +157,7 @@ export default function LivingGuide() {
                       }}>
                         {tr(guide.title)}
                       </div>
-                      <div style={{ fontSize: 11, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                      <div style={{ fontSize: 12, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                         {tr("{n} key steps", { n: guide.steps.length })}
                       </div>
                     </div>
@@ -238,7 +238,7 @@ export default function LivingGuide() {
                   <div style={{
                     width: 26, height: 26, borderRadius: "50%", flexShrink: 0,
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 11, fontWeight: 800,
+                    fontSize: 12, fontWeight: 800,
                     fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                     color: "var(--text)",
                     background: `${acc.light}18`,
@@ -261,7 +261,7 @@ export default function LivingGuide() {
             <button
               style={{
                 marginTop: 28, display: "inline-flex", alignItems: "center", gap: 8,
-                fontSize: 11, fontWeight: 700, color: "var(--in)",
+                fontSize: 12, fontWeight: 700, color: "var(--in)",
                 background: "transparent", border: "none", cursor: "pointer",
                 padding: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 letterSpacing: "0.08em", textTransform: "uppercase",

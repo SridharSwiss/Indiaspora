@@ -379,7 +379,7 @@ export default function CommunityLifeHub() {
                 key={l}
                 onClick={() => setSelectedLanguage(l)}
                 className={`rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
-                  selectedLanguage === l ? "bg-teal-600 text-white" : "glass border"
+                  selectedLanguage === l ? "bg-teal-700 text-white" : "glass border"
                 }`}
                 style={selectedLanguage === l ? {} : { color: "var(--text-2)" }}
               >

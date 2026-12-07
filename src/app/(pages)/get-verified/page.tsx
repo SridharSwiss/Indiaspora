@@ -43,7 +43,7 @@ export default async function GetVerifiedPage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/badge-listed-on-indiaspora.svg" alt={tr("Listed on Indiaspora.ch")} width={220} height={64} />
           <p className="mt-4">{tr("Copy this code into your website (for example in the footer):")}</p>
-          <pre className="mt-2 p-4 rounded-xl text-xs" style={{ background: "var(--surface-2)", border: "1px solid var(--border-2)", color: "var(--text)", overflowX: "auto", whiteSpace: "pre" }}>{BADGE}</pre>
+          <pre tabIndex={0} aria-label={tr("Badge HTML code")} className="mt-2 p-4 rounded-xl text-xs" style={{ background: "var(--surface-2)", border: "1px solid var(--border-2)", color: "var(--text)", overflowX: "auto", whiteSpace: "pre" }}>{BADGE}</pre>
           <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{tr("Restaurants can link to /food/restaurants and associations to /community/associations instead.")}</p>
         </section>
 

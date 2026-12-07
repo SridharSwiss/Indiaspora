@@ -22,7 +22,7 @@ export default async function CityTop10({ slug, name }: { slug: string; name: st
                 {it.name} ↗
               </a>
               <span style={{ display: "block", fontSize: 13, color: "var(--text-2)", lineHeight: 1.55, marginTop: 2 }}>{tr(it.blurb)}</span>
-              <span style={{ display: "block", fontSize: 11, color: "var(--text-3)", marginTop: 4 }}>{it.area}</span>
+              <span style={{ display: "block", fontSize: 12, color: "var(--text-3)", marginTop: 4 }}>{it.area}</span>
             </span>
           </li>
         ))}

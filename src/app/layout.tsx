@@ -14,6 +14,8 @@ import AnalyticsTracker from "@/components/AnalyticsTracker";
 import CookieBanner from "@/components/CookieBanner";
 import { isGatedPath } from "@/lib/gating";
 import TableEnhancer from "@/components/ui/TableEnhancer";
+import ContrastGuard from "@/components/ui/ContrastGuard";
+import PageToc from "@/components/ui/PageToc";
 import BannerManager from "@/components/ui/BannerManager";
 import DiwaliGreeting from "@/components/ui/DiwaliGreeting";
 import DiwaliSplash from "@/components/ui/DiwaliSplash";
@@ -131,6 +133,7 @@ export default async function RootLayout({
         <div className="app-chrome"><DiwaliSplash /></div>
         <div className="app-chrome"><CookieBanner /></div>
         <TableEnhancer />
+        <ContrastGuard />
         <AnalyticsTracker />
         <div className="app-chrome"><Navbar /></div>
         <main id="main-content" tabIndex={-1} className="flex-1" data-gated={gated ? "1" : undefined}>
@@ -145,6 +148,7 @@ export default async function RootLayout({
           </div>
         )}
         {paywallSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(paywallSchema) }} />}
+        <PageToc />
         <div className="app-chrome"><Footer /></div>
         <div className="app-chrome"><BottomNav /></div>
         <div className="app-chrome"><BannerManager /></div>

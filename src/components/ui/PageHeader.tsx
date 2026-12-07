@@ -171,7 +171,7 @@ export default function PageHeader({
                 background: "rgba(0,0,0,0.45)",
                 border: "1px solid rgba(201,169,110,0.45)",
                 backdropFilter: "blur(12px)",
-                fontSize: 10, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase",
+                fontSize: 12, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase",
                 color: "#CEB07A",
                 fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
               }}>
@@ -287,7 +287,7 @@ export default function PageHeader({
         {badge && (
           <div className="inline-flex items-center gap-2 mb-5" style={{
             padding: "4px 14px", borderRadius: 999,
-            fontSize: 10, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
+            fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase",
             background: "var(--sf-bg)",
             border: "1px solid rgba(184,154,98,0.25)",
             color: "var(--sf-hi)",

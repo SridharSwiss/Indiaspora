@@ -51,11 +51,11 @@ function NewsCard({ item }: { item: NewsItem }) {
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4, flexWrap: "wrap" }}>
           <span style={{
-            fontSize: 10, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase",
+            fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase",
             color: item.category === "NRI" ? "var(--text)" : "var(--text-2)",
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
           }}>{item.source}</span>
-          <span style={{ fontSize: 10, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+          <span style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             · {timeAgo(item.pubDate, tr)}
           </span>
         </div>
@@ -86,7 +86,7 @@ function Section({ title, items }: { title: string; items: NewsItem[] }) {
           margin: 0, fontSize: 15, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase",
           color: "var(--text)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
         }}>{title}</h2>
-        <span style={{ fontSize: 11, fontWeight: 600, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+        <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
           {tr("{n} stories", { n: items.length })}
         </span>
       </div>
@@ -138,7 +138,7 @@ export default function NewsPage() {
               {tr("India News")}
             </h1>
             {fetchedAt && (
-              <span style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+              <span style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                 {tr("Updated {time}", { time: timeAgo(fetchedAt, tr) })}
               </span>
             )}

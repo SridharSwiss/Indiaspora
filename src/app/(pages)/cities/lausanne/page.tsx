@@ -358,9 +358,9 @@ export default async function LausannePage() {
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
             <span
               style={{
-                background: "#f97316",
+                background: "#c2410c",
                 color: "#fff",
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
@@ -608,9 +608,9 @@ export default async function LausannePage() {
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 24 }}>
             <span
               style={{
-                background: "#10b981",
+                background: "#047857",
                 color: "#fff",
-                fontSize: 11,
+                fontSize: 12,
                 fontWeight: 700,
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
@@ -899,7 +899,7 @@ export default async function LausannePage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
@@ -914,7 +914,7 @@ export default async function LausannePage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>

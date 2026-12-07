@@ -396,7 +396,7 @@ export default function Categories() {
           display: flex; align-items: center; gap: 7px;
           margin-top: 20px; padding-top: 16px;
           border-top: 1px solid var(--border);
-          font-size: 11px; font-weight: 700; letter-spacing: 0.10em;
+          font-size: 12px; font-weight: 700; letter-spacing: 0.10em;
           text-transform: uppercase;
           font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
           position: relative; z-index: 1;
@@ -472,7 +472,7 @@ export default function Categories() {
           .cat-strip-stat:nth-child(2),
           .cat-strip-stat:nth-child(4) { border-right: none !important; }
           .cat-stat-val   { font-size: clamp(1.3rem,5vw,1.6rem) !important; white-space: nowrap !important; }
-          .cat-stat-label { font-size: 11px !important; line-height: 1.3 !important; }
+          .cat-stat-label { font-size: 12px !important; line-height: 1.3 !important; }
         }
         @media (max-width: 420px) {
           .cat-grid { grid-template-columns: 1fr; }

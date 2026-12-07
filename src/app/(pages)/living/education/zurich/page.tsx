@@ -66,11 +66,11 @@ function ProCon({ pros, cons }: { pros: string[]; cons: string[] }) {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 16 }}>
       <div style={{ padding: "16px 18px", borderRadius: 14, background: `rgba(${GREEN_RGB},0.08)`, border: `1px solid rgba(${GREEN_RGB},0.20)` }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: GREEN, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 10, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("✓ Merits")}</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: GREEN, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 10, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("✓ Merits")}</div>
         {pros.map((p) => <div key={p} style={{ fontSize: 12, color: "var(--text-2)", marginBottom: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>• {tr(p)}</div>)}
       </div>
       <div style={{ padding: "16px 18px", borderRadius: 14, background: "rgba(200,120,128,0.08)", border: "1px solid rgba(200,120,128,0.20)" }}>
-        <div style={{ fontSize: 11, fontWeight: 700, color: "#C87880", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 10, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("✗ Demerits")}</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: "#C87880", letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 10, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("✗ Demerits")}</div>
         {cons.map((c) => <div key={c} style={{ fontSize: 12, color: "var(--text-2)", marginBottom: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>• {tr(c)}</div>)}
       </div>
     </div>
@@ -108,10 +108,10 @@ function OverviewTab() {
               {/* Compulsory */}
               <div style={{ display: "flex", flexDirection: "column", alignItems: "center", minWidth: 140 }}>
                 <div style={{ padding: "16px 18px", borderRadius: 14, background: `rgba(${BLUE_RGB},0.14)`, border: `1px solid rgba(${BLUE_RGB},0.28)`, textAlign: "center", width: "100%", marginBottom: 8 }}>
-                  <div style={{ fontSize: 11, fontWeight: 700, color: BLUE, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("Compulsory")}</div>
+                  <div style={{ fontSize: 12, fontWeight: 700, color: BLUE, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("Compulsory")}</div>
                   <div style={{ fontSize: 12, color: "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr("Ages 4–15")}</div>
                 </div>
-                <div style={{ fontSize: 10, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", textAlign: "center" }}>{tr("Kindergarten + Primary + Sekundarschule")}</div>
+                <div style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", textAlign: "center" }}>{tr("Kindergarten + Primary + Sekundarschule")}</div>
               </div>
 
               {/* Arrow */}
@@ -128,7 +128,7 @@ function OverviewTab() {
                 ].map(({ label, sub, color, border, textColor }) => (
                   <div key={label} style={{ padding: "12px 16px", borderRadius: 12, background: color, border: `1px solid ${border}` }}>
                     <div style={{ fontSize: 12, fontWeight: 700, color: textColor, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(label)}</div>
-                    <div style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(sub)}</div>
+                    <div style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(sub)}</div>
                   </div>
                 ))}
               </div>
@@ -146,7 +146,7 @@ function OverviewTab() {
                 ].map(({ label, sub, color, border, textColor }) => (
                   <div key={label} style={{ padding: "12px 16px", borderRadius: 12, background: color, border: `1px solid ${border}` }}>
                     <div style={{ fontSize: 12, fontWeight: 700, color: textColor, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(label)}</div>
-                    <div style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(sub)}</div>
+                    <div style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(sub)}</div>
                   </div>
                 ))}
               </div>
@@ -243,9 +243,9 @@ function UpperTab() {
           <table style={{ width: "100%", borderCollapse: "collapse", minWidth: 560 }}>
             <thead>
               <tr style={{ background: `rgba(${BLUE_RGB},0.08)` }}>
-                <th style={{ padding: "12px 14px", textAlign: "left", fontSize: 11, fontWeight: 700, color: BLUE, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", borderBottom: `1px solid rgba(${BLUE_RGB},0.16)` }}>{tr("Feature")}</th>
-                <th style={{ padding: "12px 14px", textAlign: "left", fontSize: 11, fontWeight: 700, color: GREEN, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", borderBottom: `1px solid rgba(${BLUE_RGB},0.16)` }}>{tr("VET / Apprenticeship")}</th>
-                <th style={{ padding: "12px 14px", textAlign: "left", fontSize: 11, fontWeight: 700, color: GOLD, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", borderBottom: `1px solid rgba(${BLUE_RGB},0.16)` }}>{tr("Academic (Gymnasium)")}</th>
+                <th style={{ padding: "12px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: BLUE, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", borderBottom: `1px solid rgba(${BLUE_RGB},0.16)` }}>{tr("Feature")}</th>
+                <th style={{ padding: "12px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: GREEN, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", borderBottom: `1px solid rgba(${BLUE_RGB},0.16)` }}>{tr("VET / Apprenticeship")}</th>
+                <th style={{ padding: "12px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: GOLD, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", borderBottom: `1px solid rgba(${BLUE_RGB},0.16)` }}>{tr("Academic (Gymnasium)")}</th>
               </tr>
             </thead>
             <tbody>
@@ -333,7 +333,7 @@ function TertiaryTab() {
             }}>
               <div style={{ fontSize: "1.4rem", marginBottom: 8 }}>{icon}</div>
               <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginBottom: 2, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(title)}</div>
-              <div style={{ fontSize: 10, fontWeight: 700, color, letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 8, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(sub)}</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color, letterSpacing: "0.06em", textTransform: "uppercase", marginBottom: 8, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(sub)}</div>
               <div style={{ fontSize: 12, color: "var(--text-2)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(desc)}</div>
             </div>
           ))}
@@ -348,7 +348,7 @@ function TertiaryTab() {
             <thead>
               <tr style={{ background: `rgba(${BLUE_RGB},0.08)` }}>
                 {["Qualification", "University / ETH", "UAS / FH", "UTE / PH", "PET / HF"].map((h) => (
-                  <th key={h} style={{ padding: "11px 14px", textAlign: "left", fontSize: 11, fontWeight: 700, color: BLUE, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", borderBottom: `1px solid rgba(${BLUE_RGB},0.16)` }}>{tr(h)}</th>
+                  <th key={h} style={{ padding: "11px 14px", textAlign: "left", fontSize: 12, fontWeight: 700, color: BLUE, textTransform: "uppercase", letterSpacing: "0.06em", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", borderBottom: `1px solid rgba(${BLUE_RGB},0.16)` }}>{tr(h)}</th>
                 ))}
               </tr>
             </thead>
@@ -418,9 +418,9 @@ function TertiaryTab() {
           ].map(({ abbr, full, ects, desc }) => (
             <div key={abbr} style={{ textAlign: "center", padding: "20px 16px", borderRadius: 14, background: "var(--surface-2)", border: "1px solid var(--border)" }}>
               <div style={{ fontSize: "1.8rem", fontWeight: 800, color: BLUE, fontFamily: "'Playfair Display', Georgia, serif", marginBottom: 4 }}>{tr(abbr)}</div>
-              <div style={{ fontSize: 10, fontWeight: 700, color: "var(--text-2)", marginBottom: 4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(full)}</div>
-              <div style={{ fontSize: 10, color: GOLD, fontWeight: 700, marginBottom: 10, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(ects)}</div>
-              <div style={{ fontSize: 11, color: "var(--text-3)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(desc)}</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-2)", marginBottom: 4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(full)}</div>
+              <div style={{ fontSize: 12, color: GOLD, fontWeight: 700, marginBottom: 10, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(ects)}</div>
+              <div style={{ fontSize: 12, color: "var(--text-3)", lineHeight: 1.6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(desc)}</div>
             </div>
           ))}
         </div>
@@ -503,7 +503,7 @@ function StatsTab() {
               borderTop: `3px solid ${color}`,
             }}>
               <div style={{ fontSize: "2rem", fontWeight: 800, color, fontFamily: "'Playfair Display', Georgia, serif", lineHeight: 1.1, marginBottom: 8 }}>{value}</div>
-              <div style={{ fontSize: 11, color: "var(--text-3)", lineHeight: 1.5, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(label)}</div>
+              <div style={{ fontSize: 12, color: "var(--text-3)", lineHeight: 1.5, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(label)}</div>
             </div>
           ))}
         </div>
@@ -620,7 +620,7 @@ export default function ZurichEducationPage() {
                 <div style={{ fontSize: 12, fontWeight: 700, color: isActive ? BLUE : "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                   {tr(tab.label)}
                 </div>
-                <div style={{ fontSize: 10, color: isActive ? BLUE : "var(--text-3)", marginTop: 2, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", opacity: 0.8 }}>
+                <div style={{ fontSize: 12, color: isActive ? BLUE : "var(--text-3)", marginTop: 2, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", opacity: 0.8 }}>
                   {tr(tab.sublabel)}
                 </div>
               </button>
@@ -650,7 +650,7 @@ export default function ZurichEducationPage() {
         <div style={{
           marginTop: 24, padding: "16px 20px", borderRadius: 14,
           background: "var(--surface-2)", border: "1px solid var(--border)",
-          fontSize: 11, color: "var(--text-3)", lineHeight: 1.7,
+          fontSize: 12, color: "var(--text-3)", lineHeight: 1.7,
           fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
         }}>
           <strong style={{ color: "var(--text-2)" }}>{tr("Disclaimer:")}</strong>{" "}{tr("This information is provided for general guidance only and is subject to change. The Zurich education system is governed by cantonal law and updated regularly — always consult official sources (Bildungsdirektion, berufsberatung.ch, or your school) for current requirements. Last updated: June 2025.")}</div>

@@ -100,7 +100,7 @@ export default async function BaselPage() {
 
   const badge = (color: string): React.CSSProperties => ({
     display: "inline-block",
-    fontSize: "0.65rem",
+    fontSize: "0.75rem",
     fontWeight: 700,
     letterSpacing: "0.08em",
     textTransform: "uppercase",
@@ -238,7 +238,7 @@ export default async function BaselPage() {
                     href="https://www.bs.ch/themen/persoenliches-und-wohnen/zuzug-und-aufenthalt/zuzug-den-kanton-basel-stadt"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: "#f97316", textDecoration: "none" }}
+                    style={{ color: "#f97316", textDecoration: "underline", textUnderlineOffset: 3 }}
                   >
                     bs.ch/themen/einwohneramt
                   </a>
@@ -282,7 +282,7 @@ export default async function BaselPage() {
                     href="https://www.comparis.ch"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: "#f97316", textDecoration: "none" }}
+                    style={{ color: "#f97316", textDecoration: "underline", textUnderlineOffset: 3 }}
                   >
                     comparis.ch
                   </a> })}</p>
@@ -299,7 +299,7 @@ export default async function BaselPage() {
                     href="https://www.bvb.ch"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: "#f97316", textDecoration: "none" }}
+                    style={{ color: "#f97316", textDecoration: "underline", textUnderlineOffset: 3 }}
                   >
                     bvb.ch
                   </a> })}</dd>
@@ -309,7 +309,7 @@ export default async function BaselPage() {
                     href="https://www.blt.ch"
                     target="_blank"
                     rel="noopener noreferrer"
-                    style={{ color: "#f97316", textDecoration: "none" }}
+                    style={{ color: "#f97316", textDecoration: "underline", textUnderlineOffset: 3 }}
                   >
                     blt.ch
                   </a> })}</dd>
@@ -642,7 +642,7 @@ export default async function BaselPage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
@@ -657,7 +657,7 @@ export default async function BaselPage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>

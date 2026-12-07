@@ -195,7 +195,7 @@ export default function Hero() {
         style={{
           position: "absolute", bottom: 28, left: "50%", transform: "translateX(-50%)",
           display: "flex", flexDirection: "column", alignItems: "center", gap: 6,
-          color: "rgba(224,196,142,0.75)", fontSize: 11, fontWeight: 700,
+          color: "rgba(224,196,142,0.75)", fontSize: 12, fontWeight: 700,
           letterSpacing: "0.3em", textTransform: "uppercase", fontFamily: SANS, textDecoration: "none",
         }}
       >

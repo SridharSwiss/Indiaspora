@@ -216,7 +216,7 @@ export default function Footer() {
               style={{
                 display: "inline-flex", alignItems: "center",
                 padding: "7px 16px", background: "#B08D57", color: "#1A1410",
-                fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
+                fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
                 fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 textDecoration: "none", whiteSpace: "nowrap", flexShrink: 0,
                 transition: "background 0.15s",
@@ -247,7 +247,7 @@ export default function Footer() {
                 }} />
               <button style={{
                 padding: "7px 14px", background: "#B08D57", color: "#1A1410",
-                fontSize: 10, fontWeight: 700, letterSpacing: "0.10em", textTransform: "uppercase",
+                fontSize: 12, fontWeight: 700, letterSpacing: "0.10em", textTransform: "uppercase",
                 fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                 border: "none", cursor: "pointer", whiteSpace: "nowrap",
               }}>

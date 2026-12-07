@@ -127,7 +127,7 @@ export default async function GenevaPage() {
               >
                 <EmojiIcon e={item.emoji} size={28} />
                 <span style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", fontSize: 13, fontWeight: 700, color: "var(--text)" }}>{tr(item.label)}</span>
-                <span style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", fontSize: 11, color: "var(--text-2)" }}>{tr(item.sub)}</span>
+                <span style={{ fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", fontSize: 12, color: "var(--text-2)" }}>{tr(item.sub)}</span>
               </a>
             ))}
           </div>
@@ -140,7 +140,7 @@ export default async function GenevaPage() {
               background: "rgba(249,115,22,0.12)",
               color: "#f97316",
               fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.06em",
               padding: "3px 10px",
@@ -217,7 +217,7 @@ export default async function GenevaPage() {
               background: "rgba(16,185,129,0.12)",
               color: "#10b981",
               fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               letterSpacing: "0.06em",
               padding: "3px 10px",
@@ -341,7 +341,7 @@ export default async function GenevaPage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
@@ -356,7 +356,7 @@ export default async function GenevaPage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>

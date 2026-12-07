@@ -54,7 +54,7 @@ export default function TravelBanner() {
             padding: "5px 14px", borderRadius: 999,
             background: "rgba(201,169,110,0.12)",
             border: "1px solid rgba(201,169,110,0.30)",
-            fontSize: 11, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
+            fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase",
             color: "#CEB07A",
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
           }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚂" size={17} /></span>{tr("Travel & Journeys")}
@@ -86,7 +86,7 @@ export default function TravelBanner() {
               padding: "13px 28px", borderRadius: 999,
               background: "rgba(201,169,110,0.90)",
               color: "#1A1410",
-              fontSize: 11, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase",
+              fontSize: 12, fontWeight: 800, letterSpacing: "0.12em", textTransform: "uppercase",
               fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
               textDecoration: "none",
               transition: "background 0.2s, transform 0.2s, box-shadow 0.2s",

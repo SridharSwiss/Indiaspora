@@ -183,7 +183,7 @@ export default function SubmitEventPage() {
                     value={form.date}
                     onChange={set("date")}
                     className="field-input"
-                    style={{ colorScheme: "dark" }}
+                    aria-label={tr("Event date")}
                   />
                 </Field>
                 <Field label="Location *">
@@ -192,7 +192,7 @@ export default function SubmitEventPage() {
               </div>
 
               <Field label="Category *">
-                <select required value={form.category} onChange={set("category")} className="field-input">
+                <select required value={form.category} onChange={set("category")} className="field-input" aria-label={tr("Category")}>
                   {CATEGORIES.map((c) => <option key={c} value={c}>{tr(c)}</option>)}
                 </select>
               </Field>
@@ -281,6 +281,7 @@ export default function SubmitEventPage() {
                     type="file"
                     accept="image/jpeg,image/png,image/webp,image/gif"
                     className="sr-only"
+                    aria-label={tr("Event image")}
                     onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadFile(f); }}
                   />
                 </div>

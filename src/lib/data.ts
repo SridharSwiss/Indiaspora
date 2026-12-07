@@ -131,6 +131,7 @@ export const NAV_ITEMS: NavItem[] = [
       { label: "Lausanne", href: "/cities/lausanne" },
     ],
   },
+  { label: "Contact", href: "/contact" },
 ];
 
 // STATS sources:

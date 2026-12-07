@@ -326,9 +326,9 @@ export default function Navbar() {
                     href={href(item.href)}
                     className="flex items-center gap-1"
                     style={{
-                      position: "relative", padding: item.children ? "8px 14px 8px 7px" : "8px 7px",
+                      position: "relative", padding: item.children ? "8px 13px 8px 6px" : "8px 6px",
                       fontSize: 10, fontWeight: active ? 700 : 600,
-                      letterSpacing: "0.09em", textTransform: "uppercase",
+                      letterSpacing: "0.06em", textTransform: "uppercase",
                       fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                       color: active
                         ? (lightNav ? "rgba(245,237,224,0.95)" : "var(--text)")
@@ -492,7 +492,7 @@ export default function Navbar() {
             {/* Advertise — gold accent CTA */}
             <Link
               href={href("/advertise")}
-              className="hidden min-[1440px]:inline-flex items-center"
+              className="hidden min-[1680px]:inline-flex items-center"
               style={{
                 padding: "0 14px", height: 32,
                 fontSize: 10, fontWeight: 700, letterSpacing: "0.10em", textTransform: "uppercase",

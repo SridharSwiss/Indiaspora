@@ -84,7 +84,7 @@ export default function UnsubscribePage() {
               </button>
             </form>
 
-            <p style={{ margin: "20px 0 0", fontSize: 11, color: "var(--text-3)", lineHeight: 1.6, textAlign: "center" }}>
+            <p style={{ margin: "20px 0 0", fontSize: 12, color: "var(--text-3)", lineHeight: 1.6, textAlign: "center" }}>
               {tr("Changed your mind? You can always re-subscribe from our homepage.")}
             </p>
           </>

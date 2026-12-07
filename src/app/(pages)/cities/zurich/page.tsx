@@ -101,7 +101,7 @@ export default async function ZurichPage() {
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
               {tr("Getting Settled")}
             </h2>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(249,115,22,0.12)", color: "var(--acc-orange)", border: "1px solid rgba(249,115,22,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
+            <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(249,115,22,0.12)", color: "var(--acc-orange)", border: "1px solid rgba(249,115,22,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
               {tr("For Newcomers")}
             </span>
           </div>
@@ -172,7 +172,7 @@ export default async function ZurichPage() {
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
               {tr("Community & Daily Life")}
             </h2>
-            <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(16,185,129,0.1)", color: "var(--acc-emerald)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
+            <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(16,185,129,0.1)", color: "var(--acc-emerald)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
               {tr("Community & Daily Life")}
             </span>
           </div>
@@ -276,7 +276,7 @@ export default async function ZurichPage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
@@ -291,7 +291,7 @@ export default async function ZurichPage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>

@@ -17,7 +17,7 @@ export default async function CityGallery({ slug, name }: { slug: string; name: 
           <img key={im.src} src={im.src} alt={tr(im.alt)} loading="lazy" className={i === 0 ? "cg-big" : undefined} />
         ))}
       </div>
-      <p style={{ fontSize: 11, color: "var(--text-3)", marginTop: 8 }}>
+      <p style={{ fontSize: 12, color: "var(--text-3)", marginTop: 8 }}>
         {rich(tr("Photos: Pixabay contributors — <link>credits</link>"), { link: (chunk) => <a href={tr.href("/credits")} style={{ textDecoration: "underline" }}>{chunk}</a> })}
       </p>
       <style>{`

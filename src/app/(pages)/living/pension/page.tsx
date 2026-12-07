@@ -93,7 +93,7 @@ function FigTable({ head, rows }: { head: string[]; rows: [string, string, strin
         <thead>
           <tr style={{ background: `${GOLD}0.12)` }}>
             {head.map((h, i) => (
-              <th key={h} style={{ padding: "12px 16px", textAlign: i === 0 ? "left" : "right", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: ACCENT, textTransform: "uppercase", fontFamily: F, borderBottom: `1px solid ${GOLD}0.18)` }}>{tr(h)}</th>
+              <th key={h} style={{ padding: "12px 16px", textAlign: i === 0 ? "left" : "right", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: ACCENT, textTransform: "uppercase", fontFamily: F, borderBottom: `1px solid ${GOLD}0.18)` }}>{tr(h)}</th>
             ))}
           </tr>
         </thead>
@@ -112,7 +112,7 @@ function FigTable({ head, rows }: { head: string[]; rows: [string, string, strin
 }
 
 function SrcLine({ children }: { children: React.ReactNode }) {
-  return <p style={{ fontSize: 11, color: "var(--text-3)", marginTop: 12, marginBottom: 0, fontFamily: F }}>{children}</p>;
+  return <p style={{ fontSize: 12, color: "var(--text-3)", marginTop: 12, marginBottom: 0, fontFamily: F }}>{children}</p>;
 }
 
 const LNK = { color: ACCENT, textDecoration: "underline" } as const;
@@ -233,7 +233,7 @@ function Pillar3() {
     <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
         <SectionCard>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 14, padding: "4px 12px", borderRadius: 999, background: `${GOLD}0.12)`, border: `1px solid ${GOLD}0.22)`, fontSize: 10, fontWeight: 700, color: ACCENT, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: F }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 14, padding: "4px 12px", borderRadius: 999, background: `${GOLD}0.12)`, border: `1px solid ${GOLD}0.22)`, fontSize: 12, fontWeight: 700, color: ACCENT, letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: F }}>
             <span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="👑" size={17} /></span>{tr("Pillar 3a: tied pension savings")}</div>
           <FigTable head={[tr("Maximum deduction"), "2026", "2027"]} rows={[
             // 2025 & 2026: CHF 7,258 — https://www.bsv.admin.ch/de/die-dritte-saeule ; 2027: CHF 7,373 — https://www.bsv.admin.ch/de/newnsb/BqB41FVYi5FB
@@ -249,7 +249,7 @@ function Pillar3() {
         </SectionCard>
 
         <SectionCard>
-          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 14, padding: "4px 12px", borderRadius: 999, background: "rgba(112,188,146,0.10)", border: "1px solid rgba(112,188,146,0.24)", fontSize: 10, fontWeight: 700, color: "#70BC92", letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: F }}>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: 6, marginBottom: 14, padding: "4px 12px", borderRadius: 999, background: "rgba(112,188,146,0.10)", border: "1px solid rgba(112,188,146,0.24)", fontSize: 12, fontWeight: 700, color: "#70BC92", letterSpacing: "0.08em", textTransform: "uppercase", fontFamily: F }}>
             <span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="🚀" size={17} /></span>{tr("Pillar 3b: free savings")}</div>
           <p style={P}>{tr("Pillar 3b is the name for your other private savings and investments, such as bank savings, securities or life insurance. There is no special deduction limit as with 3a, and you can access the money freely. These assets are part of your taxable wealth.")}</p>
           <Callout icon={<Lightbulb size={16} />} title={tr("Choosing a 3a provider")}>{tr("Banks, insurers and app-based providers offer 3a accounts and funds. Compare fees, investment strategy and withdrawal conditions directly with each provider. Indiaspora does not recommend any one company.")}</Callout>
@@ -353,8 +353,8 @@ export default function PensionPage() {
             }}>
               <div style={{ fontSize: "1.8rem", fontWeight: 800, color, fontFamily: "'Playfair Display', Georgia, serif", lineHeight: 1 }}>{num}</div>
               <div style={{ fontSize: 13, fontWeight: 700, color: "var(--text)", marginTop: 6, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(title)}</div>
-              <div style={{ fontSize: 10, color, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(sub)}</div>
-              <div style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(note)}</div>
+              <div style={{ fontSize: 12, color, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(sub)}</div>
+              <div style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>{tr(note)}</div>
             </div>
           ))}
         </div>
@@ -383,7 +383,7 @@ export default function PensionPage() {
                 <div style={{ fontSize: 13, fontWeight: 700, color: isActive ? ACCENT : "var(--text-2)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                   {tr(tab.label)}
                 </div>
-                <div style={{ fontSize: 10, color: isActive ? ACCENT : "var(--text-3)", marginTop: 2, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", opacity: 0.8 }}>
+                <div style={{ fontSize: 12, color: isActive ? ACCENT : "var(--text-3)", marginTop: 2, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", opacity: 0.8 }}>
                   {tr(tab.sublabel)}
                 </div>
               </button>
@@ -425,7 +425,7 @@ export default function PensionPage() {
           display: "flex", gap: 12, alignItems: "flex-start",
         }}>
           <Shield size={16} style={{ color: "var(--text-3)", flexShrink: 0, marginTop: 2 }} />
-          <p style={{ fontSize: 11, color: "var(--text-3)", lineHeight: 1.7, margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+          <p style={{ fontSize: 12, color: "var(--text-3)", lineHeight: 1.7, margin: 0, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             <strong style={{ color: "var(--text-2)" }}>{tr("Disclaimer:")}</strong>{" "}{tr("This information is for general guidance only and is not professional financial or legal advice. Swiss pension rules and thresholds are updated annually — always verify current figures with official sources (AHV-IV, your Pensionskasse, or a qualified Swiss financial advisor). Figures shown are for 2026 and 2027. For tax questions on Indian income, see our Taxes guide.")}</p>
         </div>
       </div>

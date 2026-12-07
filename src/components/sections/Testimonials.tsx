@@ -134,10 +134,10 @@ export default function Testimonials() {
                       }}>
                         {t.name}
                       </div>
-                      <div style={{ fontSize: 11, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+                      <div style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                         {tr(t.role)}
                       </div>
-                      <div style={{ fontSize: 10, color: "var(--text-3)", marginTop: 1, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", opacity: 0.7 }}>
+                      <div style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif", opacity: 0.7 }}>
                         {t.origin} · {t.years}
                       </div>
                     </div>

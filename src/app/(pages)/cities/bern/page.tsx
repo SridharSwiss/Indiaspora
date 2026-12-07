@@ -151,7 +151,7 @@ export default async function BernPage() {
             <span style={{
               background: "rgba(249,115,22,0.15)",
               color: "#f97316",
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               padding: "2px 10px",
               borderRadius: 99,
@@ -255,7 +255,7 @@ export default async function BernPage() {
             <span style={{
               background: "rgba(16,185,129,0.15)",
               color: "#10b981",
-              fontSize: 11,
+              fontSize: 12,
               fontWeight: 700,
               padding: "2px 10px",
               borderRadius: 99,
@@ -425,7 +425,7 @@ export default async function BernPage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
@@ -440,7 +440,7 @@ export default async function BernPage() {
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
                     <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 11, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>

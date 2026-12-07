@@ -978,3 +978,43 @@ main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link) { max-h
 /* If the opening section has an explainer video, show the section up to and including the video, and lock what follows */
 main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link):has(video) { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link) > :has(video) ~ * { display: none !important; }
+
+/* ── UX review (Dec 2026): readability, tap targets, in-page navigation ── */
+/* Comfortable reading measure for running text */
+main p:not([class*="text-center"]) { max-width: 75ch; }
+main p[class*="text-center"] { max-width: 70ch; margin-inline: auto; }
+main td p, main figure p { max-width: none; }
+
+/* Minimum legible label sizes */
+.tag { font-size: 11px; letter-spacing: 0.12em; }
+.btn-sm { font-size: 12px; }
+
+/* Bigger hit area for standalone text links (breadcrumbs, "Website →", "Google Maps →") without moving layout */
+main a:not([class]) { padding-block: 4px; }
+
+/* Visible keyboard focus everywhere */
+:where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--in-hi); outline-offset: 2px; border-radius: 4px;
+}
+
+/* Smooth in-page jumps land below the sticky navbar */
+html { scroll-padding-top: 88px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* "On this page" navigator */
+.toc-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; background: var(--in-hi); transform-origin: 0 50%; pointer-events: none; }
+.toc-wrap { position: fixed; right: 16px; bottom: calc(88px + env(safe-area-inset-bottom, 0px)); z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+@media (min-width: 1024px) { .toc-wrap { bottom: 24px; right: 24px; } }
+.toc-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--border-2); background: var(--bg); color: var(--text); font-size: 13px; font-weight: 600; box-shadow: 0 6px 24px rgba(20,15,10,0.18); cursor: pointer; }
+.toc-btn:hover { border-color: var(--in-hi); }
+.toc-panel { width: min(340px, calc(100vw - 32px)); max-height: min(60vh, 520px); overflow-y: auto; padding: 16px; border-radius: 16px; border: 1px solid var(--border-2); background: var(--bg); box-shadow: 0 16px 48px rgba(20,15,10,0.22); }
+.toc-title { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); margin-bottom: 8px; }
+.toc-panel ol { list-style: none; margin: 0; padding: 0; counter-reset: toc; }
+.toc-panel li a { display: block; padding: 9px 10px; border-radius: 8px; font-size: 14px; line-height: 1.35; color: var(--text-2); text-decoration: none; border-left: 2px solid transparent; }
+.toc-panel li a:hover { background: var(--in-bg); color: var(--text); }
+.toc-panel li a[aria-current="true"] { color: var(--text); font-weight: 600; border-left-color: var(--in-hi); background: var(--in-bg); }
+.toc-top { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; font-size: 13px; color: var(--in-hi); background: none; border: 0; cursor: pointer; }
+@media print { .toc-wrap, .toc-progress { display: none; } }
+/* Small text links/buttons get a 24px+ hit area */
+main a.text-xs, main button.text-xs, main a.text-sm:not(.flex):not(.inline-flex):not(.block) { padding-block: 5px; }
+main a.flex.items-center, main a.inline-flex { min-height: 24px; }
