@@ -1020,3 +1020,10 @@ main a.text-xs, main button.text-xs, main a.text-sm:not(.flex):not(.inline-flex)
 main a.flex.items-center, main a.inline-flex { min-height: 24px; }
 /* A visual teaser block (e.g. the travel explorer) stays fully visible above the sign-in card */
 main[data-gated] .mg-open { max-height: none !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
+
+/* FAQ accordion: one panel, rows divided by a hairline */
+.faq-item + .faq-item { border-top: 1px solid var(--border-2); }
+.faq-item > summary::-webkit-details-marker { display: none; }
+.faq-item > summary:hover { background: var(--in-bg); }
+.faq-item > summary:focus-visible { outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .faq-item svg { transition: none; } }
