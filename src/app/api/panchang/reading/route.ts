@@ -9,7 +9,7 @@ import { GRAHA, NAKSHATRA, PAKSHA, RASHI, YOGA, tithiName } from "@/lib/panchang
 import { LOCALE_INFO, isLocale } from "@/lib/i18n/config";
 
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 180;
 
 // Best-effort limit per server instance: 5 readings per hour and address.
 const WINDOW = 3600_000, LIMIT = 5;
@@ -23,26 +23,70 @@ function allowed(ip: string): boolean {
   return true;
 }
 
-// The model named in NVIDIA_MODEL (or the first default) gets the first try. If it is slow or fails, the
-// remaining models are asked at the same time and the first usable answer wins.
-const MODELS = ["google/gemma-3-12b-it", "nvidia/nemotron-3.5-lightning-30b-a3b", "z-ai/glm-5.3-flash", "mistralai/mistral-large-4-1t-a52b"];
-const FIRST_TRY_MS = 22_000, SECOND_TRY_MS = 30_000;
+// The answer is streamed, because a reading in an Indian script can take well over a minute to write.
+// The model named in NVIDIA_MODEL (or the first default) gets the first try. If it does not start writing in time,
+// the remaining models are asked at the same time and the first one to start writing is used.
+const MODELS = ["nvidia/nemotron-3.5-lightning-30b-a3b", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash", "mistralai/mistral-large-4-1t-a52b"];
+const FIRST_START_MS = 15_000, SECOND_START_MS = 25_000, TOTAL_MS = 170_000;
 
 class ReadingError extends Error { constructor(public status: number, message: string) { super(message); } }
+type Msg = { role: string; content: string };
+type Started = { model: string; first: string; next: () => Promise<string | null>; stop: () => void };
 
-async function ask(model: string, key: string, messages: { role: string; content: string }[], signal: AbortSignal): Promise<{ reading: string; model: string }> {
-  const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: `Bearer ${key}` },
-    body: JSON.stringify({ model, messages, max_tokens: 1500, temperature: 0.6, stream: false }),
-    signal,
-  });
-  if (!r.ok) throw new ReadingError(r.status, `${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
-  const data = (await r.json()) as { choices?: { message?: { content?: string | null } }[] };
-  // Reasoning models may wrap their notes in <think> tags; only the answer is shown.
-  const text = (data.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
-  if (!text.includes("## ")) throw new ReadingError(502, `${model}: empty or unusable answer`);
-  return { reading: text, model };
+// Opens a streamed completion and resolves once the model has produced its first visible text.
+async function start(model: string, key: string, messages: Msg[], startMs: number): Promise<Started> {
+  const ctl = new AbortController();
+  const startTimer = setTimeout(() => ctl.abort(new ReadingError(504, `${model}: did not start in time`)), startMs);
+  const totalTimer = setTimeout(() => ctl.abort(new ReadingError(504, `${model}: took too long`)), TOTAL_MS);
+  const stop = () => { clearTimeout(startTimer); clearTimeout(totalTimer); ctl.abort(); };
+  try {
+    const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "text/event-stream", Authorization: `Bearer ${key}` },
+      body: JSON.stringify({ model, messages, max_tokens: 4000, temperature: 0.6, stream: true }),
+      signal: ctl.signal,
+    });
+    if (!r.ok || !r.body) throw new ReadingError(r.status, `${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+    const reader = r.body.getReader();
+    const dec = new TextDecoder();
+    let pending = "", raw = "", sent = 0, ended = false;
+    // Reasoning models may wrap their notes in <think> tags; only the answer is passed on.
+    const visible = () => {
+      let t = raw.replace(/<think>[\s\S]*?<\/think>/g, "");
+      const open = t.indexOf("<think>");
+      if (open >= 0) t = t.slice(0, open);
+      const lt = t.lastIndexOf("<");
+      if (lt >= 0 && "<think>".startsWith(t.slice(lt))) t = t.slice(0, lt);
+      return t.trimStart();
+    };
+    const next = async (): Promise<string | null> => {
+      for (;;) {
+        const t = visible();
+        if (t.length > sent) { const out = t.slice(sent); sent = t.length; return out; }
+        if (ended) return null;
+        const { done, value } = await reader.read();
+        if (done) { ended = true; continue; }
+        pending += dec.decode(value, { stream: true });
+        const lines = pending.split("\n");
+        pending = lines.pop() ?? "";
+        for (const line of lines) {
+          const l = line.trim();
+          if (!l.startsWith("data:")) continue;
+          const d = l.slice(5).trim();
+          if (d === "[DONE]") { ended = true; continue; }
+          try { raw += (JSON.parse(d) as { choices?: { delta?: { content?: string | null } }[] }).choices?.[0]?.delta?.content ?? ""; } catch { /* partial keep-alive line */ }
+        }
+      }
+    };
+    const first = await next();
+    if (first === null) throw new ReadingError(502, `${model}: empty answer`);
+    clearTimeout(startTimer);
+    return { model, first, next, stop };
+  } catch (e) {
+    const reason = ctl.signal.aborted && ctl.signal.reason instanceof ReadingError ? ctl.signal.reason : e;
+    stop();
+    throw reason;
+  }
 }
 
 const SYSTEM = `You write a short Jyotish (Vedic astrology) reading for a visitor of a community website for Indians in Switzerland. The birth chart below was calculated astronomically (sidereal zodiac, Lahiri ayanamsa); treat its positions as given and do not recalculate them.
@@ -51,13 +95,13 @@ Write what the classical tradition associates with this chart, in a warm, plain 
 
 Do not predict death, illness, accidents, divorce or financial loss, and give no medical, legal or financial advice. Do not name dates of future events. Do not recommend gemstones, paid remedies or rituals that cost money.
 
-Use exactly these four sections, each starting on its own line with "## " and the section title, followed by one or two short paragraphs:
-1. Nature and temperament (rising sign, Moon sign and birth star)
+Use exactly these four sections, each starting on its own line with "## " and the short section title only (translated into the language of the reading), followed by one or two short paragraphs:
+1. Nature and temperament - from the rising sign, Moon sign and birth star
 2. Strengths
 3. What to be mindful of
-4. The current period (the running Vimshottari mahadasha and what it traditionally favours)
+4. The current period - the running Vimshottari mahadasha and what it traditionally favours
 
-About 350 words in total. No other headings, no lists, no bold, no closing disclaimer.`;
+About 280 words in total. No other headings, no lists, no bold, no closing disclaimer.`;
 
 export async function POST(req: NextRequest) {
   let body: { ms?: unknown; lat?: unknown; lon?: unknown; locale?: unknown };
@@ -94,25 +138,40 @@ export async function POST(req: NextRequest) {
   ];
   const first = process.env.NVIDIA_MODEL?.trim() || MODELS[0];
   const failures: unknown[] = [];
-  try {
-    const out = await ask(first, key, messages, AbortSignal.timeout(FIRST_TRY_MS));
-    return NextResponse.json(out, { headers: { "Cache-Control": "no-store" } });
-  } catch (e) { failures.push(e); }
-  const first403 = failures[0] instanceof ReadingError && (failures[0].status === 401 || failures[0].status === 403);
-  if (first403) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-
-  const stop = new AbortController();
-  const signal = AbortSignal.any([stop.signal, AbortSignal.timeout(SECOND_TRY_MS)]);
-  try {
-    const out = await Promise.any(MODELS.filter((m) => m !== first).map((m) => ask(m, key, messages, signal)));
-    stop.abort();
-    return NextResponse.json(out, { headers: { "Cache-Control": "no-store" } });
-  } catch (e) {
-    failures.push(...(e instanceof AggregateError ? e.errors : [e]));
-    console.error("panchang reading:", failures.map((f) => (f instanceof Error ? `${f.name}: ${f.message}` : String(f))).join(" | "));
-    const limited = failures.some((f) => f instanceof ReadingError && f.status === 429);
-    return limited
-      ? NextResponse.json({ error: "rate_limited" }, { status: 429 })
-      : NextResponse.json({ error: "unavailable" }, { status: 502 });
+  let won: Started | null = null;
+  try { won = await start(first, key, messages, FIRST_START_MS); } catch (e) { failures.push(e); }
+  if (!won) {
+    const f = failures[0];
+    if (f instanceof ReadingError && (f.status === 401 || f.status === 403)) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+    const tries = MODELS.filter((m) => m !== first).map((m) => start(m, key, messages, SECOND_START_MS));
+    try {
+      won = await Promise.any(tries);
+      for (const t of tries) t.then((s) => { if (s !== won) s.stop(); }, () => {});
+    } catch (e) {
+      failures.push(...(e instanceof AggregateError ? e.errors : [e]));
+      console.error("panchang reading:", failures.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : String(x))).join(" | "));
+      return failures.some((x) => x instanceof ReadingError && x.status === 429)
+        ? NextResponse.json({ error: "rate_limited" }, { status: 429 })
+        : NextResponse.json({ error: "unavailable" }, { status: 502 });
+    }
   }
+
+  const w = won;
+  const enc = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    start(c) { c.enqueue(enc.encode(w.first)); },
+    async pull(c) {
+      try {
+        const chunk = await w.next();
+        if (chunk === null) { w.stop(); c.close(); } else c.enqueue(enc.encode(chunk));
+      } catch (e) {
+        console.error("panchang reading:", w.model, e instanceof Error ? `${e.name}: ${e.message}` : String(e));
+        w.stop(); c.close(); // the visitor keeps what was written so far
+      }
+    },
+    cancel() { w.stop(); },
+  });
+  return new Response(stream, {
+    headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store, no-transform", "X-Accel-Buffering": "no", "X-Reading-Model": w.model },
+  });
 }

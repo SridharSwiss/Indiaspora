@@ -256,11 +256,22 @@ function Reading({ ms, lat, lon }: { ms: number; lat: number; lon: number }) {
   useEffect(() => { setState("idle"); setText(""); setMsg(""); }, [ms, lat, lon]);
 
   const ask = async () => {
-    setState("loading"); setMsg("");
+    setState("loading"); setMsg(""); setText("");
     try {
       const r = await fetch("/api/panchang/reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ms, lat, lon, locale: p.locale }) });
-      const d = await r.json().catch(() => ({}));
-      if (r.ok && typeof d.reading === "string") { setText(d.reading); setState("done"); return; }
+      if (r.ok && r.body && !(r.headers.get("content-type") ?? "").includes("json")) {
+        // The reading arrives as it is written.
+        const reader = r.body.getReader(), dec = new TextDecoder();
+        let all = "";
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          all += dec.decode(value, { stream: true });
+          setText(all);
+        }
+        if (all.trim()) { setState("done"); return; }
+      }
+      const d = await r.json().catch(() => ({} as { error?: string }));
       setMsg(d.error === "not_configured" ? tr("Readings are not switched on yet. Please try again later.")
         : d.error === "rate_limited" ? tr("Too many readings were requested. Please try again in an hour.")
         : tr("The reading could not be written. Please try again."));
@@ -270,9 +281,11 @@ function Reading({ ms, lat, lon }: { ms: number; lat: number; lon: number }) {
 
   const sections = text.split(/^##\s+/m).map((x) => x.trim()).filter(Boolean).map((x) => { const i = x.indexOf("\n"); return i < 0 ? { title: "", body: x } : { title: x.slice(0, i).trim(), body: x.slice(i + 1).trim() }; });
 
+  const showing = state === "done" || (state === "loading" && sections.length > 0);
+
   return (
     <Card title={tr("Reading from your chart")}>
-      {state !== "done" && (
+      {!showing && (
         <>
           <p className="text-sm" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "72ch" }}>{tr("Get a short written reading of this chart: temperament, strengths, things to be mindful of and the current dasha period. It is written by an AI model from the calculated positions.")}</p>
           <p className="text-sm mt-2" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "72ch" }}>{tr("If you continue, the moment and the coordinates of birth are sent to NVIDIA, which hosts the AI model, to write the reading. No name is sent and Indiaspora does not store them.")}</p>
@@ -282,14 +295,15 @@ function Reading({ ms, lat, lon }: { ms: number; lat: number; lon: number }) {
           <p className="text-sm mt-3" role="status" aria-live="polite" style={{ color: BAD, minHeight: 20 }}>{msg}</p>
         </>
       )}
-      {state === "done" && (
-        <div style={{ maxWidth: "72ch" }}>
+      {showing && (
+        <div style={{ maxWidth: "72ch" }} aria-busy={state === "loading"}>
           {sections.map((s2, i) => (
             <section key={i} className="mb-5">
               {s2.title && <h4 className="text-base font-bold mb-1" style={{ color: "var(--text)" }}>{s2.title}</h4>}
               <p className="text-base" style={{ color: "var(--text-2)", lineHeight: 1.7, whiteSpace: "pre-line" }}>{s2.body}</p>
             </section>
           ))}
+          {state === "loading" && <p className="text-sm mb-4" role="status" style={{ color: "var(--text-3)" }}>{tr("Writing your reading…")}</p>}
           <p className="text-xs" style={{ color: "var(--text-3)", lineHeight: 1.6 }}>{tr("Written by an AI model from the calculated chart, following traditional Jyotish associations. It is for reflection, not a fact or advice. For decisions about health, money, law or marriage, speak to a qualified person.")}</p>
         </div>
       )}
