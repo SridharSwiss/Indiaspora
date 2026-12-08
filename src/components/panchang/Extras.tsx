@@ -270,6 +270,7 @@ function Reading({ ms, lat, lon }: { ms: number; lat: number; lon: number }) {
           setText(all);
         }
         if (all.trim()) { setState("done"); return; }
+        throw new Error("empty");
       }
       const d = await r.json().catch(() => ({} as { error?: string }));
       setMsg(d.error === "not_configured" ? tr("Readings are not switched on yet. Please try again later.")
@@ -279,7 +280,7 @@ function Reading({ ms, lat, lon }: { ms: number; lat: number; lon: number }) {
     } catch { setMsg(tr("The reading could not be written. Please try again.")); setState("error"); }
   };
 
-  const sections = text.split(/^##\s+/m).map((x) => x.trim()).filter(Boolean).map((x) => { const i = x.indexOf("\n"); return i < 0 ? { title: "", body: x } : { title: x.slice(0, i).trim(), body: x.slice(i + 1).trim() }; });
+  const sections = text.replace(/\*\*|__|`/g, "").replace(/^#{1,6}\s+/gm, "## ").split(/^##\s+/m).map((x) => x.trim()).filter(Boolean).map((x) => { const i = x.indexOf("\n"); return i < 0 ? { title: "", body: x } : { title: x.slice(0, i).trim(), body: x.slice(i + 1).trim() }; });
 
   const showing = state === "done" || (state === "loading" && sections.length > 0);
 
@@ -298,9 +299,11 @@ function Reading({ ms, lat, lon }: { ms: number; lat: number; lon: number }) {
       {showing && (
         <div style={{ maxWidth: "72ch" }} aria-busy={state === "loading"}>
           {sections.map((s2, i) => (
-            <section key={i} className="mb-5">
-              {s2.title && <h4 className="text-base font-bold mb-1" style={{ color: "var(--text)" }}>{s2.title}</h4>}
-              <p className="text-base" style={{ color: "var(--text-2)", lineHeight: 1.7, whiteSpace: "pre-line" }}>{s2.body}</p>
+            <section key={i} className="mb-4 rounded-xl" style={{ background: "var(--in-bg)", borderInlineStart: "3px solid var(--in)", padding: "16px 20px" }}>
+              {s2.title && <h4 className="text-base font-bold mb-2" style={{ color: "var(--text)", lineHeight: 1.4 }}>{s2.title}</h4>}
+              {s2.body.split(/\n\s*\n/).map((para, j) => (
+                <p key={j} className={j ? "text-base mt-3" : "text-base"} style={{ color: "var(--text-2)", lineHeight: 1.75 }}>{para.replace(/\s*\n\s*/g, " ")}</p>
+              ))}
             </section>
           ))}
           {state === "loading" && <p className="text-sm mb-4" role="status" style={{ color: "var(--text-3)" }}>{tr("Writing your reading…")}</p>}

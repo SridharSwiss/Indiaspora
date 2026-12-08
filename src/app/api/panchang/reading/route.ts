@@ -43,7 +43,7 @@ async function start(model: string, key: string, messages: Msg[], startMs: numbe
     const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "text/event-stream", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model, messages, max_tokens: 4000, temperature: 0.6, stream: true }),
+      body: JSON.stringify({ model, messages, max_tokens: 4000, temperature: 0.3, stream: true }),
       signal: ctl.signal,
     });
     if (!r.ok || !r.body) throw new ReadingError(r.status, `${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
@@ -101,7 +101,7 @@ Use exactly these four sections, each starting on its own line with "## " and th
 3. What to be mindful of
 4. The current period - the running Vimshottari mahadasha and what it traditionally favours
 
-About 280 words in total. No other headings, no lists, no bold, no closing disclaimer.`;
+About 280 words in total. No other headings, no lists, no bold or other markdown, no text before the first heading, no closing disclaimer.`;
 
 export async function POST(req: NextRequest) {
   let body: { ms?: unknown; lat?: unknown; lon?: unknown; locale?: unknown };
@@ -134,7 +134,7 @@ export async function POST(req: NextRequest) {
 
   const messages = [
     { role: "system", content: SYSTEM },
-    { role: "user", content: `Birth chart:\n${chart}\n\nWrite the reading in ${language}. Write Sanskrit terms the way ${language} readers usually write them.` },
+    { role: "user", content: `Birth chart:\n${chart}\n\nWrite the whole reading, headings included, in ${language}, in simple everyday words. Use only the script ${language} is normally written in: no words or letters from any other language or script, and no Latin letters unless ${language} is written in them. Write Sanskrit terms the way ${language} readers usually write them.` },
   ];
   const first = process.env.NVIDIA_MODEL?.trim() || MODELS[0];
   const failures: unknown[] = [];
