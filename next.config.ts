@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "upload.wikimedia.org" },
     ],
   },
+  async redirects() {
+    // Stotras moved from the Panchang to the Temples page (Dec 2026); query (?text=) is kept
+    return [
+      { source: "/panchang/stotras", destination: "/community/spiritual?tab=stotras", permanent: true },
+      { source: "/:locale(de|fr|it|rm|hi|ta|te|ml|bn|gu|mr|kn|pa)/panchang/stotras", destination: "/:locale/community/spiritual?tab=stotras", permanent: true },
+    ];
+  },
   async rewrites() {
     // Android App Links verification file is generated from env vars (see /api/assetlinks)
     return [

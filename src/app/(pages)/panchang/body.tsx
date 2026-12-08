@@ -10,12 +10,12 @@ import { DEFAULT_PLACE } from "@/lib/panchang/names";
 import type { Tab } from "@/components/panchang/shared";
 
 /** Sections of the panchang, each with its own address: /panchang, /panchang/muhurta, … */
-export const SECTION_TAB: Record<string, Tab> = { muhurta: "muhurta", month: "month", festivals: "festivals", planets: "sky", kundali: "kundali", stotras: "library" };
+export const SECTION_TAB: Record<string, Tab> = { muhurta: "muhurta", month: "month", festivals: "festivals", planets: "sky", kundali: "kundali" };
 
 export async function panchangMetadata(tab: Tab): Promise<Metadata> {
   const tr = await getTr();
   const t: Record<Tab, [string, string, string]> = {
-    today: [tr("Panchang for Switzerland: tithi, nakshatra, muhurta and festivals for your city"), tr("Daily Hindu panchang calculated for Zurich, Geneva, Basel, Bern and any place: tithi, nakshatra, Rahu Kalam, Choghadiya, festival and Ekadashi dates, planets, eclipses, plus stotras in ten scripts."), "/panchang"],
+    today: [tr("Panchang for Switzerland: tithi, nakshatra, muhurta and festivals for your city"), tr("Daily Hindu panchang calculated for Zurich, Geneva, Basel, Bern and any place: tithi, nakshatra, Rahu Kalam, Choghadiya, festival and Ekadashi dates, planets, eclipses, and more."), "/panchang"],
     muhurta: [tr("Choghadiya, Hora, Lagna and Rahu Kalam today in Switzerland"), tr("Today's Choghadiya, planetary hours, rising signs, Bhadra, Panchaka and your Tarabalam, calculated for Zurich, Geneva, Basel, Bern or your own location."), "/panchang/muhurta"],
     month: [tr("Hindu month calendar for Switzerland: tithi and nakshatra for every day"), tr("A month view with the tithi, nakshatra, Moon phase, Ekadashi and festivals of every day, calculated for your Swiss city."), "/panchang/month"],
     festivals: [tr("Hindu festival, Ekadashi and vrat dates calculated for Switzerland"), tr("Festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankashti and Sankranti dates for any year, calculated for your city and compared with India."), "/panchang/festivals"],
@@ -38,7 +38,6 @@ const faqs: Faq[] = [
   { q: "How accurate are the times?", a: "Positions of the Sun and Moon come from the open-source Astronomy Engine library, which is accurate to about one arcminute. An error of that size moves the end of a tithi by about two minutes at most." },
   { q: "Which ayanamsa and which sunrise does this panchang use?", a: "It uses the Lahiri (Chitrapaksha) ayanamsa, the official one of the Indian national calendar, and the moment the upper edge of the Sun appears on the horizon, with standard atmospheric refraction." },
   { q: "What is the difference between Amanta and Purnimanta months?", a: "In the Amanta system, used in South and West India, a lunar month ends at the new moon. In the Purnimanta system, used in North India, it ends at the full moon. The bright fortnight has the same month name in both; the dark fortnight is named one month ahead in Purnimanta." },
-  { q: "Can I read a stotra in my own script?", a: "Yes. Every text is stored once in Devanagari and can be shown in Telugu, Tamil, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi, Odia or Latin letters. Choose the script at the top of the page or inside the reader." },
   { q: "Does this page offer horoscopes or kundali matching?", a: "The Kundali section calculates a birth chart, the rising sign and the dasha periods, and on request an AI model writes a short reading from that chart. The reading follows traditional associations and is not a fact or advice. This page gives no compatibility score and does not pick wedding dates." },
 ];
 
@@ -56,7 +55,7 @@ export async function PanchangBody({ tab }: { tab: Tab }) {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
         <p style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "75ch" }}>
-          {tr("Most panchang websites default to a city in India. This one starts in Zurich and works for any Swiss or Indian city, or your exact location. Pick a place and a date, then move between the day, muhurta, month, festivals, planets and the text library.")}
+          {tr("Most panchang websites default to a city in India. This one starts in Zurich and works for any Swiss or Indian city, or your exact location. Pick a place and a date, then move between the day, muhurta, month, festivals, planets and kundali.")}
         </p>
 
         <PanchangApp initialDate={initialDate} initialTab={tab} />
@@ -71,7 +70,7 @@ export async function PanchangBody({ tab }: { tab: Tab }) {
               ["/panchang/festivals", tr("Festival, Ekadashi & vrat dates"), tr("Festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankashti and Sankranti for any year.")],
               ["/panchang/planets", tr("Planets & eclipses"), tr("Graha positions, sign changes, retrograde periods and the next eclipses.")],
               ["/panchang/kundali", tr("Kundali (birth chart)"), tr("Rashi chart, Lagna, graha positions and Vimshottari dasha.")],
-              ["/panchang/stotras", tr("Stotras, aartis & chalisas"), tr("104 devotional texts in ten scripts.")],
+              ["/community/spiritual?tab=stotras", tr("Stotras, aartis & chalisas"), tr("104 devotional texts in ten scripts.")],
             ] as const).map(([h, label, desc]) => (
               <li key={h}>
                 <Link href={tr.href(h)} className="block rounded-2xl p-4 card-hover" style={{ background: "var(--surface)", border: "1px solid var(--border-2)" }}>

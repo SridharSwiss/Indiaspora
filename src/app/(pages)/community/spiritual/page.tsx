@@ -5,6 +5,7 @@ import KeyFacts from "@/components/guide/KeyFacts";
 import RelatedGuides from "@/components/guide/RelatedGuides";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
+import SpiritualTabs from "@/components/spiritual/SpiritualTabs";
 
 type Tr = Awaited<ReturnType<typeof getTr>>;
 
@@ -22,15 +23,16 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-type Place = { name: string; url: string | null; city: string; desc: string };
+type Place = { name: string; url: string | null; city: string; desc: string; map?: string };
+const mapUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
 // Entries checked against each organisation's own website (Nov 2026)
 const temples: Place[] = [
-  { name: "Arulmihu Sivan Temple (Sri Sivasubramaniar)", url: "https://sivankovil.ch", city: "Glattbrugg (Zurich)", desc: "Run by Saivath Thamizh Sangam. Industriestrasse 34, 8152 Glattbrugg. Open 09:00–14:00 and 18:00–21:00; pujas at 09:00, 12:00 and 19:00. Source: sivankovil.ch" },
-  { name: "Krishna Tempel Zürich (ISKCON)", url: "https://www.krishna.ch", city: "Zurich", desc: "Hare Krishna temple at Bergstrasse 54, 8032 Zurich, active for over 40 years. Open daily from 04:30 (Mon–Sat until 19:15, Sun until 21:30). Tel +41 44 262 33 88. Source: krishna.ch" },
-  { name: "Arulgnanamigu Gnanalingesurar Tempel", url: "https://haus-der-religionen.ch/hindus/", city: "Bern", desc: "Shiva temple in the Haus der Religionen, Europaplatz 1, 3008 Bern, run by Verein Saivanerikoodam. Open daily 09:00–20:30, prayers 19:00–20:30; visitors welcome. Source: haus-der-religionen.ch" },
-  { name: "Sri Vishnu Thurkkai Amman Temple", url: "https://www.srivishnuthurkkaswiss.com", city: "Dürnten (Zurich)", desc: "Vishnu and Durga (Thurkkai Amman) temple at Edikerstrasse 24, 8635 Dürnten. Pooja list and calendar on the website. Source: srivishnuthurkkaswiss.com" },
-  { name: "Arulmigu Durga Amman Temple (Amman Kovil)", url: "https://www.ammankovil.ch", city: "Root (Lucerne)", desc: "Durga Amman temple at Bahnhofstrasse 19a, 6037 Root. Tel +41 41 450 02 84. Source: ammankovil.ch" },
+  { name: "Arulmihu Sivan Temple (Sri Sivasubramaniar)", url: "https://sivankovil.ch", city: "Glattbrugg (Zurich)", desc: "Run by Saivath Thamizh Sangam. Industriestrasse 34, 8152 Glattbrugg. Open 09:00–14:00 and 18:00–21:00; pujas at 09:00, 12:00 and 19:00. Source: sivankovil.ch", map: "Industriestrasse 34, 8152 Glattbrugg" },
+  { name: "Krishna Tempel Zürich (ISKCON)", url: "https://www.krishna.ch", city: "Zurich", desc: "Hare Krishna temple at Bergstrasse 54, 8032 Zurich, active for over 40 years. Open daily from 04:30 (Mon–Sat until 19:15, Sun until 21:30). Tel +41 44 262 33 88. Source: krishna.ch", map: "Bergstrasse 54, 8032 Zürich" },
+  { name: "Arulgnanamigu Gnanalingesurar Tempel", url: "https://haus-der-religionen.ch/hindus/", city: "Bern", desc: "Shiva temple in the Haus der Religionen, Europaplatz 1, 3008 Bern, run by Verein Saivanerikoodam. Open daily 09:00–20:30, prayers 19:00–20:30; visitors welcome. Source: haus-der-religionen.ch", map: "Haus der Religionen, Europaplatz 1, 3008 Bern" },
+  { name: "Sri Vishnu Thurkkai Amman Temple", url: "https://www.srivishnuthurkkaswiss.com", city: "Dürnten (Zurich)", desc: "Vishnu and Durga (Thurkkai Amman) temple at Edikerstrasse 24, 8635 Dürnten. Pooja list and calendar on the website. Source: srivishnuthurkkaswiss.com", map: "Edikerstrasse 24, 8635 Dürnten" },
+  { name: "Arulmigu Durga Amman Temple (Amman Kovil)", url: "https://www.ammankovil.ch", city: "Root (Lucerne)", desc: "Durga Amman temple at Bahnhofstrasse 19a, 6037 Root. Tel +41 41 450 02 84. Source: ammankovil.ch", map: "Bahnhofstrasse 19a, 6037 Root" },
   { name: "BAPS Swaminarayan Satsang", url: "https://www.baps.org", city: "Global network", desc: "Part of the global BAPS Swaminarayan network. A Swiss venue could not be confirmed on an official site; check baps.org for current details." },
 ];
 
@@ -40,7 +42,7 @@ const yoga: Place[] = [
   { name: "Brahma Kumaris Switzerland", url: "https://www.brahmakumaris.ch", city: "Switzerland", desc: "Raja Yoga meditation, mindfulness and spiritual education classes. Source: brahmakumaris.ch" },
   { name: "Chinmaya Mission", url: "https://chinmayamission.com", city: "Global network", desc: "Vedanta study, Gita jnana yajna and Bala Vihar children's programme. Global site; no Swiss centre confirmed." },
   { name: "Isha Foundation", url: "https://isha.sadhguru.org", city: "Global network", desc: "Inner Engineering and Sadhguru programmes. Global site; no Swiss centre confirmed." },
-  { name: "Centre Sivananda de Yoga Vedanta Genève", url: "https://www.sivananda.ch", city: "Geneva", desc: "Classical Hatha Yoga and Vedanta based on Swami Sivananda's teachings. 1 rue des Minoteries, 1205 Genève. Source: sivananda.ch" },
+  { name: "Centre Sivananda de Yoga Vedanta Genève", url: "https://www.sivananda.ch", city: "Geneva", desc: "Classical Hatha Yoga and Vedanta based on Swami Sivananda's teachings. 1 rue des Minoteries, 1205 Genève. Source: sivananda.ch", map: "1 rue des Minoteries, 1205 Genève" },
 ];
 
 // Home rituals: contact a temple directly (Nov 2026)
@@ -51,7 +53,7 @@ const pandits: Place[] = [
 
 // Gurdwaras (Nov 2026)
 const gurdwaras: Place[] = [
-  { name: "Gurdwara Sahib Switzerland", url: "https://gurdwarasahib.com", city: "Langenthal (Bern)", desc: "Dennliweg 31A, 4900 Langenthal. Darshan, langar (free community meals) and religious services. Tel 062 293 13 13, info@gurdwarasahib.com. Source: gurdwarasahib.com" },
+  { name: "Gurdwara Sahib Switzerland", url: "https://gurdwarasahib.com", city: "Langenthal (Bern)", desc: "Dennliweg 31A, 4900 Langenthal. Darshan, langar (free community meals) and religious services. Tel 062 293 13 13, info@gurdwarasahib.com. Source: gurdwarasahib.com", map: "Dennliweg 31A, 4900 Langenthal" },
 ];
 
 // Satsang & devotional groups (Nov 2026)
@@ -70,20 +72,36 @@ const PAGE_FAQS: Faq[] = [
 ];
 
 function PlaceCard({ p, tr }: { tr: Tr; p: Place }) {
-  const inner = (
-    <>
-      <div className="flex items-start justify-between gap-2 mb-2">
-        <OrgLogo name={p.name} size={36} />
-        <h3 className="font-semibold text-sm leading-tight" style={{ color: "var(--text)" }}>{p.name}</h3>
-        <span className="shrink-0 text-xs px-2 py-0.5 rounded-full bg-purple-500/15 text-purple-400 border border-purple-500/20">{tr(p.city)}</span>
+  return (
+    <article className="rounded-2xl p-5 flex flex-col gap-3 h-full" style={{ background: "var(--surface)", border: "1px solid var(--border-2)" }}>
+      <div className="flex items-start gap-3">
+        <OrgLogo name={p.name} size={40} />
+        <div className="min-w-0">
+          <h3 className="font-bold leading-snug" style={{ color: "var(--text)" }}>{p.name}</h3>
+          <span className="inline-block mt-1 text-xs font-semibold px-2.5 py-0.5 rounded-full" style={{ background: "var(--in-bg)", color: "var(--in-hi)", border: "1px solid var(--border-2)" }}>📍 {tr(p.city)}</span>
+        </div>
       </div>
-      <p className="text-xs leading-relaxed" style={{ color: "var(--text-2)" }}>{tr(p.desc)}</p>
-    </>
+      <p className="text-sm leading-relaxed flex-1" style={{ color: "var(--text-2)" }}>{tr(p.desc)}</p>
+      {(p.url || p.map) && (
+        <div className="flex flex-wrap gap-2 pt-1">
+          {p.url && <a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 rounded-full text-sm font-semibold" style={{ minHeight: 36, background: "var(--in)", color: "#fff" }}>{tr("Website")} ↗</a>}
+          {p.map && <a href={mapUrl(p.map)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-3.5 rounded-full text-sm font-semibold" style={{ minHeight: 36, border: "1px solid var(--border-2)", color: "var(--text)" }}>{tr("Map")} ↗</a>}
+        </div>
+      )}
+    </article>
   );
-  return p.url ? (
-    <a href={p.url} target="_blank" rel="noopener noreferrer" className="glass rounded-xl p-5 card-hover block group">{inner}</a>
-  ) : (
-    <div className="glass rounded-xl p-5">{inner}</div>
+}
+
+function Section({ id, icon, title, sub, children }: { id: string; icon: string; title: string; sub: string; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-24">
+      <div className="flex items-center gap-3 mb-1">
+        <span aria-hidden className="text-2xl">{icon}</span>
+        <h2 className="text-2xl font-bold" style={{ color: "var(--text)" }}>{title}</h2>
+      </div>
+      <p className="text-sm mb-5" style={{ color: "var(--text-2)" }}>{sub}</p>
+      {children}
+    </section>
   );
 }
 
@@ -91,9 +109,9 @@ export default async function SpiritualPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader width="4xl"
+      <PageHeader width="6xl"
         title={tr("Hindu Temples, Pandits & Spiritual Centres in Switzerland")}
-        subtitle={tr("Find Hindu temples, qualified pandits for home rituals (Gruhapravesha, Satyanarayan Puja), yoga ashrams, and satsang communities across Switzerland.")}
+        subtitle={tr("Temples, gurdwaras and spiritual centres across Switzerland, plus stotras, prayers and bhajans to read in your own script.")}
         badge={tr("🕉️ Spiritual Community")}
         heroImage="/images/heroes/community-spiritual.webp"
         heroImageAlt={tr("Indian cultural and spiritual event in Switzerland")}
@@ -101,57 +119,70 @@ export default async function SpiritualPage() {
         breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Temples & Spiritual") }]}
       />
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 space-y-6">
-        <p style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{tr("There are Hindu temples in and around Zurich, Bern and Lucerne, a Krishna (ISKCON) temple in central Zurich, and gurdwaras for the Sikh community. Most welcome visitors; take off your shoes and check each temple's timings before you go.")}</p>
-        <KeyFacts checked="2026-12-05" facts={[
-            { text: "The Krishna temple at Bergstrasse 54, Zurich, opens daily from 04:30, until 19:15 Monday to Saturday and until 21:30 on Sundays.", source: "https://www.krishna.ch" },
-            { text: "The Shiva temple in the Haus der Religionen, Europaplatz 1, Bern, is open daily 09:00–20:30, with prayers from 19:00.", source: "https://haus-der-religionen.ch/hindus/" },
-            { text: "Visitors are welcome at the Bern temple: remove shoes and hats, bring no meat, do not touch the statues, and walk clockwise.", source: "https://haus-der-religionen.ch/hindus/" }
-        ]} />
-      </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Hindu Priests & Pandit Services")}</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("For Gruhapravesha (housewarming), Satyanarayan Puja, Namkaran and other rituals, contact a temple directly")}</p>
-          <div className="glass rounded-2xl p-5 mb-4 border border-orange-500/20">
-            <p className="text-sm" style={{ color: "var(--text-2)" }}>
-              <strong style={{ color: "var(--text)" }}>{tr("Need a Hindu priest in Switzerland?")}</strong> {tr("Finding a qualified pandit for Gruhapravesha (Griha Pravesh), Satyanarayan Puja, Namkaran, Upanayana, or other home rituals is one of the most common requests in the Swiss Indian community. We list no individual priests; the temples below can answer enquiries directly.")}
-            </p>
+      <SpiritualTabs temples={
+        <div className="py-8 space-y-14">
+          <div className="grid gap-6 lg:grid-cols-[1.3fr_1fr] items-start">
+            <div className="space-y-4">
+              <p className="text-base" style={{ color: "var(--text)", lineHeight: 1.7 }}>{tr("There are Hindu temples in and around Zurich, Bern and Lucerne, a Krishna (ISKCON) temple in central Zurich, and gurdwaras for the Sikh community. Most welcome visitors; take off your shoes and check each temple's timings before you go.")}</p>
+              <nav aria-label={tr("On this page")} className="flex flex-wrap gap-2">
+                {([["temples", "🛕", tr("Hindu Temples")], ["gurdwaras", "🪯", tr("Gurdwaras in Switzerland")], ["pandits", "🪔", tr("Hindu Priests & Pandit Services")], ["yoga", "🧘", tr("Yoga & Meditation Centres")], ["satsang", "🎶", tr("Satsang & Devotional Groups")]] as const).map(([id, icon, label]) => (
+                  <a key={id} href={`#${id}`} className="inline-flex items-center gap-2 px-4 rounded-full text-sm font-semibold" style={{ minHeight: 40, background: "var(--surface)", border: "1px solid var(--border-2)", color: "var(--text)" }}><span aria-hidden>{icon}</span>{label}</a>
+                ))}
+              </nav>
+            </div>
+            <KeyFacts checked="2026-12-05" facts={[
+              { text: "The Krishna temple at Bergstrasse 54, Zurich, opens daily from 04:30, until 19:15 Monday to Saturday and until 21:30 on Sundays.", source: "https://www.krishna.ch" },
+              { text: "The Shiva temple in the Haus der Religionen, Europaplatz 1, Bern, is open daily 09:00–20:30, with prayers from 19:00.", source: "https://haus-der-religionen.ch/hindus/" },
+              { text: "Visitors are welcome at the Bern temple: remove shoes and hats, bring no meat, do not touch the statues, and walk clockwise.", source: "https://haus-der-religionen.ch/hindus/" },
+            ]} />
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {pandits.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
-          </div>
-        </section>
-        <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Hindu Temples")}</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Temples and Hindu prayer centres in Switzerland")}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {temples.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
-          </div>
-        </section>
-        <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Yoga & Meditation Centres")}</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Indian yoga traditions, pranayama and meditation in Switzerland")}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {yoga.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
-          </div>
-        </section>
-        <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Satsang & Devotional Groups")}</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Community bhajans, kathas and devotional gatherings")}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {satsang.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
-          </div>
-        </section>
-        <section className="mb-12">
-          <h2 className="text-xl font-bold mb-1" style={{ color: "var(--text)" }}>{tr("Gurdwaras in Switzerland")}</h2>
-          <p className="text-sm mb-6" style={{ color: "var(--text-2)" }}>{tr("Sikh prayer centres and Gurdwaras serving the Punjabi community across Switzerland")}</p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {gurdwaras.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
-          </div>
-        </section>
-        <p className="text-xs mb-4" style={{ color: "var(--text-2)" }}>{tr("Haus der Religionen in Bern also houses a mosque, a Buddhist centre and a church:")} <a href="https://haus-der-religionen.ch/" target="_blank" rel="noopener noreferrer" className="text-purple-400 hover:text-purple-300">haus-der-religionen.ch</a></p>
-      </div>
+
+          <Section id="temples" icon="🛕" title={tr("Hindu Temples")} sub={tr("Temples and Hindu prayer centres in Switzerland")}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {temples.filter((p) => p.map).map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
+            </div>
+            <p className="text-sm mt-4" style={{ color: "var(--text-2)" }}>{tr("Haus der Religionen in Bern also houses a mosque, a Buddhist centre and a church:")} <a href="https://haus-der-religionen.ch/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in-hi)", textDecoration: "underline" }}>haus-der-religionen.ch</a></p>
+          </Section>
+
+          <Section id="gurdwaras" icon="🪯" title={tr("Gurdwaras in Switzerland")} sub={tr("Sikh prayer centres and Gurdwaras serving the Punjabi community across Switzerland")}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {gurdwaras.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
+            </div>
+          </Section>
+
+          <Section id="pandits" icon="🪔" title={tr("Hindu Priests & Pandit Services")} sub={tr("For Gruhapravesha (housewarming), Satyanarayan Puja, Namkaran and other rituals, contact a temple directly")}>
+            <div className="rounded-2xl p-5 mb-4" style={{ background: "var(--in-bg)", border: "1px solid var(--border-2)" }}>
+              <p className="text-sm" style={{ color: "var(--text-2)" }}>
+                <strong style={{ color: "var(--text)" }}>{tr("Need a Hindu priest in Switzerland?")}</strong> {tr("Finding a qualified pandit for Gruhapravesha (Griha Pravesh), Satyanarayan Puja, Namkaran, Upanayana, or other home rituals is one of the most common requests in the Swiss Indian community. We list no individual priests; the temples below can answer enquiries directly.")}
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {pandits.map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
+            </div>
+          </Section>
+
+          <Section id="yoga" icon="🧘" title={tr("Yoga & Meditation Centres")} sub={tr("Indian yoga traditions, pranayama and meditation in Switzerland")}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {yoga.filter((p) => p.city !== "Global network").map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
+            </div>
+          </Section>
+
+          <Section id="satsang" icon="🎶" title={tr("Satsang & Devotional Groups")} sub={tr("Community bhajans, kathas and devotional gatherings")}>
+            <ul className="rounded-2xl divide-y" style={{ background: "var(--surface)", border: "1px solid var(--border-2)" }}>
+              {[...satsang, ...yoga.filter((p) => p.city === "Global network"), ...temples.filter((p) => !p.map)].map((p) => (
+                <li key={p.name} className="p-4 flex flex-wrap items-baseline justify-between gap-2" style={{ borderColor: "var(--border-2)" }}>
+                  <div className="min-w-0">
+                    <p className="font-semibold" style={{ color: "var(--text)" }}>{p.url ? <a href={p.url} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>{p.name}</a> : p.name}</p>
+                    <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr(p.desc)}</p>
+                  </div>
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0" style={{ background: "var(--surface-2)", color: "var(--text-2)" }}>{tr(p.city)}</span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        </div>
+      } />
+
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
       <RelatedGuides paths={["/community/associations", "/culture/festival-calendar", "/culture/festivals", "/events"]} />
     </div>
