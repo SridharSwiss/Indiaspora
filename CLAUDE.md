@@ -100,7 +100,7 @@ After each routine run, output a report to the user in this format:
   If a search returns no evidence, write "no verified data found" in the report and skip.
 - **No API-driven automation** for event review — manual CLI script run daily by the user
 - **No independent pages** — all content must be merged into the existing indiaspora codebase
-- **Git**: push to `main` branch (Vercel auto-deploys)
+- **Git**: push to `main` branch (Hostinger auto-deploys from `main`)
 - **Git attribution** — end every commit message with:
   ```
   Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>

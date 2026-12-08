@@ -1,8 +1,8 @@
 // Kundali reading: POST /api/panchang/reading  { ms, lat, lon, locale }
 //   ms = moment of birth in UTC milliseconds, lat/lon = place of birth, locale = site language.
 // The chart is recomputed here with the same engine as the page, so nothing the visitor types reaches the model
-// as free text. The reading is written by Claude (Anthropic API). Needs ANTHROPIC_API_KEY; without it → 503.
-import Anthropic from "@anthropic-ai/sdk";
+// as free text. The reading is written by a model on NVIDIA's hosted API (OpenAI-compatible chat completions).
+// Needs NVIDIA_API_KEY; without it → 503. NVIDIA_MODEL overrides the model.
 import { NextRequest, NextResponse } from "next/server";
 import { birthChart } from "@/lib/panchang/engine";
 import { GRAHA, NAKSHATRA, PAKSHA, RASHI, YOGA, tithiName } from "@/lib/panchang/names";
@@ -22,6 +22,8 @@ function allowed(ip: string): boolean {
   if (seen.size > 5000) for (const [k, v] of seen) if (!v.some((t) => now - t < WINDOW)) seen.delete(k);
   return true;
 }
+
+const DEFAULT_MODEL = "mistralai/mistral-large-4-1t-a52b";
 
 const SYSTEM = `You write a short Jyotish (Vedic astrology) reading for a visitor of a community website for Indians in Switzerland. The birth chart below was calculated astronomically (sidereal zodiac, Lahiri ayanamsa); treat its positions as given and do not recalculate them.
 
@@ -46,7 +48,8 @@ export async function POST(req: NextRequest) {
   if (![ms, lat, lon].every(Number.isFinite) || !(y >= 1800 && y <= 2100) || Math.abs(lat) > 66 || Math.abs(lon) > 180) {
     return NextResponse.json({ error: "invalid" }, { status: 400 });
   }
-  if (!process.env.ANTHROPIC_API_KEY) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+  const key = process.env.NVIDIA_API_KEY;
+  if (!key) return NextResponse.json({ error: "not_configured" }, { status: 503 });
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
   if (!allowed(ip)) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
 
@@ -66,25 +69,30 @@ export async function POST(req: NextRequest) {
   const language = LOCALE_INFO[locale].english;
 
   try {
-    const client = new Anthropic();
-    const response = await client.beta.messages.stream({
-      model: "claude-opus-5-5",
-      max_tokens: 8000,
-      betas: ["server-side-fallback-2026-07-01"],
-      // On a safety decline the API re-runs the request on a fallback model inside the same call.
-      ...({ fallbacks: "default" } as object),
-      output_config: { effort: "low" },
-      system: SYSTEM,
-      messages: [{ role: "user", content: `Birth chart:\n${chart}\n\nWrite the reading in ${language}. Write Sanskrit terms the way ${language} readers usually write them.` }],
-    }).finalMessage();
-    if (response.stop_reason === "refusal") return NextResponse.json({ error: "unavailable" }, { status: 502 });
-    const text = response.content.map((b) => (b.type === "text" ? b.text : "")).join("").trim();
+    const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: `Bearer ${key}` },
+      body: JSON.stringify({
+        model: process.env.NVIDIA_MODEL || DEFAULT_MODEL,
+        messages: [
+          { role: "system", content: SYSTEM },
+          { role: "user", content: `Birth chart:\n${chart}\n\nWrite the reading in ${language}. Write Sanskrit terms the way ${language} readers usually write them.` },
+        ],
+        max_tokens: 2000,
+        temperature: 0.6,
+        stream: false,
+      }),
+      signal: AbortSignal.timeout(55_000),
+    });
+    if (r.status === 401 || r.status === 403) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+    if (r.status === 429) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
+    if (!r.ok) { console.error("panchang reading:", r.status, (await r.text()).slice(0, 300)); return NextResponse.json({ error: "unavailable" }, { status: 502 }); }
+    const data = (await r.json()) as { model?: string; choices?: { message?: { content?: string | null } }[] };
+    // Reasoning models may wrap their notes in <think> tags; only the answer is shown.
+    const text = (data.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
     if (!text) return NextResponse.json({ error: "unavailable" }, { status: 502 });
-    return NextResponse.json({ reading: text, model: response.model }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ reading: text, model: data.model }, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
-    if (e instanceof Anthropic.AuthenticationError) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-    if (e instanceof Anthropic.APIError) { console.error("panchang reading:", e.status, e.message); return NextResponse.json({ error: "unavailable" }, { status: 502 }); }
     console.error("panchang reading:", e);
     return NextResponse.json({ error: "unavailable" }, { status: 502 });
   }

@@ -274,8 +274,8 @@ function Reading({ ms, lat, lon }: { ms: number; lat: number; lon: number }) {
     <Card title={tr("Reading from your chart")}>
       {state !== "done" && (
         <>
-          <p className="text-sm" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "72ch" }}>{tr("Get a short written reading of this chart: temperament, strengths, things to be mindful of and the current dasha period. It is written by Claude, an AI model from Anthropic, from the calculated positions.")}</p>
-          <p className="text-sm mt-2" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "72ch" }}>{tr("If you continue, the moment and the coordinates of birth are sent to Anthropic to write the reading. No name is sent and Indiaspora does not store them.")}</p>
+          <p className="text-sm" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "72ch" }}>{tr("Get a short written reading of this chart: temperament, strengths, things to be mindful of and the current dasha period. It is written by an AI model from the calculated positions.")}</p>
+          <p className="text-sm mt-2" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "72ch" }}>{tr("If you continue, the moment and the coordinates of birth are sent to NVIDIA, which hosts the AI model, to write the reading. No name is sent and Indiaspora does not store them.")}</p>
           <button type="button" onClick={ask} disabled={state === "loading"} className="btn-primary mt-4 px-6 text-sm font-bold" style={{ minHeight: 44, borderRadius: 12, opacity: state === "loading" ? 0.7 : 1 }}>
             {state === "loading" ? tr("Writing your reading…") : tr("Write my reading")}
           </button>
