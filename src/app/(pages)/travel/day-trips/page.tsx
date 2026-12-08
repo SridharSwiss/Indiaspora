@@ -198,6 +198,8 @@ export default async function TravelPage() {
           breadcrumbs={[{ label: tr("Travel & Excursions") }]}
         />
 
+        <div className="mg-open"><SwissTourismExplorer /></div>
+
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)" }}>
           <p className="text-base" style={{ color: "var(--text)" }}>{tr("Switzerland is made for day trips: from Zurich, Bern, Basel, Geneva or Lausanne you can reach a lake, a castle or a mountain summit by train in one to three hours and be home for dinner. Pick the summit on the morning of the trip based on the webcam, and save money with a Saver Day Pass or the Half Fare Travelcard.")}</p>
 
@@ -251,7 +253,6 @@ export default async function TravelPage() {
           <p>{rich(tr("Parents visiting for a week or more? Use our <link>itineraries for visiting family</link>."), { link: (c) => <Link href={tr.href("/travel/itineraries-for-visiting-family")} className="text-orange-400 hover:underline">{c}</Link> })}</p>
         </div>
 
-        <SwissTourismExplorer />
 
         {/* Golden Rules + Pass Calculator */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
