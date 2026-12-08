@@ -1,4 +1,5 @@
 "use client";
+import { opt } from "@/lib/img";
 import { useTr } from "@/lib/i18n/client";
 
 import EmojiIcon from "@/components/ui/EmojiIcon";
@@ -37,7 +38,7 @@ function EventCard({
       {event.image && (
         <div className="relative h-44 overflow-hidden">
           <img
-            src={event.image}
+            src={opt(event.image, 828)}
             alt=""
             width={600}
             height={352}
@@ -213,7 +214,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
             {/* Image */}
             {event.image && (
               <div className="lb-img-pane">
-                <img src={event.image} alt="" width={1200} height={800} loading="lazy" decoding="async" />
+                <img src={opt(event.image, 828)} alt="" width={1200} height={800} loading="lazy" decoding="async" />
                 <span style={{
                   position: "absolute", top: 14, left: 14,
                   fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
@@ -303,7 +304,7 @@ function FeaturedEventCard({ event, onOpen }: { event: EventItem; onOpen: (e: Ev
     >
       {event.image && (
         <div className="relative md:w-2/5 h-52 md:h-auto overflow-hidden shrink-0">
-          <img src={event.image} alt="" width={1200} height={800} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+          <img src={opt(event.image, 828)} alt="" width={1200} height={800} loading="lazy" decoding="async" className="w-full h-full object-cover" />
         </div>
       )}
       <div className="p-6 flex flex-col gap-3 flex-1 min-w-0">

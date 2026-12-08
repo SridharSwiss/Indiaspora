@@ -385,7 +385,7 @@ export default function Categories() {
         }
         .cat-card:hover .cat-title { color: var(--accent, var(--in-hi)); }
         .cat-desc {
-          font-size: 13px; color: var(--text-2); line-height: 1.65;
+          font-size: 15px; color: var(--text-2); line-height: 1.6;
           font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
           flex: 1; position: relative; z-index: 1;
           display: -webkit-box; -webkit-line-clamp: 3;

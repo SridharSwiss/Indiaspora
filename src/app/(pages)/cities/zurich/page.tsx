@@ -321,8 +321,8 @@ export default async function ZurichPage() {
                   ["112", "European Emergency"],
                 ].map(([num, label]) => (
                   <div key={num} style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
-                    <span style={{ fontSize: 16, fontWeight: 800, color: "#f87171", fontVariantNumeric: "tabular-nums" }}>{num}</span>
-                    <span style={{ fontSize: 12, color: "#9ca3af" }}>{label}</span>
+                    <span style={{ fontSize: 17, fontWeight: 800, color: "#f87171", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", flexShrink: 0 }}>{num}</span>
+                    <span style={{ fontSize: 13, color: "#c4c9d1" }}>{tr(label)}</span>
                   </div>
                 ))}
               </div>

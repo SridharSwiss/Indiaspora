@@ -191,7 +191,7 @@ export default function PageHeader({
             {/* Title */}
             <h1 style={{
               fontFamily: "'Playfair Display', Georgia, serif",
-              fontSize: "clamp(1.5rem, 5vw, 3.8rem)",
+              fontSize: "clamp(1.9rem, 6vw, 3.8rem)",
               fontWeight: 800, lineHeight: 1.08, letterSpacing: "-0.02em",
               color: "#FFFFFF",
               textShadow: "0 2px 16px rgba(0,0,0,0.90), 0 1px 4px rgba(0,0,0,0.70)",
