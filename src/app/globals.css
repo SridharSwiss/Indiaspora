@@ -1038,3 +1038,4 @@ input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.9; }
 /* Paragraphs inside centred blocks stay centred under the reading-measure cap */
 main .text-center p { margin-inline: auto; }
+html.menu-open .toc-wrap { display: none; }

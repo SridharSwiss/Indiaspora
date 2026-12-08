@@ -4,7 +4,7 @@ import React, { useState, useEffect, useCallback, useRef, useMemo } from "react"
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
-import { Menu, X, ChevronDown, Sun, Moon, User, LogOut, Settings, UserPlus, Search, HelpCircle, Users, Home, UtensilsCrossed, Briefcase, Palette, MapPin, Plane, CalendarDays, Newspaper } from "lucide-react";
+import { Menu, X, ChevronDown, Sun, Moon, User, LogOut, Settings, UserPlus, Search, HelpCircle, Users, Home, UtensilsCrossed, Briefcase, Palette, MapPin, Plane, CalendarDays, Newspaper, Sparkles, Landmark, HeartHandshake, BadgeIndianRupee, Mail } from "lucide-react";
 import SearchOverlay from "@/components/ui/SearchOverlay";
 import { NAV_ITEMS } from "@/lib/data";
 import { getSupabase } from "@/lib/supabase/lazy";
@@ -181,7 +181,14 @@ export default function Navbar() {
     Travel:    <Plane size={16} />,
     Events:    <CalendarDays size={16} />,
     News:      <Newspaper size={16} />,
+    Welcome:   <Sparkles size={16} />,
+    "Money & Legal": <Landmark size={16} />,
+    Family:    <HeartHandshake size={16} />,
+    "India Services": <BadgeIndianRupee size={16} />,
+    Contact:   <Mail size={16} />,
   };
+  // Let page-level floating UI (e.g. "On this page") step aside while the mobile menu is open
+  useEffect(() => { document.documentElement.classList.toggle("menu-open", isOpen); }, [isOpen]);
   // Only resolve the theme after mount: the server cannot know it, so rendering it pre-mount causes a hydration mismatch.
   const dark = mounted && isDarkMode(theme);
 
