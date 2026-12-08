@@ -5,7 +5,6 @@ import KeyFacts from "@/components/guide/KeyFacts";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import PanchangApp from "@/components/panchang/PanchangApp";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
-import { rich } from "@/lib/i18n/rich";
 import { todayIso } from "@/lib/panchang/engine";
 import { DEFAULT_PLACE } from "@/lib/panchang/names";
 
@@ -34,7 +33,6 @@ export async function panchangMetadata(tab: Tab): Promise<Metadata> {
 }
 
 const ASTRONOMY_ENGINE = "https://github.com/cosinekitty/astronomy";
-const SANSCRIPT = "https://github.com/indic-transliteration/sanscript.js";
 const TEXTS = "https://www.npmjs.com/package/hindu-devotional-texts";
 
 const faqs: Faq[] = [
@@ -50,7 +48,6 @@ const faqs: Faq[] = [
 export async function PanchangBody({ tab }: { tab: Tab }) {
   const tr = await getTr();
   const initialDate = todayIso(DEFAULT_PLACE.tz);
-  const link = (url: string) => (c: React.ReactNode) => <a href={url} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 700 }}>{c}</a>;
   return (
     <div>
       <PageHeader
@@ -88,17 +85,6 @@ export async function PanchangBody({ tab }: { tab: Tab }) {
             ))}
           </ul>
         </nav>
-
-        <section className="space-y-3" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "75ch" }}>
-          <h2 className="text-2xl font-bold" style={{ color: "var(--text)" }}>{tr("How this panchang is calculated")}</h2>
-          <p>{rich(tr("All values are computed in your browser with <link>Astronomy Engine</link>, an open-source astronomy library. Nothing is copied from another panchang website."), { link: link(ASTRONOMY_ENGINE) })}</p>
-          <p>{tr("The tithi is the angle between the Moon and the Sun divided into 30 parts of 12 degrees. The nakshatra is the Moon's sidereal position divided into 27 parts. The yoga uses the sum of the Sun's and Moon's positions, and a karana is half a tithi.")}</p>
-          <p>{rich(tr("Stotras, aartis, chalisas and mantras come from the open-source collection <texts>hindu-devotional-texts</texts>; other scripts are produced with <tool>Sanscript</tool>. Festival dates of the Government of India are on our <cal>festival calendar</cal>."), {
-            texts: link(TEXTS), tool: link(SANSCRIPT),
-            cal: (c) => <Link href={tr.href("/culture/festival-calendar")} style={{ color: "var(--in)", fontWeight: 700 }}>{c}</Link>,
-          })}</p>
-          <p className="text-sm">{tr("This page is a calendar and reading aid. For the timing of a wedding, a housewarming or another ceremony, please ask your priest or temple.")}</p>
-        </section>
 
         <KeyFacts checked="2026-12-08" title="Method in brief" facts={[
           { text: "Sun and Moon positions come from Astronomy Engine, an open-source library accurate to about one arcminute.", source: ASTRONOMY_ENGINE, sourceLabel: "github.com/cosinekitty/astronomy" },
