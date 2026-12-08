@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/ui/PageHeader";
-import KeyFacts from "@/components/guide/KeyFacts";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import PanchangApp from "@/components/panchang/PanchangApp";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
@@ -32,8 +31,6 @@ export async function panchangMetadata(tab: Tab): Promise<Metadata> {
   };
 }
 
-const ASTRONOMY_ENGINE = "https://github.com/cosinekitty/astronomy";
-const TEXTS = "https://www.npmjs.com/package/hindu-devotional-texts";
 
 const faqs: Faq[] = [
   { q: "Why is the panchang for Zurich different from the one for India?", a: "A panchang day runs from local sunrise to the next sunrise, and Switzerland is 3.5 to 4.5 hours behind India. The tithi or nakshatra running at sunrise in Zurich can therefore differ from the one at sunrise in Delhi, and Rahu Kalam always depends on your own sunrise and sunset." },
@@ -85,13 +82,6 @@ export async function PanchangBody({ tab }: { tab: Tab }) {
             ))}
           </ul>
         </nav>
-
-        <KeyFacts checked="2026-12-08" title="Method in brief" facts={[
-          { text: "Sun and Moon positions come from Astronomy Engine, an open-source library accurate to about one arcminute.", source: ASTRONOMY_ENGINE, sourceLabel: "github.com/cosinekitty/astronomy" },
-          { text: "Sidereal positions use the Lahiri (Chitrapaksha) ayanamsa, about 24° 14′ in December 2026." },
-          { text: "The day runs from local sunrise to the next sunrise; Rahu Kalam, Yamaganda and Gulika are each one eighth of the daylight." },
-          { text: "The text library holds 104 aartis, chalisas, stotras, mantras, name lists, Vedic suktas and daily prayers from an MIT-licensed open-source collection.", source: TEXTS, sourceLabel: "npmjs.com" },
-        ]} />
       </div>
 
       <FaqSection faqs={faqs} />
