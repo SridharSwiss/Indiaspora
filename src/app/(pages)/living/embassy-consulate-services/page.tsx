@@ -99,7 +99,7 @@ export default async function EmbassyConsulatePage() {
   const th = "text-left py-2 pr-3 font-bold";
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Embassy of India Bern & Consulate Geneva")}
         subtitle={tr("Which office covers you, what goes through VFS Global, and the fees for passports, OCI, visas, PCC and attestations.")}
         badge={tr("Official services")}

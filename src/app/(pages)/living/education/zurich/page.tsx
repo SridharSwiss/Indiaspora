@@ -578,7 +578,7 @@ export default function ZurichEducationPage() {
 
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Zurich Education Navigator")}
         subtitle={tr("A strategic guide to the Zurich cantonal education system — from kindergarten to PhD. Master the pathways, understand permeability, and make informed decisions for your family.")}
         badge={tr("Education Guide")}

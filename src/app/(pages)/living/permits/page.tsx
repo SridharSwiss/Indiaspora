@@ -142,7 +142,7 @@ export default async function PermitsPage() {
   return (
     <div>
       <HowToSchema name="From work permit to C permit in Switzerland (Indian nationals)" steps={HOWTO.map((s) => ({ ...s, url: FED }))} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Swiss Residence Permits for Indians")}
         subtitle={tr("L, B, C and G permits explained from the Foreign Nationals Act: the 10-year and 5-year routes to a C permit, language levels, family reunification, changing canton and staying abroad.")}
         badge={tr("📄 Permits & Residency")}

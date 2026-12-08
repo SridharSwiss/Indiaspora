@@ -83,7 +83,7 @@ export default async function TripsToIndiaPage() {
   return (
     <div>
       <HowToSchema name="Planning a trip to India from Switzerland" steps={steps} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Trips to India from Switzerland")}
         subtitle={tr("Flights, visas for family members, OCI, arrival forms, your Swiss permit and what you can bring back.")}
         badge={tr("Travel")}

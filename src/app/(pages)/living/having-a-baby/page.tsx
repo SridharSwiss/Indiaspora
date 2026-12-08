@@ -81,7 +81,7 @@ export default async function HavingABabyPage() {
   return (
     <div>
       <HowToSchema name="How to register a baby born in Switzerland to Indian parents" steps={STEPS.map((s) => ({ ...s, url: S.reg }))} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Having a Baby in Switzerland")}
         subtitle={tr("Pregnancy care, leave, birth registration in Switzerland and with India, and your baby's first passport.")}
         badge={tr("Family Guide")}

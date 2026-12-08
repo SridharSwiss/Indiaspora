@@ -115,7 +115,7 @@ export default async function InsurancePage() {
   return (
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Insurance in Switzerland")}
         subtitle={tr("What is compulsory, what is worth having, and how to arrange, compare and cancel it. For newcomers and long-term residents.")}
         badge={tr("Living guide")}

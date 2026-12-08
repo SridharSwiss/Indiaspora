@@ -16,7 +16,7 @@ export default async function GatedPreview({ path }: { path: string }) {
   const login = tr.href(`/login?redirect=${encodeURIComponent(path)}`);
   return (
     <div>
-      <PageHeader
+      <PageHeader width="3xl"
         title={heading}
         subtitle={s?.subtitle ?? s?.description ?? "This guide is available to Indiaspora members."}
         heroImage={s?.heroImage}

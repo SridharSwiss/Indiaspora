@@ -122,7 +122,7 @@ export default async function KrankenkassePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <div>
-        <PageHeader
+        <PageHeader width="4xl"
           title={tr("Swiss Health Insurance (Krankenkasse) Guide")}
           subtitle={tr("Deadlines, 2027 premiums, deductibles, models and switching — explained for Indians new to Switzerland and those already living here.")}
           badge={tr("🏥 Health Insurance")}

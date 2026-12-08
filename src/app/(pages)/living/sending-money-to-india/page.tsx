@@ -59,7 +59,7 @@ export default async function SendingMoneyPage() {
   return (
     <div>
       <HowToSchema name="How to send money from Switzerland to India" steps={STEPS} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Sending Money to India")}
         subtitle={tr("How to compare costs, which Indian account to use and the rules that matter.")}
         badge={tr("Finance Guide")}

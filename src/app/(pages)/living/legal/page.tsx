@@ -84,7 +84,7 @@ export default async function LegalPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Legal, Citizenship & Indian Documents")}
         subtitle={tr("Swiss naturalisation, surrendering your Indian passport, OCI for you and your children, and where to get low-cost help with rent and job disputes.")}
         badge={tr("Legal Guide")}

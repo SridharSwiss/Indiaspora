@@ -78,7 +78,7 @@ export default async function SwissTravelPassesPage() {
   return (
     <div>
       <HowToSchema name="How to choose a Swiss train pass" steps={STEPS} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Swiss Travel Passes and Tickets")}
         subtitle={tr("Which ticket to buy if you live here, and which pass your family should buy when they visit from India.")}
         badge={tr("Travel Guide")}

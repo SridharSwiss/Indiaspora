@@ -108,7 +108,7 @@ export default async function LanguagePage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Language Requirements & Courses")}
         subtitle={tr("Which level you need for a C permit or Swiss citizenship, how the fide test works, and where to find subsidised courses.")}
         badge={tr("Language Guide")}

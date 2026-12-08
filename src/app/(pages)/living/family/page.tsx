@@ -96,7 +96,7 @@ export default async function FamilyPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Moving to Switzerland with Kids")}
         subtitle={tr("A practical family guide: allowances, childcare, parental leave, health insurance, school and paperwork for a baby born here.")}
         badge={tr("Living guide")}

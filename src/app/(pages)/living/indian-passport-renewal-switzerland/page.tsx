@@ -76,7 +76,7 @@ export default async function PassportRenewalPage() {
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howLd) }} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Indian Passport Renewal in Switzerland")}
         subtitle={tr("Steps, documents, fees in CHF and processing times for renewing (re-issuing) an Indian passport while living in Switzerland.")}
         badge={tr("Living guide")}

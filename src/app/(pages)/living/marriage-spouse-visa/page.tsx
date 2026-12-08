@@ -83,7 +83,7 @@ export default async function MarriageSpousePage() {
   return (
     <div>
       <HowToSchema name="How to get married in Switzerland as an Indian citizen" steps={STEPS.map((s) => ({ ...s, url: S.marry }))} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Marriage & Spouse Visas")}
         subtitle={tr("Getting married in Switzerland with Indian documents, bringing your spouse here, and visas or OCI for a Swiss spouse travelling to India.")}
         badge={tr("Family Guide")}

@@ -36,7 +36,7 @@ export default async function CityGroceryPage({ params }: Props) {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Indian Grocery Stores in {city}", { city: c.en })}
         subtitle={tr("Indian grocery shops in {region}, with addresses, Maps links and what they sell.", { region: c.region })}
         badge={tr("Groceries")}

@@ -250,7 +250,7 @@ export default async function HousingPage() {
   return (
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howLd) }} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("How to Find an Apartment in Switzerland")}
         subtitle={tr("A step-by-step guide for Indians arriving in Switzerland: the market, the dossier, your lease rights, scams to avoid, and what changes when you stay long term.")}
         badge={tr("Housing Guide")}

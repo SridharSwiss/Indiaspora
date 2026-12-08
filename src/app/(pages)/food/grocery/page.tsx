@@ -26,7 +26,7 @@ export default async function GroceryPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Indian Grocery Stores in Switzerland")}
         subtitle={tr("Find the ingredients you need — from fresh curry leaves to atta flour — at Indian grocery stores across Switzerland.")}
         badge={tr("Groceries")}

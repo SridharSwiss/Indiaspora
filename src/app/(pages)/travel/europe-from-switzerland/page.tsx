@@ -78,7 +78,7 @@ export default async function EuropeFromSwitzerlandPage() {
   return (
     <div>
       <HowToSchema name="Planning a trip in Europe from Switzerland with an Indian passport" steps={steps} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Travelling in Europe from Switzerland")}
         subtitle={tr("Schengen rules with a Swiss permit, visas for the UK, Ireland, USA and Canada, and easy trips by train.")}
         badge={tr("Travel")}

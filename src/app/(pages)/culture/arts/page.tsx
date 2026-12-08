@@ -121,7 +121,7 @@ export default async function ArtsPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Music & Dance")}
         subtitle={tr("From Bharatanatyam to Bhangra — Switzerland's Indian arts community offers classical training, Bollywood fitness, and live music across all major cities.")}
         badge={tr("Arts & Culture")}

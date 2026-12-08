@@ -141,7 +141,7 @@ export default async function WelcomePage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Welcome to Switzerland")}
         subtitle={tr("Your first weeks in Switzerland can feel overwhelming. This step-by-step guide covers everything you need to do to settle in smoothly.")}
         badge={tr("Getting Started")}

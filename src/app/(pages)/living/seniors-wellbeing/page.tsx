@@ -61,7 +61,7 @@ export default async function SeniorsWellbeingPage() {
   const int = (p: string) => (c: React.ReactNode) => <Link href={tr.href(p)} className={A}>{c}</Link>;
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Seniors and Wellbeing")}
         subtitle={tr("Caring for elderly parents, retirement basics, mental health and staying connected in Switzerland.")}
         badge={tr("Family Guide")}

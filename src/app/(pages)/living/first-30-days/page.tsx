@@ -142,7 +142,7 @@ export default async function First30DaysPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("First 30 Days in Switzerland")}
         subtitle={tr("Your step-by-step settling-in checklist — from landing to your first month living like a local.")}
         badge={tr("🛬 New Arrival Guide")}

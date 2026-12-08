@@ -53,7 +53,7 @@ export default async function HealthcarePage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Healthcare in Switzerland")}
         subtitle={tr("Switzerland has one of the world's best healthcare systems. Here's how to navigate it as an Indian resident.")}
         badge={tr("Health Guide")}

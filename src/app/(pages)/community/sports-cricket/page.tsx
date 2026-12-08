@@ -49,7 +49,7 @@ export default async function SportsCricketPage() {
   const a = { target: "_blank", rel: "noopener noreferrer", style: { color: "var(--in)", fontWeight: 700 } } as const;
   return (
     <div>
-      <PageHeader
+      <PageHeader width="5xl"
         title={tr("Cricket and community sports")}
         subtitle={tr("Cricket clubs, leagues and other sports for the Indian community in Switzerland.")}
         badge={tr("Sports")}

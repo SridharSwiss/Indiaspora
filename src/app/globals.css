@@ -1027,3 +1027,12 @@ main[data-gated] .mg-open { max-height: none !important; overflow: visible !impo
 .faq-item > summary:hover { background: var(--in-bg); }
 .faq-item > summary:focus-visible { outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) { .faq-item svg { transition: none; } }
+
+/* Native form controls (date/time picker button, select arrow) follow the theme, so their icons stay visible */
+input, select, textarea { color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(input, select, textarea) { color-scheme: dark; }
+}
+:root[data-theme="dark"] :is(input, select, textarea) { color-scheme: dark; }
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.9; }

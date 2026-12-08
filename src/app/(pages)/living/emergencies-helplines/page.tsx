@@ -87,7 +87,7 @@ export default async function EmergenciesPage() {
   return (
     <div>
       <HowToSchema name="How to make an emergency call in Switzerland" steps={STEPS.map((s) => ({ ...s, url: S.chch }))} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Emergency Numbers & Helplines")}
         subtitle={tr("Save these numbers now: ambulance, police, fire, poisoning, mental health support, help for victims of violence and the Embassy of India.")}
         badge={tr("Keep this handy")}

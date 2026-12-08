@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function EpicerieIndienne() {
   return (
     <div lang="fr-CH">
-      <PageHeader
+      <PageHeader width="4xl"
         title="Épicerie indienne en Suisse"
         subtitle="Épices, dals, riz et légumes indiens : les épiceries indiennes de Genève, Lausanne, Berne, Bâle et Zurich."
         badge="Épicerie"

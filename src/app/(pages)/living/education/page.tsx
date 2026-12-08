@@ -138,7 +138,7 @@ export default async function EducationPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Education in Switzerland")}
         subtitle={tr("From nursery to university — navigating Swiss education as an Indian family.")}
         badge={tr("Education Guide")}

@@ -60,7 +60,7 @@ export default async function WinterSnowPage() {
   const ext = (href: string) => (c: React.ReactNode) => <a href={href} target="_blank" rel="noopener noreferrer" className={A}>{c}</a>;
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Winter and First Snow Trips")}
         subtitle={tr("Snow play, sledging and first ski lessons for Indian families, all reachable by train.")}
         badge={tr("Travel Guide")}

@@ -300,7 +300,7 @@ export default function PensionPage() {
 
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Swiss Pension System")}
         subtitle={tr("The three-pillar system explained — state pension (AHV), occupational pension (BVG), and private savings (Pillar 3). Your complete guide as an Indian in Switzerland.")}
         badge={tr("Retirement Guide")}

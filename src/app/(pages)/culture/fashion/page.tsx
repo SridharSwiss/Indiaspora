@@ -88,7 +88,7 @@ export default async function FashionPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Indian Fashion & Boutiques")}
         subtitle={tr("Find Indian ethnic wear in Switzerland — from Kanjivaram silk sarees to bridal lehengas — through boutiques, community networks, and online orders.")}
         badge={tr("Fashion Guide")}

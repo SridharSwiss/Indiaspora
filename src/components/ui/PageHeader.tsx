@@ -19,7 +19,11 @@ interface PageHeaderProps {
   heroImage?: string;
   heroImageAlt?: string;
   heroImagePosition?: string;
+  /** Match the width of the page content below, so the title and the content share one left edge. */
+  width?: "3xl" | "4xl" | "5xl" | "6xl" | "7xl";
 }
+
+const WIDTH = { "3xl": "max-w-3xl", "4xl": "max-w-4xl", "5xl": "max-w-5xl", "6xl": "max-w-6xl", "7xl": "max-w-7xl" } as const;
 
 export default function PageHeader({
   title,
@@ -29,6 +33,7 @@ export default function PageHeader({
   heroImage,
   heroImageAlt = "",
   heroImagePosition = "center 35%",
+  width = "7xl",
 }: PageHeaderProps) {
   const { tr, href } = useTr();
   const breadcrumbSchema = breadcrumbs && {
@@ -108,9 +113,10 @@ export default function PageHeader({
           {/* Text — absolutely pinned to the bottom of the image */}
           <div style={{
             position: "absolute", bottom: 0, left: 0, right: 0,
-            padding: "clamp(16px,4vw,56px) clamp(16px,4vw,56px) clamp(20px,4vw,52px)",
+            padding: "clamp(16px,4vw,56px) 0 clamp(20px,4vw,52px)",
             zIndex: 2,
           }}>
+          <div className={`${WIDTH[width]} mx-auto px-4 sm:px-6 lg:px-8`}>
             {/* Breadcrumbs */}
             {breadcrumbs && (
               <nav
@@ -208,6 +214,7 @@ export default function PageHeader({
               {tr(subtitle)}
             </p>
           </div>
+          </div>
         </div>
         </div>{/* /outer height-reserving wrapper */}
 
@@ -259,7 +266,7 @@ export default function PageHeader({
         }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className={`relative ${WIDTH[width]} mx-auto px-4 sm:px-6 lg:px-8`}>
         {breadcrumbs && (
           <nav aria-label={tr("Breadcrumb")} className="flex items-center flex-wrap gap-1.5 mb-5 text-xs sm:text-sm">
             <Link href={href("/")} className="transition-colors" style={{ color: "var(--text-3)" }}

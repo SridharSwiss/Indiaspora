@@ -91,7 +91,7 @@ export default async function SpiritualPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Hindu Temples, Pandits & Spiritual Centres in Switzerland")}
         subtitle={tr("Find Hindu temples, qualified pandits for home rituals (Gruhapravesha, Satyanarayan Puja), yoga ashrams, and satsang communities across Switzerland.")}
         badge={tr("🕉️ Spiritual Community")}

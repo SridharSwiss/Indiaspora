@@ -94,7 +94,7 @@ export default async function RecyclingPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Waste & Recycling")}
         subtitle={tr("Fee bags, sorting rules and recycling points in Zurich, Basel, Bern, Geneva and Lausanne.")}
         badge={tr("Waste Guide")}

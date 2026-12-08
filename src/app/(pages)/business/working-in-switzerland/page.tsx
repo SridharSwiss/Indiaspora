@@ -85,7 +85,7 @@ export default async function WorkingInSwitzerlandPage() {
   return (
     <div>
       <HowToSchema name="How Indian nationals get a Swiss work permit" steps={STEPS} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Working in Switzerland")}
         subtitle={tr("Work permits for Indian nationals, your rights as an employee, salaries from official statistics, and what to do if you lose your job.")}
         badge={tr("Work & Business")}

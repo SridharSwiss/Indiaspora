@@ -81,7 +81,7 @@ export default async function MovingFromIndiaPage() {
   return (
     <div>
       <HowToSchema name="How to move from India to Switzerland" steps={STEPS.map((s) => ({ ...s, url: S.bazg }))} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Moving from India to Switzerland")}
         subtitle={tr("A pre-departure checklist: permit and visa, documents, shipping, pets, medicines and money.")}
         badge={tr("Moving Guide")}

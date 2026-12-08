@@ -176,7 +176,7 @@ export default async function AssociationsPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Indian Associations & Clubs in Switzerland")}
         subtitle={tr("The most complete directory of Indian associations in Switzerland — from city-level pan-Indian organisations to language communities, professional networks, student bodies, arts groups and civil society.")}
         badge={tr("🏛️ 50+ Associations")}

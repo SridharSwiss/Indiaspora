@@ -72,7 +72,7 @@ export default async function CinemaPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Cinema & Entertainment")}
         subtitle={tr("From Bollywood blockbusters to regional art cinema — how the Indian community in Switzerland stays connected to Indian screen culture.")}
         badge={tr("Film & Media")}

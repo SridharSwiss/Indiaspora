@@ -35,7 +35,7 @@ export default async function TopicHub({ params }: { params: Promise<{ slug: str
 
   return (
     <div>
-      <PageHeader
+      <PageHeader width="6xl"
         title={tr(t.title)}
         subtitle={tr(t.subtitle)}
         badge={tr(t.menu)}

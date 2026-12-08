@@ -21,7 +21,7 @@ export default async function GetVerifiedPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="3xl"
         title={tr("Get your listing verified")}
         subtitle={tr("Free for Indian shops, restaurants, caterers and associations in Switzerland.")}
         badge={tr("For businesses")}

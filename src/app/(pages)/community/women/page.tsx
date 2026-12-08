@@ -130,7 +130,7 @@ export default async function WomenPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Women's Network in Switzerland")}
         subtitle={tr("Professional networks, expat communities, mentorship, entrepreneurship, tech, and official support — verified organisations across Switzerland.")}
         badge={tr("👩‍💼 Women's Network")}

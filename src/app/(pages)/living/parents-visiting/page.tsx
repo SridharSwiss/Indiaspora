@@ -82,7 +82,7 @@ export default async function ParentsVisitingPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Your Parents Visiting Switzerland")}
         subtitle={tr("Schengen visa, host guarantee, travel insurance and what to do if they need to stay longer.")}
         badge={tr("Parents Visiting")}

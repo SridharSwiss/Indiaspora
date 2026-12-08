@@ -111,7 +111,7 @@ export default async function LivingPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="6xl"
         title={tr("Moving to Switzerland: your step-by-step guide")}
         subtitle={tr("Everything an Indian moving to Switzerland needs, in the order you'll need it: from permits and your first apartment to schools, insurance, taxes and pensions.")}
         badge={tr("Living guide")}

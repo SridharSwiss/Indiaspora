@@ -61,7 +61,7 @@ export default async function NriIndiaMattersPage() {
   const b = (c: React.ReactNode) => <strong style={{ color: "var(--text)" }}>{c}</strong>;
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("India Matters for NRIs and OCIs")}
         subtitle={tr("Bank accounts, Indian tax, property, OCI and voting when you live in Switzerland.")}
         badge={tr("Money & Legal")}

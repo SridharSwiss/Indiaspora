@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function IndischerLaden() {
   return (
     <div lang="de-CH">
-      <PageHeader
+      <PageHeader width="4xl"
         title="Indischer Laden in der Schweiz"
         subtitle="Indische Lebensmittel, Gewürze und frisches Gemüse: Läden in Zürich, Basel, Bern, Genf und Lausanne."
         badge="Lebensmittel"

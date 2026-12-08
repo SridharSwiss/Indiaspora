@@ -72,7 +72,7 @@ export default async function DeathRepatriationPage() {
   return (
     <div>
       <HowToSchema name="What to do when an Indian national dies in Switzerland" steps={STEPS.map((s) => ({ ...s, url: S.death }))} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("When Someone Dies in Switzerland")}
         subtitle={tr("A calm, practical checklist for families: Swiss formalities, cremation, the Indian Embassy and repatriation to India.")}
         badge={tr("Family Guide")}

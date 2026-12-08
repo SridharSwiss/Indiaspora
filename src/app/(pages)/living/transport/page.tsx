@@ -103,7 +103,7 @@ export default async function TransportPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Transport in Switzerland")}
         subtitle={tr("Passes, city networks and driving with an Indian licence — for newcomers and long-term residents.")}
         badge={tr("Transport Guide")}

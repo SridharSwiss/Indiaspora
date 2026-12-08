@@ -107,7 +107,7 @@ export default async function TaxesPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Swiss Taxes for Indians")}
         subtitle={tr("Tax at source on a B permit, when the ordinary assessment (NOV/TOU) applies, the India–Switzerland DTA income by income, and the pillar 3a deduction.")}
         badge={tr("🧾 Taxes")}

@@ -115,7 +115,7 @@ export default async function DrivingLicensePage() {
         { name: "Take the control drive if asked", text: "If the office requires a control drive, you have one attempt only.", url: SRC.zhPrep },
         { name: "Receive your Swiss licence", text: "The Swiss licence is sent to you by post.", url: SRC.zh },
       ]} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Converting Your Indian Driving Licence")}
         subtitle={tr("12 months to exchange it, a control drive with one attempt, and what each canton asks for.")}
         badge={tr("Driving Guide")}

@@ -187,7 +187,7 @@ export default async function TravelPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(travelSchema) }}
       />
       <div>
-        <PageHeader
+        <PageHeader width="4xl"
           title={tr("Explore Switzerland")}
           subtitle={tr("Curated day trips and Alpine excursions from every Swiss hub city — with senior/parents mobility notes, Indian vegetarian food stops, and official pass guidance.")}
           badge={`🏔️ ${tr("Travel Guide")}`}

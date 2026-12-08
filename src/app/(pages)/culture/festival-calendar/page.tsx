@@ -92,7 +92,7 @@ export default async function FestivalCalendarPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="5xl"
         title={tr("Indian festival calendar 2027")}
         subtitle={tr("Official 2027 festival dates, and where the community in Switzerland celebrates them.")}
         badge={tr("2027 dates")}

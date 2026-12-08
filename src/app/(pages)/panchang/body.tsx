@@ -47,7 +47,7 @@ export async function PanchangBody({ tab }: { tab: Tab }) {
   const initialDate = todayIso(DEFAULT_PLACE.tz);
   return (
     <div>
-      <PageHeader
+      <PageHeader width="6xl"
         title={tr("Panchang for Switzerland")}
         subtitle={tr("The Hindu almanac, calculated for where you actually live: your sunrise, your tithi, your Rahu Kalam.")}
         badge={tr("Calculated for your city")}

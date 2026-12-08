@@ -68,7 +68,7 @@ export default async function SwissCitizenshipPage() {
   return (
     <div>
       <HowToSchema name="How to become a Swiss citizen as an Indian national" steps={STEPS.map((s) => ({ ...s, url: SEM }))} />
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Swiss Citizenship for Indians")}
         subtitle={tr("From C permit to Swiss passport, and what happens to your Indian citizenship, passport and OCI.")}
         badge={tr("Legal Guide")}

@@ -35,7 +35,7 @@ export default async function TravelHubPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="6xl"
         title={tr("Travel")}
         subtitle={tr("Explore Switzerland, plan trips for visiting family, travel around Europe with your Swiss permit, and fly home to India.")}
         badge={tr("Travel guides")}

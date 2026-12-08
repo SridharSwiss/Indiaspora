@@ -84,7 +84,7 @@ export default async function StudentsPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Indian Students in Switzerland")}
         subtitle={tr("Universities, scholarships, student associations and visa information for Indian students in Switzerland.")}
         badge={tr("🎓 Student Guide")}

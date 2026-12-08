@@ -118,7 +118,7 @@ export default async function ItinerariesPage() {
   const b = (c: React.ReactNode) => <strong style={{ color: "var(--text)" }}>{c}</strong>;
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Itineraries for Visiting Family")}
         subtitle={tr("Senior-friendly 3, 5, 7 and 10-day plans for parents and relatives visiting from India.")}
         badge={tr("Travel Guide")}

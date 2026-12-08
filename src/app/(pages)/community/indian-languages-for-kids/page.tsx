@@ -51,7 +51,7 @@ export default async function LanguagesForKidsPage() {
   const link = (href: string) => (c: React.ReactNode) => <a href={href} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", fontWeight: 700 }}>{c}</a>;
   return (
     <div>
-      <PageHeader
+      <PageHeader width="5xl"
         title={tr("Indian language classes for kids")}
         subtitle={tr("Where children in Switzerland can learn Tamil, Marathi, Telugu, Malayalam and other Indian languages.")}
         badge={tr("Family & languages")}

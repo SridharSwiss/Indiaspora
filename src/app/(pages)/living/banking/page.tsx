@@ -115,7 +115,7 @@ export default async function BankingPage() {
   const tr = await getTr();
   return (
     <div>
-      <PageHeader
+      <PageHeader width="4xl"
         title={tr("Banking & Finance")}
         subtitle={tr("Opening an account, protecting your savings, Pillar 3a and sending money to India — for newcomers and long-term residents.")}
         badge={tr("Finance Guide")}
