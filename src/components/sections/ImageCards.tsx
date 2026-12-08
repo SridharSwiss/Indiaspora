@@ -15,7 +15,7 @@ const CARDS = [
     accent: "#C9A96E",
   },
   {
-    img: "/hero-food.webp",
+    img: "/images/topics/restaurants.webp",
     label: "Food & Dining",
     title: "Taste of Home",
     sub: "60+ Indian restaurants, grocery stores, caterers and home-chef kitchens.",

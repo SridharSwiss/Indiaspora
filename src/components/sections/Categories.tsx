@@ -35,7 +35,7 @@ const CAT_META: Record<string, {
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(80,160,110,0.22) 0%, transparent 65%)",
   },
   "Food & Dining": {
-    img: "/hero-food.webp",
+    img: "/images/topics/north-indian.webp",
     emoji: "🍛",
     accent: "#D4906A", accentRgb: "212,144,106",
     topBar: "linear-gradient(90deg, #D4906A 0%, #ECA878 50%, #C87040 100%)",
