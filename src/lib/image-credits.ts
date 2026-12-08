@@ -3,8 +3,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "SICC India Night",
     "file": "/images/events/sicc-film.webp",
-    "photographer": "15299",
-    "source": "https://pixabay.com/photos/film-photography-negatives-102681/"
+    "photographer": "nilovelez",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/445678e173/"
   },
   {
     "event": "SwissPuja Durga Puja",
@@ -27,8 +28,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Cognizant & SICC Diwali Evening",
     "file": "/images/events/exchange.webp",
-    "photographer": "ZaidAysh_Graphix",
-    "source": "https://pixabay.com/photos/meeting-conference-business-office-10222297/"
+    "photographer": "gusteci",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/42468ae307/"
   },
   {
     "event": "Kalamela Arts Festival",
@@ -45,8 +47,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Independence Day Reception",
     "file": "/images/events/independence.webp",
-    "photographer": "QuinceCreative",
-    "source": "https://pixabay.com/photos/indian-flag-national-india-country-3602884/"
+    "photographer": "josevarghese",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/90568979df/"
   },
   {
     "event": "ISKCON Rath Yatra",
@@ -81,8 +84,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Geneva (winter)",
     "file": "/images/cities/winter/geneva.webp",
-    "photographer": "barbusse-philippe",
-    "source": "https://pixabay.com/photos/landscape-snow-winter-landscape-2749780/"
+    "photographer": "Patrick Nouhailler",
+    "site": "Wikimedia Commons (CC BY-SA 3.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:Effet_de_la_Bise_a_Geneve_-_panoramio_(18).jpg"
   },
   {
     "event": "Basel (summer)",
@@ -117,8 +121,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Lausanne (winter)",
     "file": "/images/cities/winter/lausanne.webp",
-    "photographer": "csr_ch",
-    "source": "https://pixabay.com/photos/lake-mountain-landscape-clouds-4081004/"
+    "photographer": "Matias Senger",
+    "site": "Wikimedia Commons (CC BY-SA 4.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:Lake_Geneva_and_Alps.jpg"
   },
   {
     "event": "Zurich gallery: Grossm\u00fcnster reflected in the Limmat",
@@ -219,20 +224,23 @@ export const IMAGE_CREDITS = [
   {
     "event": "Basel gallery: Basel at dusk over the Rhine",
     "file": "/images/cities/gallery/basel-5.webp",
-    "photographer": "dankernmedia",
-    "source": "https://pixabay.com/photos/bridge-sunset-rhine-basel-city-7791206/"
+    "photographer": "Norbert Aepli, Switzerland (User:Noebu)",
+    "site": "Wikimedia Commons (CC BY 2.5)",
+    "source": "https://commons.wikimedia.org/wiki/File:M%C3%BCnster_Basel_2006_869.JPG"
   },
   {
     "event": "Basel gallery: Messe Basel exhibition hall",
     "file": "/images/cities/gallery/basel-6.webp",
-    "photographer": "Boenz",
-    "source": "https://pixabay.com/photos/fair-basel-architecture-787000/"
+    "photographer": "W. Bulach",
+    "site": "Wikimedia Commons (CC BY-SA 4.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:00_3057_Basel_(Schweiz)_-_M%C3%BCnsterf%C3%A4hre,_Oberer_Rheinweg.jpg"
   },
   {
     "event": "Bern gallery: Zytglogge clock tower at dusk",
     "file": "/images/cities/gallery/bern-1.webp",
-    "photographer": "csr_ch",
-    "source": "https://pixabay.com/photos/city-night-tower-street-3871813/"
+    "photographer": "Conceptuel",
+    "site": "Wikimedia Commons (CC0)",
+    "source": "https://commons.wikimedia.org/wiki/File:Zytglogge_in_Bern_Switzerland_by_Robbie_Conceptuel.png"
   },
   {
     "event": "Bern gallery: Zytglogge on Marktgasse",
@@ -285,14 +293,16 @@ export const IMAGE_CREDITS = [
   {
     "event": "Lausanne gallery: Sunset over Ouchy marina",
     "file": "/images/cities/gallery/lausanne-4.webp",
-    "photographer": "SLPix",
-    "source": "https://pixabay.com/photos/ouchy-sunset-lausanne-switzerland-2528637/"
+    "photographer": "JoachimKohler-HB",
+    "site": "Wikimedia Commons (CC BY-SA 4.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:CGN_Ville-de-Gen%C3%A8ve_and_SS_Montreux_in_Lausanne-Ouchy_(2015).jpg"
   },
   {
     "event": "Lausanne gallery: Historic steamboat on Lake Geneva",
     "file": "/images/cities/gallery/lausanne-5.webp",
-    "photographer": "SLPix",
-    "source": "https://pixabay.com/photos/geneva-lake-lausanne-ouchy-3141088/"
+    "photographer": "JoachimKohler-HB",
+    "site": "Wikimedia Commons (CC BY-SA 4.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:View_on_St-Saphorin_at_Lac_Geneva.jpg"
   },
   {
     "event": "Lausanne gallery: Ouchy lakefront",
@@ -327,14 +337,16 @@ export const IMAGE_CREDITS = [
   {
     "event": "Topic photo: education",
     "file": "/images/topics/education.webp",
-    "photographer": "geralt",
-    "source": "https://pixabay.com/photos/classroom-students-teacher-math-10160192/"
+    "photographer": "erwinbrouwer",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/4606711089/"
   },
   {
     "event": "Topic photo: banking",
     "file": "/images/topics/banking.webp",
-    "photographer": "nattanan23",
-    "source": "https://pixabay.com/photos/money-coin-investment-business-2724241/"
+    "photographer": "masino1967",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/9396a7988b/"
   },
   {
     "event": "Topic photo: transport",
@@ -345,14 +357,16 @@ export const IMAGE_CREDITS = [
   {
     "event": "Topic photo: legal",
     "file": "/images/topics/legal.webp",
-    "photographer": "succo",
-    "source": "https://pixabay.com/photos/hammer-libra-dish-justice-law-802298/"
+    "photographer": "kylerunner",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/70963db0eb/"
   },
   {
     "event": "Topic photo: language",
     "file": "/images/topics/language.webp",
-    "photographer": "lil_foot_",
-    "source": "https://pixabay.com/photos/open-book-library-education-read-1428428/"
+    "photographer": "turtlepod",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/632620a981/"
   },
   {
     "event": "Topic photo: restaurants",
@@ -655,14 +669,16 @@ export const IMAGE_CREDITS = [
   {
     "event": "Travel: zg-stoos-rigi",
     "file": "/images/trips/zg-stoos-rigi.webp",
-    "photographer": "DenisLinine",
-    "source": "https://pixabay.com/photos/switzerland-alps-swiss-alps-nature-3023305/"
+    "photographer": "WillMatt4",
+    "site": "Wikimedia Commons (CC BY-SA 4.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:4CantonLakeView.jpg"
   },
   {
     "event": "Travel: zh-rheinfall-lindt",
     "file": "/images/trips/zh-rheinfall-lindt.webp",
-    "photographer": "adege",
-    "source": "https://pixabay.com/photos/rhine-falls-rhine-waterfall-4864070/"
+    "photographer": "mbigul",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/2386a0c26e/"
   },
   {
     "event": "Travel: zh-rigi-golden",
@@ -835,5 +851,82 @@ export const IMAGE_CREDITS = [
     "photographer": "Faisal Ahammad",
     "site": "WordPress Photo Directory (CC0)",
     "source": "https://wordpress.org/photos/photo/667aedd41a/"
+  },
+  {
+    "event": "Quick links: driving",
+    "file": "/images/quick/driving.webp",
+    "photographer": "Joris Egger",
+    "site": "Wikimedia Commons (CC BY-SA 3.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:Furkapass-Strasse_und_Rhonegletscher.JPG"
+  },
+  {
+    "event": "Quick links: language",
+    "file": "/images/quick/language.webp",
+    "photographer": "turtlepod",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/632620a981/"
+  },
+  {
+    "event": "Quick links: schools",
+    "file": "/images/quick/schools.webp",
+    "photographer": "nilovelez",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/9426572fa3/"
+  },
+  {
+    "event": "Quick links: permits",
+    "file": "/images/quick/permits.webp",
+    "photographer": "ykaiavu",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://pixabay.com/photos/federal-palace-parliament-building-7830294/"
+  },
+  {
+    "event": "Living guide card: driving license",
+    "file": "/images/thumbs/living-driving-license.webp",
+    "photographer": "Joris Egger",
+    "site": "Wikimedia Commons (CC BY-SA 3.0)",
+    "source": "https://commons.wikimedia.org/wiki/File:Furkapass-Strasse_und_Rhonegletscher.JPG"
+  },
+  {
+    "event": "Living guide card: education",
+    "file": "/images/thumbs/living-education.webp",
+    "photographer": "gabrielloayza",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/8676a6e6e5/"
+  },
+  {
+    "event": "Living guide card: insurance",
+    "file": "/images/thumbs/living-insurance.webp",
+    "photographer": "mbigul",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/36167d082b/"
+  },
+  {
+    "event": "Living guide card: krankenkasse",
+    "file": "/images/thumbs/living-krankenkasse.webp",
+    "photographer": "ovariancancer1",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://pixabay.com/photos/doctor-patient-gynecologist-women-9628974/"
+  },
+  {
+    "event": "Living guide card: legal",
+    "file": "/images/thumbs/living-legal.webp",
+    "photographer": "kylerunner",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/70963db0eb/"
+  },
+  {
+    "event": "Living guide card: pension",
+    "file": "/images/thumbs/living-pension.webp",
+    "photographer": "nilovelez",
+    "site": "WordPress Photo Directory (CC0)",
+    "source": "https://wordpress.org/photos/photo/844665d7c6/"
+  },
+  {
+    "event": "Day trip: ge cern un lake",
+    "file": "/images/trips/ge-cern-un-lake.webp",
+    "photographer": "Groov3",
+    "site": "Wikimedia Commons (CC0)",
+    "source": "https://commons.wikimedia.org/wiki/File:Palais_des_Nations_unies,_%C3%A0_Gen%C3%A8ve.jpg"
   }
 ] as const;
