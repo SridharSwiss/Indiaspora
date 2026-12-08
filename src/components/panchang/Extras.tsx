@@ -148,7 +148,7 @@ export function KundaliView() {
   return (
     <div className="space-y-4">
       <Card title={tr("Kundali (birth chart)")}>
-        <p className="text-sm mb-4" style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{tr("Enter a date, time and place of birth to see the rising sign, the positions of the nine grahas and the Vimshottari dasha periods. Everything is calculated on your device; nothing you enter is sent to us.")}</p>
+        <p className="text-sm mb-4" style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{tr("Enter a date, time and place of birth to see the rising sign, the positions of the nine grahas and the Vimshottari dasha periods. The chart is calculated on your device; nothing you enter leaves it unless you ask for a written reading.")}</p>
         <form onSubmit={submit} className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 items-end">
           <div><label htmlFor="k-date" className="block text-xs font-bold mb-1" style={{ color: "var(--text-2)" }}>{tr("Date of birth")}</label>
             <input id="k-date" type="date" required value={date} onChange={(e) => setDate(e.target.value)} className="w-full px-3 text-sm" style={control} /></div>
@@ -238,9 +238,61 @@ export function KundaliView() {
               })}
             </ul>
           </Card>
-          <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr("A birth time that is a few minutes off can change the rising sign. This page shows calculated positions only and gives no predictions.")}</p>
+          <Reading ms={shown!.ms} lat={shown!.place.lat} lon={shown!.place.lon} />
+          <p className="text-xs" style={{ color: "var(--text-3)" }}>{tr("A birth time that is a few minutes off can change the rising sign, and with it the reading.")}</p>
         </>
       )}
     </div>
+  );
+}
+
+// Written reading: sent to the server only after the visitor asks for it.
+function Reading({ ms, lat, lon }: { ms: number; lat: number; lon: number }) {
+  const { tr } = useTr();
+  const p = useP();
+  const [state, setState] = useState<"idle" | "loading" | "done" | "error">("idle");
+  const [text, setText] = useState("");
+  const [msg, setMsg] = useState("");
+  useEffect(() => { setState("idle"); setText(""); setMsg(""); }, [ms, lat, lon]);
+
+  const ask = async () => {
+    setState("loading"); setMsg("");
+    try {
+      const r = await fetch("/api/panchang/reading", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ms, lat, lon, locale: p.locale }) });
+      const d = await r.json().catch(() => ({}));
+      if (r.ok && typeof d.reading === "string") { setText(d.reading); setState("done"); return; }
+      setMsg(d.error === "not_configured" ? tr("Readings are not switched on yet. Please try again later.")
+        : d.error === "rate_limited" ? tr("Too many readings were requested. Please try again in an hour.")
+        : tr("The reading could not be written. Please try again."));
+      setState("error");
+    } catch { setMsg(tr("The reading could not be written. Please try again.")); setState("error"); }
+  };
+
+  const sections = text.split(/^##\s+/m).map((x) => x.trim()).filter(Boolean).map((x) => { const i = x.indexOf("\n"); return i < 0 ? { title: "", body: x } : { title: x.slice(0, i).trim(), body: x.slice(i + 1).trim() }; });
+
+  return (
+    <Card title={tr("Reading from your chart")}>
+      {state !== "done" && (
+        <>
+          <p className="text-sm" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "72ch" }}>{tr("Get a short written reading of this chart: temperament, strengths, things to be mindful of and the current dasha period. It is written by Claude, an AI model from Anthropic, from the calculated positions.")}</p>
+          <p className="text-sm mt-2" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "72ch" }}>{tr("If you continue, the moment and the coordinates of birth are sent to Anthropic to write the reading. No name is sent and Indiaspora does not store them.")}</p>
+          <button type="button" onClick={ask} disabled={state === "loading"} className="btn-primary mt-4 px-6 text-sm font-bold" style={{ minHeight: 44, borderRadius: 12, opacity: state === "loading" ? 0.7 : 1 }}>
+            {state === "loading" ? tr("Writing your reading…") : tr("Write my reading")}
+          </button>
+          <p className="text-sm mt-3" role="status" aria-live="polite" style={{ color: BAD, minHeight: 20 }}>{msg}</p>
+        </>
+      )}
+      {state === "done" && (
+        <div style={{ maxWidth: "72ch" }}>
+          {sections.map((s2, i) => (
+            <section key={i} className="mb-5">
+              {s2.title && <h4 className="text-base font-bold mb-1" style={{ color: "var(--text)" }}>{s2.title}</h4>}
+              <p className="text-base" style={{ color: "var(--text-2)", lineHeight: 1.7, whiteSpace: "pre-line" }}>{s2.body}</p>
+            </section>
+          ))}
+          <p className="text-xs" style={{ color: "var(--text-3)", lineHeight: 1.6 }}>{tr("Written by an AI model from the calculated chart, following traditional Jyotish associations. It is for reflection, not a fact or advice. For decisions about health, money, law or marriage, speak to a qualified person.")}</p>
+        </div>
+      )}
+    </Card>
   );
 }

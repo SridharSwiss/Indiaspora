@@ -39,7 +39,7 @@ const faqs: Faq[] = [
   { q: "Which ayanamsa and which sunrise does this panchang use?", a: "It uses the Lahiri (Chitrapaksha) ayanamsa, the official one of the Indian national calendar, and the moment the upper edge of the Sun appears on the horizon, with standard atmospheric refraction." },
   { q: "What is the difference between Amanta and Purnimanta months?", a: "In the Amanta system, used in South and West India, a lunar month ends at the new moon. In the Purnimanta system, used in North India, it ends at the full moon. The bright fortnight has the same month name in both; the dark fortnight is named one month ahead in Purnimanta." },
   { q: "Can I read a stotra in my own script?", a: "Yes. Every text is stored once in Devanagari and can be shown in Telugu, Tamil, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi, Odia or Latin letters. Choose the script at the top of the page or inside the reader." },
-  { q: "Does this page offer horoscopes or kundali matching?", a: "No. The Kundali section calculates a birth chart, the rising sign and the dasha periods, but this page makes no predictions, gives no compatibility score and does not pick wedding dates." },
+  { q: "Does this page offer horoscopes or kundali matching?", a: "The Kundali section calculates a birth chart, the rising sign and the dasha periods, and on request an AI model writes a short reading from that chart. The reading follows traditional associations and is not a fact or advice. This page gives no compatibility score and does not pick wedding dates." },
 ];
 
 export async function PanchangBody({ tab }: { tab: Tab }) {
