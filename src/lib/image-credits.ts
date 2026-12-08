@@ -26,11 +26,11 @@ export const IMAGE_CREDITS = [
     "source": "https://pixabay.com/photos/diwali-diya-lamp-india-clay-2890605/"
   },
   {
-    "event": "Cognizant & SICC Diwali Evening",
+    "event": "Event: exchange",
     "file": "/images/events/exchange.webp",
-    "photographer": "gusteci",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/42468ae307/"
+    "photographer": "SNCR_GROUP",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/conference-people-mass-business-3518465/"
   },
   {
     "event": "Kalamela Arts Festival",
@@ -45,11 +45,11 @@ export const IMAGE_CREDITS = [
     "source": "https://pixabay.com/photos/flower-carpet-pookalam-onapookalam-1661431/"
   },
   {
-    "event": "Independence Day Reception",
+    "event": "Event: independence",
     "file": "/images/events/independence.webp",
-    "photographer": "josevarghese",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/90568979df/"
+    "photographer": "GraphicGearsCom",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/independence-day-india-indian-man-7395656/"
   },
   {
     "event": "ISKCON Rath Yatra",
@@ -342,11 +342,11 @@ export const IMAGE_CREDITS = [
     "source": "https://wordpress.org/photos/photo/4606711089/"
   },
   {
-    "event": "Topic photo: banking",
+    "event": "Topic: banking",
     "file": "/images/topics/banking.webp",
-    "photographer": "masino1967",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/9396a7988b/"
+    "photographer": "myshoun",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/money-cash-bank-notes-finance-6503782/"
   },
   {
     "event": "Topic photo: transport",
@@ -355,18 +355,18 @@ export const IMAGE_CREDITS = [
     "source": "https://pixabay.com/photos/railroad-sbb-switzerland-train-4291205/"
   },
   {
-    "event": "Topic photo: legal",
+    "event": "Topic: legal",
     "file": "/images/topics/legal.webp",
-    "photographer": "kylerunner",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/70963db0eb/"
+    "photographer": "AymaneJed",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/laptop-office-hand-writing-3196481/"
   },
   {
-    "event": "Topic photo: language",
+    "event": "Topic: language",
     "file": "/images/topics/language.webp",
-    "photographer": "turtlepod",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/632620a981/"
+    "photographer": "Katja_Kolumna",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/schule-unterricht-deutschkurs-5281235/"
   },
   {
     "event": "Topic photo: restaurants",
@@ -667,11 +667,11 @@ export const IMAGE_CREDITS = [
     "source": "https://pixabay.com/photos/castle-fortress-stairs-bridge-6113300/"
   },
   {
-    "event": "Travel: zg-stoos-rigi",
+    "event": "Day trip: zg stoos rigi",
     "file": "/images/trips/zg-stoos-rigi.webp",
-    "photographer": "WillMatt4",
-    "site": "Wikimedia Commons (CC BY-SA 4.0)",
-    "source": "https://commons.wikimedia.org/wiki/File:4CantonLakeView.jpg"
+    "photographer": "Sarah_Loetscher",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/alps-rigi-rigi-kaltbad-2872095/"
   },
   {
     "event": "Travel: zh-rheinfall-lindt",
@@ -855,16 +855,16 @@ export const IMAGE_CREDITS = [
   {
     "event": "Quick links: driving",
     "file": "/images/quick/driving.webp",
-    "photographer": "Joris Egger",
-    "site": "Wikimedia Commons (CC BY-SA 3.0)",
-    "source": "https://commons.wikimedia.org/wiki/File:Furkapass-Strasse_und_Rhonegletscher.JPG"
+    "photographer": "pasja1000",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/julierpass-streamers-highway-3565387/"
   },
   {
     "event": "Quick links: language",
     "file": "/images/quick/language.webp",
-    "photographer": "turtlepod",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/632620a981/"
+    "photographer": "viarami",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/letter-tiles-word-german-germany-8516699/"
   },
   {
     "event": "Quick links: schools",
@@ -883,9 +883,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Living guide card: driving license",
     "file": "/images/thumbs/living-driving-license.webp",
-    "photographer": "Joris Egger",
-    "site": "Wikimedia Commons (CC BY-SA 3.0)",
-    "source": "https://commons.wikimedia.org/wiki/File:Furkapass-Strasse_und_Rhonegletscher.JPG"
+    "photographer": "pasja1000",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/travel-mountain-road-purpose-4216809/"
   },
   {
     "event": "Living guide card: education",
@@ -897,9 +897,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Living guide card: insurance",
     "file": "/images/thumbs/living-insurance.webp",
-    "photographer": "mbigul",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/36167d082b/"
+    "photographer": "farago_jozsef",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/countryside-town-village-nature-7039377/"
   },
   {
     "event": "Living guide card: krankenkasse",
@@ -918,9 +918,9 @@ export const IMAGE_CREDITS = [
   {
     "event": "Living guide card: pension",
     "file": "/images/thumbs/living-pension.webp",
-    "photographer": "nilovelez",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/844665d7c6/"
+    "photographer": "AlisaDyson",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/couple-seniors-happy-smile-elderly-6962202/"
   },
   {
     "event": "Day trip: ge cern un lake",
