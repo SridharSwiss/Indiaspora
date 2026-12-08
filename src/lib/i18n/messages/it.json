@@ -7730,7 +7730,6 @@
   "Event date": "Data dell'evento",
   "Event image": "Immagine dell'evento",
   "Badge HTML code": "Codice HTML del badge",
-  "12:30 — Lunch with a glacier view: bring your own theplas and chai, or eat at a summit restaurant.": "12:30 — Pranzo con vista sul ghiacciaio: porti theplas e chai da casa o mangi in un ristorante in vetta.",
   "1000 names": "1000 nomi",
   "104 devotional texts in ten scripts.": "104 testi devozionali in dieci scritture.",
   "104 devotional texts, including Hanuman Chalisa, Vishnu Sahasranama and Lalita Sahasranama, readable in Devanagari, Telugu, Tamil, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi, Odia or Latin letters.": "104 testi devozionali, tra cui Hanuman Chalisa, Vishnu Sahasranama e Lalita Sahasranama, leggibili in devanagari, telugu, tamil, kannada, malayalam, bengalese, gujarati, gurmukhi, odia o in caratteri latini.",
@@ -7974,5 +7973,6 @@
   "until {time}": "fino alle {time}",
   "{h} h {m} min": "{h} h {m} min",
   "{n} texts, each stored once in Devanagari and shown in the script you choose. Pick a text to read it.": "{n} testi, ciascuno salvato una sola volta in devanagari e mostrato nella scrittura che scegli. Scegli un testo per leggerlo.",
-  "{n}% of the Moon is lit": "{n}% della Luna è illuminato"
+  "{n}% of the Moon is lit": "{n}% della Luna è illuminato",
+  "12:30 — Lunch: for Indian food, Spice Bistro by GourmIndia at the Titlis valley station in Engelberg serves Indian street food (before or after the ride); at the summit, bring theplas and chai or use a summit restaurant.": "12:30 — Pranzo: per la cucina indiana, lo Spice Bistro by GourmIndia alla stazione a valle del Titlis a Engelberg serve street food indiano (prima o dopo la salita); in vetta porti theplas e chai o mangi in un ristorante in vetta."
 }

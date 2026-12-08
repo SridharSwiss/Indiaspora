@@ -44,7 +44,7 @@ const TOUR_PLANS: TourPlan[] = [
     steps: [
       "07:35 — Depart Zürich HB on IR to Lucerne, connect to Zentralbahn scenic train to Engelberg.",
       "09:30 — Board Titlis Xpress & the revolving Titlis Rotair to 3,020m. Visit the Glacier Cave, Cliff Walk, and DDLJ Bollywood photo point.",
-      "12:30 — Lunch with a glacier view: bring your own theplas and chai, or eat at a summit restaurant.",
+      "12:30 — Lunch: for Indian food, Spice Bistro by GourmIndia at the Titlis valley station in Engelberg serves Indian street food (before or after the ride); at the summit, bring theplas and chai or use a summit restaurant.", // https://www.titlis.ch/en/restaurants/spice-bistro
       "15:00 — Return to Lucerne: stroll Chapel Bridge (Kapellbrücke), Lion Monument, and take a 1-hr yacht cruise on Lake Lucerne.",
     ],
     officialLinks: [

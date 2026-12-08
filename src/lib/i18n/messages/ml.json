@@ -7730,7 +7730,6 @@
   "Event date": "പരിപാടിയുടെ തീയതി",
   "Event image": "പരിപാടിയുടെ ചിത്രം",
   "Badge HTML code": "ബാഡ്ജിന്റെ HTML കോഡ്",
-  "12:30 — Lunch with a glacier view: bring your own theplas and chai, or eat at a summit restaurant.": "12:30 — ഹിമാനിയുടെ കാഴ്ചയോടെ ഉച്ചഭക്ഷണം: സ്വന്തം തേപ്ലയും ചായയും കൊണ്ടുവരിക, അല്ലെങ്കിൽ കൊടുമുടിയിലെ റെസ്റ്റോറന്റിൽ കഴിക്കുക.",
   "1000 names": "1000 നാമങ്ങൾ",
   "104 devotional texts in ten scripts.": "പത്ത് ലിപികളിൽ 104 ഭക്തിഗ്രന്ഥങ്ങൾ.",
   "104 devotional texts, including Hanuman Chalisa, Vishnu Sahasranama and Lalita Sahasranama, readable in Devanagari, Telugu, Tamil, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi, Odia or Latin letters.": "ഹനുമാൻ ചാലീസ, വിഷ്ണു സഹസ്രനാമം, ലളിതാ സഹസ്രനാമം എന്നിവ ഉൾപ്പെടെ 104 ഭക്തിഗ്രന്ഥങ്ങൾ ദേവനാഗരി, തെലുങ്ക്, തമിഴ്, കന്നഡ, മലയാളം, ബംഗാളി, ഗുജറാത്തി, ഗുരുമുഖി, ഒഡിയ അല്ലെങ്കിൽ ലാറ്റിൻ അക്ഷരങ്ങളിൽ വായിക്കാം.",
@@ -7974,5 +7973,6 @@
   "until {time}": "{time} വരെ",
   "{h} h {m} min": "{h} മ. {m} മി.",
   "{n} texts, each stored once in Devanagari and shown in the script you choose. Pick a text to read it.": "{n} ഗ്രന്ഥങ്ങൾ, ഓരോന്നും ഒരിക്കൽ ദേവനാഗരിയിൽ സൂക്ഷിച്ച് നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ലിപിയിൽ കാണിക്കുന്നു. വായിക്കാൻ ഒരു ഗ്രന്ഥം തിരഞ്ഞെടുക്കുക.",
-  "{n}% of the Moon is lit": "ചന്ദ്രന്റെ {n}% പ്രകാശിതമാണ്"
+  "{n}% of the Moon is lit": "ചന്ദ്രന്റെ {n}% പ്രകാശിതമാണ്",
+  "12:30 — Lunch: for Indian food, Spice Bistro by GourmIndia at the Titlis valley station in Engelberg serves Indian street food (before or after the ride); at the summit, bring theplas and chai or use a summit restaurant.": "12:30 — ഉച്ചഭക്ഷണം: ഇന്ത്യൻ ഭക്ഷണത്തിന് Engelberg-ലെ Titlis വാലി സ്റ്റേഷനിലെ Spice Bistro by GourmIndia ഇന്ത്യൻ സ്ട്രീറ്റ് ഫുഡ് വിളമ്പുന്നു (കയറുന്നതിന് മുമ്പോ ശേഷമോ); കൊടുമുടിയിൽ സ്വന്തം തേപ്ലയും ചായയും കൊണ്ടുപോകുക അല്ലെങ്കിൽ അവിടത്തെ റെസ്റ്റോറന്റിൽ കഴിക്കുക."
 }
