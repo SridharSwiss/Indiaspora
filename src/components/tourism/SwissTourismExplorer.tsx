@@ -1,5 +1,6 @@
 "use client";
 
+import { opt, optSet } from "@/lib/img";
 import EmojiIcon from "@/components/ui/EmojiIcon";
 import React, { useState, useMemo } from "react";
 import { useTr } from "@/lib/i18n/client";
@@ -394,7 +395,7 @@ export default function SwissTourismExplorer() {
               <button key={city} onClick={() => setSelectedHub(city)} aria-pressed={active}
                 className={`hub-tile${active ? " is-active" : ""}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`/images/cities/${slug}.webp`} alt="" width={320} height={192} loading="lazy" decoding="async" />
+                <img src={opt(`/images/cities/${slug}.webp`, 384)} alt="" width={320} height={192} loading="lazy" decoding="async" />
                 <span>{city}</span>
               </button>
             );
@@ -464,7 +465,7 @@ export default function SwissTourismExplorer() {
         {filteredPlans.map((plan) => (
           <div key={plan.id} className="glass rounded-2xl p-6 card-hover" style={{ minWidth: 0, maxWidth: "100%" }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/images/trips/${plan.id}.webp`} alt="" width={640} height={190} loading="lazy" decoding="async" className="-mx-6 -mt-6 mb-5 block object-cover rounded-t-2xl" style={{ width: "calc(100% + 48px)", maxWidth: "none", height: 190 }} />
+            <img src={opt(`/images/trips/${plan.id}.webp`, 828)} srcSet={optSet(`/images/trips/${plan.id}.webp`, [640, 828, 1200])} sizes="(min-width: 1024px) 900px, 100vw" alt="" width={640} height={190} loading="lazy" decoding="async" className="-mx-6 -mt-6 mb-5 block object-cover rounded-t-2xl" style={{ width: "calc(100% + 48px)", maxWidth: "none", height: 190 }} />
             {/* Card Header */}
             <div className="flex flex-wrap items-start justify-between gap-3 border-b pb-4 mb-4" style={{ borderColor: "var(--border)" }}>
               <div>

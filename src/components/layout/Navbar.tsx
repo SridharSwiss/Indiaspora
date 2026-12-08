@@ -7,7 +7,7 @@ import LanguageSwitcher from "@/components/i18n/LanguageSwitcher";
 import { Menu, X, ChevronDown, Sun, Moon, User, LogOut, Settings, UserPlus, Search, HelpCircle, Users, Home, UtensilsCrossed, Briefcase, Palette, MapPin, Plane, CalendarDays, Newspaper } from "lucide-react";
 import SearchOverlay from "@/components/ui/SearchOverlay";
 import { NAV_ITEMS } from "@/lib/data";
-import { createClient } from "@/lib/supabase/client";
+import { getSupabase } from "@/lib/supabase/lazy";
 import JoinModal from "@/components/JoinModal";
 import { useTr } from "@/lib/i18n/client";
 
@@ -51,17 +51,20 @@ export default function Navbar() {
   const userMenuTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const userMenuRef = useRef<HTMLDivElement>(null);
 
-  // Stable supabase client — never re-created
-  const supabase = useMemo(() => createClient(), []);
-
-  // Auth state
+  // Auth state: the Supabase client loads after the page is interactive
   useEffect(() => {
-    supabase.auth.getUser().then(({ data: { user } }) => setUserEmail(user?.email ?? null));
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => {
-      setUserEmail(session?.user?.email ?? null);
+    let unsub: (() => void) | undefined;
+    let live = true;
+    const start = () => getSupabase().then((supabase) => {
+      if (!live) return;
+      supabase.auth.getUser().then(({ data: { user } }) => setUserEmail(user?.email ?? null));
+      const { data: { subscription } } = supabase.auth.onAuthStateChange((_, session) => setUserEmail(session?.user?.email ?? null));
+      unsub = () => subscription.unsubscribe();
     });
-    return () => subscription.unsubscribe();
-  }, [supabase]);
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number };
+    if (w.requestIdleCallback) w.requestIdleCallback(start, { timeout: 2500 }); else setTimeout(start, 1200);
+    return () => { live = false; unsub?.(); };
+  }, []);
 
   // Scroll detection
   useEffect(() => {
@@ -157,11 +160,11 @@ export default function Navbar() {
   }, []);
 
   const signOut = useCallback(async () => {
-    await supabase.auth.signOut();
+    await (await getSupabase()).auth.signOut();
     setUserMenuOpen(false);
     setIsOpen(false);
     router.refresh();
-  }, [supabase, router]);
+  }, [router]);
 
   const isAdmin = userEmail === process.env.NEXT_PUBLIC_ADMIN_EMAIL;
 

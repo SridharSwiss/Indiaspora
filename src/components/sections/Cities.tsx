@@ -1,4 +1,5 @@
 "use client";
+import { opt, optSet } from "@/lib/img";
 import { useTr } from "@/lib/i18n/client";
 
 import { useState } from "react";
@@ -77,7 +78,7 @@ export default function Cities() {
               {/* Signature photo */}
               <div style={{ position: "relative", height: "clamp(150px,22vw,230px)", background: "var(--surface-2)" }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img key={city.slug} src={`/images/cities/winter/${city.slug}.webp`} alt={tr("{city} in winter, Switzerland", { city: city.name })} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
+                <img key={city.slug} src={opt(`/images/cities/winter/${city.slug}.webp`, 1080)} srcSet={optSet(`/images/cities/winter/${city.slug}.webp`, [640, 1080, 1920])} sizes="(min-width: 1024px) 60vw, 100vw" alt={tr("{city} in winter, Switzerland", { city: city.name })} loading="lazy" style={{ width: "100%", height: "100%", objectFit: "cover", display: "block" }} />
                 <div aria-hidden style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 45%, rgba(0,0,0,0.45) 100%)" }} />
               </div>
               {/* Hero header */}
@@ -209,7 +210,7 @@ export default function Cities() {
                     }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={c.image} alt="" width={44} height={44} loading="lazy" style={{
+                    <img src={opt(c.image, 96)} alt="" width={44} height={44} loading="lazy" style={{
                       width: 44, height: 44, borderRadius: 12, flexShrink: 0, objectFit: "cover",
                       boxShadow: isActive ? `0 0 0 2px ${p.accent}` : "0 0 0 1px var(--border)",
                       transition: "box-shadow 0.25s",

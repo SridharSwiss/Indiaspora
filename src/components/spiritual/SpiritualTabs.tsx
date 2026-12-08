@@ -24,6 +24,10 @@ export default function SpiritualTabs({ temples }: { temples: ReactNode }) {
   const [textId, setTextId] = useState<string | null>(null);
   const [script, setScriptState] = useState<Script>(LOCALE_SCRIPT[locale as Locale] ?? "latin");
   const [ready, setReady] = useState(false);
+  const [hasBhajans, setHasBhajans] = useState(false);
+  useEffect(() => {
+    fetch("/devotional/index.json").then((r) => r.json()).then((i: { items: { cat: string }[] }) => setHasBhajans(i.items.some((x) => x.cat === "bhajan"))).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -59,7 +63,7 @@ export default function SpiritualTabs({ temples }: { temples: ReactNode }) {
     { id: "temples", label: tr("Temples & centres"), Icon: Landmark },
     { id: "stotras", label: tr("Stotras & prayers"), Icon: BookOpen },
     { id: "bhajans", label: tr("Bhajans"), Icon: Music },
-  ];
+  ].filter((t) => t.id !== "bhajans" || hasBhajans || tab === "bhajans") as { id: TabId; label: string; Icon: typeof Landmark }[];
   const pick = (t: TabId) => { setTab(t); setTextId(null); document.getElementById("spiritual-tabs")?.scrollIntoView({ block: "start" }); };
 
   return (

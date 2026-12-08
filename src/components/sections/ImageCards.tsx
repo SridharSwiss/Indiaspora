@@ -1,4 +1,5 @@
 "use client";
+import { opt, optSet } from "@/lib/img";
 import { useTr } from "@/lib/i18n/client";
 
 import { useEffect, useRef, useState } from "react";
@@ -151,7 +152,9 @@ export default function ImageCards() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               key={active}
-              src={card.img}
+              src={opt(card.img, 1080)}
+              srcSet={optSet(card.img, [640, 1080, 1920])}
+              sizes="(min-width: 1024px) 70vw, 100vw"
               alt=""
               style={{
                 width: "100%",
@@ -293,7 +296,7 @@ export default function ImageCards() {
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={c.img}
+                  src={opt(c.img, 384)}
                   alt=""
                   style={{
                     width: "100%",

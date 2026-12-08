@@ -1,4 +1,5 @@
 "use client";
+import { opt, optSet } from "@/lib/img";
 import { useTr } from "@/lib/i18n/client";
 
 import Link from "next/link";
@@ -137,7 +138,7 @@ export default function Categories() {
                   <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 22, position: "relative", zIndex: 1 }}>
                     {m.img ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img className="cat-photo" src={m.img} alt="" loading="lazy" width={64} height={64} />
+                      <img className="cat-photo" src={opt(m.img, 128)} alt="" loading="lazy" width={64} height={64} />
                     ) : (
                       <span className="cat-emoji" aria-hidden>{m.emoji}</span>
                     )}

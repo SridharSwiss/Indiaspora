@@ -19,6 +19,9 @@ export default function IntroVideoPopup() {
       today = new Date().toISOString().slice(0, 10);
       if (localStorage.getItem(KEY) === today) return;
     } catch { return; }
+    // Skip on phones and on data-saving or slow connections: the page itself loads first
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (window.innerWidth < 768 || conn?.saveData || /(^|-)2g|3g/.test(conn?.effectiveType ?? "")) return;
     // Wait until the cookie choice is made, so the two don't overlap
     let id = 0;
     const start = () => {

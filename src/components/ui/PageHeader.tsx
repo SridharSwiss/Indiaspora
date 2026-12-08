@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -81,18 +82,15 @@ export default function PageHeader({
           }}
         >
           {/* Sharp, full-screen image */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={heroImage}
             alt={heroImageAlt ? tr(heroImageAlt) : ""}
-            width={1920}
-            height={1080}
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
+            fill
+            priority
+            sizes="100vw"
+            quality={60}
+            unoptimized={/^https?:/.test(heroImage)}
             style={{
-              position: "absolute", inset: 0,
-              width: "100%", height: "100%",
               objectFit: "cover",
               objectPosition: heroImagePosition,
               animation: "phZoom 18s ease-in-out infinite alternate",
