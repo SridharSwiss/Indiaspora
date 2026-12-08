@@ -432,8 +432,16 @@ export const IMAGE_CREDITS = [
   {
     "event": "Page header: living-first-30-days",
     "file": "/images/heroes/living-first-30-days.webp",
-    "photographer": "congerdesign",
-    "source": "https://pixabay.com/photos/move-key-new-apartment-catchment-2481718/"
+    "photographer": "Hegedus",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/river-flower-mountains-flowers-168624/"
+  },
+  {
+    "event": "Living guide card: first 30 days",
+    "file": "/images/thumbs/living-first-30-days.webp",
+    "photographer": "Hegedus",
+    "site": "Pixabay (Pixabay Content License)",
+    "source": "https://pixabay.com/photos/river-flower-mountains-flowers-168624/"
   },
   {
     "event": "Page header: living-housing",
