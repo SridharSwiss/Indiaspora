@@ -1018,3 +1018,5 @@ html { scroll-padding-top: 88px; }
 /* Small text links/buttons get a 24px+ hit area */
 main a.text-xs, main button.text-xs, main a.text-sm:not(.flex):not(.inline-flex):not(.block) { padding-block: 5px; }
 main a.flex.items-center, main a.inline-flex { min-height: 24px; }
+/* A visual teaser block (e.g. the travel explorer) stays fully visible above the sign-in card */
+main[data-gated] .mg-open { max-height: none !important; overflow: visible !important; -webkit-mask-image: none !important; mask-image: none !important; }
