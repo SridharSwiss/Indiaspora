@@ -24,10 +24,10 @@ function allowed(ip: string): boolean {
 }
 
 // The answer is streamed, because a reading in an Indian script can take well over a minute to write.
-// The model named in NVIDIA_MODEL (or the first default) gets the first try. If it does not start writing in time,
-// the remaining models are asked at the same time and the first one to start writing is used.
+// The model named in NVIDIA_MODEL (or the first default) gets a head start; if it has not started writing by then,
+// three more models are asked as well and the first one to start writing is used.
 const MODELS = ["nvidia/nemotron-3.5-lightning-30b-a3b", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash", "mistralai/mistral-large-4-1t-a52b"];
-const FIRST_START_MS = 15_000, SECOND_START_MS = 25_000, TOTAL_MS = 170_000;
+const HEAD_START_MS = 8_000, START_MS = 75_000, TOTAL_MS = 170_000;
 
 class ReadingError extends Error { constructor(public status: number, message: string) { super(message); } }
 type Msg = { role: string; content: string };
@@ -137,23 +137,21 @@ export async function POST(req: NextRequest) {
     { role: "user", content: `Birth chart:\n${chart}\n\nWrite the whole reading, headings included, in ${language}, in simple everyday words. Use only the script ${language} is normally written in: no words or letters from any other language or script, and no Latin letters unless ${language} is written in them. Write Sanskrit terms the way ${language} readers usually write them.` },
   ];
   const first = process.env.NVIDIA_MODEL?.trim() || MODELS[0];
-  const failures: unknown[] = [];
-  let won: Started | null = null;
-  try { won = await start(first, key, messages, FIRST_START_MS); } catch (e) { failures.push(e); }
-  if (!won) {
-    const f = failures[0];
-    if (f instanceof ReadingError && (f.status === 401 || f.status === 403)) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-    const tries = MODELS.filter((m) => m !== first).map((m) => start(m, key, messages, SECOND_START_MS));
-    try {
-      won = await Promise.any(tries);
-      for (const t of tries) t.then((s) => { if (s !== won) s.stop(); }, () => {});
-    } catch (e) {
-      failures.push(...(e instanceof AggregateError ? e.errors : [e]));
-      console.error("panchang reading:", failures.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : String(x))).join(" | "));
-      return failures.some((x) => x instanceof ReadingError && x.status === 429)
-        ? NextResponse.json({ error: "rate_limited" }, { status: 429 })
-        : NextResponse.json({ error: "unavailable" }, { status: 502 });
-    }
+  // The preferred model gets a head start; then the others join and the first one to start writing is used.
+  const tries: Promise<Started>[] = [start(first, key, messages, START_MS)];
+  const headStart = await Promise.race([tries[0].then(() => true, () => false), new Promise<false>((r) => setTimeout(() => r(false), HEAD_START_MS))]);
+  if (!headStart) for (const m of MODELS.filter((x) => x !== first).slice(0, 3)) tries.push(start(m, key, messages, START_MS));
+  let won: Started;
+  try {
+    won = await Promise.any(tries);
+    for (const t of tries) t.then((x) => { if (x !== won) x.stop(); }, () => {});
+  } catch (e) {
+    const failures: unknown[] = e instanceof AggregateError ? e.errors : [e];
+    console.error("panchang reading:", failures.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : String(x))).join(" | "));
+    if (failures.every((x) => x instanceof ReadingError && (x.status === 401 || x.status === 403))) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+    return failures.some((x) => x instanceof ReadingError && x.status === 429)
+      ? NextResponse.json({ error: "rate_limited" }, { status: 429 })
+      : NextResponse.json({ error: "unavailable" }, { status: 502 });
   }
 
   const w = won;
