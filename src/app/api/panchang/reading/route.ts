@@ -2,7 +2,7 @@
 //   ms = moment of birth in UTC milliseconds, lat/lon = place of birth, locale = site language.
 // The chart is recomputed here with the same engine as the page, so nothing the visitor types reaches the model
 // as free text. The reading is written by a model on NVIDIA's hosted API (OpenAI-compatible chat completions).
-// Needs NVIDIA_API_KEY; without it → 503. NVIDIA_MODEL overrides the model.
+// Needs NVIDIA_API_KEY; without it → 503. NVIDIA_MODEL names the model tried first.
 import { NextRequest, NextResponse } from "next/server";
 import { birthChart } from "@/lib/panchang/engine";
 import { GRAHA, NAKSHATRA, PAKSHA, RASHI, YOGA, tithiName } from "@/lib/panchang/names";
@@ -23,7 +23,27 @@ function allowed(ip: string): boolean {
   return true;
 }
 
-const DEFAULT_MODEL = "mistralai/mistral-large-4-1t-a52b";
+// The model named in NVIDIA_MODEL (or the first default) gets the first try. If it is slow or fails, the
+// remaining models are asked at the same time and the first usable answer wins.
+const MODELS = ["google/gemma-3-12b-it", "nvidia/nemotron-3.5-lightning-30b-a3b", "z-ai/glm-5.3-flash", "mistralai/mistral-large-4-1t-a52b"];
+const FIRST_TRY_MS = 22_000, SECOND_TRY_MS = 30_000;
+
+class ReadingError extends Error { constructor(public status: number, message: string) { super(message); } }
+
+async function ask(model: string, key: string, messages: { role: string; content: string }[], signal: AbortSignal): Promise<{ reading: string; model: string }> {
+  const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: `Bearer ${key}` },
+    body: JSON.stringify({ model, messages, max_tokens: 1500, temperature: 0.6, stream: false }),
+    signal,
+  });
+  if (!r.ok) throw new ReadingError(r.status, `${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
+  const data = (await r.json()) as { choices?: { message?: { content?: string | null } }[] };
+  // Reasoning models may wrap their notes in <think> tags; only the answer is shown.
+  const text = (data.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+  if (!text.includes("## ")) throw new ReadingError(502, `${model}: empty or unusable answer`);
+  return { reading: text, model };
+}
 
 const SYSTEM = `You write a short Jyotish (Vedic astrology) reading for a visitor of a community website for Indians in Switzerland. The birth chart below was calculated astronomically (sidereal zodiac, Lahiri ayanamsa); treat its positions as given and do not recalculate them.
 
@@ -68,32 +88,31 @@ export async function POST(req: NextRequest) {
   ].join("\n");
   const language = LOCALE_INFO[locale].english;
 
+  const messages = [
+    { role: "system", content: SYSTEM },
+    { role: "user", content: `Birth chart:\n${chart}\n\nWrite the reading in ${language}. Write Sanskrit terms the way ${language} readers usually write them.` },
+  ];
+  const first = process.env.NVIDIA_MODEL?.trim() || MODELS[0];
+  const failures: unknown[] = [];
   try {
-    const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({
-        model: process.env.NVIDIA_MODEL || DEFAULT_MODEL,
-        messages: [
-          { role: "system", content: SYSTEM },
-          { role: "user", content: `Birth chart:\n${chart}\n\nWrite the reading in ${language}. Write Sanskrit terms the way ${language} readers usually write them.` },
-        ],
-        max_tokens: 2000,
-        temperature: 0.6,
-        stream: false,
-      }),
-      signal: AbortSignal.timeout(55_000),
-    });
-    if (r.status === 401 || r.status === 403) return NextResponse.json({ error: "not_configured" }, { status: 503 });
-    if (r.status === 429) return NextResponse.json({ error: "rate_limited" }, { status: 429 });
-    if (!r.ok) { console.error("panchang reading:", r.status, (await r.text()).slice(0, 300)); return NextResponse.json({ error: "unavailable" }, { status: 502 }); }
-    const data = (await r.json()) as { model?: string; choices?: { message?: { content?: string | null } }[] };
-    // Reasoning models may wrap their notes in <think> tags; only the answer is shown.
-    const text = (data.choices?.[0]?.message?.content ?? "").replace(/<think>[\s\S]*?<\/think>/g, "").trim();
-    if (!text) return NextResponse.json({ error: "unavailable" }, { status: 502 });
-    return NextResponse.json({ reading: text, model: data.model }, { headers: { "Cache-Control": "no-store" } });
+    const out = await ask(first, key, messages, AbortSignal.timeout(FIRST_TRY_MS));
+    return NextResponse.json(out, { headers: { "Cache-Control": "no-store" } });
+  } catch (e) { failures.push(e); }
+  const first403 = failures[0] instanceof ReadingError && (failures[0].status === 401 || failures[0].status === 403);
+  if (first403) return NextResponse.json({ error: "not_configured" }, { status: 503 });
+
+  const stop = new AbortController();
+  const signal = AbortSignal.any([stop.signal, AbortSignal.timeout(SECOND_TRY_MS)]);
+  try {
+    const out = await Promise.any(MODELS.filter((m) => m !== first).map((m) => ask(m, key, messages, signal)));
+    stop.abort();
+    return NextResponse.json(out, { headers: { "Cache-Control": "no-store" } });
   } catch (e) {
-    console.error("panchang reading:", e);
-    return NextResponse.json({ error: "unavailable" }, { status: 502 });
+    failures.push(...(e instanceof AggregateError ? e.errors : [e]));
+    console.error("panchang reading:", failures.map((f) => (f instanceof Error ? `${f.name}: ${f.message}` : String(f))).join(" | "));
+    const limited = failures.some((f) => f instanceof ReadingError && f.status === 429);
+    return limited
+      ? NextResponse.json({ error: "rate_limited" }, { status: 429 })
+      : NextResponse.json({ error: "unavailable" }, { status: 502 });
   }
 }
