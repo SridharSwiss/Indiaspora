@@ -1,0 +1,820 @@
+{
+ "note": "Public-domain bhajans (poets who died centuries ago). Each item records poet and the source URL it was copied from; review:true means the text came from an OCR/unproofread page and was lightly corrected.",
+ "sources": [
+  "https://api.banidb.com/v2/shabads/2533",
+  "https://api.banidb.com/v2/shabads/2614",
+  "https://gu.wikisource.org/wiki/%E0%AA%85%E0%AA%96%E0%AA%BF%E0%AA%B2_%E0%AA%AC%E0%AB%8D%E0%AA%B0%E0%AA%B9%E0%AB%8D%E0%AA%AE%E0%AA%BE%E0%AA%82%E0%AA%A1%E0%AA%AE%E0%AA%BE%E0%AA%82_%E0%AA%8F%E0%AA%95_%E0%AA%A4%E0%AB%81%E0%AA%82_%E0%AA%B6%E0%AB%8D%E0%AA%B0%E0%AB%80_%E0%AA%B9%E0%AA%B0%E0%AA%BF",
+  "https://gu.wikisource.org/wiki/%E0%AA%9C%E0%AA%BE%E0%AA%97%E0%AA%A8%E0%AB%87_%E0%AA%9C%E0%AA%BE%E0%AA%A6%E0%AA%B5%E0%AA%BE",
+  "https://gu.wikisource.org/wiki/%E0%AA%B5%E0%AB%88%E0%AA%B7%E0%AB%8D%E0%AA%A3%E0%AA%B5%E0%AA%9C%E0%AA%A8_%E0%AA%A4%E0%AB%8B_%E0%AA%A4%E0%AB%87%E0%AA%A8%E0%AB%87_%E0%AA%B0%E0%AB%87_%E0%AA%95%E0%AA%B9%E0%AB%80%E0%AA%AF%E0%AB%87",
+  "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+  "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%95%E0%A4%AC%E0%A5%80%E0%A4%B0_%E0%A4%B5%E0%A4%9A%E0%A4%A8%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80.djvu/%E0%A5%A7%E0%A5%AF%E0%A5%AE",
+  "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%B5%E0%A4%BF%E0%A4%A8%E0%A4%AF_%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A4%BE.djvu/%E0%A5%AD%E0%A5%AF",
+  "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3_%E0%A4%97%E0%A4%BE%E0%A4%81%E0%A4%A7%E0%A5%80_%E0%A4%B5%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%AE%E0%A4%AF_Sampurna_Gandhi%2C_vol._44.pdf/%E0%A5%AA%E0%A5%AD%E0%A5%AA",
+  "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3_%E0%A4%97%E0%A4%BE%E0%A4%81%E0%A4%A7%E0%A5%80_%E0%A4%B5%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%AE%E0%A4%AF_Sampurna_Gandhi%2C_vol._44.pdf/%E0%A5%AA%E0%A5%AD%E0%A5%AB",
+  "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3_%E0%A4%97%E0%A4%BE%E0%A4%81%E0%A4%A7%E0%A5%80_%E0%A4%B5%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%AE%E0%A4%AF_Sampurna_Gandhi%2C_vol._44.pdf/%E0%A5%AA%E0%A5%AD%E0%A5%AC",
+  "https://kn.wikisource.org/wiki/%E0%B2%86%E0%B2%A1%E0%B2%BF%E0%B2%B8%E0%B2%BF%E0%B2%A6%E0%B2%B3%E0%B3%86%E0%B2%B6%E0%B3%8B%E0%B2%A6%E0%B2%BE_%E0%B2%9C%E0%B2%97%E0%B2%A6%E0%B3%8B%E0%B2%A6%E0%B3%8D%E0%B2%A7%E0%B2%BE%E0%B2%B0%E0%B2%A8",
+  "https://kn.wikisource.org/wiki/%E0%B2%AD%E0%B2%BE%E0%B2%97%E0%B3%8D%E0%B2%AF%E0%B2%A6_%E0%B2%B2%E0%B2%95%E0%B3%8D%E0%B2%B7%E0%B3%8D%E0%B2%AE%E0%B3%80_%E0%B2%AC%E0%B2%BE%E0%B2%B0%E0%B2%AE%E0%B3%8D%E0%B2%AE",
+  "https://mr.wikisource.org/wiki/%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE/%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A5%A7_%E0%A4%A4%E0%A5%87_%E0%A5%A9%E0%A5%A6%E0%A5%A6",
+  "https://te.wikisource.org/wiki/%E0%B0%8E%E0%B0%82%E0%B0%A6%E0%B0%B0%E0%B1%8B_%E0%B0%AE%E0%B0%B9%E0%B0%BE%E0%B0%A8%E0%B1%81%E0%B0%AD%E0%B0%BE%E0%B0%B5%E0%B1%81_%E0%B0%B2%E0%B0%82%E0%B0%A6%E0%B0%B0%E0%B0%BF%E0%B0%95%E0%B0%BF_%E0%B0%B5%E0%B0%82%E0%B0%A6%E0%B0%A8%E0%B0%AE%E0%B1%81"
+ ],
+ "items": [
+  {
+   "id": "bhajan-payoji-maine-ram-ratan-dhan-payo",
+   "title": "Payoji Maine Ram Ratan Dhan Payo",
+   "titleDeva": "पायो जी मैंने राम रतन धन पायो",
+   "deity": "krishna",
+   "poet": "Meerabai (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Meera rejoices that her Guru has given her the priceless 'jewel' of God's Name: a treasure that is never spent, cannot be stolen and grows every day. It is one of the most loved bhajans in North India, sung at satsangs and in temple kirtan.",
+   "sections": [
+    {
+     "d": [
+      "पायो जी मैंने राम रतन धन पायो ॥ टेक ॥",
+      "वस्तु अमोलिक दी मेरे सतगुरु,\nकिरपा करि अपनायो ॥ १ ॥",
+      "जनम जनम की पूँजी पाई,\nजग में सभी खोवायो ॥ २ ॥",
+      "खरच न खूटै, चोर न लूटै,\nदिन दिन बढ़त सवायो ॥ ३ ॥",
+      "सत की नाव खेवटिया सतगुरु,\nभव सागर तरि आयो ॥ ४ ॥",
+      "मीरा के प्रभु गिरिधर नागर,\nहरखि हरखि जस गायो ॥ ५ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-mere-to-giridhar-gopal",
+   "title": "Mere To Giridhar Gopal, Dusra Na Koi",
+   "titleDeva": "मेरे तो गिरधर गोपाल, दूसरा न कोई",
+   "deity": "krishna",
+   "poet": "Meerabai (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3_%E0%A4%97%E0%A4%BE%E0%A4%81%E0%A4%A7%E0%A5%80_%E0%A4%B5%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%AE%E0%A4%AF_Sampurna_Gandhi%2C_vol._44.pdf/%E0%A5%AA%E0%A5%AD%E0%A5%AA",
+   "review": true,
+   "about": "Meera declares that Krishna, the lifter of Govardhan, is her only one: she has left family and worldly honour for the company of saints and drank the poison sent by the Rana as nectar. Gandhi included it in his ashram prayer book; it is sung at Janmashtami and in everyday bhajan sessions.",
+   "sections": [
+    {
+     "d": [
+      "मेरे तो गिरधर गोपाल, दूसरा न कोई ।\nदूसरा न कोई साधो सकल लोक जोई ॥ ध्रु० ॥",
+      "भाई छोड़ा, बंधु छोड़ा, छोड़या सगा सोई ।\nसाधु संग बैठ बैठ लोक-लाज खोई ॥ १ ॥",
+      "भगत देख राजी हुई, जगत देख रोई,\nअसुवन जल सींच सींच प्रेम बेलि बोई ॥ २ ॥",
+      "दधिमथ घृत काढ़ि लियो, डार दई छोई ।\nराणा विषको प्यालो भेज्यो, पीय मगन होई ॥ ३ ॥",
+      "अब तो बात फैल पड़ी, जाणे सब कोई ।\nमीरां एम लगण लागी, होनी होय सो होई ॥ ४ ॥"
+     ]
+    }
+   ],
+   "note": "Text from Gandhi's Ashram Bhajanavali as printed in Sampurna Gandhi Vangmaya vol. 44 (appendix); the Wikisource page is not yet proofread."
+  },
+  {
+   "id": "bhajan-hari-tum-haro-jan-ki-bhir",
+   "title": "Hari Tum Haro Jan Ki Bhir",
+   "titleDeva": "हरि ! तुम हरो जनकी भीर",
+   "deity": "vishnu",
+   "poet": "Meerabai (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3_%E0%A4%97%E0%A4%BE%E0%A4%81%E0%A4%A7%E0%A5%80_%E0%A4%B5%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%AE%E0%A4%AF_Sampurna_Gandhi%2C_vol._44.pdf/%E0%A5%AA%E0%A5%AD%E0%A5%AB",
+   "review": true,
+   "about": "A prayer asking Hari to remove the sorrow of his devotees, recalling how he saved Draupadi's honour and took the man-lion form to protect Prahlad. It was one of Gandhi's favourite bhajans and is often sung at prayer meetings.",
+   "sections": [
+    {
+     "d": [
+      "हरि ! तुम हरो जनकी भीर ॥ टेक ॥",
+      "द्रौपदीकी लाज राखी,\nतुम बढ़ायो चीर ॥ १ ॥",
+      "भक्त कारन रूप नरहरि\nधर्यो आप शरीर ॥ २ ॥",
+      "हरिनकश्यप मार लीन्हो\nधर्यो नाहिन धीर ॥ ३ ॥",
+      "बूड़ते गजराज राख्यो,\nकियो बाहर नीर ॥ ४ ॥",
+      "दासि मीरां लाल गिरधर,\nदुख जहाँ तहाँ पीर ॥ ५ ॥"
+     ]
+    }
+   ],
+   "note": "Text from Gandhi's Ashram Bhajanavali as printed in Sampurna Gandhi Vangmaya vol. 44 (appendix); the Wikisource page is not yet proofread. Spans pages 475-476."
+  },
+  {
+   "id": "bhajan-mai-maine-govind-lino-mol",
+   "title": "Mai Maine Govind Lino Mol",
+   "titleDeva": "माई मैंने गोविन्द लीनो मोल",
+   "deity": "krishna",
+   "poet": "Meerabai (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3_%E0%A4%97%E0%A4%BE%E0%A4%81%E0%A4%A7%E0%A5%80_%E0%A4%B5%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%AE%E0%A4%AF_Sampurna_Gandhi%2C_vol._44.pdf/%E0%A5%AA%E0%A5%AD%E0%A5%AB",
+   "review": true,
+   "about": "Meera says she has 'bought' Govinda for herself: some call the price cheap, some dear, but she weighed it on the scales and paid it. A playful, joyful pada sung in Krishna bhajan sessions.",
+   "sections": [
+    {
+     "d": [
+      "माई मैंने गोविन्द लीनो मोल गोविन्द लीनो मोल ॥ ध्रु० ॥",
+      "कोई कहे सस्ता, कोई कहे महेंगा, लीनो तराजू तोल ॥ १ ॥",
+      "कोई कहे घरमें कोई कहे बनमें, राधाके संग खिलोल ॥ २ ॥",
+      "मीरांके प्रभु गिरधर नागर, आवत प्रेमके डोल ॥ ३ ॥"
+     ]
+    }
+   ],
+   "note": "Text from Gandhi's Ashram Bhajanavali as printed in Sampurna Gandhi Vangmaya vol. 44 (appendix); the Wikisource page is not yet proofread."
+  },
+  {
+   "id": "bhajan-jogi-mat-ja",
+   "title": "Jogi Mat Ja, Mat Ja",
+   "titleDeva": "जोगी मत जा, मत जा, मत जा",
+   "deity": "krishna",
+   "poet": "Meerabai (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Meera begs the yogi (Krishna) not to leave her: she would build her own funeral pyre of sandal and ask him to smear its ashes on himself, so that her light may merge with his. A song of intense longing in separation (viraha).",
+   "sections": [
+    {
+     "d": [
+      "जोगी मत जा, मत जा, मत जा,\nपाँइ परूँ मैं तेरी ॥ टेक ॥",
+      "प्रेम भक्ति को पैण्ड़ो न्यारो,\nहम को गैल लगा जा ॥ १ ॥",
+      "अगर चन्दन की चिता रचाऊँ,\nअपणे हाथ जला जा ॥ २ ॥",
+      "जल बल भई भस्म की ढेरी,\nअपणे अंग लगा जा ॥ ३ ॥",
+      "मीरा के प्रभु गिरधर नागर,\nज्योत में ज्योत मिला जा ॥ ४ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-phagun-ke-din-char",
+   "title": "Phagun Ke Din Char Re",
+   "titleDeva": "फागुन के दिन चार रे",
+   "deity": "krishna",
+   "poet": "Meerabai (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "A spiritual Holi song: the 'colours' are virtue and contentment, the syringe is love, and the music is the unstruck inner sound. Sung around Holi and in spring satsangs.",
+   "sections": [
+    {
+     "d": [
+      "फागुन के दिन चार रे,\nहोरी खेल मना रे ॥ टेक ॥",
+      "बिन करताल पखावज बाजै,\nअणहद की झणकार रे ॥ १ ॥",
+      "बिन सुर राग छतीसूँ गावै,\nरोम रोम रंग सार रे ॥ २ ॥",
+      "सील सन्तोख का केसर घोला,\nप्रेम प्रीति पिचकार रे ॥ ३ ॥",
+      "उड़त गुलाल लाल भयो अम्बर,\nबरसत रंग अपार रे ॥ ४ ॥",
+      "घट के पट सब खोल दिये हैं,\nलोक लाज सब डार रे ॥ ५ ॥",
+      "होरी खेलि पीव घर आये,\nसोइ प्यारी प्रिय प्यार रे ॥ ६ ॥",
+      "मीरा के प्रभु गिरिधर नागर,\nचरण कँवल बलिहारि रे ॥ ७ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-tum-palak-ughado-dinanath",
+   "title": "Tum Palak Ughado Dinanath",
+   "titleDeva": "तुम पलक उघारो दीनानाथ",
+   "deity": "krishna",
+   "poet": "Meerabai (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Meera asks the Lord of the humble to open his eyes and look at her, who has stood waiting so long, sleepless and wasting away; she ends by recalling that her guru Raidas showed her the way and her light merged in his.",
+   "sections": [
+    {
+     "d": [
+      "तुम पलक उघारो दीनानाथ ।\nमैं हाजिर नाज़िर कब की खड़ी ॥ टेक ॥",
+      "साहू थे दुस्मन होइ लागे,\nमैं सब को लगूँ कड़ी ॥ १ ॥",
+      "दिन नहिं चैन रात नहिं निदरा,\nसूखूँ खड़ी खड़ी ॥ २ ॥",
+      "कहा बोझ मीरा में कहिए,\nसौ पर एक घड़ी ॥ ३ ॥",
+      "गुरु रैदास मिले मोहिं पूरे,\nधुर से कमल भिड़ी ॥ ४ ॥",
+      "सतगुरु सैन दई जब आके,\nजोत में जोत मिली ॥ ५ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-mhane-chakar-rakho-ji",
+   "title": "Mhane Chakar Rakho Ji",
+   "titleDeva": "म्होंने चाकर राखो जी",
+   "deity": "krishna",
+   "poet": "Meerabai (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%A3_%E0%A4%97%E0%A4%BE%E0%A4%81%E0%A4%A7%E0%A5%80_%E0%A4%B5%E0%A4%BE%E0%A4%82%E0%A4%97%E0%A5%8D%E0%A4%AE%E0%A4%AF_Sampurna_Gandhi%2C_vol._44.pdf/%E0%A5%AA%E0%A5%AD%E0%A5%AC",
+   "review": true,
+   "about": "Meera asks Krishna to keep her as his servant: her wages would be his darshan, her pocket-money remembering him, and her estate devotion. She pictures him in peacock crown and yellow silk grazing cows in Vrindavan. From Gandhi's ashram bhajan book.",
+   "sections": [
+    {
+     "d": [
+      "म्होंने चाकर राखो जी !\nगिरिधारी लला ! चाकर राखो जी ॥ टेक ॥",
+      "चाकर रहयूँ, बाग लगा, नित उठ दरसन पासूं ।\nवृन्दावनकी कुंज गलिनमें, गोविन्द-लीला गायूँ ॥ १ ॥",
+      "चाकरीमें दरसन पाऊँ, सुमिरन पाऊँ खरची ।\nभाव-भगति जागीरी पाऊँ, तीनों बात सरसी ॥ २ ॥",
+      "मोर मुकट, पीताम्बर सोहे, गल बैजंती माला ।\nवृन्दावनमें धेनु चरावे, मोहन मुरलीवाला ॥ ३ ॥",
+      "ऊँचे ऊँचे महल बनाऊँ, बिच बिच राखूं बारी ।\nसाँवरिया दरसन पाऊँ, पहिर कुसुम्बी सारी ॥ ४ ॥",
+      "जोगी आया जोग करनकूं, तप करने संन्यासी ।\nहरी भजन साधू आये, वृन्दावनके वासी ॥ ५ ॥",
+      "मीरांके प्रभु गहिर गंभीरा, हृदे रहो जी धीरा ।\nआधी रात प्रभु दरसन दीन्हों, जमुनाजीके तीरा ॥ ६ ॥"
+     ]
+    }
+   ],
+   "note": "Text from Gandhi's Ashram Bhajanavali as printed in Sampurna Gandhi Vangmaya vol. 44 (appendix); the Wikisource page is not yet proofread."
+  },
+  {
+   "id": "bhajan-ab-main-nachyo-bahut-gopal",
+   "title": "Ab Main Nachyo Bahut Gopal",
+   "titleDeva": "अब मैं नाच्यौं बहुत गुपाल",
+   "deity": "krishna",
+   "poet": "Surdas (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Surdas confesses to Krishna that he has 'danced' long enough on the stage of the world, dressed in lust and anger, with delusion for ankle-bells and craving beating the drum; he asks Nandlal to remove his ignorance. A classic prayer of repentance.",
+   "sections": [
+    {
+     "d": [
+      "अब मैं नाच्यौं बहुत गुपाल ॥ टेक ॥",
+      "काम क्रोध को पहिरि चोलना,\nकण्ठ विषय की माल ।\nमहामोह के नूपुर बाजत,\nनिन्दा शब्द रसाल ॥ १ ॥",
+      "भरम भर्यो मन भयो पखावज,\nचलत कुसंगत चाल ।\nतृस्ना नाद करत घट भीतर,\nनाना विधि दे ताल ॥ २ ॥",
+      "माया को कटि फेंटा बाँध्यो,\nलोभ तिलक दै भाल ॥ ३ ॥",
+      "कोटि कला काँछि देखराई,\nजल थल सुधि नहिं काल ।\nसूरदास की सबै अविद्या,\nदूर करो नंदलाल ॥ ४ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-mero-man-anat-kahan-sukh-pave",
+   "title": "Mero Man Anat Kahan Sukh Pave",
+   "titleDeva": "मेरो मन अनत कहाँ सुख पावै",
+   "deity": "krishna",
+   "poet": "Surdas (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Like a bird on a ship at sea that flies off but always returns to the mast, the poet's mind can find rest nowhere but in the lotus-eyed Lord. Why drink from a muddy well beside the Ganga, or milk a goat when you have the wish-fulfilling cow?",
+   "sections": [
+    {
+     "d": [
+      "मेरो मन अनत कहाँ सुख पावै ॥ टेक ॥",
+      "जैसे उड़ि जहाज को पंच्छी,\nफिरि जहाज पर आवै ॥ १ ॥",
+      "कमलनैन को छाँड़ि महातम,\nऔर देव को ध्यावै ॥ २ ॥",
+      "परम-गंग को छाँड़ि पियासो,\nदुरमति कूप खनावै ॥ ३ ॥",
+      "जिहि मधुकर अम्बुज-रस चाख्यौ,\nक्यों करील फल भावै ॥ ४ ॥",
+      "सूरदास प्रभु कामधेनु तजि,\nछेरी कौन दुहावै ॥ ५ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-sune-ri-maine-nirbal-ke-bal-ram",
+   "title": "Suna Re Maine Nirbal Ke Bal Ram",
+   "titleDeva": "सुना रे मैंने निर्बल के बल राम",
+   "deity": "vishnu",
+   "poet": "Surdas (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "'I have heard that Rama is the strength of the weak': as long as the elephant Gajendra trusted his own strength he could not escape, but the moment he called out, the Lord came before he had finished the Name. Sung as a song of surrender and trust.",
+   "sections": [
+    {
+     "d": [
+      "सुना रे मैंने निर्बल के बल राम ॥ टेक ॥",
+      "पिछली साख भरूँ सन्तन की,\nअड़े सँवारे काम ॥ १ ॥",
+      "जब लगि गज बल अपनो बरत्यो,\nनेकु सर्यो नहिं काम ।\nनिरबल ह्वै बल राम पुकार्यो,\nआए आधे नाम ॥ २ ॥",
+      "अपबल, तपबल और बाहुबल,\nचौथो है बल दाम ।\nसूर किसोर-कृपा तें सब बल,\nहारे को हरिनाम ॥ ३ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-kijai-prabhu-apne-birad-ki-laj",
+   "title": "Kijai Prabhu Apne Birad Ki Laj",
+   "titleDeva": "कीजै प्रभु अपने बिरद की लाज",
+   "deity": "krishna",
+   "poet": "Surdas (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Surdas reminds the Lord of his reputation as the saviour of sinners: he himself is bound by wealth and family and has never served God, yet he asks to be carried across, since the Lord has always been the friend of the poor.",
+   "sections": [
+    {
+     "d": [
+      "कीजै प्रभु अपने बिरद की लाज ॥ टेक ॥",
+      "महा-पतित कबहूँ नहिं आयौ,\nनैकु तिहारे काज ॥ १ ॥",
+      "माया सबल धाम धन बनिता,\nबाँध्यो हौं इहि साज ॥ २ ॥",
+      "देखत सुनत सबै जानत हौं,\nतऊ न आयौ बाज ॥ ३ ॥",
+      "कहियत पतित बहुत तुम तारे,\nस्रवननि सुनी अवाज ॥ ४ ॥",
+      "दइ न जात केवट-उतराई,\nचाहत चढ्यौ जहाज ॥ ५ ॥",
+      "नई न करन कहत प्रभु तुम हौ,\nसदा गरीब निवाज ॥ ६ ॥",
+      "लीजै पार उतारि सूर कौं\nमहाराज ब्रजराज ॥ ७ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-moko-kahan-dhundhe-re-bande",
+   "title": "Moko Kahan Dhundhe Re Bande",
+   "titleDeva": "मोको कहाँ ढूँढ़ो बंदे",
+   "deity": "nirguna",
+   "poet": "Kabir (15th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%95%E0%A4%AC%E0%A5%80%E0%A4%B0_%E0%A4%B5%E0%A4%9A%E0%A4%A8%E0%A4%BE%E0%A4%B5%E0%A4%B2%E0%A5%80.djvu/%E0%A5%A7%E0%A5%AF%E0%A5%AE",
+   "review": false,
+   "about": "God speaks: 'Where are you searching for me? I am right beside you' - not in temple or mosque, Kaaba or Kailash, rituals or renunciation, but in the breath within every breath. One of Kabir's best-known songs, sung across faiths.",
+   "sections": [
+    {
+     "d": [
+      "मोको कहाँ ढूँढ़ो बंदे मैं तो तेरे पास में।",
+      "ना मैं बकरी ना मैं भेड़ी ना मैं छुरी गँड़ास में।\nनहीं खाल में नहीं पोंछ में ना हड्डी ना मास में॥",
+      "ना मैं देवल ना मैं मसजिद ना काबे कैलास में॥\nना तो कौनो क्रिया कर्म में नहीं जोग वैराग में।",
+      "खोजी होय तुरतै मिलिहौं पल भर की तलास में॥\nमैं तो रहौं सहर के बाहर मेरी पुरी मवास में।",
+      "कहें कबीर सुनो भाई साधो सब साँसों की साँस में॥"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bhajan-jhini-jhini-bini-chadariya",
+   "title": "Jhini Jhini Bini Chadariya",
+   "titleDeva": "झीनी झीनी बीनी चदरिया",
+   "deity": "nirguna",
+   "poet": "Kabir (15th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Kabir, the weaver, describes the human body as a finely woven shawl made of the subtle channels, the five elements and three qualities. Gods and sages wore it and soiled it, but Kabir wore it with care and returned it to the Weaver just as he received it.",
+   "sections": [
+    {
+     "d": [
+      "झीनी झीनी बीनी चदरिया ॥ टेक ॥",
+      "काहे कै ताना काहे कै भरनी,\nकौन तार से बीनी चदरिया ॥ १ ॥",
+      "इडा पिंगला ताना भरनी,\nसुखमन तार से बीनी चदरिया ॥ २ ॥",
+      "आठ कँवल दल चरखा डोलै,\nपाँच तत्व गुन तीनी चदरिया ॥ ३ ॥",
+      "साँइ को सियत मास दस लागे,\nठोंक ठोंक कै बीनी चदरिया ॥ ४ ॥",
+      "सो चादर सुर नर मुनि ओढ़ी,\nओढ़ि के मैली कीनी चदरिया ॥ ५ ॥",
+      "दास कबीर जतन करि ओढ़ी,\nज्यों की त्यों धर दीनी चदरिया ॥ ६ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-man-lago-yaar-fakiri-mein",
+   "title": "Man Lago Yaar Fakiri Mein",
+   "titleDeva": "मन लागो यार फकीरी में",
+   "deity": "nirguna",
+   "poet": "Kabir (15th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Kabir praises the free life of the fakir: the joy found in singing God's name is not found in riches, and the body will turn to dust anyway, so why be proud? The Lord is met through patience and contentment.",
+   "sections": [
+    {
+     "d": [
+      "मन लागो यार फकीरी में ॥ टेक ॥",
+      "जो सुख पावो राम भजन में,\nसो सुख नाहिं अमीरी में ॥ १ ॥",
+      "भला बुरा सब को सुनि लीजै,\nकरि गुजरान गरीबी में ॥ २ ॥",
+      "प्रेमनगर में रहनि हमारी,\nभलि बनि आई सबूरी में ॥ ३ ॥",
+      "हाथ में कूँडी, बगल में सोंटा,\nचारों दिसा जगीरी में ॥ ४ ॥",
+      "आखिर यह तन खाक मिलेगा,\nकहा फिरत मगरूरी में ॥ ५ ॥",
+      "कहत कबीर सुनो भाई साधो,\nसाहब मिलै सबूरी में ॥ ६ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-bahuri-nahin-aavna-ya-des",
+   "title": "Bahuri Nahin Aavna Ya Des",
+   "titleDeva": "बहुरि नहिं आवना या देस",
+   "deity": "nirguna",
+   "poet": "Kabir (15th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Those who have left this world never come back or send word - gods, sages, kings and beggars alike wander from birth to birth. Kabir says there is no end to it without the true Guru's teaching.",
+   "sections": [
+    {
+     "d": [
+      "बहुरि नहिं आवना या देस ॥ टेक ॥",
+      "जो जो गए बहुरि नहिं आए,\nपठवत नाहि सँदेस ॥ १ ॥",
+      "सुर नर मुनि अरु पीर औलिया,\nदेवी देव गनेस ॥ २ ॥",
+      "धरि धरि जनम सबै भरमे हैं\nब्रह्मा विष्णु महेस ॥ ३ ॥",
+      "जोगी जङ्गम औ संन्यासी,\nदीगम्बर दरवेस ॥ ४ ॥",
+      "चुण्डित, मुण्डित पण्डित लोई,\nसरग रसातल सेस ॥ ५ ॥",
+      "ज्ञानी, गुनी, चतुर अरु कविता,\nराजा रंक नरेस ॥ ६ ॥",
+      "कोइ राम कोइ रहिम बखानै,\nकोइ कहै आदेस ॥ ७ ॥",
+      "नाना भेष बनाय सबै मिलि,\nढूँढ़ि फिरे चहुँ देस ॥ ८ ॥",
+      "कहै कबीर अन्त ना पैहो,\nबिन सतगुरु उपदेस ॥ ९ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-re-dil-gafil-gaflat-mat-kar",
+   "title": "Re Dil Gafil Gaflat Mat Kar",
+   "titleDeva": "रे दिल गाफिल गफलत मत कर",
+   "deity": "nirguna",
+   "poet": "Kabir (15th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "A wake-up call to the careless heart: death will come one day; you came to trade in this world and lost even your capital. At the end no one will help you - you reap what you have done.",
+   "sections": [
+    {
+     "d": [
+      "रे दिल गाफिल गफलत मत कर\nएक दिना जम आवेगा ॥ टेक ॥",
+      "सौदा करने या जग आया,\nपूँजी लाया, मूल गँवाया,\nप्रेमनगर का अन्त न पाया,\nज्यों आया त्यों जावेगा ॥ १ ॥",
+      "सुन मेरे साजन, सुन मेरे मीता,\nया जीवन में क्या क्या कीता,\nसिर पाहन का बोझा लीता,\nआगे कौन छुड़ावेगा ॥ २ ॥",
+      "परलि पार तेरा मीता खड़िया,\nउस मिलने का ध्यान न धरिया,\nटूटी नाव ऊपर जा बैठा,\nगाफिल गोता खावेगा ॥ ३ ॥",
+      "दास कबीर कहै समुझाई,\nअन्त समय तेरा कौन सहाई,\nचला अकेला संग न कोई,\nकीया अपना पावेगा ॥ ४ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-haman-hai-ishq-mastana",
+   "title": "Haman Hai Ishq Mastana",
+   "titleDeva": "हमन हैं इश्क मस्ताना",
+   "deity": "nirguna",
+   "poet": "Kabir (15th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Kabir, drunk on divine love, needs no worldly cleverness: his Beloved is within him, so why wait or grieve? A Hindustani song in Sufi style, often sung in qawwali and nirgun bhajan gatherings.",
+   "sections": [
+    {
+     "d": [
+      "हमन हैं इश्क मस्ताना,\nहमन को होशियारी क्या ।\nरहै आज़ाद या जग में,\nहमन दुनिया से यारी क्या ॥ टेक ॥",
+      "जो बिछुड़े हैं पियारे से,\nभटकते दर ब दर फिरते ।\nहमारा यार है हम में,\nहमन को इन्तज़ारी क्या ॥ १ ॥",
+      "खलक सब नाम अपने को,\nबहुत कर सर पटकता है ।\nहमन हरिनाम राँचा है,\nहमन दुनिया से यारी क्या ॥ २ ॥",
+      "न पल बिछुड़े पिया हम से,\nन हम बिछुड़ें पियारे से ।\nउन्हीं से नेह लागा है,\nहमन को बेकरारी क्या ॥ ३ ॥",
+      "कबीरा इश्क का माता,\nदुई को दूर कर दिल से ।\nजो चलना राह नाज़ुक है,\nहमन सर बोझ भारी क्या ॥ ४ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-guru-bin-kaun-batave-baat",
+   "title": "Guru Bin Kaun Batave Baat",
+   "titleDeva": "गुरु बिन कौन बतावै बाट",
+   "deity": "nirguna",
+   "poet": "Kabir (15th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Without the Guru, who will show the way across the fearful river of life, with its hills of delusion, mountains of lust and anger, rain of pride and storm of illusion? Sung on Guru Purnima and in satsangs.",
+   "sections": [
+    {
+     "d": [
+      "गुरु बिन कौन बतावै बाट\nबड़ा विकट यमघाट ॥ टेक ॥",
+      "भ्रान्ति पहाड़ी नदिया बीच\nअहंकार की लाट ॥ १ ॥",
+      "काम क्रोध दो पर्वत ठाड़े\nलोभ चोर संघात ॥ २ ॥",
+      "मद मत्सर का मेंह बरसता\nमाया पौन बह डाट ॥ ३ ॥",
+      "कहत कबीर सुनो भई साधो\nकस तरना यह घाट ॥ ४ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-aisi-aarti-tribhuvan-tare",
+   "title": "Aisi Aarti Tribhuvan Tare (Kabir's Aarti)",
+   "titleDeva": "ऐसी आरति त्रिभुवन तारै",
+   "deity": "nirguna",
+   "poet": "Kabir (15th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Kabir's inner aarti to the formless Niranjana: body, mind and head are the offering, knowledge is the lamp and the inner sound is the bell. Sung in Kabirpanthi and nirgun satsangs in place of a lamp-waving aarti.",
+   "sections": [
+    {
+     "d": [
+      "ऐसी आरति त्रिभुवन तारै\nतेजपुंज तहँ प्रान उतारै ॥ १ ॥",
+      "पाती पंच पुहुप करि पूजा\nदेव निरंजन और न दूजा ॥ २ ॥",
+      "तन मन सीस समरपन कीन्हा\nप्रगट ज्योति तहँ आतमलीना ॥ ३ ॥",
+      "दीपक ज्ञान सबद धुनि घंटा\nपरम पुरिख तहँ देव अनंता ॥ ४ ॥",
+      "परम प्रकाश सकल उजियारा\nकहै कबीर मैं दास तुम्हारा ॥ ५ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-prabhu-ji-tum-chandan-ham-pani",
+   "title": "Prabhuji Tum Chandan Ham Pani (Ab Kaise Chhute Naam Rat Lagi)",
+   "titleDeva": "अब कैसे छूटे नाम रट लागी",
+   "deity": "nirguna",
+   "poet": "Ravidas / Raidas (15th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Once the habit of repeating God's name has taken hold, how can it be dropped? Raidas describes the bond with a series of images: You are sandal, I am water; You are the cloud, I the peacock; You the lamp, I the wick; You the pearl, I the thread. It is also in the Guru Granth Sahib.",
+   "sections": [
+    {
+     "d": [
+      "अब कैसे छूटे नाम रट लागी ॥ टेक ॥",
+      "प्रभुजी तुम चन्दन, हम पानी\nजाके अंग अंग बास समानी ॥ १ ॥",
+      "प्रभुजी तुम घन, हम बन मोरा\nजैसे चितवत चन्द चकोरा ॥ २ ॥",
+      "प्रभुजी तुम दीपक, हम बाती\nजाकी जोति बरै दिन राती ॥ ३ ॥",
+      "प्रभुजी तुम मोती, हम धागा\nजैसे सोनहिं मिलत सुहागा ॥ ४ ॥",
+      "प्रभुजी तुम स्वामी, हम दासा,\nऐसी भगति करै रैदासा ॥ ५ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-shri-ramchandra-kripalu-bhajman",
+   "title": "Shri Ramchandra Kripalu Bhajman",
+   "titleDeva": "श्रीरामचन्द्र कृपालु भजु मन",
+   "deity": "rama",
+   "poet": "Tulsidas (16th c.) - Vinaya Patrika",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A0%3A%E0%A4%B5%E0%A4%BF%E0%A4%A8%E0%A4%AF_%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A4%BE.djvu/%E0%A5%AD%E0%A5%AF",
+   "review": true,
+   "about": "A Sanskrit-rich hymn from Tulsidas's Vinaya Patrika urging the mind to worship merciful Rama, lotus-eyed, dark as a rain cloud, slayer of demons and joy of Kosala. It is sung as an aarti and at the close of Ramayana recitations and Ram Navami.",
+   "sections": [
+    {
+     "d": [
+      "श्रीरामचन्द्र कृपालु भजु मन हरण भवभय दारुणं।\nनवकंज-लोचन, कंज-मुख, कर-कंज, पद कंजारुणं ॥१॥",
+      "कंदर्प अगणित अमित छवि, नवनील नीरद सुंदरं।\nपट पीत मानहु तड़ित रुचि शुचि नौमि जनक सुतावरं ॥२॥",
+      "भजु दीनबंधु दिनेश दानव-दैत्यवंश-निकंदनं ।\nरघुनंद आनंदकंद कोसलचंद दशरथ नंदनं ॥३॥",
+      "सिर मुकुट कुंडल तिलक चारु उदार अंग विभूषणं ।\nआजानुभुज शर-चाप-धर, संग्राम-जित-खरदूषणं ॥४॥",
+      "इति वदति तुलसीदास शंकर-शेष-मुनि-मन-रंजनं ।\nमम हृदय कंज निवास कुरु, कामादि खल-दल-गंजनं ॥५॥"
+     ]
+    }
+   ],
+   "note": "Text from Vinaya Patrika (Gita Press edition) as transcribed on Hindi Wikisource (page not yet proofread); obvious OCR slips corrected."
+  },
+  {
+   "id": "bhajan-jake-priya-na-ram-vaidehi",
+   "title": "Jake Priya Na Ram Vaidehi",
+   "titleDeva": "जाके प्रिय न राम-वैदेही",
+   "deity": "rama",
+   "poet": "Tulsidas (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Tulsidas's famous reply (traditionally to Meerabai) on putting God first: leave anyone who does not love Rama and Sita, however dear - as Prahlad left his father, Vibhishana his brother and Bharata his mother - for all relationships are worthwhile only through love of Rama.",
+   "sections": [
+    {
+     "d": [
+      "जाके प्रिय न राम-वैदेही ॥ टेक ॥",
+      "तजिये ताहि कोटि बैरि सम\nजद्यपि परम सनेही ॥ १ ॥",
+      "तजेउ पिता प्रह्लाद, विभीषन\nबन्धु, भरत महतारी ।\nबलि गुरु तजेउ नाह ब्रज बनितन्ह\nभे जग-मंगलकारी ॥ २ ॥",
+      "नातो नेह राम के मनियत,\nसुहृद सुसेव्य तहाँ लौं ।\nअंजन कहा आँखि जेहि फूटइ,\nबहुतक कहउँ कहाँ लौं ॥ ३ ॥",
+      "तुलसी सोइ आपनो सकल विधि,\nपूज्य प्रान ते प्यारो ।\nजासों होइ सनेह राम सों\nएतो मतो हमारो ॥ ४ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-mamta-tu-na-gayi-mere-man-te",
+   "title": "Mamta Tu Na Gayi Mere Man Te",
+   "titleDeva": "ममता तूं न गई मेरे मन तें",
+   "deity": "rama",
+   "poet": "Tulsidas (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Old age has come - grey hair, trembling hands, failing eyes and ears, lost teeth - yet attachment has not left the mind, like the dark mark that never leaves the moon. A sobering bhajan on detachment.",
+   "sections": [
+    {
+     "d": [
+      "ममता तूं न गई मेरे मन तें ॥ टेक ॥",
+      "पाके केस जनमके साथी,\nलाज गई लोकन ते ॥ १ ॥",
+      "तन थाके, कर कम्पन लागे,\nज्योति गई नयनन तें ॥ २ ॥",
+      "सरवन वचन न सुनत काहु के,\nबल गये सब इन्द्रिन तें ॥ ३ ॥",
+      "टूटे दसन वचन नहिं आवत,\nसोभा गई मुखन तें ॥ ४ ॥",
+      "कफ पित बात कण्ठ पर बैठे,\nसुतहि बुलावत कर तें ॥ ५ ॥",
+      "भाइ बन्धु सब परम पियारे,\nनारि निकारत घर तें ॥ ६ ॥",
+      "जैसे शशिमण्डल बिच स्याही,\nछुटै न कोटि जतन तें ॥ ७ ॥",
+      "तुलसिदास बलि जाउँ चरन तें,\nलोभ पराए धन तें ॥ ८ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-kahe-na-rasna-ramahin-gavahi",
+   "title": "Kahe Na Rasna Ramahin Gavahi",
+   "titleDeva": "काहे न रसना रामहिं गावहि",
+   "deity": "rama",
+   "poet": "Tulsidas (16th c.)",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "Tulsidas scolds his own tongue: why waste yourself on gossip when you live in the beautiful temple of the human mouth? String a garland of good thoughts and offer it to King Rama, and you will cross the ocean of birth.",
+   "sections": [
+    {
+     "d": [
+      "काहे न रसना रामहिं गावहि ॥ टेक ॥",
+      "निस दिन पर अपवाद वृथा कृत,\nरटि रटि राग बढ़ावहि ॥ १ ॥",
+      "नर मुख सुन्दर मन्दिर पावन,\nबसि जनि ताहि लजावहि ।\nससि समीप रहि त्यागि सुधा कत,\nरविकर जल कहँ धावहि ॥ २ ॥",
+      "काम कथा कलि कैरव चन्दिनि,\nसुनत स्रवन दे भावहि ।\nतिन्हहिं हटकि, भजि हरि कल कीरति,\nकरन कलंक नसावहि ॥ ३ ॥",
+      "जातरूप मति, युक्ति रुचिर मनि,\nरचि रचि हार बनावहि ।\nसरन सुखद, रविकुल-सरोज रबि,\nराम नृपहिं पहिरावहि ॥ ४ ॥",
+      "बाद विवाद स्वाद तजि, भजि हरि,\nसरस चरित चित लावहि ।\nतुलसिदास भव तरहि, तिहुँ पुर,\nतू पुनीत जस पावहि ॥ ५ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-keshav-kahi-na-jaye-ka-kahiye",
+   "title": "Keshav Kahi Na Jaye Ka Kahiye",
+   "titleDeva": "केशव कहि न जाय का कहिए",
+   "deity": "vishnu",
+   "poet": "Tulsidas (16th c.) - Vinaya Patrika",
+   "source": "https://hi.wikisource.org/wiki/%E0%A4%AA%E0%A4%B0%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5-%E0%A4%B8%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%A8",
+   "review": true,
+   "about": "A philosophical pada from Vinaya Patrika: O Keshava, your creation is too strange for words - a picture painted without colour on an empty wall by a painter without hands. Whoever knows his own Self is freed from the three errors of calling it true, false or both.",
+   "sections": [
+    {
+     "d": [
+      "केशव कहि न जाय का कहिए ॥ टेक ॥",
+      "देखत तव रचना विचित्र अति\nसमुझि मनहिं मन रहिए ॥ १ ॥",
+      "सून्य भीति पर चित्र रङ्ग नहिं,\nकर बिनु लिखा चितेरे ।\nधोए मिटइ न मरइ भीति,\nदुख पाइय यहि तनु हेरे ॥ २ ॥",
+      "रवि-कर-नीर बसै अति दारुन\nमकर रूप तेहि मांहीं ।\nबदन-हीन सो ग्रसै चराचर\nपान करन जे जाहीं ॥ ३ ॥",
+      "कोउ कह सत्य झूठ कह कोऊ\nजुगल प्रबल करि मानै ।\nतुलसिदास परिहरै तीनि भ्रम\nजो आपहि पहिचानै ॥ ४ ॥"
+     ]
+    }
+   ],
+   "note": "Text from R. D. Ranade's anthology Paramartha-Sopana as transcribed on Hindi Wikisource; OCR slips corrected and verse numbers normalised."
+  },
+  {
+   "id": "bhajan-gagan-mai-thal",
+   "title": "Gagan Mai Thal (Aarti)",
+   "titleDeva": "गगन मै थालु",
+   "deity": "nirguna",
+   "poet": "Guru Nanak (15th-16th c.)",
+   "source": "https://api.banidb.com/v2/shabads/2533",
+   "review": false,
+   "about": "Guru Nanak's cosmic aarti (Guru Granth Sahib, Raag Dhanasari, Ang 663): the sky is the platter, sun and moon the lamps, the stars the pearls, the breeze the fan and all forests the flowers offered to the Destroyer of fear. Sung in gurdwaras at the evening Sohila/Aarti; original in Gurmukhi, shown here in Devanagari transliteration.",
+   "sections": [
+    {
+     "d": [
+      "गगन मै थालु रवि चंदु दीपक बने तारिका मंडल जनक मोती ॥\nधूपु मलआनलो पवणु चवरो करे सगल बनराइ फूलंत जोती ॥१॥",
+      "कैसी आरती होइ भव खंडना तेरी आरती ॥\nअनहता सबद वाजंत भेरी ॥१॥ रहाउ ॥",
+      "सहस तव नैन नन नैन है तोहि कउ सहस मूरति नना एक तोही ॥\nसहस पद बिमल नन एक पद गंध बिनु सहस तव गंध इव चलत मोही ॥२॥",
+      "सभ महि जोति जोति है सोइ ॥\nतिस कै चानणि सभ महि चानणु होइ ॥\nगुर साखी जोति परगटु होइ ॥\nजो तिसु भावै सु आरती होइ ॥३॥",
+      "हरि चरण कमल मकरंद लोभित मनो अनदिनो मोहि आही पिआसा ॥\nक्रिपा जलु देहि नानक सारिंग कउ होइ जा ते तेरै नामि वासा ॥४॥१॥७॥९॥"
+     ]
+    }
+   ],
+   "note": "Gurmukhi original from Guru Granth Sahib (BaniDB), transliterated to Devanagari with sanscript."
+  },
+  {
+   "id": "bhajan-kahe-re-ban-khojan-jai",
+   "title": "Kahe Re Ban Khojan Jai",
+   "titleDeva": "काहे रे बन खोजन जाई",
+   "deity": "nirguna",
+   "poet": "Guru Tegh Bahadur (17th c.)",
+   "source": "https://api.banidb.com/v2/shabads/2614",
+   "review": false,
+   "about": "Why go searching for God in the forest? He dwells in you always, like fragrance in a flower or a reflection in a mirror. Know Him as one within and without (Guru Granth Sahib, Raag Dhanasari, Ang 684; signed 'Nanak' as all Gurus' hymns are). Original in Gurmukhi, shown in Devanagari transliteration.",
+   "sections": [
+    {
+     "d": [
+      "काहे रे बन खोजन जाई ॥\nसरब निवासी सदा अलेपा तोही संगि समाई ॥१॥ रहाउ ॥",
+      "पुहप मधि जिउ बासु बसतु है मुकर माहि जैसे छाई ॥\nतैसे ही हरि बसे निरंतरि घट ही खोजहु भाई ॥१॥",
+      "बाहरि भीतरि एको जानहु इहु गुर गिआनु बताई ॥\nजन नानक बिनु आपा चीनै मिटै न भ्रम की काई ॥२॥१॥"
+     ]
+    }
+   ],
+   "note": "Gurmukhi original from Guru Granth Sahib (BaniDB), transliterated to Devanagari with sanscript."
+  },
+  {
+   "id": "bhajan-vaishnav-jan-to",
+   "title": "Vaishnav Jan To Tene Kahiye",
+   "titleDeva": "वैष्णवजन तो तेने रे कहीये",
+   "deity": "vishnu",
+   "poet": "Narsinh Mehta (15th c.)",
+   "source": "https://gu.wikisource.org/wiki/%E0%AA%B5%E0%AB%88%E0%AA%B7%E0%AB%8D%E0%AA%A3%E0%AA%B5%E0%AA%9C%E0%AA%A8_%E0%AA%A4%E0%AB%8B_%E0%AA%A4%E0%AB%87%E0%AA%A8%E0%AB%87_%E0%AA%B0%E0%AB%87_%E0%AA%95%E0%AA%B9%E0%AB%80%E0%AA%AF%E0%AB%87",
+   "review": false,
+   "about": "Narsinh Mehta's Gujarati portrait of a true devotee: one who feels the pain of others, helps without pride, speaks no lie, covets nothing and keeps God's name always. Mahatma Gandhi's favourite bhajan, sung at his prayer meetings and on Gandhi Jayanti. Original in Gujarati, shown in Devanagari transliteration.",
+   "sections": [
+    {
+     "d": [
+      "वैष्णवजन तो तेने रे कहीये, जे पीड पराई जाणे रे.\nपरदुःखे उपकार करे तोये, मन अभिमान न आणे रे. — वैष्णव १.",
+      "सकळ लोकमां सहुने वंदे, निंदा न करे केनी रे.\nवाच काछ मन निश्चल राखे, धन धन जननी तेनी रे. — वैष्णव २.",
+      "समद्रष्टिने तृष्णा त्यागी, परस्त्री जेने मात रे.\nजिह्वा थकी असत्य न बोले, परधन नव झाले हाथ रे.— वैष्णव ३.",
+      "मोह माया व्यापे नहि जेने, द्रढ वैराग्य जेना मनमां रे.\nराम नाम शुं ताळी रे वागी, सकळ तिरथ तेना तनमां रे. — वैष्णव ४.",
+      "वणलोभी ने कपट रहित छे, काम क्रोध निवार्या रे.\nभणे नरसैयो तेनुं दर्शन करता, कुळ ईकोतेर तार्या रे. — वैष्णव ५."
+     ]
+    }
+   ],
+   "note": "Gujarati original from Gujarati Wikisource, transliterated to Devanagari with sanscript."
+  },
+  {
+   "id": "bhajan-jagne-jadava",
+   "title": "Jagne Jadava Krishna Govaliya",
+   "titleDeva": "जाग्यने जादवा कृष्ण गोवाळिया",
+   "deity": "krishna",
+   "poet": "Narsinh Mehta (15th c.)",
+   "source": "https://gu.wikisource.org/wiki/%E0%AA%9C%E0%AA%BE%E0%AA%97%E0%AA%A8%E0%AB%87_%E0%AA%9C%E0%AA%BE%E0%AA%A6%E0%AA%B5%E0%AA%BE",
+   "review": false,
+   "about": "A Gujarati prabhatiyu (dawn song) waking the cowherd Krishna: without you, who will take the cows out, drink the curds and ghee-sweets, play the flute on the Yamuna's bank, and hold out an arm to the drowning? Sung at early-morning worship. Original in Gujarati, shown in Devanagari transliteration.",
+   "sections": [
+    {
+     "d": [
+      "जाग्यने जादवा कृष्ण गोवाळिया, तुज विना धेनमां कुण जाशे ?\nत्रणसें ने साठ गोवाळ टोळे मळ्या, वडोरे गोवाळियो कोण थाशे ? जा.",
+      "दहितणां दैथरां, घीतणां घेवरां, कढियल दूध ते कुण पीशे ?\nहरि तार्यो हाथियो, काळिनाग नाथियो, भूमिनो भार ते कुण लेशे ? जा.",
+      "जमुनाजीना तीरे गौधण चरावतां, मधुरीसी मोरली कुण वा’शे ?\nभणे महेतो नरसैंयो, तारा गुण गाइ रीझिये, बूडतां बांहेडी कोण सहाशे ? जा."
+     ]
+    }
+   ],
+   "note": "Gujarati original from Gujarati Wikisource, transliterated to Devanagari with sanscript."
+  },
+  {
+   "id": "bhajan-akhil-brahmandma",
+   "title": "Akhil Brahmandma Ek Tu Shri Hari",
+   "titleDeva": "अखिल ब्रह्मांडमां एक तुं श्रीहरि",
+   "deity": "vishnu",
+   "poet": "Narsinh Mehta (15th c.)",
+   "source": "https://gu.wikisource.org/wiki/%E0%AA%85%E0%AA%96%E0%AA%BF%E0%AA%B2_%E0%AA%AC%E0%AB%8D%E0%AA%B0%E0%AA%B9%E0%AB%8D%E0%AA%AE%E0%AA%BE%E0%AA%82%E0%AA%A1%E0%AA%AE%E0%AA%BE%E0%AA%82_%E0%AA%8F%E0%AA%95_%E0%AA%A4%E0%AB%81%E0%AA%82_%E0%AA%B6%E0%AB%8D%E0%AA%B0%E0%AB%80_%E0%AA%B9%E0%AA%B0%E0%AA%BF",
+   "review": false,
+   "about": "A Vedantic Gujarati bhajan: in the whole universe there is only You, Shri Hari, appearing in endless forms - wind, water, earth and tree; as gold remains gold whatever ornament it is shaped into. Original in Gujarati, shown in Devanagari transliteration.",
+   "sections": [
+    {
+     "d": [
+      "अखिल ब्रह्मांडमां एक तुं श्रीहरि, जूजवे रूपे अनंत भासे;\nदेहमां देव तुं, तेजमां तत्व तुं, शून्यमां शब्द थई वेद वासे. टेक.",
+      "पवन तुं, पाणी तुं, भूमि तुं भूधरा, वृक्ष थई फूली रह्यो आकाशे;\nविविध रचना करी अनेक रस लेवाने, शिवथकी जीव थयो ए ज आशे. अ०.",
+      "वेद तो एम वदे, श्रुति-स्मृति शाख दे, कनक कुंडल विषे भेद न्होये;\nघाट घडिया पछी नामरूप जुजवां, अंत्ये तो हेमनुं हेम होये. अ०.",
+      "वृक्षमां बीज तुं, बीजमां वृक्ष तुं, जोउं पटंतरो ए ज पासे;\nभणे नरसैंयो ए मन तणी शोधना, प्रीत करुं प्रेमथी प्रगट थाशे. अ०."
+     ]
+    }
+   ],
+   "note": "Gujarati original from Gujarati Wikisource, transliterated to Devanagari with sanscript."
+  },
+  {
+   "id": "bhajan-sundar-te-dhyan",
+   "title": "Sundar Te Dhyan Ubhe Vitevari",
+   "titleDeva": "सुंदर तें ध्यान उभे विटेवरी",
+   "deity": "vishnu",
+   "poet": "Sant Tukaram (17th c.)",
+   "source": "https://mr.wikisource.org/wiki/%E0%A4%A4%E0%A5%81%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AE_%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE/%E0%A4%97%E0%A4%BE%E0%A4%A5%E0%A4%BE_%E0%A5%A7_%E0%A4%A4%E0%A5%87_%E0%A5%A9%E0%A5%A6%E0%A5%A6",
+   "review": false,
+   "about": "Tukaram's abhang describing Vitthal of Pandharpur standing on the brick with hands on his hips, wearing tulsi garlands, yellow silk and shark-shaped earrings: seeing that face is all the happiness he wants. Sung by Warkaris and at Ashadhi Ekadashi.",
+   "sections": [
+    {
+     "d": [
+      "सुंदर तें ध्यान उभे विटेवरी । कर कटावरी ठेवूनियां ॥१॥",
+      "तुळसीचे हार गळां कासे पीतांबर । आवडे निरंतर तें चि रूप ॥ध्रु.॥",
+      "मकरकुंडलें तळपती श्रवणीं । कंठीं कौस्तुभमणि विराजित ॥२॥",
+      "तुका म्हणे माझें हें चि सर्व सुख । पाहीन श्रीमुख आवडीनें ॥३॥"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bhajan-endaro-mahanubhavulu",
+   "title": "Endaro Mahanubhavulu (Pancharatna Kriti)",
+   "titleDeva": "ऎंदरो महानुभावु लंदरिकि वंदनमु",
+   "deity": "rama",
+   "poet": "Tyagaraja (18th-19th c.)",
+   "source": "https://te.wikisource.org/wiki/%E0%B0%8E%E0%B0%82%E0%B0%A6%E0%B0%B0%E0%B1%8B_%E0%B0%AE%E0%B0%B9%E0%B0%BE%E0%B0%A8%E0%B1%81%E0%B0%AD%E0%B0%BE%E0%B0%B5%E0%B1%81_%E0%B0%B2%E0%B0%82%E0%B0%A6%E0%B0%B0%E0%B0%BF%E0%B0%95%E0%B0%BF_%E0%B0%B5%E0%B0%82%E0%B0%A6%E0%B0%A8%E0%B0%AE%E0%B1%81",
+   "review": false,
+   "about": "The fifth of Tyagaraja's Pancharatna kritis (raga Shri): 'To all the great souls, my salutations' - honouring every devotee who sees Rama in the heart, sings with knowledge of raga and rhythm, and lives in love of God. Sung by everyone at the Tyagaraja Aradhana and Carnatic concerts. Original in Telugu, shown in Devanagari transliteration.",
+   "sections": [
+    {
+     "d": [
+      "ऎंदरो महानुभावु लंदरिकि वंदनमु ॥ऎं॥",
+      "चंदुरु वर्णुनि यंद चंदमुनु हृदयार\nविंदमुनँ जूचि ब्रह्मानंद मनुभविंचु वा ॥रॆं॥",
+      "सामगानलोल सरसिज लावण्य धन्यमूर्धन्यु लॆं..",
+      "मानस वनचरवर संचारमु सलिपि\nमूर्ति बागुगँ बॊडगनॆडु वा रॆं...",
+      "सरगुन पादमुलकु स्वांतमनु\nसरोजमुनु समर्पणमु जेयु वा रॆं...",
+      "पतितपावनुँडगु परात्परुनि गुरिंचि\nपरमार्थमगु निजमा\nर्गमुतोनु बाडुचुनु सल्लापमुतो\nस्वरलयादि रागमुलँ दॆलियु वा रॆं...",
+      "हरिगुण मणिमय सरमुलु गळमुन\nशोभिल्लु भक्तकोटु लिललो\nतॆलिवितोँ जॆलिमितोँ गरुण गल्गि\nजगमॆल्लनु सुधा दृष्टिचे ब्रोचु वा रॆं...",
+      "हॊयलुमीर नडलु गल्गु सरसुनि\nसदाकनुलँ जूचुचुनु पुलक श\nरीरुलै यानंदपयोधि निमग्नुलै\nमुदंबुननु यशमु गल वा रॆं...",
+      "परम भागवत मौनिवर शशि\nविभाकर सनक सनंदन\nदिगीश सुर किंपुरुष कनककशिपु\nसुत नारद तुंबुरु\nपवनसूनु बालचंद्रधर शुक\nसरोजभव भूसुरवरुलु\nपरमपावनुलु घनुलु शाश्वतुलु\nकमलभव सुखमु सदानुभवुलु गाक ऎं...",
+      "नी मेनि नाम वैभंबुलनु\nनी पराक्रम धै\nर्यमुल शांत मानसमु नीवुलनु\nवचन सत्यमुन रघुवर नीयॆड\nसद्भक्तियु जनिंचकनु दुर्मतमुलनु\nकल्ल जेसिनट्टि नीमदि\nनॆऱिंगि संततंबुननु गुण भजना\nनंद कीर्तनमु जेयु वा रॆं...",
+      "भागवत रामायण गीतादि\nश्रुति शास्त्र पुराणपु\nमर्ममुलँ शिवादि षण्मतमुल\nगूढमुलँ मुप्पदिमुक्को\nटि सुरांतरंगमुल भावंबुल\nनॆऱिँगि भाव राग लयादि सौख्य\nमुचे चिरायुवु गलिगि निरवधि सुखात्मुलै\nत्यागराजाप्तुलैन वा रॆं...",
+      "प्रेम मुप्पिरि गॊनु वेळ\nनाममु दलचुवारु\nरामभक्तुँडैन त्याग\nराजनुतुनि निजदासुलैन वा रॆं..."
+     ]
+    }
+   ],
+   "note": "Telugu original from Telugu Wikisource, transliterated to Devanagari with sanscript.",
+   "schwa": false
+  },
+  {
+   "id": "bhajan-bhagyada-lakshmi-baramma",
+   "title": "Bhagyada Lakshmi Baramma",
+   "titleDeva": "भाग्यद लक्ष्मी बारम्म",
+   "deity": "lakshmi",
+   "poet": "Purandara Dasa (16th c.)",
+   "source": "https://kn.wikisource.org/wiki/%E0%B2%AD%E0%B2%BE%E0%B2%97%E0%B3%8D%E0%B2%AF%E0%B2%A6_%E0%B2%B2%E0%B2%95%E0%B3%8D%E0%B2%B7%E0%B3%8D%E0%B2%AE%E0%B3%80_%E0%B2%AC%E0%B2%BE%E0%B2%B0%E0%B2%AE%E0%B3%8D%E0%B2%AE",
+   "review": false,
+   "about": "Purandara Dasa's Kannada invitation to Lakshmi: come, goddess of fortune, step by step with jingling anklets, like butter rising from buttermilk, and stay in the devotees' homes. Sung at Varamahalakshmi vrata, Friday puja and Diwali. Original in Kannada (the refrain is repeated after each stanza), shown in Devanagari transliteration.",
+   "sections": [
+    {
+     "d": [
+      "भाग्यद लक्ष्मी बारम्म नम्मम्म नी ।\nसौभाग्यद लक्ष्मी बारम्म ॥ प ॥",
+      "हॆज्जॆय मेलॆ हॆज्जॆयनिक्कुत\nगॆज्जॆ काल्गळ ध्वनिय तोरुत ।\nसज्जन साधु पूजॆय वेळॆगॆ\nमज्जिगॆयॊळगिन बॆण्णॆयंतॆ ॥ १ ॥",
+      "कनकवृष्टिय करॆयुत बारॆ\nमन कामनॆय सिद्धिय तोरॆ ।\nदिनकर कोटि तेजदि हॊळॆयुव\nजनकरायन कुमारि बेग बारम्म ॥ २ ॥",
+      "अत्तित्तळगदॆ भक्तर मनॆयलि\nनित्य महोत्सव नित्य सुमंगलि ।\nसत्यव तोरुव साधु सज्जनर\nचित्तदि हॊळॆयुव पुत्थळि बॊंबॆ ॥ ३ ॥",
+      "संख्यॆयिल्लद भाग्यव कॊट्टु\nकंकण कैय तिरुवुत बारॆ ।\nकुंकुमांकित पंकजलोचनॆ\nवॆंकटरमणन बिंकद राणि ॥ ४ ॥",
+      "सक्करॆ तुप्पद कालुवॆ हरिसि\nशुक्रवारद पूजॆय वेळॆगॆ ।\nअक्करॆवुळ्ळ अळगिरि रंगन\nचॊक्क पुरंदर विठ्ठलन राणि ॥ ५ ॥"
+     ]
+    }
+   ],
+   "note": "Kannada original from Kannada Wikisource, transliterated to Devanagari with sanscript; the source repeats the refrain line after each stanza.",
+   "schwa": false
+  },
+  {
+   "id": "bhajan-jagadoddharana",
+   "title": "Jagadoddharana Adisidaleshoda",
+   "titleDeva": "आडिसिदळॆशोदा जगदोद्धारन",
+   "deity": "krishna",
+   "poet": "Purandara Dasa (16th c.)",
+   "source": "https://kn.wikisource.org/wiki/%E0%B2%86%E0%B2%A1%E0%B2%BF%E0%B2%B8%E0%B2%BF%E0%B2%A6%E0%B2%B3%E0%B3%86%E0%B2%B6%E0%B3%8B%E0%B2%A6%E0%B2%BE_%E0%B2%9C%E0%B2%97%E0%B2%A6%E0%B3%8B%E0%B2%A6%E0%B3%8D%E0%B2%A7%E0%B2%BE%E0%B2%B0%E0%B2%A8",
+   "review": false,
+   "about": "Yashoda plays with the saviour of the world as if he were just her baby - the jewel among children, whom the Vedas cannot grasp, smaller than the smallest and greater than the greatest. A beloved Kannada lullaby-bhajan (raga Kapi). Original in Kannada, shown in Devanagari transliteration.",
+   "sections": [
+    {
+     "d": [
+      "आडिसिदळॆशोदा जगदोद्धारन",
+      "जगदोद्धारन मगनॆंदु तिळियुत\nमगुगळ माणिक्यन आडिसिदळॆशोदा",
+      "निगमकॆ सिलुकद अगणित महिमन\nसुगुणांत रंगन आडिसिदळॆशोदा",
+      "अणोरणीयन महतोमहीयन\nअप्रमेयन आडिसिदॆळॆशोदा",
+      "परम पुरुषन परवासु देवन\nपुरंदर विठ्ठलन आडिसिदळॆशोदा"
+     ]
+    }
+   ],
+   "note": "Kannada original from Kannada Wikisource, transliterated to Devanagari with sanscript.",
+   "schwa": false
+  }
+ ]
+}
