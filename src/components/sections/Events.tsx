@@ -11,7 +11,7 @@ export default async function Events() {
   const tr = await getTr();
 
   return (
-    <section id="events" style={{ background: "var(--surface-2)", padding: "clamp(48px,8vw,96px) 0" }}>
+    <section id="events" style={{ background: "var(--surface-2)", padding: "clamp(40px,5vw,72px) 0" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}

@@ -17,7 +17,7 @@ export default function Testimonials() {
   return (
     <section
       style={{
-        padding: "clamp(48px,8vw,96px) 0",
+        padding: "clamp(40px,5vw,72px) 0",
         background: "var(--base)",
         position: "relative",
         overflow: "hidden",

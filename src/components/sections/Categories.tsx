@@ -81,7 +81,7 @@ export default function Categories() {
   const cats = FEATURED_CATEGORIES.slice(0, 6);
 
   return (
-    <section id="categories" style={{ background: "var(--base)", padding: "clamp(48px,8vw,96px) 0 clamp(40px,6vw,80px)" }}>
+    <section id="categories" style={{ background: "var(--base)", padding: "clamp(40px,5vw,72px) 0 clamp(40px,6vw,80px)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}

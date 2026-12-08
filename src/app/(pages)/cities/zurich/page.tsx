@@ -89,7 +89,7 @@ export default async function ZurichPage() {
               >
                 <span style={{ marginBottom: 10, display: "inline-flex" }}><EmojiIcon e={a.emoji} size={34} /></span>
                 <span style={{ fontWeight: 700, fontSize: 15, color: "var(--text)", textAlign: "center", marginBottom: 4 }}>{tr(a.label)}</span>
-                <span style={{ fontSize: 12, color: "var(--text-3)", textAlign: "center" }}>{tr(a.sub)}</span>
+                <span style={{ fontSize: 14, color: "var(--text-3)", textAlign: "center" }}>{tr(a.sub)}</span>
               </Link>
             ))}
           </div>
@@ -101,7 +101,7 @@ export default async function ZurichPage() {
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
               {tr("Getting Settled")}
             </h2>
-            <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(249,115,22,0.12)", color: "var(--acc-orange)", border: "1px solid rgba(249,115,22,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
+            <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(249,115,22,0.12)", color: "var(--acc-orange)", border: "1px solid rgba(249,115,22,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
               {tr("For Newcomers")}
             </span>
           </div>
@@ -112,10 +112,10 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #f97316", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🏛️" size={18} /></span>{tr("Residence Registration")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Office:</b> Kreisbüro — 12 district offices across Zurich"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Deadline:</b> Within 14 days of moving in"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Documents:</b> Valid passport/ID, signed rental contract, residence permit (L/B/C/G), birth/marriage certificates for families, Abmeldung from previous Swiss municipality"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li><a href="https://www.stadt-zuerich.ch/zuzug" target="_blank" rel="noopener noreferrer" style={{ fontSize: 13, color: "var(--acc-orange)", textDecoration: "underline" }}>{tr("→ Official registration page")}</a></li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Office:</b> Kreisbüro — 12 district offices across Zurich"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Deadline:</b> Within 14 days of moving in"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Documents:</b> Valid passport/ID, signed rental contract, residence permit (L/B/C/G), birth/marriage certificates for families, Abmeldung from previous Swiss municipality"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li><a href="https://www.stadt-zuerich.ch/zuzug" target="_blank" rel="noopener noreferrer" style={{ fontSize: 15, color: "var(--acc-orange)", textDecoration: "underline" }}>{tr("→ Official registration page")}</a></li>
               </ul>
             </div>
 
@@ -123,10 +123,10 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #f97316", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="⚡" size={18} /></span>{tr("Utilities")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>EWZ (ewz.ch)</link> — Electricity, district heating, solar"), { link: (chunk) => <a href="https://www.ewz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>Energie 360° (energie360.ch)</link> — Gas, renewable energy"), { link: (chunk) => <a href="https://www.energie360.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>{tr("Water:")}</strong> {tr("Provided by city (Wasserversorgung Zürich, included via municipal services)")}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Internet:</b> <link>Swisscom</link>, <link2>Sunrise</link2>, <link3>Salt</link3> — compare at <link4/>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <a href="https://www.swisscom.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a>, link2: (chunk) => <a href="https://www.sunrise.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a>, link3: (chunk) => <a href="https://www.salt.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a>, link4: () => <a href="https://www.comparis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>comparis.ch</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>EWZ (ewz.ch)</link> — Electricity, district heating, solar"), { link: (chunk) => <a href="https://www.ewz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>Energie 360° (energie360.ch)</link> — Gas, renewable energy"), { link: (chunk) => <a href="https://www.energie360.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>{tr("Water:")}</strong> {tr("Provided by city (Wasserversorgung Zürich, included via municipal services)")}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Internet:</b> <link>Swisscom</link>, <link2>Sunrise</link2>, <link3>Salt</link3> — compare at <link4/>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <a href="https://www.swisscom.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a>, link2: (chunk) => <a href="https://www.sunrise.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a>, link3: (chunk) => <a href="https://www.salt.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a>, link4: () => <a href="https://www.comparis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>comparis.ch</a> })}</li>
               </ul>
             </div>
 
@@ -134,10 +134,10 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #f97316", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🚊" size={18} /></span>{tr("Public Transport")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>ZVV (zvv.ch)</link> — Covers all trams, buses, S-Bahn in Zurich canton. Zone 110 = city centre"), { link: (chunk) => <a href="https://www.zvv.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>ZVV App:</b> Tickets, journey planner, real-time departures"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>SBB App:</b> National rail tickets"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Züricard:</b> 24/48/72hr tourist pass — public transport + museum entry"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>ZVV (zvv.ch)</link> — Covers all trams, buses, S-Bahn in Zurich canton. Zone 110 = city centre"), { link: (chunk) => <a href="https://www.zvv.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>ZVV App:</b> Tickets, journey planner, real-time departures"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>SBB App:</b> National rail tickets"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Züricard:</b> 24/48/72hr tourist pass — public transport + museum entry"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
               </ul>
             </div>
 
@@ -145,10 +145,10 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #f97316", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🎓" size={18} /></span>{tr("Education & Universities")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>ETH Zurich (ethz.ch)</link> — World-top engineering & science; large Indian student community"), { link: (chunk) => <a href="https://ethz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>University of Zurich UZH (uzh.ch)</link> — Medicine, humanities, law, ~27,000 students"), { link: (chunk) => <a href="https://www.uzh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>Zurich International School ZIS (zis.ch)</link> — English-medium private school for expat families"), { link: (chunk) => <a href="https://www.zis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>City schools:</b> Enrollment via <link>Volksschulamt (vsz.ch)</link>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <a href="https://www.vsz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>ETH Zurich (ethz.ch)</link> — World-top engineering & science; large Indian student community"), { link: (chunk) => <a href="https://ethz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>University of Zurich UZH (uzh.ch)</link> — Medicine, humanities, law, ~27,000 students"), { link: (chunk) => <a href="https://www.uzh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>Zurich International School ZIS (zis.ch)</link> — English-medium private school for expat families"), { link: (chunk) => <a href="https://www.zis.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>City schools:</b> Enrollment via <link>Volksschulamt (vsz.ch)</link>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <a href="https://www.vsz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
               </ul>
             </div>
 
@@ -156,10 +156,10 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #f97316", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🤝" size={18} /></span>{tr("Making Friends & Expat Groups")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>IAGZ (iagz.ch)</link> — Indian Association of Greater Zurich; Diwali, Holi, family events"), { link: (chunk) => <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>InSAZ</b> — Indian Students Association Zurich (ETH/UZH)"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>InterNations Zurich</b> — Large expat community meetups"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Meetup.com Zurich</b> — Various interest-based groups"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>IAGZ (iagz.ch)</link> — Indian Association of Greater Zurich; Diwali, Holi, family events"), { link: (chunk) => <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-orange)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>InSAZ</b> — Indian Students Association Zurich (ETH/UZH)"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>InterNations Zurich</b> — Large expat community meetups"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Meetup.com Zurich</b> — Various interest-based groups"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
               </ul>
             </div>
 
@@ -172,7 +172,7 @@ export default async function ZurichPage() {
             <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", margin: 0 }}>
               {tr("Community & Daily Life")}
             </h2>
-            <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(16,185,129,0.1)", color: "var(--acc-emerald)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
+            <span style={{ fontSize: 14, fontWeight: 700, letterSpacing: "0.08em", background: "rgba(16,185,129,0.1)", color: "var(--acc-emerald)", border: "1px solid rgba(16,185,129,0.3)", borderRadius: 6, padding: "3px 10px", textTransform: "uppercase" }}>
               {tr("Community & Daily Life")}
             </span>
           </div>
@@ -183,9 +183,9 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #10b981", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}>{tr("🇮🇳 Indian Community")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>IAGZ (iagz.ch)</link> — Indian Association of Greater Zurich"), { link: (chunk) => <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>ISKCON Zurich</b> — Hare Krishna temple, bhajans, prasad, festivals"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Gujarati, Telugu, Punjabi associations</b> — Regional cultural groups"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>IAGZ (iagz.ch)</link> — Indian Association of Greater Zurich"), { link: (chunk) => <a href="https://iagz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>ISKCON Zurich</b> — Hare Krishna temple, bhajans, prasad, festivals"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Gujarati, Telugu, Punjabi associations</b> — Regional cultural groups"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
               </ul>
             </div>
 
@@ -193,9 +193,9 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #10b981", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🌐" size={18} /></span>{tr("City Resources")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link/> — City portal, all services"), { link: () => <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>stadt-zuerich.ch</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link/> — Canton Zurich portal"), { link: () => <a href="https://www.zh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>zh.ch</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>{tr("City council decisions:")}</strong> <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>stadt-zuerich.ch</a></li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link/> — City portal, all services"), { link: () => <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>stadt-zuerich.ch</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link/> — Canton Zurich portal"), { link: () => <a href="https://www.zh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>zh.ch</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>{tr("City council decisions:")}</strong> <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>stadt-zuerich.ch</a></li>
               </ul>
             </div>
 
@@ -203,9 +203,9 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderLeft: "4px solid #10b981", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🗳️" size={18} /></span>{tr("Civic Engagement")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Neighbourhood associations (Quartiervereins)</b> — Join via local notice boards"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("Volunteer: <link>Caritas Zürich</link>, <link2>Benevol</link2>"), { link: (chunk) => <a href="https://www.caritas-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>{chunk}</a>, link2: (chunk) => <a href="https://www.benevol-zh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>City council meetings:</b> Public — schedule at <link/>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>stadt-zuerich.ch</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Neighbourhood associations (Quartiervereins)</b> — Join via local notice boards"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("Volunteer: <link>Caritas Zürich</link>, <link2>Benevol</link2>"), { link: (chunk) => <a href="https://www.caritas-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>{chunk}</a>, link2: (chunk) => <a href="https://www.benevol-zh.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>City council meetings:</b> Public — schedule at <link/>"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: () => <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--acc-emerald)", textDecoration: "underline" }}>stadt-zuerich.ch</a> })}</li>
               </ul>
             </div>
 
@@ -224,11 +224,11 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🌳" size={18} /></span>{tr("Parks & Nature")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Zürichhorn</b> — Lakeside park, barbecue areas, Chinese Garden nearby"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Irchelpark</b> — Large park with meadows, near UZH, family-friendly"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Rieterpark</b> — Rose garden, Museum Rietberg, quiet walks"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Uetliberg</b> — Zurich's local mountain, 869m, hiking, panoramic views"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Lake Zurich</b> — Public swimming lidos (Freibäder) at Mythenquai, Tiefenbrunnen"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Zürichhorn</b> — Lakeside park, barbecue areas, Chinese Garden nearby"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Irchelpark</b> — Large park with meadows, near UZH, family-friendly"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Rieterpark</b> — Rose garden, Museum Rietberg, quiet walks"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Uetliberg</b> — Zurich's local mountain, 869m, hiking, panoramic views"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Lake Zurich</b> — Public swimming lidos (Freibäder) at Mythenquai, Tiefenbrunnen"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
               </ul>
             </div>
 
@@ -236,10 +236,10 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🏥" size={18} /></span>{tr("Health & Safety")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>Universitätsspital Zürich USZ</link> — Main university hospital, 24/7 ER, Rämistrasse 100"), { link: (chunk) => <a href="https://www.usz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>Stadtspital Triemli</link> — City hospital, 24/7 ER, Birmensdorferstrasse 497"), { link: (chunk) => <a href="https://www.triemli.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Stadtspital Waid</b> — Community hospital, north Zurich"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>{tr("Late-night pharmacy:")}</strong> {tr("Apotheke HB (Zurich main station, open 24h)")}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>Universitätsspital Zürich USZ</link> — Main university hospital, 24/7 ER, Rämistrasse 100"), { link: (chunk) => <a href="https://www.usz.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>Stadtspital Triemli</link> — City hospital, 24/7 ER, Birmensdorferstrasse 497"), { link: (chunk) => <a href="https://www.triemli.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Stadtspital Waid</b> — Community hospital, north Zurich"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}><strong style={{ color: "var(--text)" }}>{tr("Late-night pharmacy:")}</strong> {tr("Apotheke HB (Zurich main station, open 24h)")}</li>
               </ul>
             </div>
 
@@ -247,11 +247,11 @@ export default async function ZurichPage() {
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: 20 }}>
               <h3 style={{ fontSize: 15, fontWeight: 700, color: "var(--text)", marginBottom: 12 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🎨" size={18} /></span>{tr("Cultural & Sports")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>Kunsthaus Zürich (kunsthaus.ch)</link> — Major art museum"), { link: (chunk) => <a href="https://www.kunsthaus.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>Landesmuseum (nationalmuseum.ch)</link> — Swiss national history museum"), { link: (chunk) => <a href="https://www.nationalmuseum.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}><a href="https://www.opernhaus.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{tr("Zurich Opera House (opernhaus.ch)")}</a></li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<b>Hallenbäder (indoor pools):</b> Hallenbad City, Hallenbad Oerlikon"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
-                <li style={{ fontSize: 13, color: "var(--text-2)" }}>{rich(tr("<link>Stadtbibliothek Zürich (stabi.ch)</link> — Public library network"), { link: (chunk) => <a href="https://www.stabi.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>Kunsthaus Zürich (kunsthaus.ch)</link> — Major art museum"), { link: (chunk) => <a href="https://www.kunsthaus.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>Landesmuseum (nationalmuseum.ch)</link> — Swiss national history museum"), { link: (chunk) => <a href="https://www.nationalmuseum.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}><a href="https://www.opernhaus.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{tr("Zurich Opera House (opernhaus.ch)")}</a></li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<b>Hallenbäder (indoor pools):</b> Hallenbad City, Hallenbad Oerlikon"), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong> })}</li>
+                <li style={{ fontSize: 15, color: "var(--text-2)" }}>{rich(tr("<link>Stadtbibliothek Zürich (stabi.ch)</link> — Public library network"), { link: (chunk) => <a href="https://www.stabi.ch" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)", textDecoration: "underline" }}>{chunk}</a> })}</li>
               </ul>
             </div>
 
@@ -263,20 +263,20 @@ export default async function ZurichPage() {
           <h2 style={{ fontFamily: "'Playfair Display', Georgia, serif", fontSize: "1.4rem", fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>
             {tr("Indian Restaurants & Grocery")}
           </h2>
-          <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 24 }}>{tr("Well-established Indian restaurants and grocery stores in Zurich — see our verified lists.")}</p>
+          <p style={{ fontSize: 15, color: "var(--text-3)", marginBottom: 24 }}>{tr("Well-established Indian restaurants and grocery stores in Zurich — see our verified lists.")}</p>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
 
             {/* Restaurants */}
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: "20px 22px" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>{tr("Restaurants")}</h3>
+              <h3 style={{ margin: "0 0 14px", fontSize: 15, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🍛" size={18} /></span>{tr("Restaurants")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
                   { name: tr("Verified Indian restaurants →"), note: "Our checked list with official websites and Maps links", href: tr.href("/food/restaurants") },
                   { name: tr("More on Maps →"), note: "Browse all Indian restaurants", href: "https://www.google.com/maps/search/Indian+restaurants+Zurich+Switzerland" },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
-                    <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 15, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
+                    <span style={{ fontSize: 14, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
@@ -284,14 +284,14 @@ export default async function ZurichPage() {
 
             {/* Grocery */}
             <div style={{ background: "var(--surface-2)", border: "1px solid var(--border)", borderRadius: 16, padding: "20px 22px" }}>
-              <h3 style={{ margin: "0 0 14px", fontSize: 13, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>{tr("Indian & Asian Groceries")}</h3>
+              <h3 style={{ margin: "0 0 14px", fontSize: 15, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase", color: "var(--text-3)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🛒" size={18} /></span>{tr("Indian & Asian Groceries")}</h3>
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
                 {[
                   { name: tr("All Indian grocery stores in Zurich →"), note: "Addresses, Maps links and what each shop sells", href: tr.href("/food/zurich") },
                 ].map(r => (
                   <a key={r.name} href={r.href} target="_blank" rel="noopener noreferrer" style={{ display: "flex", flexDirection: "column", textDecoration: "none" }}>
-                    <span style={{ fontSize: 13, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
-                    <span style={{ fontSize: 12, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
+                    <span style={{ fontSize: 15, fontWeight: 600, color: "var(--in)" }}>{r.name}</span>
+                    <span style={{ fontSize: 14, color: "var(--text-3)", marginTop: 1 }}>{tr(r.note)}</span>
                   </a>
                 ))}
               </div>
@@ -309,7 +309,7 @@ export default async function ZurichPage() {
 
             {/* Swiss Emergency Numbers */}
             <div>
-              <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#f87171", marginBottom: 14 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🚨" size={18} /></span>{tr("Swiss Emergency Numbers")}</h3>
+              <h3 style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#f87171", marginBottom: 14 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🚨" size={18} /></span>{tr("Swiss Emergency Numbers")}</h3>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px 16px" }}>
                 {[
                   ["117", "Police"],
@@ -322,7 +322,7 @@ export default async function ZurichPage() {
                 ].map(([num, label]) => (
                   <div key={num} style={{ display: "flex", alignItems: "baseline", gap: 8 }}>
                     <span style={{ fontSize: 17, fontWeight: 800, color: "#f87171", fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap", flexShrink: 0 }}>{num}</span>
-                    <span style={{ fontSize: 13, color: "#c4c9d1" }}>{tr(label)}</span>
+                    <span style={{ fontSize: 15, color: "#c4c9d1" }}>{tr(label)}</span>
                   </div>
                 ))}
               </div>
@@ -330,21 +330,21 @@ export default async function ZurichPage() {
 
             {/* Zurich Contacts */}
             <div>
-              <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#60a5fa", marginBottom: 14 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🏙️" size={18} /></span>{tr("Zurich Contacts")}</h3>
+              <h3 style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#60a5fa", marginBottom: 14 }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 8 }}><EmojiIcon e="🏙️" size={18} /></span>{tr("Zurich Contacts")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
-                <li style={{ fontSize: 13, color: "#9ca3af" }}><a href="https://www.stadtpolizei.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", textDecoration: "underline" }}>{tr("Stadtpolizei Zürich")}</a></li>
-                <li style={{ fontSize: 13, color: "#9ca3af" }}>{rich(tr("<b>City Hall:</b> Stadthaus, Stadthausquai 17, 8001 Zürich — <link/>"), { b: (chunk) => <strong style={{ color: "#d1d5db" }}>{chunk}</strong>, link: () => <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", textDecoration: "underline" }}>stadt-zuerich.ch</a> })}</li>
+                <li style={{ fontSize: 15, color: "#9ca3af" }}><a href="https://www.stadtpolizei.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", textDecoration: "underline" }}>{tr("Stadtpolizei Zürich")}</a></li>
+                <li style={{ fontSize: 15, color: "#9ca3af" }}>{rich(tr("<b>City Hall:</b> Stadthaus, Stadthausquai 17, 8001 Zürich — <link/>"), { b: (chunk) => <strong style={{ color: "#d1d5db" }}>{chunk}</strong>, link: () => <a href="https://www.stadt-zuerich.ch" target="_blank" rel="noopener noreferrer" style={{ color: "#60a5fa", textDecoration: "underline" }}>stadt-zuerich.ch</a> })}</li>
               </ul>
             </div>
 
             {/* Indian Diplomatic */}
             <div>
-              <h3 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#f59e0b", marginBottom: 14 }}>{tr("🇮🇳 Indian Diplomatic Missions")}</h3>
+              <h3 style={{ fontSize: 15, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "#f59e0b", marginBottom: 14 }}>{tr("🇮🇳 Indian Diplomatic Missions")}</h3>
               <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 10 }}>
-                <li style={{ fontSize: 13, color: "#9ca3af" }}>
+                <li style={{ fontSize: 15, color: "#9ca3af" }}>
                   {rich(tr("<b>Embassy of India, Berne</b><br/><link/><span>Kirchenfeldstrasse 28, 3005 Bern</span>"), { b: (chunk) => <strong style={{ color: "#d1d5db" }}>{chunk}</strong>, br: () => <br />, link: () => <a href="https://www.indembassybern.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "underline" }}>indembassybern.gov.in</a>, span: (chunk) => <span style={{ display: "block", marginTop: 2 }}>{chunk}</span> })}
                 </li>
-                <li style={{ fontSize: 13, color: "#9ca3af" }}>
+                <li style={{ fontSize: 15, color: "#9ca3af" }}>
                   {rich(tr("<b>Indian Consulate General, Geneva</b><br/><link/>"), { b: (chunk) => <strong style={{ color: "#d1d5db" }}>{chunk}</strong>, br: () => <br />, link: () => <a href="https://pmindiaun.gov.in" target="_blank" rel="noopener noreferrer" style={{ color: "#f59e0b", textDecoration: "underline" }}>pmindiaun.gov.in</a> })}
                 </li>
               </ul>

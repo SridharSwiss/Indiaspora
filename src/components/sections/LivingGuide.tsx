@@ -42,7 +42,7 @@ export default function LivingGuide() {
   return (
     <section
       id="living"
-      style={{ background: "var(--surface-2)", padding: "clamp(48px,8vw,96px) 0", position: "relative", overflow: "hidden" }}
+      style={{ background: "var(--surface-2)", padding: "clamp(40px,5vw,72px) 0", position: "relative", overflow: "hidden" }}
     >
       {/* Background orb */}
       <div aria-hidden style={{

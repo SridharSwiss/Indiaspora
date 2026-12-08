@@ -8,7 +8,6 @@ import { CityStores, UpdatedNote, GroceryJsonLd } from "@/components/food/Grocer
 
 import { rich } from "@/lib/i18n/rich";
 const KEYS = Object.keys(CITIES) as CityKey[];
-export const dynamicParams = false;
 export function generateStaticParams() { return KEYS.map(city => ({ city })); }
 
 type Props = { params: Promise<{ city: string }> };

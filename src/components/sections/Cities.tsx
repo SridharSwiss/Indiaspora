@@ -27,7 +27,7 @@ export default function Cities() {
   return (
     <section
       id="cities"
-      style={{ background: "var(--surface)", padding: "clamp(48px,8vw,96px) 0", position: "relative", overflow: "hidden" }}
+      style={{ background: "var(--surface)", padding: "clamp(40px,5vw,72px) 0", position: "relative", overflow: "hidden" }}
     >
       {/* Ambient orb */}
       <div aria-hidden style={{

@@ -52,7 +52,7 @@ export default function JoinPrompt() {
   }
 
   return (
-    <section aria-labelledby="join-prompt-title" style={{ padding: "clamp(48px,8vw,96px) 0", background: "var(--bg)" }}>
+    <section aria-labelledby="join-prompt-title" style={{ padding: "clamp(40px,5vw,72px) 0", background: "var(--bg)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-2" style={{ alignItems: "start" }}>
           {/* Newsletter */}

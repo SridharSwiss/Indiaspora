@@ -102,7 +102,7 @@ export default function ImageCards() {
   const card = CARDS[active];
 
   return (
-    <section style={{ background: "var(--base)", padding: "clamp(48px,6vw,96px) 0", overflow: "hidden" }}>
+    <section style={{ background: "var(--base)", padding: "clamp(40px,5vw,72px) 0", overflow: "hidden" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section header */}
         <div style={{ marginBottom: "clamp(24px,4vw,48px)" }}>

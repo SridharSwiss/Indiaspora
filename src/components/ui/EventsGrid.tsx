@@ -74,7 +74,7 @@ function EventCard({
               <span className="rounded-full shrink-0" style={{ width: 3, minHeight: "2rem", background: color }} />
               <div style={{ display: "flex", alignItems: "center", gap: 6, padding: urgent || soon || near ? "2px 8px" : "0", borderRadius: 999, background: bg }}>
                 <p className="text-sm font-semibold" style={{ color }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="📅" size={17} /></span>{event.date}</p>
-                {label && <span style={{ fontSize: 12, fontWeight: 800, color, letterSpacing: "0.05em" }}>{label}</span>}
+                {label && <span style={{ fontSize: 14, fontWeight: 800, color, letterSpacing: "0.05em" }}>{label}</span>}
               </div>
             </div>
           );
@@ -83,7 +83,7 @@ function EventCard({
           <p className="text-xs" style={{ color: "var(--text-2)" }}><span style={{ display: "inline-flex", verticalAlign: "-3px", marginRight: 7 }}><EmojiIcon e="📍" size={17} /></span>{event.location}</p>
         )}
         {event.description && (
-          <p className="text-xs leading-relaxed line-clamp-3" style={{ color: "var(--text-2)" }}>{tr(event.description)}</p>
+          <p className="text-sm leading-relaxed line-clamp-3" style={{ color: "var(--text-2)" }}>{tr(event.description)}</p>
         )}
         <div className="flex items-center justify-between pt-1 border-t" style={{ borderColor: "var(--border, rgba(255,255,255,0.08))" }}>
           {event.organiser && (() => { const org = event.organiser.replace(/^by[:\s]+/i, "").trim(); return org ? <span className="text-xs font-medium" style={{ color: "var(--text-2)" }}>{tr("by {org}", { org })}</span> : <span />; })()}
@@ -217,7 +217,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
                 <img src={opt(event.image, 828)} alt="" width={1200} height={800} loading="lazy" decoding="async" />
                 <span style={{
                   position: "absolute", top: 14, left: 14,
-                  fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
+                  fontSize: 14, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase",
                   padding: "4px 10px", borderRadius: 999,
                   background: "rgba(0,0,0,0.6)", backdropFilter: "blur(6px)", color: "#fff",
                 }}>{tr(event.category)}</span>
@@ -246,7 +246,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
                 )}
                 {event.organiser && (
                   <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                    {rich(tr("<span/><span2>by {org}</span2>", { org: event.organiser.replace(/^by[:\s]+/i, "").trim() }), { span: () => <span style={{ fontSize: 16 }}>🏛️</span>, span2: (chunk) => <span style={{ fontSize: 13, color: "var(--text-2)" }}>{chunk}</span> })}
+                    {rich(tr("<span/><span2>by {org}</span2>", { org: event.organiser.replace(/^by[:\s]+/i, "").trim() }), { span: () => <span style={{ fontSize: 16 }}>🏛️</span>, span2: (chunk) => <span style={{ fontSize: 15, color: "var(--text-2)" }}>{chunk}</span> })}
                   </div>
                 )}
               </div>
@@ -257,7 +257,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
 
               {event.url && (
                 <div style={{ marginTop: "auto", paddingTop: 8, borderTop: "1px solid var(--border-2)" }}>
-                  <p style={{ margin: "0 0 10px", fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-3)" }}>
+                  <p style={{ margin: "0 0 10px", fontSize: 14, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-3)" }}>
                     {tr("Official event page")}
                   </p>
                   <a
@@ -283,8 +283,8 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
                 </div>
               )}
 
-              <p style={{ margin: "4px 0 0", fontSize: 12, color: "var(--text-3)" }}>
-                {rich(tr("Press <kbd/> or tap outside to close"), { kbd: () => <kbd style={{ padding: "1px 5px", borderRadius: 4, border: "1px solid var(--border-2)", fontSize: 12, fontFamily: "monospace" }}>Esc</kbd> })}
+              <p style={{ margin: "4px 0 0", fontSize: 14, color: "var(--text-3)" }}>
+                {rich(tr("Press <kbd/> or tap outside to close"), { kbd: () => <kbd style={{ padding: "1px 5px", borderRadius: 4, border: "1px solid var(--border-2)", fontSize: 14, fontFamily: "monospace" }}>Esc</kbd> })}
               </p>
             </div>
           </div>
