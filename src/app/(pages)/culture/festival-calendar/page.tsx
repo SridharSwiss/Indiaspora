@@ -151,6 +151,8 @@ export default async function FestivalCalendarPage() {
           </table>
         </section>
 
+        <p style={{ color: "var(--text-2)", lineHeight: 1.7 }}>{rich(tr("For the tithi, Ekadashi and festival days calculated for your own Swiss city, open the <link>Panchang for Switzerland</link>."), { link: (c) => <Link href={tr.href("/panchang")} style={{ color: "var(--in)", fontWeight: 700 }}>{c}</Link> })}</p>
+
         <section className="glass rounded-2xl p-6">
           <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("Planning around a festival in Switzerland")}</h2>
           <ol className="list-decimal pl-5 space-y-2 text-sm" style={{ color: "var(--text-2)", lineHeight: 1.7 }}>

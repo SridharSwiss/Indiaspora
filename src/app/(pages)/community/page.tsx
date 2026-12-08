@@ -22,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const sections = [
   { label: "Associations & Clubs", href: "/community/associations", img: "/images/heroes/culture-festivals.webp", desc: "Regional, cultural & professional associations", color: "from-orange-500 to-red-500" },
   { label: "Temples & Spiritual", href: "/community/spiritual", img: "/images/heroes/community-spiritual.webp", desc: "Temples, yoga centres, satsang & meditation groups", color: "from-purple-500 to-violet-600" },
+  { label: "Panchang & Stotras", href: "/panchang", img: "/images/heroes/culture-festival-calendar.webp", desc: "Daily tithi, muhurta and festival dates for your Swiss city, with stotras in ten scripts", color: "from-indigo-500 to-violet-600" },
   { label: "Women's Network", href: "/community/women", img: "/images/heroes/community-women.webp", desc: "Support networks, WhatsApp groups & events for Indian women", color: "from-rose-500 to-pink-600" },
   { label: "Students", href: "/community/students", img: "/images/heroes/community-students.webp", desc: "ETH, EPFL, UZH, UNIGE student associations & resources", color: "from-blue-500 to-indigo-600" },
 ];

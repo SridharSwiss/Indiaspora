@@ -24,6 +24,7 @@
 - [Embassy of India Bern and Consulate Geneva services](https://www.indiaspora.ch/living/embassy-consulate-services) · [Emergency numbers and helplines](https://www.indiaspora.ch/living/emergencies-helplines)
 - [Marriage and spouse visas](https://www.indiaspora.ch/living/marriage-spouse-visa) · [Having a baby](https://www.indiaspora.ch/living/having-a-baby) · [Death and repatriation to India](https://www.indiaspora.ch/living/death-repatriation)
 - [Moving from India](https://www.indiaspora.ch/living/moving-from-india) · [Seniors and wellbeing](https://www.indiaspora.ch/living/seniors-wellbeing) · [Working in Switzerland](https://www.indiaspora.ch/business/working-in-switzerland)
+- [Panchang for Switzerland](https://www.indiaspora.ch/panchang): daily tithi, nakshatra, Rahu Kalam, Choghadiya, festival and Ekadashi dates calculated for Swiss cities, plus 104 stotras, aartis and mantras in ten scripts; JSON at /api/panchang?date=YYYY-MM-DD&place=zurich
 - [Indian festival calendar 2027](https://www.indiaspora.ch/culture/festival-calendar) · [Indian language classes for kids](https://www.indiaspora.ch/community/indian-languages-for-kids) · [Cricket and sports](https://www.indiaspora.ch/community/sports-cricket) · [Trips to India](https://www.indiaspora.ch/travel/trips-to-india)
 
 ## Sections

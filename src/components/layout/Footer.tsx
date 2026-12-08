@@ -13,6 +13,7 @@ const NAV_COLS = [
     links: [
       { label: "Associations & Clubs", href: "/community/associations" },
       { label: "Temples & Spiritual", href: "/community/spiritual" },
+      { label: "Panchang & Stotras", href: "/panchang" },
       { label: "Women's Network", href: "/community/women" },
       { label: "Student Groups", href: "/community/students" },
       { label: "Daily Life Hub", href: "/community/hub" },

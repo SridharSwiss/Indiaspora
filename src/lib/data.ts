@@ -65,6 +65,7 @@ export const NAV_ITEMS: NavItem[] = [
     children: [
       { label: "Associations & Clubs", href: "/community/associations" },
       { label: "Temples & Spiritual", href: "/community/spiritual" },
+      { label: "Panchang & Stotras", href: "/panchang" },
       { label: "Indian Languages for Kids", href: "/community/indian-languages-for-kids" },
       { label: "Cricket & Sports", href: "/community/sports-cricket" },
       { label: "Students", href: "/community/students" },
