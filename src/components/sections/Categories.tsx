@@ -1,4 +1,5 @@
 "use client";
+import { opt, optSet } from "@/lib/img";
 import { useTr } from "@/lib/i18n/client";
 
 import Link from "next/link";
@@ -80,7 +81,7 @@ export default function Categories() {
   const cats = FEATURED_CATEGORIES.slice(0, 6);
 
   return (
-    <section id="categories" style={{ background: "var(--base)", padding: "clamp(48px,8vw,96px) 0 clamp(40px,6vw,80px)" }}>
+    <section id="categories" style={{ background: "var(--base)", padding: "clamp(40px,5vw,72px) 0 clamp(40px,6vw,80px)" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
@@ -137,7 +138,7 @@ export default function Categories() {
                   <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: 22, position: "relative", zIndex: 1 }}>
                     {m.img ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img className="cat-photo" src={m.img} alt="" loading="lazy" width={64} height={64} />
+                      <img className="cat-photo" src={opt(m.img, 128)} alt="" loading="lazy" width={64} height={64} />
                     ) : (
                       <span className="cat-emoji" aria-hidden>{m.emoji}</span>
                     )}
@@ -384,7 +385,7 @@ export default function Categories() {
         }
         .cat-card:hover .cat-title { color: var(--accent, var(--in-hi)); }
         .cat-desc {
-          font-size: 13px; color: var(--text-2); line-height: 1.65;
+          font-size: 15px; color: var(--text-2); line-height: 1.6;
           font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
           flex: 1; position: relative; z-index: 1;
           display: -webkit-box; -webkit-line-clamp: 3;

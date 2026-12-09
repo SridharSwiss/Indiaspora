@@ -12,7 +12,7 @@ import { KundaliView, MuhurtaExtras, TransitsCard } from "./Extras";
 import { FestivalsView, MonthView, SkyView } from "./CalendarViews";
 import StotraLibrary from "./StotraLibrary";
 
-const TABS: Tab[] = ["today", "muhurta", "month", "festivals", "sky", "kundali", "library"];
+const TABS: Tab[] = ["today", "muhurta", "month", "festivals", "sky", "kundali"];
 const isIso = (s: string | null): s is string => !!s && /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(Date.parse(s));
 
 export default function PanchangApp({ initialDate, initialTab = "today" }: { initialDate: string; initialTab?: Tab }) {
@@ -42,7 +42,7 @@ export default function PanchangApp({ initialDate, initialTab = "today" }: { ini
     const t = todayIso(p.tz);
     setToday(t);
     setDate(isIso(q.get("date")) ? q.get("date")! : t);
-    if (q.get("text")) { setTextId(q.get("text")); setTab("library"); }
+    if (q.get("text")) { window.location.replace(href("/community/spiritual") + "?tab=stotras&text=" + encodeURIComponent(q.get("text")!)); return; }
     setReady(true);
   }, []);
 

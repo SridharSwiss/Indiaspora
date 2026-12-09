@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PanchangBody, SECTION_TAB, panchangMetadata } from "../body";
+import { PanchangBody, SECTION_TAB, panchangMetadata } from "@/app/(pages)/panchang/body";
 
 type Props = { params: Promise<{ section: string }> };
 

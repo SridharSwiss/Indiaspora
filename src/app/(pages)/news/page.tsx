@@ -51,11 +51,11 @@ function NewsCard({ item }: { item: NewsItem }) {
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4, flexWrap: "wrap" }}>
           <span style={{
-            fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase",
+            fontSize: 14, fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase",
             color: item.category === "NRI" ? "var(--text)" : "var(--text-2)",
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
           }}>{item.source}</span>
-          <span style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+          <span style={{ fontSize: 14, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             · {timeAgo(item.pubDate, tr)}
           </span>
         </div>
@@ -66,7 +66,7 @@ function NewsCard({ item }: { item: NewsItem }) {
         }}>{item.title}</p>
         {item.description && (
           <p style={{
-            margin: "4px 0 0", fontSize: 12, color: "var(--text-2)", lineHeight: 1.5,
+            margin: "4px 0 0", fontSize: 14, color: "var(--text-2)", lineHeight: 1.5,
             fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
             display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden",
           }}>{item.description}</p>
@@ -86,7 +86,7 @@ function Section({ title, items }: { title: string; items: NewsItem[] }) {
           margin: 0, fontSize: 15, fontWeight: 800, letterSpacing: "0.06em", textTransform: "uppercase",
           color: "var(--text)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
         }}>{title}</h2>
-        <span style={{ fontSize: 12, fontWeight: 600, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+        <span style={{ fontSize: 14, fontWeight: 600, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
           {tr("{n} stories", { n: items.length })}
         </span>
       </div>
@@ -134,11 +134,11 @@ export default function NewsPage() {
       <div style={{ borderBottom: "1px solid var(--border)", background: "var(--surface)", paddingTop: 96 }}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
           <div style={{ display: "flex", alignItems: "baseline", gap: 12, marginBottom: 16 }}>
-            <h1 style={{ margin: 0, fontSize: 26, fontWeight: 800, color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>
+            <h1 style={{ margin: 0, fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 800, color: "var(--text)", fontFamily: "'Playfair Display', Georgia, serif" }}>
               {tr("India News")}
             </h1>
             {fetchedAt && (
-              <span style={{ fontSize: 12, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
+              <span style={{ fontSize: 14, color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                 {tr("Updated {time}", { time: timeAgo(fetchedAt, tr) })}
               </span>
             )}
@@ -149,7 +149,7 @@ export default function NewsPage() {
               const active = activeTab === key;
               return (
                 <button key={key} onClick={() => setActiveTab(key)} style={{
-                  padding: "9px 14px", fontSize: 12,
+                  padding: "9px 14px", fontSize: 14,
                   fontWeight: active ? 700 : 500,
                   fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
                   color: active ? "var(--in)" : "var(--text-3)",

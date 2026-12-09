@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { opt, optSet } from "@/lib/img";
 import { Calendar, MapPin, ArrowRight, ExternalLink } from "lucide-react";
 import { getHomeEvents } from "@/lib/homeEvents";
 import AnimateIn from "@/components/ui/AnimateIn";
@@ -10,7 +11,7 @@ export default async function Events() {
   const tr = await getTr();
 
   return (
-    <section id="events" style={{ background: "var(--surface-2)", padding: "clamp(48px,8vw,96px) 0" }}>
+    <section id="events" style={{ background: "var(--surface-2)", padding: "clamp(40px,5vw,72px) 0" }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
@@ -53,7 +54,7 @@ export default async function Events() {
                   <div style={{ height: 160, overflow: "hidden", position: "relative" }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={event.image ?? ""}
+                      src={opt(event.image ?? "", 640)}
                       alt=""
                       style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.4s cubic-bezier(0.16,1,0.3,1)" }}
                       className="event-img"

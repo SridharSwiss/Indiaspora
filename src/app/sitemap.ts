@@ -81,7 +81,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/business/working-in-switzerland`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/culture/festival-calendar`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/panchang`, lastModified: now, changeFrequency: "daily" as const, priority: 0.9 },
-    ...["muhurta", "month", "festivals", "planets", "kundali", "stotras"].map((s) => ({ url: `${base}/panchang/${s}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.8 })),
+    ...["muhurta", "month", "festivals", "planets", "kundali"].map((s) => ({ url: `${base}/panchang/${s}`, lastModified: now, changeFrequency: "daily" as const, priority: 0.8 })),
     { url: `${base}/community/indian-languages-for-kids`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/community/sports-cricket`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/travel/trips-to-india`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },

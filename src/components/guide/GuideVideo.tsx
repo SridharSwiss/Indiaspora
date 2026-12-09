@@ -1,5 +1,6 @@
 "use client";
 
+import { opt, optSet } from "@/lib/img";
 import { useEffect, useState } from "react";
 import { useTr } from "@/lib/i18n/client";
 import { getVideo } from "@/lib/videos";
@@ -44,7 +45,7 @@ export default function GuideVideo({ slug }: { slug: string }) {
           className="aspect-video h-auto w-full"
           controls
           preload="none"
-          poster={poster}
+          poster={opt(poster, 828)}
           playsInline
           aria-label={tr(video.title)}
         >

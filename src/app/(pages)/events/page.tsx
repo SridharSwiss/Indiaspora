@@ -293,7 +293,7 @@ export default async function EventsPage() {
                 <h3 className="font-semibold text-violet-400 mb-2 text-sm">{tr(m.month)}</h3>
                 <ul className="space-y-1">
                   {m.events.map((e) => (
-                    <li key={e} className="text-xs flex items-center gap-2" style={{ color: "var(--text-2)" }}>
+                    <li key={e} className="text-sm flex items-center gap-2" style={{ color: "var(--text-2)" }}>
                       <span className="w-1 h-1 rounded-full bg-violet-400 shrink-0" />
                       {tr(e)}
                     </li>

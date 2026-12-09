@@ -1,4 +1,5 @@
 "use client";
+import { opt, optSet } from "@/lib/img";
 import { useTr } from "@/lib/i18n/client";
 
 import EmojiIcon from "@/components/ui/EmojiIcon";
@@ -41,7 +42,7 @@ export default function LivingGuide() {
   return (
     <section
       id="living"
-      style={{ background: "var(--surface-2)", padding: "clamp(48px,8vw,96px) 0", position: "relative", overflow: "hidden" }}
+      style={{ background: "var(--surface-2)", padding: "clamp(40px,5vw,72px) 0", position: "relative", overflow: "hidden" }}
     >
       {/* Background orb */}
       <div aria-hidden style={{
@@ -101,7 +102,7 @@ export default function LivingGuide() {
                 }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={link.img} alt="" loading="lazy" width={56} height={56} style={{ width: 56, height: 56, borderRadius: 14, objectFit: "cover" }} />
+                <img src={opt(link.img, 128)} alt="" loading="lazy" width={56} height={56} style={{ width: 56, height: 56, borderRadius: 14, objectFit: "cover" }} />
                 <span style={{
                   fontSize: 12, textAlign: "center", lineHeight: 1.3, fontWeight: 600,
                   color: "var(--text-2)",

@@ -7,8 +7,8 @@ import { useTr } from "@/lib/i18n/client";
 import { SCRIPTS, toScript, type Script } from "@/lib/panchang/script";
 import { Card, useP } from "./shared";
 
-type Item = { id: string; cat: string; kind?: string; title: string; titleDeva: string; deity: string; review: boolean; n: number; src?: string };
-type Doc = Item & { author?: string; url?: string; sections: { t?: string; d: string[]; r?: string[] }[] };
+type Item = { id: string; cat: string; kind?: string; title: string; titleDeva: string; deity: string; review: boolean; n: number; src?: string; poet?: string };
+type Doc = Item & { author?: string; url?: string; about?: string; source?: string; sections: { t?: string; d: string[]; r?: string[] }[] };
 type Index = { source: string; version: string; license: string; items: Item[] };
 
 const FORMS = ["stotra", "ashtakam", "kavacham", "stuti", "ashtottara", "sahasranama", "aarti", "chalisa", "mantra", "sukta", "prayer", "more"] as const;
@@ -18,7 +18,8 @@ const cap = (s: string) => s.split("-").map((w) => w.charAt(0).toUpperCase() + w
 const formOf = (i: Item) => (i.src === "ws" ? (i.kind === "stotram" ? "stotra" : ["ashtakam", "kavacham", "stuti", "ashtottara", "sahasranama"].includes(i.kind ?? "") ? i.kind! : "more") : i.cat);
 const initial = (i: Item) => { const c = i.title.replace(/^(Sri|Shri|Shree)\s+/i, "").charAt(0).toUpperCase(); return c >= "A" && c <= "Z" ? c : "#"; };
 
-export default function StotraLibrary({ textId, onOpen }: { textId: string | null; onOpen: (id: string | null) => void }) {
+/** mode "stotras": every text except bhajans; mode "bhajans": only bhajans (cat "bhajan"). */
+export default function StotraLibrary({ textId, onOpen, mode = "stotras" }: { textId: string | null; onOpen: (id: string | null) => void; mode?: "stotras" | "bhajans" }) {
   const { tr } = useTr();
   const p = useP();
   const [index, setIndex] = useState<Index | null>(null);
@@ -39,11 +40,12 @@ export default function StotraLibrary({ textId, onOpen }: { textId: string | nul
     all: tr("All"), stotra: tr("Stotras"), ashtakam: tr("Ashtakams"), kavacham: tr("Kavachams"), stuti: tr("Stutis & stavas"), ashtottara: tr("108 names"), sahasranama: tr("1000 names"),
     aarti: tr("Aartis"), chalisa: tr("Chalisas"), mantra: tr("Mantras"), sukta: tr("Vedic suktas"), prayer: tr("Daily prayers"), more: tr("Other hymns"),
   };
-  const items = useMemo(() => [...(index?.items ?? [])].sort((a, b) => a.title.replace(/^(Sri|Shri|Shree)\s+/i, "").localeCompare(b.title.replace(/^(Sri|Shri|Shree)\s+/i, ""))), [index]);
+  const bhajans = mode === "bhajans";
+  const items = useMemo(() => (index?.items ?? []).filter((i) => (bhajans ? i.cat === "bhajan" : i.cat !== "bhajan")).sort((a, b) => a.title.replace(/^(Sri|Shri|Shree)\s+/i, "").localeCompare(b.title.replace(/^(Sri|Shri|Shree)\s+/i, ""))), [index, bhajans]);
   const match = (i: Item, skip?: "form" | "deity" | "letter") => {
     const s = q.trim().toLowerCase();
     return (skip === "form" || form === "all" || formOf(i) === form) && (skip === "deity" || deity === "all" || i.deity === deity) && (skip === "letter" || letter === "all" || initial(i) === letter)
-      && (!s || i.title.toLowerCase().includes(s) || i.titleDeva.includes(q.trim()) || i.deity.includes(s));
+      && (!s || i.title.toLowerCase().includes(s) || i.titleDeva.includes(q.trim()) || i.deity.includes(s) || (i.poet ?? "").toLowerCase().includes(s));
   };
   const count = (list: Item[], key: (i: Item) => string) => list.reduce<Record<string, number>>((m, i) => { const k = key(i); m[k] = (m[k] ?? 0) + 1; return m; }, {});
   // Each row of filters shows how many texts it would give with the other filters as they are.
@@ -68,12 +70,14 @@ export default function StotraLibrary({ textId, onOpen }: { textId: string | nul
   return (
     <div>
       <p className="text-sm mb-4" style={{ color: "var(--text-2)", lineHeight: 1.7, maxWidth: "72ch" }}>
-        {tr("{n} texts, each stored once in Devanagari and shown in the script you choose. Search by name, or narrow the list by deity, type or first letter.", { n: items.length || "…" })}
+        {bhajans
+          ? tr("{n} traditional bhajans by poet-saints such as Meerabai, Tulsidas, Surdas and Kabir, shown in the script you choose. Pick a bhajan to read it.", { n: items.length })
+          : tr("{n} texts, each stored once in Devanagari and shown in the script you choose. Search by name, or narrow the list by deity, type or first letter.", { n: items.length || "…" })}
       </p>
       <div className="relative">
         <Search size={18} aria-hidden style={{ position: "absolute", left: 14, top: 15, color: "var(--text-3)" }} />
         <label htmlFor="s-q" className="sr-only">{tr("Search texts")}</label>
-        <input id="s-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={tr("Search by name, for example Ganesha, kavacham or अष्टकम्")} className="w-full pl-11 pr-3 text-base" style={{ ...control, minHeight: 48 }} />
+        <input id="s-q" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={bhajans ? tr("Search texts") : tr("Search by name, for example Ganesha, kavacham or अष्टकम्")} className="w-full pl-11 pr-3 text-base" style={{ ...control, minHeight: 48 }} />
       </div>
 
       <div className="rounded-2xl p-4 sm:p-5 mt-4" style={{ background: "var(--surface)", border: "1px solid var(--border-2)" }}>
@@ -89,7 +93,7 @@ export default function StotraLibrary({ textId, onOpen }: { textId: string | nul
             {deities.length > 11 && <button type="button" onClick={() => setAllDeities((v) => !v)} aria-expanded={allDeities} className="px-3 text-sm font-semibold underline" style={{ minHeight: 40, color: "var(--in)" }}>{allDeities ? tr("Fewer deities") : tr("More deities")}</button>}
           </div>
         </section>
-        <section aria-label={tr("Type")} className="mt-5">
+        {!bhajans && <section aria-label={tr("Type")} className="mt-5">
           {label(tr("Type"))}
           <div className="flex flex-wrap gap-2">
             {["all", ...FORMS].filter((c) => c === "all" || items.some((i) => formOf(i) === c)).map((c) => (
@@ -98,7 +102,7 @@ export default function StotraLibrary({ textId, onOpen }: { textId: string | nul
               </button>
             ))}
           </div>
-        </section>
+        </section>}
         <section aria-label={tr("First letter")} className="mt-5">
           {label(tr("First letter"))}
           <div className="flex flex-wrap gap-1.5">
@@ -120,7 +124,7 @@ export default function StotraLibrary({ textId, onOpen }: { textId: string | nul
             <button type="button" onClick={() => onOpen(i.id)} className="w-full h-full text-left rounded-xl px-4 py-3 card-hover" style={{ background: "var(--surface)", border: "1px solid var(--border-2)" }}>
               <span className="block text-base font-semibold" style={{ color: "var(--text)", lineHeight: 1.35, overflowWrap: "anywhere" }}>{p.script === "latin" ? i.title : toScript(i.titleDeva, p.script, p.translit)}</span>
               <span className="block text-sm mt-0.5" lang={p.script === "latin" ? "sa" : undefined} style={{ color: "var(--text-2)", overflowWrap: "anywhere" }}>{p.script === "latin" ? i.titleDeva : i.title}</span>
-              <span className="block text-xs font-semibold mt-1.5" style={{ color: "var(--in)" }}>{formLabel[formOf(i)]}{i.deity !== "other" ? ` · ${cap(i.deity)}` : ""}</span>
+              <span className="block text-xs font-semibold mt-1.5" style={{ color: "var(--in)" }}>{bhajans ? (i.poet ?? tr("Traditional")) : formLabel[formOf(i)]}{i.deity !== "other" ? ` · ${cap(i.deity)}` : ""}</span>
             </button>
           </li>
         ))}
@@ -131,7 +135,12 @@ export default function StotraLibrary({ textId, onOpen }: { textId: string | nul
         </div>
       )}
       {index && !shown.length && <p className="text-sm" style={{ color: "var(--text-2)" }}>{tr("No text matches your search.")}</p>}
-      {index && (
+      {index && bhajans && (
+        <p className="text-xs mt-6" style={{ color: "var(--text-3)" }}>
+          {tr("Only traditional bhajans that are in the public domain, each checked against a published edition; the source is shown with every text. Other scripts are produced by automatic transliteration.")}
+        </p>
+      )}
+      {index && !bhajans && (
         <p className="text-xs mt-6" style={{ color: "var(--text-3)", lineHeight: 1.6, maxWidth: "80ch" }}>
           {rich(tr("Texts come from the open-source package hindu-devotional-texts (MIT licence), version {v}, and from <link>Sanskrit Wikisource</link> (CC BY-SA 4.0 licence). Other scripts are produced by automatic transliteration.", { v: index.version }),
             { link: (c) => <a href="https://sa.wikisource.org" target="_blank" rel="noopener noreferrer" className="underline">{c}</a> })}
@@ -182,6 +191,8 @@ function Reader({ id, onBack }: { id: string; onBack: () => void }) {
             <p aria-hidden style={{ color: "var(--in)", fontSize: 28 }}>ॐ</p>
             <h2 className="text-3xl font-bold" style={{ color: "var(--text)", lineHeight: 1.4 }}>{toScript(doc.titleDeva, p.script, p.translit)}</h2>
             <p className="text-sm mt-1" style={{ color: "var(--text-2)" }}>{doc.title}</p>
+            {doc.poet && <p className="text-sm mt-1 font-semibold" style={{ color: "var(--in)" }}>{doc.poet}</p>}
+            {doc.about && <p className="text-sm mt-4 mx-auto text-left" style={{ color: "var(--text-2)", maxWidth: 620, lineHeight: 1.7 }}>{doc.about}</p>}
           </header>
           {doc.sections.map((s, si) => (
             <section key={si} className="mb-8">
@@ -193,6 +204,7 @@ function Reader({ id, onBack }: { id: string; onBack: () => void }) {
               </div>
             </section>
           ))}
+          {doc.source && <p className="text-xs text-center mb-2" style={{ color: "var(--text-3)" }}><a href={doc.source} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "underline" }}>{tr("Source of this text")}</a></p>}
           {doc.author && <p className="text-sm text-center mb-3" style={{ color: "var(--text-2)" }}>{tr("Attributed to {name}", { name: toScript(doc.author, p.script, p.translit) })}</p>}
           {doc.src === "ws" && doc.url ? (
             <p className="text-xs text-center mx-auto" style={{ color: "var(--text-3)", lineHeight: 1.6, maxWidth: "64ch" }}>

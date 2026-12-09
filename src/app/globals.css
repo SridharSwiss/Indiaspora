@@ -1036,3 +1036,24 @@ input, select, textarea { color-scheme: light; }
 :root[data-theme="dark"] :is(input, select, textarea) { color-scheme: dark; }
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="time"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.9; }
+/* Paragraphs inside centred blocks stay centred under the reading-measure cap */
+main .text-center p { margin-inline: auto; }
+html.menu-open .toc-wrap { display: none; }
+
+/* ── Readability (Dec 2026): small Tailwind text sizes read larger inside page content ── */
+main .text-sm { font-size: 0.9375rem; line-height: 1.6; }   /* 15px (was 14px) */
+main .text-xs { font-size: 0.8125rem; line-height: 1.55; }  /* 13px (was 12px) */
+main .text-base { line-height: 1.7; }
+
+/* Tighter vertical rhythm on phones: fewer tall empty bands between sections */
+@media (max-width: 639px) {
+  main .py-24 { padding-top: 3rem; padding-bottom: 3rem; }
+  main .py-20 { padding-top: 2.75rem; padding-bottom: 2.75rem; }
+  main .py-16 { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+  main .py-12 { padding-top: 2rem; padding-bottom: 2rem; }
+  main .mb-16 { margin-bottom: 2.25rem; }
+  main .mb-12 { margin-bottom: 2rem; }
+  main .space-y-16 > * + * { margin-top: 2.5rem; }
+  main .space-y-14 > * + * { margin-top: 2.25rem; }
+  main .gap-12 { gap: 2rem; }
+}

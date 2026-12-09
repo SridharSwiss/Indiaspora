@@ -5,7 +5,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { usePathname } from "next/navigation";
 import { X, Mail, Loader2, CheckCircle2, LogIn, UserPlus } from "lucide-react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
+import { getSupabase } from "@/lib/supabase/lazy";
 
 // Never interrupt people on account, form or conversion pages
 const SUPPRESSED_PATHS = [
@@ -52,12 +52,11 @@ export default function BannerManager() {
   // Track whether signed-in user is an active subscriber (for dismissSignin logic)
   const isActiveSubscriberRef = useRef<boolean>(false);
 
-  const supabase = useMemo(() => createClient(), []);
 
   useEffect(() => {
     // 8s fallback — generous enough for Supabase auth to resolve on slow connections
     const timeout = setTimeout(() => setIsLoggedIn(prev => prev === null ? false : prev), 8000);
-    supabase.auth.getUser().then(({ data: { user } }) => {
+    getSupabase().then((supabase) => supabase.auth.getUser()).then(({ data: { user } }) => {
       clearTimeout(timeout);
       setIsLoggedIn(!!user);
     }).catch(() => {
@@ -65,7 +64,7 @@ export default function BannerManager() {
       setIsLoggedIn(false);
     });
     return () => clearTimeout(timeout);
-  }, [supabase]);
+  }, []);
 
   // Count page views in this session (one per route change)
   const pageViewsRef = useRef(0);
@@ -104,7 +103,7 @@ export default function BannerManager() {
       if (isLoggedIn) {
         if (recentlyDismissed(STORAGE_NL)) return;
         // Signed-in path: check subscription status via API (uses admin client, bypasses RLS)
-        const { data: { user } } = await supabase.auth.getUser();
+        const { data: { user } } = await (await getSupabase()).auth.getUser();
         if (cancelled) return;
         if (user?.email) {
           setEmail(user.email);
@@ -141,7 +140,7 @@ export default function BannerManager() {
     }
 
     return () => { cancelled = true; detachScroll?.(); if (consentPoll) clearInterval(consentPoll); };
-  }, [isLoggedIn, supabase, pathname]);
+  }, [isLoggedIn, pathname]);
 
   const dismissSignin = () => {
     setActive(null);

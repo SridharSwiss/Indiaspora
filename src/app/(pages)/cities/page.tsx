@@ -94,7 +94,7 @@ export default async function CitiesPage() {
                 <p className="text-sm mb-4" style={{ color: "var(--text-2)" }}>{tr(city.desc)}</p>
                 <ul className="space-y-1">
                   {city.highlights.map((h) => (
-                    <li key={h} className="text-xs flex items-center gap-2" style={{ color: "var(--text-2)" }}>
+                    <li key={h} className="text-sm flex items-center gap-2" style={{ color: "var(--text-2)" }}>
                       <span className="w-1 h-1 rounded-full bg-blue-400 shrink-0" />
                       {h}
                     </li>

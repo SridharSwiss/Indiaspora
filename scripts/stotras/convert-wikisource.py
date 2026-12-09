@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Turns downloaded Sanskrit Wikisource pages (CC BY-SA 4.0) into the reader's JSON format.
 
-  python3 scripts/stotras/convert-wikisource.py <pages.json> public/devotional
+  python3 scripts/stotras/convert-wikisource.py scripts/stotras/wikisource-pages.json public/devotional
+  (also run at the end of scripts/build-devotional.mjs)
 
 pages.json: { "<page title>": { "rev": <revision id>, "ts": "<timestamp>", "text": "<wikitext>" } }
 Writes ws-<n>.json per text and adds the entries to index.json (existing entries are kept and win on duplicates).

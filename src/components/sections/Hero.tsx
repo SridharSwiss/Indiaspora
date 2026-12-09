@@ -1,4 +1,5 @@
 "use client";
+import { opt, optSet } from "@/lib/img";
 import { useTr } from "@/lib/i18n/client";
 
 import { useEffect, useState } from "react";
@@ -39,7 +40,7 @@ export default function Hero() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         aria-hidden
-        src={BG_IMAGE}
+        src={opt(BG_IMAGE, 1080, 60)}
         alt=""
         fetchPriority="high"
         style={{
@@ -178,7 +179,7 @@ export default function Hero() {
             <div style={{ width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden" }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={SIDE_IMAGE}
+                src={opt(SIDE_IMAGE, 828)}
                 alt={tr("Indian community in a Swiss old town street with Swiss and Indian flags")}
                 loading="lazy"
                 decoding="async"
