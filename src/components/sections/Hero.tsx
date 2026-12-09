@@ -83,7 +83,7 @@ export default function Hero() {
             {tr("Free, independent community guide")}
           </p>
 
-          <h1
+          <h1 className="hero-title"
             style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: "clamp(2.3rem, 6.6vw, 6.2rem)",
