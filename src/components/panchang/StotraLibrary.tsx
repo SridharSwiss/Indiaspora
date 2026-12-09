@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Search, X } from "lucide-react";
 import { rich } from "@/lib/i18n/rich";
 import { useTr } from "@/lib/i18n/client";
@@ -147,6 +147,9 @@ function Reader({ id, onBack }: { id: string; onBack: () => void }) {
   const [doc, setDoc] = useState<Doc | null>(null);
   const [failed, setFailed] = useState(false);
   const [size, setSize] = useState(20);
+  const top = useRef<HTMLElement>(null);
+  // A text opened from far down the list should start at its title, not in the middle.
+  useEffect(() => { top.current?.scrollIntoView({ block: "start" }); }, [id]);
 
   useEffect(() => {
     setDoc(null); setFailed(false);
@@ -159,7 +162,7 @@ function Reader({ id, onBack }: { id: string; onBack: () => void }) {
     p.script === "latin" && s.r?.[i] ? s.r[i] : toScript(s.d[i], p.script, p.translit);
 
   return (
-    <article>
+    <article ref={top} style={{ scrollMarginTop: 96 }}>
       <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <button type="button" onClick={onBack} className="px-4 text-sm font-semibold inline-flex items-center gap-2" style={control}><ArrowLeft size={16} />{tr("All texts")}</button>
         <div className="flex items-center gap-2">
