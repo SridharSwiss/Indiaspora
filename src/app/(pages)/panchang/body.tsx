@@ -21,7 +21,7 @@ export async function panchangMetadata(tab: Tab): Promise<Metadata> {
     festivals: [tr("Hindu festival, Ekadashi and vrat dates calculated for Switzerland"), tr("Festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankashti and Sankranti dates for any year, calculated for your city and compared with India."), "/panchang/festivals"],
     sky: [tr("Planet positions, transits, retrograde periods and eclipses"), tr("Sidereal positions of the nine grahas, the year's sign changes and retrograde periods, and the next solar and lunar eclipses with visibility from Switzerland."), "/panchang/planets"],
     kundali: [tr("Free Kundali: birth chart, rising sign and Vimshottari dasha"), tr("Enter a date, time and place of birth to get the rashi chart, Lagna, graha positions and dasha periods, calculated privately on your own device."), "/panchang/kundali"],
-    library: [tr("Stotras, aartis, chalisas and mantras in ten Indian scripts"), tr("104 devotional texts, including Hanuman Chalisa, Vishnu Sahasranama and Lalita Sahasranama, readable in Devanagari, Telugu, Tamil, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi, Odia or Latin letters."), "/panchang/stotras"],
+    library: [tr("Stotras, aartis, chalisas and mantras in ten Indian scripts"), tr("Hundreds of stotras, ashtakams, kavachams, aartis and chalisas, including Hanuman Chalisa, Vishnu Sahasranama and Lalita Sahasranama, with search by deity, type and first letter, readable in Devanagari, Telugu, Tamil, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi, Odia or Latin letters."), "/panchang/stotras"],
   };
   const [title, description, path] = t[tab];
   return {
@@ -71,7 +71,7 @@ export async function PanchangBody({ tab }: { tab: Tab }) {
               ["/panchang/festivals", tr("Festival, Ekadashi & vrat dates"), tr("Festivals, Ekadashi, Purnima, Amavasya, Pradosh, Sankashti and Sankranti for any year.")],
               ["/panchang/planets", tr("Planets & eclipses"), tr("Graha positions, sign changes, retrograde periods and the next eclipses.")],
               ["/panchang/kundali", tr("Kundali (birth chart)"), tr("Rashi chart, Lagna, graha positions and Vimshottari dasha.")],
-              ["/panchang/stotras", tr("Stotras, aartis & chalisas"), tr("104 devotional texts in ten scripts.")],
+              ["/panchang/stotras", tr("Stotras, aartis & chalisas"), tr("Hundreds of devotional texts in ten scripts, sorted by deity and type.")],
             ] as const).map(([h, label, desc]) => (
               <li key={h}>
                 <Link href={tr.href(h)} className="block rounded-2xl p-4 card-hover" style={{ background: "var(--surface)", border: "1px solid var(--border-2)" }}>
