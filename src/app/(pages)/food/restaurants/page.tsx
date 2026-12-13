@@ -8,11 +8,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/food/restaurants"),
-  title: tr("Indian Restaurants in Switzerland: City Guide"),
+  title: tr("Indian Restaurants in Zurich, Bern, Basel & Geneva"),
   description: tr("Find Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne and beyond: South Indian, lunch buffets and vegetarian dining, with 40+ verified listings."),
   keywords: ["South Indian restaurant Zurich", "Indian lunch buffet Basel", "vegetarian Indian restaurant Switzerland", "Indian restaurant near Zurich HB", "best Indian restaurant Zurich"],
   openGraph: { images: ["/opengraph-image.jpg"],
-    title: tr("Indian Restaurants in Switzerland | Indiaspora"),
+    title: tr("Indian Restaurants in Zurich, Bern, Basel & Geneva | Indiaspora"),
     description: tr("Find Indian restaurants in Zurich, Geneva, Basel, Bern, Lausanne and beyond: South Indian, lunch buffets and vegetarian dining, with 40+ verified listings."),
   },
 };

@@ -32,10 +32,10 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
   metadataBase: new URL("https://www.indiaspora.ch"),
   title: {
-    default: tr("Indiaspora: Indian Community in Switzerland"),
+    default: tr("Indiaspora: Indian Community in Switzerland, 14 Languages"),
     template: "%s | Indiaspora",
   },
-  description: tr("Indiaspora is the hub for Indians in Switzerland: events, restaurants, grocery stores, associations, temples and guides to permits, insurance and taxes."),
+  description: tr("Indians in Switzerland, in 14 languages: Indian restaurants and shops in Zurich, Bern, Basel and Geneva, events, temples, and permit and passport guides."),
   keywords: [
     "Indians in Switzerland",
     "Swiss Indian community",
@@ -52,8 +52,8 @@ export async function generateMetadata(): Promise<Metadata> {
     "Indian community hub Switzerland",
   ],
   openGraph: { images: ["/opengraph-image.jpg"],
-    title: tr("Indiaspora: Indian Community in Switzerland"),
-    description: tr("Your guide to Indian community life in Switzerland"),
+    title: tr("Indiaspora: Indian Community in Switzerland, 14 Languages"),
+    description: tr("Indians in Switzerland, in 14 languages: Indian restaurants and shops in Zurich, Bern, Basel and Geneva, events, temples, and permit and passport guides."),
     type: "website",
     locale: ogLocale,
     siteName: "Indiaspora",
@@ -61,8 +61,8 @@ export async function generateMetadata(): Promise<Metadata> {
   },
   twitter: { images: ["/twitter-image.jpg"],
     card: "summary_large_image",
-    title: tr("Indiaspora: Indian Community in Switzerland"),
-    description: tr("Your guide to Indian community life in Switzerland"),
+    title: tr("Indiaspora: Indian Community in Switzerland, 14 Languages"),
+    description: tr("Indians in Switzerland, in 14 languages: Indian restaurants and shops in Zurich, Bern, Basel and Geneva, events, temples, and permit and passport guides."),
   },
   robots: {
     index: true,
@@ -93,8 +93,8 @@ const websiteSchema = {
   "@type": "WebSite",
   "name": "Indiaspora",
   "url": "https://www.indiaspora.ch",
-  "description": "The community hub for Indians in Switzerland: restaurants, events, temples, associations, living guides.",
-  "inLanguage": "en",
+  "description": "The community hub for Indians in Switzerland in 14 languages: restaurants, grocery shops, events, temples, associations and living guides.",
+  "inLanguage": ["en", "de", "fr", "it", "rm", "hi", "ta", "te", "ml", "bn", "gu", "mr", "kn", "pa"],
 };
 
 export default async function RootLayout({

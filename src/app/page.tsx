@@ -4,12 +4,13 @@ import Hero from "@/components/sections/Hero";
 import Categories from "@/components/sections/Categories";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
+import AboutIndiaspora from "@/components/sections/AboutIndiaspora";
 
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: { absolute: tr("Indiaspora: Indian Community in Switzerland") },
-    description: tr("Indiaspora is the hub for Indians in Switzerland: events, restaurants, grocery stores, associations, temples and guides to permits, insurance and taxes."),
+    title: { absolute: tr("Indiaspora: Indian Community in Switzerland, 14 Languages") },
+    description: tr("Indians in Switzerland, in 14 languages: Indian restaurants and shops in Zurich, Bern, Basel and Geneva, events, temples, and permit and passport guides."),
     alternates: await seoAlternates("/"),
   };
 }
@@ -51,6 +52,7 @@ export default async function Home() {
       <TravelBanner />
       <JoinPrompt />
       <Resources />
+      <AboutIndiaspora />
       <FaqSection faqs={faqs} />
     </>
   );

@@ -2,6 +2,10 @@
 
 > Indiaspora (indiaspora.ch) is an independent community hub for Indians living in Switzerland: events, Indian associations and temples, Indian restaurants and grocery stores, and practical guides for life in Switzerland (permits, health insurance, housing, taxes, passport renewal). Listings link to each organisation's official website; content is checked against official sources.
 
+
+## About Indiaspora
+Indiaspora is a free, independent guide for Indians living in Switzerland and for everyone moving here from India, published in 14 languages: English, German, French, Italian, Romansh, Hindi, Tamil, Telugu, Malayalam, Bengali, Gujarati, Marathi, Kannada and Punjabi. It lists Indian restaurants (40+ verified) and grocery stores in Zurich, Bern, Basel, Geneva and Lausanne; upcoming Indian community events (Diwali, Navratri, Durga Puja, Onam); associations, Hindu temples, gurdwaras and spiritual centres; and more than 60 practical guides, checked against official sources, on permits, health insurance, taxes, pensions, banking, schools and Indian passport and OCI services at the Embassy in Bern and the Consulate in Geneva. It also offers a panchang calculated for Swiss cities, more than 370 stotras, aartis, chalisas and mantras and 35 traditional bhajans in ten scripts, and travel guides.
+
 ## Key guides
 - [Indian passport renewal in Switzerland](https://www.indiaspora.ch/living/indian-passport-renewal-switzerland): steps, documents, CHF fees and processing times (VFS Global Bern, Consulate General of India Geneva)
 - [Indian grocery stores in Switzerland](https://www.indiaspora.ch/food/grocery): shops by city with addresses and Google Maps links

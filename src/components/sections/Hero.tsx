@@ -80,7 +80,7 @@ export default function Hero() {
             background: "rgba(201,169,110,0.10)", border: "1px solid rgba(201,169,110,0.30)",
             fontSize: 12, fontWeight: 700, color: "#E0C48E", fontFamily: SANS, letterSpacing: "0.06em",
           }}>
-            {tr("Free, independent community guide")}
+            {tr("Free community guide · 14 languages")}
           </p>
 
           <h1 className="hero-title"
