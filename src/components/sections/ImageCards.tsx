@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const CARDS = [
   {
-    img: "/images/cities/gallery/zurich-3.webp",
+    img: "/images/ai/community.webp",
     label: "Community",
     title: "Your People, Your Roots",
     sub: "Associations, spiritual centres, student groups and women's networks across Switzerland.",
@@ -16,7 +16,7 @@ const CARDS = [
     accent: "#C9A96E",
   },
   {
-    img: "/images/topics/restaurants.webp",
+    img: "/images/ai/food.webp",
     label: "Food & Dining",
     title: "Taste of Home",
     sub: "60+ Indian restaurants, grocery stores, caterers and home-chef kitchens.",
@@ -24,7 +24,7 @@ const CARDS = [
     accent: "#E07040",
   },
   {
-    img: "/images/heroes/business-networking.webp",
+    img: "/images/ai/business.webp",
     label: "Business",
     title: "Build & Connect",
     sub: "Networking chambers, Indian-founded startups and professional services in Switzerland.",
@@ -32,7 +32,7 @@ const CARDS = [
     accent: "#5ABFAB",
   },
   {
-    img: "/images/heroes/culture-arts.webp",
+    img: "/images/ai/culture.webp",
     label: "Culture & Arts",
     title: "Bridging Two Worlds",
     sub: "Bharatanatyam, Bollywood dance, Carnatic music, festivals and cinema.",
@@ -40,7 +40,7 @@ const CARDS = [
     accent: "#D4608A",
   },
   {
-    img: "/images/cities/gallery/zurich-4.webp",
+    img: "/images/ai/zurich.webp",
     label: "Zürich",
     title: "Switzerland's Largest City",
     sub: "IAGZ community, Indian restaurants near Bahnhofstrasse, Diwali events.",
@@ -48,7 +48,7 @@ const CARDS = [
     accent: "#F0A030",
   },
   {
-    img: "/images/cities/gallery/geneva-1.webp",
+    img: "/images/ai/geneva.webp",
     label: "Geneva",
     title: "The International Hub",
     sub: "UN, WHO diplomats and a thriving Indian expat community by Lac Léman.",
@@ -56,7 +56,7 @@ const CARDS = [
     accent: "#4090D0",
   },
   {
-    img: "/images/cities/gallery/lausanne-1.webp",
+    img: "/images/ai/travel.webp",
     label: "Travel",
     title: "Switzerland to India",
     sub: "Swiss Travel Pass, Pilatus for parents, flight deals and India journeys.",
@@ -64,7 +64,7 @@ const CARDS = [
     accent: "#8B6FD4",
   },
   {
-    img: "/images/heroes/culture-festivals.webp",
+    img: "/images/ai/events.webp",
     label: "Events",
     title: "Never Miss a Beat",
     sub: "Garba nights, Diwali galas, business summits and cultural festivals.",
