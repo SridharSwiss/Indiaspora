@@ -532,80 +532,11 @@ export const IMAGE_CREDITS = [
     "source": "https://pixabay.com/photos/elderly-couple-walking-trail-2914879/"
   },
   {
-    "event": "Page header: community-students",
-    "file": "/images/heroes/community-students.webp",
-    "photographer": "naassomz1",
-    "source": "https://pixabay.com/photos/people-students-university-campus-6027028/"
-  },
-  {
-    "event": "Page header: community-women",
-    "file": "/images/heroes/community-women.webp",
-    "photographer": "utsavsinghrathour",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/1676a21225/"
-  },
-  {
-    "event": "Page header: community-spiritual",
-    "file": "/images/heroes/community-spiritual.webp",
-    "photographer": "Pexels",
-    "source": "https://pixabay.com/photos/idol-hinduism-god-india-1834688/"
-  },
-  {
-    "event": "Page header: culture-arts",
-    "file": "/images/heroes/culture-arts.webp",
-    "photographer": "spacentity",
-    "source": "https://pixabay.com/photos/culture-india-dance-classical-4605878/"
-  },
-  {
-    "event": "Page header: culture-cinema",
-    "file": "/images/heroes/culture-cinema.webp",
-    "photographer": "topher1kenobe",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/26622784b4/"
-  },
-  {
-    "event": "Page header: culture-fashion",
-    "file": "/images/heroes/culture-fashion.webp",
-    "photographer": "u_sdq2d35ezv",
-    "source": "https://pixabay.com/photos/indian-woman-reading-outdoors-woman-8026402/"
-  },
-  {
     "event": "Page header: culture-festivals",
     "file": "/images/heroes/culture-festivals.webp",
     "photographer": "awais986",
     "site": "WordPress Photo Directory (CC0)",
     "source": "https://wordpress.org/photos/photo/98869f886e/"
-  },
-  {
-    "event": "Page header: business-networking",
-    "file": "/images/heroes/business-networking.webp",
-    "photographer": "SNCR_GROUP",
-    "source": "https://pixabay.com/photos/conference-people-mass-business-3518465/"
-  },
-  {
-    "event": "Page header: business-startups",
-    "file": "/images/heroes/business-startups.webp",
-    "photographer": "StartupStockPhotos",
-    "source": "https://pixabay.com/photos/startup-start-up-people-593341/"
-  },
-  {
-    "event": "Page header: business-services",
-    "file": "/images/heroes/business-services.webp",
-    "photographer": "stevepb",
-    "source": "https://pixabay.com/photos/tax-paperwork-accounting-business-739107/"
-  },
-  {
-    "event": "Page header: business-jobs",
-    "file": "/images/heroes/business-jobs.webp",
-    "photographer": "yusufmudagal",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/82269f4fab/"
-  },
-  {
-    "event": "Page header: advice",
-    "file": "/images/heroes/advice.webp",
-    "photographer": "Maximilianovich",
-    "source": "https://pixabay.com/photos/doctor-patient-consultation-5710150/"
   },
   {
     "event": "Page header: food-grocery",
@@ -756,13 +687,6 @@ export const IMAGE_CREDITS = [
     "source": "https://wordpress.org/photos/photo/77664bf5ea/"
   },
   {
-    "event": "Living guide: moving from India",
-    "file": "/images/heroes/living-moving-from-india.webp",
-    "photographer": "Nilo Velez",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/3766638730/"
-  },
-  {
     "event": "Living guide: seniors",
     "file": "/images/heroes/living-seniors.webp",
     "photographer": "Jos Velasco",
@@ -775,13 +699,6 @@ export const IMAGE_CREDITS = [
     "photographer": "tejwanihemant",
     "site": "WordPress Photo Directory (CC0)",
     "source": "https://wordpress.org/photos/photo/61165c4ad4/"
-  },
-  {
-    "event": "Community: sports & cricket",
-    "file": "/images/heroes/community-sports-cricket.webp",
-    "photographer": "Hiral Solanki",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/73569d3f38/"
   },
   {
     "event": "Travel: trips to India",
@@ -826,13 +743,6 @@ export const IMAGE_CREDITS = [
     "source": "https://wordpress.org/photos/photo/64569aeaab/"
   },
   {
-    "event": "Business guide: working in Switzerland",
-    "file": "/images/heroes/business-working.webp",
-    "photographer": "mkrndmane",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/9406aa8f5f/"
-  },
-  {
     "event": "Living guide: death & repatriation",
     "file": "/images/heroes/living-death-repatriation.webp",
     "photographer": "Roy Tanck",
@@ -852,13 +762,6 @@ export const IMAGE_CREDITS = [
     "photographer": "mbigul",
     "site": "WordPress Photo Directory (CC0)",
     "source": "https://wordpress.org/photos/photo/7896b09bbe/"
-  },
-  {
-    "event": "Community: Indian languages for kids",
-    "file": "/images/heroes/community-languages-kids.webp",
-    "photographer": "Faisal Ahammad",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/667aedd41a/"
   },
   {
     "event": "Quick links: driving",
