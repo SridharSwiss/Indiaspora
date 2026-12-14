@@ -18,7 +18,7 @@ export const TOPICS: Topic[] = [
     metaDescription: "Guides for Indians moving to Switzerland: first 30 days, permits, finding a flat, transport, driving licence, language courses and recycling rules.",
     subtitle: "Everything for your first months: from the D visa and permit to your flat, transport pass and language course.",
     intro: "Start with the moving checklist before you leave India, then follow the first 30 days guide after you land. The other guides cover the questions that come up in your first year.",
-    hero: H + "living-first-30-days.webp", heroAlt: "Swiss town by a lake on a sunny day", gradient: "from-orange-500 to-amber-500",
+    hero: H + "hub-welcome.webp", heroAlt: "Indian community Switzerland", gradient: "from-orange-500 to-amber-500",
     start: [
       { title: "Before you leave India", text: "D visa, apostilled documents and what to ship.", path: "/living/moving-from-india" },
       { title: "Your first 30 days", text: "Register, insure, open a bank account, get a phone and transport pass.", path: "/living/first-30-days" },
@@ -47,7 +47,7 @@ export const TOPICS: Topic[] = [
     metaDescription: "Guides for Indians in Switzerland on health insurance, taxes and the India–Switzerland DTAA, pensions and pillar 3a, banking, sending money home and citizenship.",
     subtitle: "Health insurance, taxes, pensions, banking and sending money to India, explained with official figures.",
     intro: "Health insurance is compulsory from day one, and tax at source (Quellensteuer) is taken from most new arrivals' salaries. These guides explain the rules and the choices that save you money.",
-    hero: H + "living-taxes.webp", heroAlt: "Bright Swiss city view", gradient: "from-emerald-500 to-teal-500",
+    hero: H + "hub-money-legal.webp", heroAlt: "Indian community Switzerland", gradient: "from-emerald-500 to-teal-500",
     start: [
       { title: "Choose health insurance", text: "Basic cover, franchise and how to compare insurers.", path: "/living/krankenkasse" },
       { title: "Understand your taxes", text: "Tax at source, the tax return and the India–Switzerland treaty.", path: "/living/taxes" },
@@ -75,7 +75,7 @@ export const TOPICS: Topic[] = [
     metaDescription: "Guides for Indian families in Switzerland: having a baby, schools, healthcare, parents visiting, marriage and spouse visas, seniors and difficult moments.",
     subtitle: "Children, schools, healthcare, parents visiting from India and the big moments in family life.",
     intro: "From a new baby to school enrolment and parents' visits from India, these guides explain the Swiss steps and the Indian paperwork side by side.",
-    hero: H + "living-family.webp", heroAlt: "Family enjoying a sunny day in Switzerland", gradient: "from-pink-500 to-rose-500",
+    hero: H + "hub-family.webp", heroAlt: "Indian community Switzerland", gradient: "from-pink-500 to-rose-500",
     start: [
       { title: "Bring your family", text: "Spouse visas, marriage and family reunification.", path: "/living/marriage-spouse-visa" },
       { title: "Schools and childcare", text: "How Swiss schools work and how to enrol.", path: "/living/education" },
@@ -103,7 +103,7 @@ export const TOPICS: Topic[] = [
     metaDescription: "Indian passport renewal, OCI, NRI bank accounts and tax, Embassy of India Bern and Consulate Geneva services, and emergency numbers in Switzerland.",
     subtitle: "Passport renewal, OCI, NRI banking and tax, Embassy and Consulate services, and emergency help.",
     intro: "The Embassy of India in Bern and the Consulate General in Geneva serve different cantons. Check which office covers you first, then follow the guide for your service.",
-    hero: H + "living-embassy-services.webp", heroAlt: "Bright view of Bern, the Swiss capital", gradient: "from-orange-500 to-green-600",
+    hero: H + "hub-india-services.webp", heroAlt: "Indian community Switzerland", gradient: "from-orange-500 to-green-600",
     start: [
       { title: "Find your office", text: "Embassy in Bern or Consulate in Geneva, and how VFS works.", path: "/living/embassy-consulate-services" },
       { title: "Renew your passport", text: "Documents, fees and timelines for renewal from Switzerland.", path: "/living/indian-passport-renewal-switzerland" },

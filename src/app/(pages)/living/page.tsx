@@ -116,7 +116,7 @@ export default async function LivingPage() {
         subtitle={tr("Everything an Indian moving to Switzerland needs, in the order you'll need it: from permits and your first apartment to schools, insurance, taxes and pensions.")}
         badge={tr("Living guide")}
         gradient="from-blue-500 to-indigo-600"
-        heroImage="/images/cities/gallery/bern-4.webp"
+        heroImage="/images/heroes/living-hub.webp"
         heroImageAlt={tr("Rooftops of Bern old town")}
         heroImagePosition="center 45%"
         breadcrumbs={[{ label: tr("Living in Switzerland") }]}

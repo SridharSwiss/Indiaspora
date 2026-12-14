@@ -18,6 +18,7 @@ export default function IndischerLaden() {
   return (
     <div lang="de-CH">
       <PageHeader width="4xl"
+        heroImage="/images/heroes/food-grocery.webp"
         title="Indischer Laden in der Schweiz"
         subtitle="Indische Lebensmittel, Gewürze und frisches Gemüse: Läden in Zürich, Basel, Bern, Genf und Lausanne."
         badge="Lebensmittel"

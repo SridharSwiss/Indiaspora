@@ -135,7 +135,7 @@ export default async function BaselPage() {
         subtitle={tr("Switzerland's pharmaceutical capital — home to Novartis, Roche, Art Basel, and a growing Indian professional community at the tri-national CH/DE/FR border.")}
         badge={tr("City Guide")}
         gradient="from-red-600 to-orange-500"
-        heroImage="/images/cities/gallery/basel-1.webp"
+        heroImage="/images/heroes/cities-basel.webp"
         heroImageAlt={tr("Basel on the Rhine")}
         heroImagePosition="center 45%"
         breadcrumbs={[

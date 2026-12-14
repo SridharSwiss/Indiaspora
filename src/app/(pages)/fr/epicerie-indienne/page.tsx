@@ -18,6 +18,7 @@ export default function EpicerieIndienne() {
   return (
     <div lang="fr-CH">
       <PageHeader width="4xl"
+        heroImage="/images/heroes/food-grocery.webp"
         title="Épicerie indienne en Suisse"
         subtitle="Épices, dals, riz et légumes indiens : les épiceries indiennes de Genève, Lausanne, Berne, Bâle et Zurich."
         badge="Épicerie"

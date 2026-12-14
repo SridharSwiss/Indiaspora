@@ -147,7 +147,7 @@ export default async function PermitsPage() {
         subtitle={tr("L, B, C and G permits explained from the Foreign Nationals Act: the 10-year and 5-year routes to a C permit, language levels, family reunification, changing canton and staying abroad.")}
         badge={tr("📄 Permits & Residency")}
         gradient="from-blue-600 to-indigo-600"
-        heroImage="/images/cities/gallery/bern-6.webp"
+        heroImage="/images/heroes/living-permits.webp"
         heroImageAlt={tr("Federal Palace in Bern")}
         heroImagePosition="center 40%"
         breadcrumbs={[{ label: tr("Living in Switzerland"), href: tr.href("/living") }, { label: tr("Permits") }]}

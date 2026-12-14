@@ -180,7 +180,7 @@ export default async function AssociationsPage() {
         title={tr("Indian Associations & Clubs in Switzerland")}
         subtitle={tr("The most complete directory of Indian associations in Switzerland — from city-level pan-Indian organisations to language communities, professional networks, student bodies, arts groups and civil society.")}
         badge={tr("🏛️ 50+ Associations")}
-        heroImage="/images/events/garba.webp"
+        heroImage="/images/heroes/community-associations.webp"
         heroImageAlt={tr("Garba dancers at a community celebration")}
         heroImagePosition="center 30%"
         breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Associations & Clubs") }]}

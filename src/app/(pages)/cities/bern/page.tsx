@@ -80,7 +80,7 @@ export default async function BernPage() {
         subtitle={tr("Switzerland's federal capital — home to the Embassy of India, the Aare river loop, and a tight-knit Indian community in the heart of the Bernese Mittelland.")}
         badge={tr("City Guide")}
         gradient="from-green-600 to-emerald-600"
-        heroImage="/images/cities/gallery/bern-2.webp"
+        heroImage="/images/heroes/cities-bern.webp"
         heroImageAlt={tr("Bern old town with the Zytglogge clock tower")}
         heroImagePosition="center 40%"
         breadcrumbs={[

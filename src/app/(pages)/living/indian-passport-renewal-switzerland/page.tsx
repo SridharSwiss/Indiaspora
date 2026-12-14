@@ -80,7 +80,7 @@ export default async function PassportRenewalPage() {
         title={tr("Indian Passport Renewal in Switzerland")}
         subtitle={tr("Steps, documents, fees in CHF and processing times for renewing (re-issuing) an Indian passport while living in Switzerland.")}
         badge={tr("Living guide")}
-        heroImage="/images/cities/gallery/bern-2.webp"
+        heroImage="/images/heroes/living-passport-renewal.webp"
         heroImageAlt={tr("Bern old town, home of the Embassy of India in Switzerland")}
         breadcrumbs={[{ label: tr("Living"), href: tr.href("/living") }, { label: tr("Indian passport renewal") }]}
       />

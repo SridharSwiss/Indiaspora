@@ -89,7 +89,7 @@ export default async function ResourcesPage() {
         subtitle={tr("Curated links to Swiss government services, Indian embassy resources, community organisations, and everything else you need for life in Switzerland.")}
         badge={tr("50+ Resources")}
         gradient="from-slate-600 to-slate-800"
-        heroImage="/images/cities/gallery/bern-5.webp"
+        heroImage="/images/heroes/resources.webp"
         heroImageAlt={tr("Resources for Indians in Switzerland")}
         heroImagePosition="center 45%"
         breadcrumbs={[{ label: tr("Resources") }]}

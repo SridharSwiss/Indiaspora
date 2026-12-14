@@ -253,7 +253,7 @@ export default async function LausannePage() {
         subtitle={tr("Olympic capital on Lake Geneva — home to EPFL, YUVA, and a growing Indian student and professional community on the shores of Lac Léman.")}
         badge={tr("City Guide")}
         gradient="from-purple-600 to-indigo-600"
-        heroImage="/images/cities/gallery/lausanne-1.webp"
+        heroImage="/images/heroes/cities-lausanne.webp"
         heroImageAlt={tr("Lausanne Cathedral at dusk")}
         heroImagePosition="center 35%"
         breadcrumbs={[

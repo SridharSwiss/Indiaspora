@@ -192,7 +192,7 @@ export default async function TravelPage() {
           subtitle={tr("Curated day trips and Alpine excursions from every Swiss hub city — with senior/parents mobility notes, Indian vegetarian food stops, and official pass guidance.")}
           badge={`🏔️ ${tr("Travel Guide")}`}
           gradient="from-teal-500 to-blue-600"
-        heroImage="/images/cities/gallery/lausanne-3.webp"
+        heroImage="/images/heroes/travel-day-trips.webp"
         heroImageAlt={tr("Paddle steamer on Lake Geneva")}
         heroImagePosition="center 40%"
           breadcrumbs={[{ label: tr("Travel & Excursions") }]}
