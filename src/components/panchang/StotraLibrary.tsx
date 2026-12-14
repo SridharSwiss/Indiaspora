@@ -142,8 +142,8 @@ export default function StotraLibrary({ textId, onOpen, mode = "stotras" }: { te
       )}
       {index && !bhajans && (
         <p className="text-xs mt-6" style={{ color: "var(--text-3)", lineHeight: 1.6, maxWidth: "80ch" }}>
-          {rich(tr("Texts come from the open-source package hindu-devotional-texts (MIT licence), version {v}, and from <link>Sanskrit Wikisource</link> (CC BY-SA 4.0 licence). Other scripts are produced by automatic transliteration.", { v: index.version }),
-            { link: (c) => <a href="https://sa.wikisource.org" target="_blank" rel="noopener noreferrer" className="underline">{c}</a> })}
+          {rich(tr("Texts come from the open-source package hindu-devotional-texts (MIT licence), version {v}, and from <link>Sanskrit Wikisource</link> and <link2>Telugu Wikisource</link2> (CC BY-SA 4.0 licence). Other scripts are produced by automatic transliteration.", { v: index.version }),
+            { link: (c) => <a href="https://sa.wikisource.org" target="_blank" rel="noopener noreferrer" className="underline">{c}</a>, link2: (c) => <a href="https://te.wikisource.org" target="_blank" rel="noopener noreferrer" className="underline">{c}</a> })}
         </p>
       )}
     </div>
@@ -208,7 +208,9 @@ function Reader({ id, onBack }: { id: string; onBack: () => void }) {
           {doc.author && <p className="text-sm text-center mb-3" style={{ color: "var(--text-2)" }}>{tr("Attributed to {name}", { name: toScript(doc.author, p.script, p.translit) })}</p>}
           {doc.src === "ws" && doc.url ? (
             <p className="text-xs text-center mx-auto" style={{ color: "var(--text-3)", lineHeight: 1.6, maxWidth: "64ch" }}>
-              {rich(tr("Source: <link>this page on Sanskrit Wikisource</link>, used under the CC BY-SA 4.0 licence. Only the formatting was changed. The text has not been checked against a printed edition, so please compare it with your own book before relying on it."),
+              {rich(doc.url.includes("te.wikisource.org")
+                ? tr("Source: <link>this page on Telugu Wikisource</link>, used under the CC BY-SA 4.0 licence and converted from Telugu script to Devanagari. The text has not been checked against a printed edition, so please compare it with your own book before relying on it.")
+                : tr("Source: <link>this page on Sanskrit Wikisource</link>, used under the CC BY-SA 4.0 licence. Only the formatting was changed. The text has not been checked against a printed edition, so please compare it with your own book before relying on it."),
                 { link: (c) => <a href={doc.url} target="_blank" rel="noopener noreferrer" className="underline">{c}</a> })}
             </p>
           ) : doc.review && <p className="text-xs text-center" style={{ color: "var(--text-3)" }}>{tr("The source marks this text as still under review against printed editions.")}</p>}
