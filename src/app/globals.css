@@ -1065,3 +1065,6 @@ main .text-base { line-height: 1.7; }
 /* vw-based sizes would be scaled twice under zoom: divide them back */
 @media (min-width: 1440px) { .hero-title { font-size: clamp(2.3rem, 6vw, 5.6rem) !important; } }
 @media (min-width: 1600px) { .hero-title { font-size: clamp(2.3rem, 5.5vw, 5.2rem) !important; } }
+
+/* Apna Market category chips: swipe on phones without a visible scrollbar */
+.market-chips::-webkit-scrollbar { display: none; }

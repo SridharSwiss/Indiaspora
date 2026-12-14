@@ -38,7 +38,7 @@ export default function MarketBrowser({ listings }: { listings: MarketListing[] 
   return (
     <section aria-label={tr("Browse Apna Market")}>
       {/* Category chips */}
-      <div className="flex gap-2 overflow-x-auto pb-2 -mx-1 px-1" role="group" aria-label={tr("Categories")} style={{ scrollbarWidth: "thin" }}>
+      <div className="market-chips flex gap-2 overflow-x-auto sm:flex-wrap sm:overflow-visible pb-1 -mx-1 px-1" role="group" aria-label={tr("Categories")} style={{ scrollbarWidth: "none" }}>
         {[{ id: "all", emoji: "🌈", label: "All" }, ...MARKET_CATEGORIES].map((c) => {
           const on = cat === c.id;
           const n = c.id === "all" ? listings.length : counts[c.id] ?? 0;
