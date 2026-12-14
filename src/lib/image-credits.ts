@@ -423,20 +423,6 @@ export const IMAGE_CREDITS = [
     "source": "https://pixabay.com/photos/bowl-dish-meal-fine-dining-gourmet-1850039/"
   },
   {
-    "event": "Page header: living-welcome",
-    "file": "/images/heroes/living-welcome.webp",
-    "photographer": "mbigul",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/9646a2beac/"
-  },
-  {
-    "event": "Page header: living-first-30-days",
-    "file": "/images/heroes/living-first-30-days.webp",
-    "photographer": "Hegedus",
-    "site": "Pixabay (Pixabay Content License)",
-    "source": "https://pixabay.com/photos/river-flower-mountains-flowers-168624/"
-  },
-  {
     "event": "Living guide card: first 30 days",
     "file": "/images/thumbs/living-first-30-days.webp",
     "photographer": "Hegedus",
@@ -444,92 +430,10 @@ export const IMAGE_CREDITS = [
     "source": "https://pixabay.com/photos/river-flower-mountains-flowers-168624/"
   },
   {
-    "event": "Page header: living-housing",
-    "file": "/images/heroes/living-housing.webp",
-    "photographer": "Pexels",
-    "source": "https://pixabay.com/photos/apartments-architecture-balconies-1845884/"
-  },
-  {
-    "event": "Page header: living-healthcare",
-    "file": "/images/heroes/living-healthcare.webp",
-    "photographer": "u_fzv8dg70p8",
-    "source": "https://pixabay.com/photos/doctor-medication-consultation-10514568/"
-  },
-  {
-    "event": "Page header: living-krankenkasse",
-    "file": "/images/heroes/living-krankenkasse.webp",
-    "photographer": "fernandozhiminaicela",
-    "source": "https://pixabay.com/photos/treatment-hospital-clinic-medicine-4099432/"
-  },
-  {
-    "event": "Page header: living-banking",
-    "file": "/images/heroes/living-banking.webp",
-    "photographer": "hslergr1",
-    "source": "https://pixabay.com/photos/national-bank-swiss-national-bank-371288/"
-  },
-  {
     "event": "Page header: living-education",
     "file": "/images/heroes/living-education.webp",
     "photographer": "klimkin",
     "source": "https://pixabay.com/photos/merry-christmas-kids-girls-writing-1093758/"
-  },
-  {
-    "event": "Page header: living-education-zurich",
-    "file": "/images/heroes/living-education-zurich.webp",
-    "photographer": "nikolayhg",
-    "source": "https://pixabay.com/photos/university-lecture-campus-education-105709/"
-  },
-  {
-    "event": "Page header: living-transport",
-    "file": "/images/heroes/living-transport.webp",
-    "photographer": "mielbu",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/5546426adb/"
-  },
-  {
-    "event": "Page header: living-recycling",
-    "file": "/images/heroes/living-recycling.webp",
-    "photographer": "manfredrichter",
-    "source": "https://pixabay.com/photos/garbage-cans-waste-disposal-7290247/"
-  },
-  {
-    "event": "Page header: living-language",
-    "file": "/images/heroes/living-language.webp",
-    "photographer": "lovemarshall",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/54368a4c04/"
-  },
-  {
-    "event": "Page header: living-legal",
-    "file": "/images/heroes/living-legal.webp",
-    "photographer": "jessica45",
-    "source": "https://pixabay.com/photos/lady-justice-legal-law-justice-2388500/"
-  },
-  {
-    "event": "Page header: living-taxes",
-    "file": "/images/heroes/living-taxes.webp",
-    "photographer": "stevepb",
-    "source": "https://pixabay.com/photos/calculator-calculation-insurance-1044173/"
-  },
-  {
-    "event": "Page header: living-pension",
-    "file": "/images/heroes/living-pension.webp",
-    "photographer": "mbigul",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/9406691a5f/"
-  },
-  {
-    "event": "Page header: living-driving-license",
-    "file": "/images/heroes/living-driving-license.webp",
-    "photographer": "blorjo",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/6796ab709e/"
-  },
-  {
-    "event": "Page header: living-parents-visiting",
-    "file": "/images/heroes/living-parents-visiting.webp",
-    "photographer": "PICNIC-Foto",
-    "source": "https://pixabay.com/photos/elderly-couple-walking-trail-2914879/"
   },
   {
     "event": "Page header: culture-festivals",
@@ -539,23 +443,10 @@ export const IMAGE_CREDITS = [
     "source": "https://wordpress.org/photos/photo/98869f886e/"
   },
   {
-    "event": "Page header: food-grocery",
-    "file": "/images/heroes/food-grocery.webp",
-    "photographer": "mbigul",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/465691c27d/"
-  },
-  {
     "event": "Page header: food-catering",
     "file": "/images/heroes/food-catering.webp",
     "photographer": "lubovlisitsa",
     "source": "https://pixabay.com/photos/dessert-chocolate-food-sweets-nuts-5582984/"
-  },
-  {
-    "event": "Page header: food-cooking",
-    "file": "/images/heroes/food-cooking.webp",
-    "photographer": "AndrzejRembowski",
-    "source": "https://pixabay.com/photos/cooking-lesson-workshops-children-4299302/"
   },
   {
     "event": "Travel: be-oeschinensee-blausee",
@@ -638,130 +529,11 @@ export const IMAGE_CREDITS = [
     "source": "https://pixabay.com/photos/rescue-service-ambulance-4936321/"
   },
   {
-    "event": "Living guide: moving with kids",
-    "file": "/images/heroes/living-family.webp",
-    "photographer": "Guste Cibulskyte",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/19468adec3/"
-  },
-  {
-    "event": "Living guide: insurance",
-    "file": "/images/heroes/living-insurance.webp",
-    "photographer": "rawpixel",
-    "site": "rawpixel (CC0)",
-    "source": "https://www.rawpixel.com/image/5969541/house-keys"
-  },
-  {
-    "event": "Living guide: NRI matters in India",
-    "file": "/images/heroes/living-nri-india-matters.webp",
-    "photographer": "dilip2615",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/6706a7ed83/"
-  },
-  {
-    "event": "Living guide: sending money to India",
-    "file": "/images/heroes/living-sending-money.webp",
-    "photographer": "Nirmit Patel",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/8006856fef/"
-  },
-  {
-    "event": "Living guide: Swiss citizenship",
-    "file": "/images/heroes/living-swiss-citizenship.webp",
-    "photographer": "pastelito",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/6576a21455/"
-  },
-  {
-    "event": "Living guide: embassy & consular services",
-    "file": "/images/heroes/living-embassy-services.webp",
-    "photographer": "Sadie-Michaela Harris",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/97864f47dd/"
-  },
-  {
-    "event": "Living guide: marriage & spouse visa",
-    "file": "/images/heroes/living-marriage-visa.webp",
-    "photographer": "Yoseph Tamang",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/77664bf5ea/"
-  },
-  {
-    "event": "Living guide: seniors",
-    "file": "/images/heroes/living-seniors.webp",
-    "photographer": "Jos Velasco",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/71765c934d/"
-  },
-  {
     "event": "Culture: festival calendar",
     "file": "/images/heroes/culture-festival-calendar.webp",
     "photographer": "tejwanihemant",
     "site": "WordPress Photo Directory (CC0)",
     "source": "https://wordpress.org/photos/photo/61165c4ad4/"
-  },
-  {
-    "event": "Travel: trips to India",
-    "file": "/images/heroes/travel-trips-to-india.webp",
-    "photographer": "Bigul Malayi",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/828658097a/"
-  },
-  {
-    "event": "Travel hub",
-    "file": "/images/heroes/travel-hub.webp",
-    "photographer": "Bigul Malayi",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/3767d34377/"
-  },
-  {
-    "event": "Travel: itineraries for visiting family",
-    "file": "/images/heroes/travel-itineraries.webp",
-    "photographer": "Bigul Malayi",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/9646a2beac/"
-  },
-  {
-    "event": "Travel: Swiss travel passes",
-    "file": "/images/heroes/travel-passes.webp",
-    "photographer": "juvardz",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/7069e50f02/"
-  },
-  {
-    "event": "Travel: winter and snow trips",
-    "file": "/images/heroes/travel-winter.webp",
-    "photographer": "dbrenes120994",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/2876b0d8ea/"
-  },
-  {
-    "event": "Travel: Europe from Switzerland",
-    "file": "/images/heroes/travel-europe.webp",
-    "photographer": "olgakuligina",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/64569aeaab/"
-  },
-  {
-    "event": "Living guide: death & repatriation",
-    "file": "/images/heroes/living-death-repatriation.webp",
-    "photographer": "Roy Tanck",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/718636f685/"
-  },
-  {
-    "event": "Living guide: emergencies",
-    "file": "/images/heroes/living-emergencies.webp",
-    "photographer": "sreejagroups",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/8266470866/"
-  },
-  {
-    "event": "Living guide: having a baby",
-    "file": "/images/heroes/living-having-a-baby.webp",
-    "photographer": "mbigul",
-    "site": "WordPress Photo Directory (CC0)",
-    "source": "https://wordpress.org/photos/photo/7896b09bbe/"
   },
   {
     "event": "Quick links: driving",
