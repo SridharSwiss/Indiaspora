@@ -67,7 +67,7 @@ export default async function NetworkingPage() {
         subtitle={tr("Switzerland's Indian professional community is built on strong bilateral institutions, elite startup networks, and active industry forums.")}
         badge={tr("Business Networking")}
         gradient="from-teal-500 to-cyan-600"
-        heroImage="/images/heroes/business-networking.webp"
+        heroImage="/images/ai/business.webp"
         heroImageAlt={tr("Indiaspora Switzerland business networking event in Zurich")}
         heroImagePosition="center 30%"
         breadcrumbs={[

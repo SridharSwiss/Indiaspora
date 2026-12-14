@@ -65,7 +65,7 @@ export default async function CommunityPage() {
         title={tr("Indian Community in Switzerland")}
         subtitle={tr("Connect with the Indian community across Switzerland. Find your tribe — by region, language, profession, or interest.")}
         badge={`🤝 ${tr("{n} groups listed", { n: orgs.length })}`}
-        heroImage="/images/heroes/culture-festivals.webp"
+        heroImage="/images/ai/events.webp"
         heroImageAlt={tr("Indian community Switzerland")}
         heroImagePosition="center 30%"
         breadcrumbs={[{ label: tr("Community") }]}

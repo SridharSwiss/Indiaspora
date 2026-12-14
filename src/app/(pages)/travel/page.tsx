@@ -40,7 +40,7 @@ export default async function TravelHubPage() {
         subtitle={tr("Explore Switzerland, plan trips for visiting family, travel around Europe with your Swiss permit, and fly home to India.")}
         badge={tr("Travel guides")}
         gradient="from-sky-500 to-indigo-600"
-        heroImage="/images/heroes/travel-hub.webp"
+        heroImage="/images/ai/travel.webp"
         heroImageAlt={tr("Snow-capped Alps above a Swiss valley")}
         heroImagePosition="center 45%"
         breadcrumbs={[{ label: tr("Travel") }]}

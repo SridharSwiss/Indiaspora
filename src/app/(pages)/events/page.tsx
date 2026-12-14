@@ -223,8 +223,8 @@ export default async function EventsPage() {
         title={tr("Indian Events in Switzerland 2026")}
         subtitle={tr("From Diwali melas and Garba nights to business summits and food festivals — never miss an event in the Swiss-Indian calendar.")}
         gradient="from-violet-500 to-purple-600"
-        heroImage="/images/events/garba.webp"
-        heroImageAlt={tr("Indian classical dancers performing on stage")}
+        heroImage="/images/ai/events.webp"
+        heroImageAlt={tr("Indian community Switzerland")}
         heroImagePosition="center 30%"
         breadcrumbs={[{ label: tr("Events") }]}
       />

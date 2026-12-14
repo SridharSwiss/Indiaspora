@@ -55,7 +55,7 @@ export default async function CulturePage() {
         subtitle={tr("Celebrate India's rich cultural tapestry — classical dance, Bollywood, music, festivals, fashion, and cinema across Switzerland.")}
         badge={tr("100+ Events/Year")}
         gradient="from-rose-500 to-pink-600"
-        heroImage="/images/heroes/culture-festivals.webp"
+        heroImage="/images/ai/culture.webp"
         heroImageAlt={tr("Indian culture and arts Switzerland")}
         heroImagePosition="center 25%"
         breadcrumbs={[{ label: tr("Culture & Arts") }]}

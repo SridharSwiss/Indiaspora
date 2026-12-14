@@ -62,7 +62,7 @@ export default async function BusinessPage() {
         subtitle={tr("Advance your career in one of the world's most competitive economies. Connect with Indian professionals, explore top employers, and navigate work permits.")}
         badge={tr("Networks & job portals")}
         gradient="from-teal-500 to-cyan-600"
-        heroImage="/images/heroes/business-networking.webp"
+        heroImage="/images/ai/business.webp"
         heroImageAlt={tr("Indian business community Switzerland")}
         heroImagePosition="center 35%"
         breadcrumbs={[{ label: tr("Business & Career") }]}

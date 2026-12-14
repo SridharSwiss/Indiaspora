@@ -62,7 +62,7 @@ export default async function GenevaPage() {
         subtitle={tr("Switzerland's international city — home to the UN, WHO, and a thriving Indian professional community along the shores of Lac Léman.")}
         badge={tr("City Guide")}
         gradient="from-blue-600 to-cyan-500"
-        heroImage="/images/cities/gallery/geneva-1.webp"
+        heroImage="/images/ai/geneva.webp"
         heroImageAlt={tr("Geneva lakeside")}
         heroImagePosition="center 30%"
         breadcrumbs={[

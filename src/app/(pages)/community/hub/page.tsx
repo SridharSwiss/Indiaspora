@@ -67,7 +67,7 @@ export default async function CommunityHubPage() {
           subtitle={tr("From Day 1 at Zurich Airport to long-term wealth building — interactive guides, errands, and insider tips for every stage of your Swiss journey.")}
           badge={tr("Life in Switzerland")}
           gradient="from-orange-500 to-amber-600"
-        heroImage="/images/cities/gallery/zurich-2.webp"
+        heroImage="/images/ai/hub-community.webp"
         heroImageAlt={tr("Zurich old town")}
         heroImagePosition="center 40%"
           breadcrumbs={[

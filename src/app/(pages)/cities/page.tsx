@@ -71,7 +71,7 @@ export default async function CitiesPage() {
         subtitle={tr("Explore the Indian community in each Swiss city — from Zurich's financial district to Geneva's international arena and Basel's pharma corridor.")}
         badge={tr("26 Cantons")}
         gradient="from-blue-500 to-indigo-600"
-        heroImage="/images/cities/gallery/zurich-6.webp"
+        heroImage="/images/ai/community.webp"
         heroImageAlt={tr("Zurich old town on the Limmat")}
         heroImagePosition="center 40%"
         breadcrumbs={[{ label: tr("City Guides") }]}

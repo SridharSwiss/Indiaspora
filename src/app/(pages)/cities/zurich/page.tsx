@@ -38,7 +38,7 @@ export default async function ZurichPage() {
         subtitle={tr("Switzerland's largest city and financial hub — where Bahnhofstrasse meets the ETH hilltop, Lake Zurich shimmers at the city's heart, and a thriving Indian community calls Kreis 4, Oerlikon and Seefeld home.")}
         badge={tr("City Guide")}
         gradient="from-amber-500 to-orange-500"
-        heroImage="/images/cities/gallery/zurich-4.webp"
+        heroImage="/images/ai/zurich.webp"
         heroImageAlt={tr("Zurich old town and Grossmünster on the Limmat")}
         heroImagePosition="center 35%"
         breadcrumbs={[

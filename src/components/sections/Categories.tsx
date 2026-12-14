@@ -20,7 +20,7 @@ const CAT_META: Record<string, {
   orb: string;
 }> = {
   "Community": {
-    img: "/images/cities/gallery/zurich-3.webp",
+    img: "/images/ai/community.webp",
     emoji: "🤝",
     accent: "var(--in)", accentRgb: "201,169,110",
     topBar: "linear-gradient(90deg, #CEB07A 0%, #E8C88A 50%, #D4906A 100%)",
@@ -28,7 +28,7 @@ const CAT_META: Record<string, {
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(201,169,110,0.22) 0%, transparent 65%)",
   },
   "Living in Switzerland": {
-    img: "/images/heroes/living-welcome.webp",
+    img: "/images/ai/hub-community.webp",
     emoji: "🏠",
     accent: "#70BC92", accentRgb: "80,160,110",
     topBar: "linear-gradient(90deg, #70BC92 0%, #90D0A8 50%, #4E9870 100%)",
@@ -36,7 +36,7 @@ const CAT_META: Record<string, {
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(80,160,110,0.22) 0%, transparent 65%)",
   },
   "Food & Dining": {
-    img: "/images/topics/north-indian.webp",
+    img: "/images/ai/food.webp",
     emoji: "🍛",
     accent: "#D4906A", accentRgb: "212,144,106",
     topBar: "linear-gradient(90deg, #D4906A 0%, #ECA878 50%, #C87040 100%)",
@@ -44,7 +44,7 @@ const CAT_META: Record<string, {
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(212,144,106,0.22) 0%, transparent 65%)",
   },
   "Spiritual & Wellness": {
-    img: "/images/heroes/culture-arts.webp",
+    img: "/images/ai/culture.webp",
     emoji: "🪔",
     accent: "#C090D0", accentRgb: "192,144,208",
     topBar: "linear-gradient(90deg, #C090D0 0%, #D8A8E8 50%, #A070B8 100%)",
@@ -52,7 +52,7 @@ const CAT_META: Record<string, {
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(192,144,208,0.22) 0%, transparent 65%)",
   },
   "Business & Career": {
-    img: "/images/heroes/business-networking.webp",
+    img: "/images/ai/business.webp",
     emoji: "💼",
     accent: "#80B0D8", accentRgb: "128,176,216",
     topBar: "linear-gradient(90deg, #80B0D8 0%, #A0C8E8 50%, #5A8AB8 100%)",
@@ -60,7 +60,7 @@ const CAT_META: Record<string, {
     orb: "radial-gradient(ellipse 80% 70% at 110% -10%, rgba(128,176,216,0.22) 0%, transparent 65%)",
   },
   "Culture & Arts": {
-    img: "/images/heroes/culture-festivals.webp",
+    img: "/images/ai/events.webp",
     emoji: "🎭",
     accent: "#F0A060", accentRgb: "240,160,96",
     topBar: "linear-gradient(90deg, #F0A060 0%, #F8B870 50%, #D07030 100%)",

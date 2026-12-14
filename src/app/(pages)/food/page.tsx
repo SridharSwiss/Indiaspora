@@ -55,7 +55,7 @@ export default async function FoodPage() {
         subtitle={tr("From authentic South Indian dosas to Punjabi dhabas — find the best Indian food, grocery stores, home chefs, and tiffin services across Switzerland.")}
         badge={tr("{n} grocery shops listed", { n: STORES.length })}
         gradient="from-amber-500 to-orange-500"
-        heroImage="/hero-food.webp"
+        heroImage="/images/ai/food.webp"
         heroImageAlt={tr("Indian food scene in Switzerland")}
         heroImagePosition="center 45%"
         breadcrumbs={[{ label: tr("Food & Dining") }]}
