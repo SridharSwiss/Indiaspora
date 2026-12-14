@@ -30,6 +30,7 @@ export const GUIDES: Guide[] = [
   { path: "/living/healthcare", title: "Healthcare", blurb: "Finding a GP, emergencies and Indian-speaking doctors.", category: "Family & Education" },
   // Community & Faith
   { path: "/community/associations", title: "Indian associations", blurb: "Regional, language, professional and student groups.", category: "Community & Faith" },
+  { path: "/community/market", title: "Apna Market: local Indian services", blurb: "Home food, drivers, handymen, tutors, mehndi and more, listed for free.", category: "Community & Faith" },
   { path: "/community/spiritual", title: "Temples and spiritual centres", blurb: "Hindu temples, gurdwaras and meditation centres.", category: "Community & Faith" },
   { path: "/community/students", title: "Indian students", blurb: "Student associations at Swiss universities.", category: "Community & Faith" },
   { path: "/community/women", title: "Women's networks", blurb: "Professional, support and community groups.", category: "Community & Faith" },
