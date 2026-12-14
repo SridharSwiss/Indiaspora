@@ -175,7 +175,6 @@ export default async function EmergenciesPage() {
           <ul className="space-y-1 list-disc list-inside">
             <li>{rich(tr("Outside office hours: <b>+41 76 699 6224</b>. Office hours: +41 31 350 11 30."), { b })}</li>
             <li>{rich(tr("Lost or stolen passport: report it to the police first, then follow the <link>Embassy's lost passport steps</link>."), { link: ext(S.lost) })}</li>
-            <li>{rich(tr("Death of a family member: see our <link>death and repatriation guide</link>."), { link: (c) => <Link href={tr.href("/living/death-repatriation")} style={{ color: "var(--in)" }}>{c}</Link> })}</li>
           </ul>
         </section>
 
@@ -193,7 +192,7 @@ export default async function EmergenciesPage() {
       </div>
 
       <FaqSection faqs={FAQS.map((f) => ({ ...f, q: tr(f.q), a: tr(f.a) }))} />
-      <RelatedGuides paths={["/living/healthcare", "/living/embassy-consulate-services", "/living/krankenkasse", "/living/first-30-days", "/living/death-repatriation", "/community/women"]} />
+      <RelatedGuides paths={["/living/healthcare", "/living/embassy-consulate-services", "/living/krankenkasse", "/living/first-30-days", "/community/women"]} />
 
     </div>
   );

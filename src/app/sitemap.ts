@@ -75,7 +75,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/living/emergencies-helplines`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/living/marriage-spouse-visa`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/living/having-a-baby`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
-    { url: `${base}/living/death-repatriation`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/living/moving-from-india`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/living/seniors-wellbeing`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },
     { url: `${base}/business/working-in-switzerland`, lastModified: now, changeFrequency: "monthly" as const, priority: 0.85 },

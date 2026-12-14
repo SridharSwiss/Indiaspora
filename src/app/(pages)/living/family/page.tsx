@@ -114,7 +114,7 @@ export default async function FamilyPage() {
         { text: "Newborns must be insured within <b>3 months</b> of birth; cover is then backdated.", source: "https://www.bag.admin.ch/en/health-insurance-requirement-to-obtain-insurance-for-persons-resident-in-switzerland" },
         { text: "The Indian passport for a newborn takes about 5 to 7 weeks after VFS Bern receives all documents.", source: "https://www.vfsglobal.com/one-pager/india/switzerland/passport-services/pdf/PASSPORT%20ISSUE%20NEWBORN%20&%20BIRTH%20REGISTRATION.pdf" },
         ]} />
-        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>having a baby</l0>, <l1>seniors and wellbeing</l1>, <l2>when someone dies</l2>."), { l0: (c) => <Link href={tr.href("/living/having-a-baby")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l1: (c) => <Link href={tr.href("/living/seniors-wellbeing")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l2: (c) => <Link href={tr.href("/living/death-repatriation")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
+        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>having a baby</l0> and <l1>seniors and wellbeing</l1>."), { l0: (c) => <Link href={tr.href("/living/having-a-baby")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l1: (c) => <Link href={tr.href("/living/seniors-wellbeing")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)", lineHeight: 1.75 }}>

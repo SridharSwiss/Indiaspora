@@ -89,7 +89,6 @@ export const TOPICS: Topic[] = [
       { path: "/living/parents-visiting", label: "Parents Visiting", img: H + "living-parents-visiting.webp" },
       { path: "/living/seniors-wellbeing", label: "Seniors & Wellbeing", img: H + "living-seniors.webp" },
       { path: "/living/marriage-spouse-visa", label: "Marriage & Spouse Visa", img: H + "living-marriage-visa.webp" },
-      { path: "/living/death-repatriation", label: "Death & Repatriation", img: H + "living-death-repatriation.webp" },
     ],
     faqs: [
       { q: "How do my parents get a visa to visit me?", a: "They apply for a Schengen visa in India, usually with your invitation letter and travel insurance. The parents visiting guide lists the documents.", links: [{ label: "Parents visiting", href: "/living/parents-visiting" }] },

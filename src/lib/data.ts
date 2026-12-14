@@ -44,7 +44,6 @@ export const NAV_ITEMS: NavItem[] = [
       { label: "Parents Visiting", href: "/living/parents-visiting" },
       { label: "Seniors & Wellbeing", href: "/living/seniors-wellbeing" },
       { label: "Marriage & Spouse Visa", href: "/living/marriage-spouse-visa" },
-      { label: "Death & Repatriation", href: "/living/death-repatriation" },
     ],
   },
   {

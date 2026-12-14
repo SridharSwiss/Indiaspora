@@ -103,7 +103,7 @@ export default async function ParentsVisitingPage() {
         { text: "Family members travelling together should submit their visa applications together.", source: "https://www.schweiz-indien.eda.admin.ch/dam/en/eda-cms/Ge-fqqWRnxrs/Checklist_Tourist-EN.pdf" },
         { text: "Visitors may bring up to one month's supply of non-narcotic medicines for their own use.", source: "https://www.swissmedic.ch/swissmedic/en/home/news/focus.html" },
         ]} />
-        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guides on <l0>seniors and wellbeing</l0>, <l1>when someone dies</l1>."), { l0: (c) => <Link href={tr.href("/living/seniors-wellbeing")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link>, l1: (c) => <Link href={tr.href("/living/death-repatriation")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
+        <p className="text-sm" style={{ color: "var(--text-2)" }}>{rich(tr("See also our guide on <l0>seniors and wellbeing</l0>."), { l0: (c) => <Link href={tr.href("/living/seniors-wellbeing")} style={{ color: "var(--in)", fontWeight: 600 }}>{c}</Link> })}</p>
       </div>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm">
         <section className="glass rounded-2xl p-6 border border-rose-500/30">
