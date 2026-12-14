@@ -966,7 +966,10 @@ main li a:not([class])[style*="padding"] { text-decoration: none; }
 #main-content td a { text-decoration: underline; text-underline-offset: 2px; }
 
 /* Member gate: locked sections are hidden for signed-out visitors (content stays in HTML, marked as paywalled for search engines) */
-main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link) ~ :not(script,style,link) { display: none !important; }
+main[data-gated]:not(.mg-js) > * > :not(script,style,link) ~ :not(script,style,link) ~ :not(script,style,link):not([data-seo-open]) { display: none !important; }
+/* With JavaScript: GateTrim opens about a quarter of the guide; FAQ blocks stay visible */
+main[data-gated] .mg-locked { display: none !important; }
+main[data-gated] .mg-edge { max-height: var(--mg-h, 400px); overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
 main[data-gated] { flex: 0 0 auto; }
 .mg-cta { max-width: 44rem; margin: 1rem auto 4rem; width: calc(100% - 2rem); padding: 2rem 1.5rem; text-align: center; border-radius: 1rem; border: 1px solid var(--border, rgba(0,0,0,.12)); background: var(--glass-bg, var(--bg)); box-shadow: 0 -40px 60px -20px var(--bg); position: relative; }
 .mg-cta h2 { font-size: 1.5rem; font-weight: 700; color: var(--text); margin: .25rem 0 .75rem; text-wrap: balance; }
@@ -974,10 +977,10 @@ main[data-gated] { flex: 0 0 auto; }
 .mg-eyebrow { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; color: var(--gold, #b8862f) !important; }
 .mg-btn { display: inline-block; margin-top: 1.25rem; padding: .75rem 1.5rem; border-radius: 999px; font-weight: 600; background: var(--gold, #b8862f); color: #fff !important; text-decoration: none !important; }
 .mg-btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
-main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link) { max-height: 560px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+main[data-gated]:not(.mg-js) > * > :not(script,style,link) ~ :not(script,style,link):not([data-seo-open]) { max-height: 560px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
 /* If the opening section has an explainer video, show the section up to and including the video, and lock what follows */
-main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link):has(video) { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
-main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link) > :has(video) ~ * { display: none !important; }
+main[data-gated]:not(.mg-js) > * > :not(script,style,link) ~ :not(script,style,link):has(video) { max-height: none; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+main[data-gated]:not(.mg-js) > * > :not(script,style,link) ~ :not(script,style,link) > :has(video) ~ * { display: none !important; }
 
 /* ── UX review (Dec 2026): readability, tap targets, in-page navigation ── */
 /* Comfortable reading measure for running text */

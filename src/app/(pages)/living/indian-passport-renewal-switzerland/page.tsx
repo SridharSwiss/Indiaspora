@@ -175,7 +175,7 @@ export default async function PassportRenewalPage() {
           <p className="mt-3 text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Source: <link>Embassy of India notice on lost passports</link>. Current fees are on the VFS Global page (Emergency Certificate CHF 32). Out of office hours, the Embassy emergency number is +41 76 699 6224."), { link: (chunk) => <a href={LOST} target="_blank" rel="noopener noreferrer" style={{ color: "var(--in)" }}>{chunk}</a> })}</p>
         </section>
 
-        <section>
+        <section data-seo-open>
           <h2 className={h2} style={{ color: "var(--text)" }}>{tr("Frequently asked questions")}</h2>
           <div className="space-y-4">
             {FAQ.map(([q, a]) => <div key={q}><h3 className="font-semibold" style={{ color: "var(--text)" }}>{tr(q)}</h3><p className="mt-1">{tr(a)}</p></div>)}

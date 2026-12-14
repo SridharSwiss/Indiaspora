@@ -13,6 +13,7 @@ import BottomNav from "@/components/layout/BottomNav";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
 import CookieBanner from "@/components/CookieBanner";
 import { isGatedPath } from "@/lib/gating";
+import GateTrim from "@/components/ui/GateTrim";
 import TableEnhancer from "@/components/ui/TableEnhancer";
 import ContrastGuard from "@/components/ui/ContrastGuard";
 import PageToc from "@/components/ui/PageToc";
@@ -111,7 +112,7 @@ export default async function RootLayout({
   const hdrs = await headers();
   const gated = isGatedPath(basePath) && hdrs.get("x-signed-in") !== "1" && process.env.I18N_EXTRACT !== "1";
   const loginHref = localizeHref("/login", locale) + "?redirect=" + encodeURIComponent(rawPath);
-  const paywallSchema = gated ? { "@context": "https://schema.org", "@type": "WebPage", isAccessibleForFree: false, hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: "main[data-gated] > * > :not(script,style,link) ~ :not(script,style,link) ~ :not(script,style,link)" } } : null;
+  const paywallSchema = gated ? { "@context": "https://schema.org", "@type": "WebPage", isAccessibleForFree: false, hasPart: { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".mg-locked" } } : null;
   return (
     <html lang={LOCALE_INFO[locale].hreflang} className={`${inter.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
@@ -147,6 +148,7 @@ export default async function RootLayout({
             <a className="mg-btn" href={loginHref}>{tr("Sign in or join free")}</a>
           </div>
         )}
+        {gated && <GateTrim />}
         {paywallSchema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(paywallSchema) }} />}
         <PageToc />
         <div className="app-chrome"><Footer /></div>
