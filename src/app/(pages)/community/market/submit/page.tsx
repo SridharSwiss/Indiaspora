@@ -21,6 +21,8 @@ export default async function MarketSubmitPage() {
         subtitle={tr("Tell us what you do in your own words. Our assistant turns it into a neat listing, we check it, and it goes live on Apna Market.")}
         badge={tr("Free · takes 2 minutes")}
         gradient="from-orange-500 to-pink-500"
+        heroImage="/images/market/submit.webp"
+        heroImageAlt={tr("Indian community Switzerland")}
         breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Apna Market"), href: tr.href("/community/market") }, { label: tr("List your business") }]}
       />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">

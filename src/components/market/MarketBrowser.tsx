@@ -117,7 +117,7 @@ function Card({ l, grad, cat }: { l: MarketListing; grad: string; cat: (typeof M
       <div className="relative aspect-[16/10]" style={{ background: `linear-gradient(135deg,${grad})` }}>
         {l.image_url
           ? <img src={opt(l.image_url, 640)} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />
-          : <span aria-hidden className="absolute inset-0 flex items-center justify-center text-6xl">{cat.emoji}</span>}
+          : <img src={opt(`/images/market/${cat.id}.webp`, 640)} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover" />}
         <span className="absolute left-3 top-3 px-3 py-1 rounded-full text-xs font-bold" style={{ background: "rgba(255,255,255,0.92)", color: "#1a1410" }}>{cat.emoji} {tr(cat.label)}</span>
         {isNew && <span className="absolute right-3 top-3 px-3 py-1 rounded-full text-xs font-bold text-white" style={{ background: "#16a34a" }}>{tr("New")}</span>}
       </div>

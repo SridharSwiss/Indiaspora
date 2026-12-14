@@ -44,8 +44,8 @@ export default async function MarketPage() {
         subtitle={tr("Home food, handymen, drivers, tutors, mehndi artists and more: small businesses from our community, all in one place. Free to list, free to browse.")}
         badge={tr("Support local · 100% free")}
         gradient="from-orange-500 to-pink-500"
-        heroImage="/images/topics/street-food.webp"
-        heroImageAlt={tr("Indian snacks and chai")}
+        heroImage="/images/market/hero.webp"
+        heroImageAlt={tr("Indian community Switzerland")}
         heroImagePosition="center 50%"
         breadcrumbs={[{ label: tr("Community"), href: tr.href("/community") }, { label: tr("Apna Market") }]}
       />
