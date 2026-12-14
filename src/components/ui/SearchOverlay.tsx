@@ -14,6 +14,7 @@ const ALL_PAGES = [
   { label: "Festival, Ekadashi & vrat dates", href: "/panchang/festivals", group: "Community" },
   { label: "Kundali (birth chart)", href: "/panchang/kundali", group: "Community" },
   { label: "Stotras, aartis & chalisas", href: "/panchang/stotras", group: "Community" },
+  { label: "Prayers & pujas guide", href: "/community/spiritual/prayers-pujas-guide", group: "Community" },
   { label: "Women's Network", href: "/community/women", group: "Community" },
   { label: "Students", href: "/community/students", group: "Community" },
   { label: "Living Guide", href: "/living", group: "Living Guide" },

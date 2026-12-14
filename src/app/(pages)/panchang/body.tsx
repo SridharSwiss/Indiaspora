@@ -71,6 +71,7 @@ export async function PanchangBody({ tab }: { tab: Tab }) {
               ["/panchang/planets", tr("Planets & eclipses"), tr("Graha positions, sign changes, retrograde periods and the next eclipses.")],
               ["/panchang/kundali", tr("Kundali (birth chart)"), tr("Rashi chart, Lagna, graha positions and Vimshottari dasha.")],
               ["/community/spiritual?tab=stotras", tr("Stotras, aartis & chalisas"), tr("Hundreds of devotional texts in ten scripts, sorted by deity and type.")],
+              ["/community/spiritual/prayers-pujas-guide", tr("Prayers & pujas guide"), tr("Mantras, stotras, puja steps, festival vidhanams and bhajans, with their sources.")],
             ] as const).map(([h, label, desc]) => (
               <li key={h}>
                 <Link href={tr.href(h)} className="block rounded-2xl p-4 card-hover" style={{ background: "var(--surface)", border: "1px solid var(--border-2)" }}>

@@ -184,7 +184,7 @@ export default async function SpiritualPage() {
       } />
 
       <FaqSection faqs={PAGE_FAQS.map(f => ({ ...f, q: tr(f.q), a: tr(f.a), links: f.links?.map(l => ({ ...l, label: tr(l.label), href: tr.href(l.href) })) }))} />
-      <RelatedGuides paths={["/community/associations", "/culture/festival-calendar", "/culture/festivals", "/events"]} />
+      <RelatedGuides paths={["/community/spiritual/prayers-pujas-guide", "/community/associations", "/culture/festival-calendar", "/culture/festivals", "/events"]} />
     </div>
   );
 }

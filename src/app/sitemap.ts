@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${base}/community`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/community/associations`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/community/spiritual`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${base}/community/spiritual/prayers-pujas-guide`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/community/students`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/community/women`, lastModified: now, changeFrequency: "monthly", priority: 0.7 },
     { url: `${base}/community/hub`, lastModified: now, changeFrequency: "weekly" as const, priority: 0.9 },
