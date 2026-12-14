@@ -27,7 +27,7 @@ const CHECKED = "24 November 2026";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Indian Passport Renewal in Switzerland"),
+    title: tr("Indian Passport Renewal in Switzerland 2026"),
     description: tr("Renew an Indian passport in Switzerland: Passport Seva form, documents, fees from CHF 118 for adults, 5–7 weeks processing, and VFS Bern or Geneva."),
     keywords: ["indian passport renewal switzerland", "indian passport renewal bern", "indian passport renewal geneva", "vfs indian passport switzerland", "renew indian passport zurich"],
     alternates: await seoAlternates("/living/indian-passport-renewal-switzerland"),

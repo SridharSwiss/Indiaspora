@@ -285,7 +285,7 @@ export default function Navbar() {
           >
             <img
               src="/logo.png"
-              alt=""
+              alt="Indiaspora logo"
               width={36}
               height={36}
               style={{

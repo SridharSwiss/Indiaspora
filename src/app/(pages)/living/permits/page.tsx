@@ -26,7 +26,7 @@ import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
-    title: tr("Swiss Residence Permits for Indians: L, B, C, G"),
+    title: tr("Swiss Permits for Indians: L, B, C, G & TEPA"),
     description: tr("Swiss permits for Indian nationals: L, B, C and G rules, the C permit after 10 or 5 years, language levels, family reunification and when a permit lapses."),
     keywords: ["Swiss Permit B Indian", "C permit Switzerland Indian 10 years", "early C permit 5 years B1", "family reunification Switzerland B permit", "change canton B permit", "permit lapse 6 months abroad Switzerland", "SEM permit Switzerland Indians"],
     alternates: await seoAlternates("/living/permits"),
@@ -241,6 +241,14 @@ export default async function PermitsPage() {
             <li>{rich(tr("<b>Divorce or death of the main permit holder:</b> a family member's permit does not end automatically. See <link/>."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <a href="https://www.ch.ch/en/right-to-reside-in-switzerland-after-death-or-divorce" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a> })}</li>
             <li>{rich(tr("<b>Job loss:</b> register with the RAV/ORP at once (<link/>) and tell your migration office if they ask you to."), { b: (chunk) => <strong>{chunk}</strong>, link: () => <a href="https://www.ch.ch/en/insurance/unemployment-insurance/" target="_blank" rel="noopener noreferrer" className={A}>ch.ch</a> })}</li>
           </ul>
+        </Box>
+
+        <Box title={tr("Does the EFTA–India trade agreement (TEPA) change work permits?")}>
+          <div className="space-y-2">
+            <p>{rich(tr("The EFTA–India Trade and Economic Partnership Agreement (TEPA) entered into force on 1 October 2025. Its rules on short stays for people who supply services are in Annex 6C, <link>Movement of Natural Persons Supplying Services</link>."), { link: (c) => <a href="https://www.efta.int/sites/default/files/documents/legal-texts/free-trade-relations/india/6.C%20-%20Movement%20of%20Natural%20Persons.pdf" className={A} target="_blank" rel="noopener noreferrer">{c}</a> })}</p>
+            <p>{rich(tr("For an ordinary job with a Swiss employer, <link>SEM explains</link> that the number of work permits is limited and that the employer must show no suitable person was found on the Swiss labour market. Ask your employer or cantonal migration office which rules apply to you."), { link: (c) => <a href="https://www.sem.admin.ch/de/arbeit" className={A} target="_blank" rel="noopener noreferrer">{c}</a> })}</p>
+            <p className="text-xs" style={{ color: "var(--text-3)" }}>{rich(tr("Source: <link>EFTA – India TEPA</link>."), { link: (c) => <a href="https://www.efta.int/trade-relations/free-trade-network/india" className={A} target="_blank" rel="noopener noreferrer">{c}</a> })}</p>
+          </div>
         </Box>
 
         <Box title={tr("Tips for Indians")}>
