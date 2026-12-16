@@ -26,15 +26,23 @@ export async function generateMetadata(): Promise<Metadata> {
 type Place = { name: string; url: string | null; city: string; desc: string; map?: string };
 const mapUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 
-// Entries checked against each organisation's own website (Nov 2026)
-const temples: Place[] = [
-  { name: "Arulmihu Sivan Temple (Sri Sivasubramaniar)", url: "https://sivankovil.ch", city: "Glattbrugg (Zurich)", desc: "Run by Saivath Thamizh Sangam. Industriestrasse 34, 8152 Glattbrugg. Open 09:00–14:00 and 18:00–21:00; pujas at 09:00, 12:00 and 19:00. Source: sivankovil.ch", map: "Industriestrasse 34, 8152 Glattbrugg" },
-  { name: "Krishna Tempel Zürich (ISKCON)", url: "https://www.krishna.ch", city: "Zurich", desc: "Hare Krishna temple at Bergstrasse 54, 8032 Zurich, active for over 40 years. Open daily from 04:30 (Mon–Sat until 19:15, Sun until 21:30). Tel +41 44 262 33 88. Source: krishna.ch", map: "Bergstrasse 54, 8032 Zürich" },
-  { name: "Arulgnanamigu Gnanalingesurar Tempel", url: "https://haus-der-religionen.ch/hindus/", city: "Bern", desc: "Shiva temple in the Haus der Religionen, Europaplatz 1, 3008 Bern, run by Verein Saivanerikoodam. Open daily 09:00–20:30, prayers 19:00–20:30; visitors welcome. Source: haus-der-religionen.ch", map: "Haus der Religionen, Europaplatz 1, 3008 Bern" },
-  { name: "Sri Vishnu Thurkkai Amman Temple", url: "https://www.srivishnuthurkkaswiss.com", city: "Dürnten (Zurich)", desc: "Vishnu and Durga (Thurkkai Amman) temple at Edikerstrasse 24, 8635 Dürnten. Pooja list and calendar on the website. Source: srivishnuthurkkaswiss.com", map: "Edikerstrasse 24, 8635 Dürnten" },
-  { name: "Arulmigu Durga Amman Temple (Amman Kovil)", url: "https://www.ammankovil.ch", city: "Root (Lucerne)", desc: "Durga Amman temple at Bahnhofstrasse 19a, 6037 Root. Tel +41 41 450 02 84. Source: ammankovil.ch", map: "Bahnhofstrasse 19a, 6037 Root" },
-  { name: "BAPS Swaminarayan Satsang", url: "https://www.baps.org", city: "Global network", desc: "Part of the global BAPS Swaminarayan network. A Swiss venue could not be confirmed on an official site; check baps.org for current details." },
+// Temples, by region. Each entry checked against its own website or a public source (Dec 2026); the source is named in the text.
+type Temple = Place & { region: string };
+const temples: Temple[] = [
+  { region: "Zurich region", name: "Arulmihu Sivan Temple (Sivan Kovil)", url: "https://www.sivankovil.ch", city: "Glattbrugg (Zurich)", desc: "Tamil Shiva temple, Industriestrasse 34, 8152 Glattbrugg. Open 09:00–14:00 and 18:00–21:00; pujas at 09:00, 12:00 and 19:00. Tel +41 44 371 02 42. Source: sivankovil.ch", map: "Industriestrasse 34, 8152 Glattbrugg" },
+  { region: "Zurich region", name: "Sri Sivasubramaniar Temple (Murugan Temple)", url: "https://www.murugantemple.ch/en/", city: "Adliswil (Zurich)", desc: "Tamil Murugan temple, Sihlweg 3, 8134 Adliswil. Open daily 08:30–13:00 and 18:00–21:00 (Fridays 08:00–21:00); pujas daily at 08:30 and 19:30. Tel +41 44 709 06 30. Source: murugantemple.ch", map: "Sihlweg 3, 8134 Adliswil" },
+  { region: "Zurich region", name: "Krishna Tempel Zürich (ISKCON)", url: "https://www.krishna.ch", city: "Zurich", desc: "Hare Krishna temple, Bergstrasse 54, 8032 Zurich. Open daily from early morning (Mon–Sat until 19:15, Sun until 21:30). Tel +41 44 262 33 88. Source: krishna.ch", map: "Bergstrasse 54, 8032 Zürich" },
+  { region: "Zurich region", name: "Sri Vishnu Thurkkai Amman Temple", url: "https://www.srivishnuthurkkaswiss.com", city: "Dürnten (Zurich)", desc: "Vishnu and Durga (Thurkkai Amman) temple, Edikerstrasse 24, 8635 Dürnten. Pooja list and calendar on the website. Source: srivishnuthurkkaswiss.com", map: "Edikerstrasse 24, 8635 Dürnten" },
+  { region: "Central Switzerland & Basel", name: "Arulmigu Durga Amman Temple (Amman Kovil)", url: "https://ammankovil.ch", city: "Root (Lucerne)", desc: "Durga Amman temple, Bahnhofstrasse 19a, 6037 Root. Temple calendar on the website. Tel +41 41 450 02 84. Source: ammankovil.ch", map: "Bahnhofstrasse 19a, 6037 Root" },
+  { region: "Central Switzerland & Basel", name: "Sri Rajarajeswary Amman Tempel", url: null, city: "Emmenbrücke (Lucerne)", desc: "Amman temple in the Emmenweid area of Emmenbrücke, opened in 2017. No street address or website published. Source: Martin Baumann, Versteckte Tempel (2022).", map: "Emmenweid, Emmenbrücke" },
+  { region: "Central Switzerland & Basel", name: "Hindu Tempel Basel", url: null, city: "Basel", desc: "The oldest Hindu temple in Switzerland (founded 1985), run by the Stiftung Hindugemeinde. Mailandstrasse 30, 4053 Basel. Tel 061 332 10 96. Source: inforel.ch", map: "Mailandstrasse 30, 4053 Basel" },
+  { region: "Central Switzerland & Basel", name: "Sri Manonmani Ampal Tempel", url: null, city: "Trimbach (Solothurn)", desc: "Tamil Amman temple, Mieserenweg 13, 4632 Trimbach, near Olten. Address from a 2014 Oltner Tagblatt report, so check before visiting.", map: "Mieserenweg 13, 4632 Trimbach" },
+  { region: "Bern & Mittelland", name: "Arulgnanamigu Gnanalingesurar Tempel", url: "https://haus-der-religionen.ch/hindus/", city: "Bern", desc: "Shiva temple in the Haus der Religionen, Europaplatz 1, 3008 Bern, run by Verein Saivanerikoodam. Open daily 09:00–20:30, prayers 19:00–20:30; visitors welcome. Source: haus-der-religionen.ch", map: "Haus der Religionen, Europaplatz 1, 3008 Bern" },
+  { region: "Bern & Mittelland", name: "Gaura Bhakti-Yoga Center (ISKCON)", url: "https://www.gaura-bhakti.ch", city: "Langenthal (Bern)", desc: "Hare Krishna temple, Dorfgasse 43, 4900 Langenthal. Altar open for darshan in the morning and afternoon; Saturday festival 16:00–20:00. Source: gaura-bhakti.ch", map: "Dorfgasse 43, 4900 Langenthal" },
+  { region: "Geneva & Lausanne", name: "Centre Védantique (Ramakrishna Order)", url: "https://geneva.rkmm.org", city: "Geneva", desc: "Vedanta centre of the Ramakrishna Order, Avenue d'Aire 63, 1203 Geneva. Daily evening prayer 19:00–19:30; bhajans on the third Sunday of the month. Tel +41 22 340 78 07. Source: geneva.rkmm.org", map: "Avenue d'Aire 63, 1203 Genève" },
+  { region: "Geneva & Lausanne", name: "Hindu temple, Prilly", url: null, city: "Prilly (Lausanne)", desc: "Tamil Hindu temple at Avenue de la Rochelle 12, 1008 Prilly. No website. Source: Lausanne University Hospital (CHUV) list of faith contacts.", map: "Avenue de la Rochelle 12, 1008 Prilly" },
 ];
+const REGIONS = ["Zurich region", "Central Switzerland & Basel", "Bern & Mittelland", "Geneva & Lausanne"];
 
 // Yoga & meditation centres (Nov 2026)
 const yoga: Place[] = [
@@ -67,6 +75,7 @@ const PAGE_FAQS: Faq[] = [
   { q: "Is there a Gurdwara in Switzerland?", a: "Yes: Gurdwara Sahib Switzerland, Dennliweg 31A, 4900 Langenthal (tel 062 293 13 13). Source: gurdwarasahib.com", links: [{ label: "gurdwarasahib.com", href: "https://gurdwarasahib.com/" }] },
   { q: "Is there a Hindu temple in Bern?", a: "Yes: the Gnanalingesurar Shiva temple inside the Haus der Religionen, Europaplatz 1, 3008 Bern. Open daily 09:00–20:30. Source: haus-der-religionen.ch", links: [{ label: "Haus der Religionen", href: "https://haus-der-religionen.ch/hindus/" }] },
   { q: "Where is the ISKCON / Hare Krishna temple in Zurich?", a: "Krishna Tempel, Bergstrasse 54, 8032 Zurich, open daily from 04:30. Tel +41 44 262 33 88. Source: krishna.ch", links: [{ label: "krishna.ch", href: "https://www.krishna.ch" }] },
+  { q: "Is there a Hindu temple in Basel?", a: "Yes: Hindu Tempel Basel, Mailandstrasse 30, 4053 Basel, the oldest Hindu temple in Switzerland (founded 1985). Source: inforel.ch", links: [{ label: "inforel.ch", href: "https://www.inforel.ch/wissen/portraets-der-religionscommunity/hindu-tempel-basel" }] },
   { q: "Is there a Hindu temple in Lucerne?", a: "Yes: Arulmigu Durga Amman Temple, Bahnhofstrasse 19a, 6037 Root. Source: ammankovil.ch", links: [{ label: "ammankovil.ch", href: "https://www.ammankovil.ch" }] },
   { q: "Where can I do Sivananda yoga in Geneva?", a: "At the Centre Sivananda de Yoga Vedanta, 1 rue des Minoteries, 1205 Genève. Source: sivananda.ch", links: [{ label: "sivananda.ch", href: "https://www.sivananda.ch" }] },
 ];
@@ -138,8 +147,15 @@ export default async function SpiritualPage() {
           </div>
 
           <Section id="temples" icon="🛕" title={tr("Hindu Temples")} sub={tr("Temples and Hindu prayer centres in Switzerland")}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {temples.filter((p) => p.map).map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
+            <div className="space-y-8">
+              {REGIONS.map((r) => (
+                <div key={r}>
+                  <h3 className="text-lg font-bold mb-3" style={{ color: "var(--text)" }}>{tr(r)}</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {temples.filter((p) => p.region === r).map((p) => <PlaceCard tr={tr} key={p.name} p={p} />)}
+                  </div>
+                </div>
+              ))}
             </div>
             <p className="text-sm mt-4" style={{ color: "var(--text-2)" }}>{tr("Haus der Religionen in Bern also houses a mosque, a Buddhist centre and a church:")} <a href="https://haus-der-religionen.ch/" target="_blank" rel="noopener noreferrer" style={{ color: "var(--in-hi)", textDecoration: "underline" }}>haus-der-religionen.ch</a></p>
           </Section>
