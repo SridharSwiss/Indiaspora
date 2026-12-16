@@ -1061,13 +1061,13 @@ main .text-base { line-height: 1.7; }
   main .gap-12 { gap: 2rem; }
 }
 
-/* ── Desktop scale (Dec 2026): larger screens get the "120% zoom" look by default ── */
-@media (min-width: 1440px) { html { zoom: 1.1; } }
-@media (min-width: 1600px) { html { zoom: 1.2; } }
-@media (min-width: 2200px) { html { zoom: 1.35; } }
-/* vw-based sizes would be scaled twice under zoom: divide them back */
-@media (min-width: 1440px) { .hero-title { font-size: clamp(2.3rem, 6vw, 5.6rem) !important; } }
-@media (min-width: 1600px) { .hero-title { font-size: clamp(2.3rem, 5.5vw, 5.2rem) !important; } }
+/* FAQ sections share the width and left edge of the page header above them (PageHeader marks its width with data-pw) */
+.faq-sec { max-width: 80rem; }
+main:has([data-pw="3xl"]) .faq-sec { max-width: 48rem; }
+main:has([data-pw="4xl"]) .faq-sec { max-width: 56rem; }
+main:has([data-pw="5xl"]) .faq-sec { max-width: 64rem; }
+main:has([data-pw="6xl"]) .faq-sec { max-width: 72rem; }
+.faq-sec .faq-answer, .faq-sec .faq-answer p { max-width: none; }
 
 /* Apna Market category chips: swipe on phones without a visible scrollbar */
 .market-chips::-webkit-scrollbar { display: none; }

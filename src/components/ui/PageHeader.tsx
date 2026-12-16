@@ -114,7 +114,7 @@ export default function PageHeader({
             padding: "clamp(16px,4vw,56px) 0 clamp(20px,4vw,52px)",
             zIndex: 2,
           }}>
-          <div className={`${WIDTH[width]} mx-auto px-4 sm:px-6 lg:px-8`}>
+          <div data-pw={width} className={`${WIDTH[width]} mx-auto px-4 sm:px-6 lg:px-8`}>
             {/* Breadcrumbs */}
             {breadcrumbs && (
               <nav
@@ -264,7 +264,7 @@ export default function PageHeader({
         }}
       />
 
-      <div className={`relative ${WIDTH[width]} mx-auto px-4 sm:px-6 lg:px-8`}>
+      <div data-pw={width} className={`relative ${WIDTH[width]} mx-auto px-4 sm:px-6 lg:px-8`}>
         {breadcrumbs && (
           <nav aria-label={tr("Breadcrumb")} className="flex items-center flex-wrap gap-1.5 mb-5 text-xs sm:text-sm">
             <Link href={href("/")} className="transition-colors" style={{ color: "var(--text-3)" }}
