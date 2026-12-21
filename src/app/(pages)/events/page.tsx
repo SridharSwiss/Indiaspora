@@ -115,6 +115,7 @@ type EventItem = {
   color: string;
   url: string;
   image: string;
+  hashtags?: string[];
   daysUntil?: number;
   _parsed: Date;
 };
@@ -213,6 +214,7 @@ export default async function EventsPage() {
     ...(e.description ? { description: e.description } : {}),
     ...(e.organiser ? { organizer: { "@type": "Organization", name: e.organiser, ...(e.url ? { url: e.url } : {}) } } : {}),
     ...(e.url ? { url: e.url } : {}),
+    ...(e.hashtags?.length ? { keywords: e.hashtags.map((t) => t.replace(/^#/, "")).join(", ") } : {}),
     ...(e.image ? { image: e.image.startsWith("http") ? e.image : `https://www.indiaspora.ch${e.image}` } : {}),
   }));
 

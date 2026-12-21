@@ -16,8 +16,14 @@ export type EventItem = {
   color: string;
   url: string;
   image: string;
+  hashtags?: string[];
   daysUntil?: number; // undefined = no urgency highlight
 };
+
+function Tags({ tags }: { tags?: string[] }) {
+  if (!tags?.length) return null;
+  return <p className="flex flex-wrap gap-x-2 gap-y-1 text-xs font-semibold" style={{ margin: 0, color: "var(--in-hi)" }}>{tags.map((t) => <span key={t}>{t}</span>)}</p>;
+}
 
 function EventCard({
   event,
@@ -85,6 +91,7 @@ function EventCard({
         {event.description && (
           <p className="text-sm leading-relaxed line-clamp-3" style={{ color: "var(--text-2)" }}>{tr(event.description)}</p>
         )}
+        <Tags tags={event.hashtags} />
         <div className="flex items-center justify-between pt-1 border-t" style={{ borderColor: "var(--border, rgba(255,255,255,0.08))" }}>
           {event.organiser && (() => { const org = event.organiser.replace(/^by[:\s]+/i, "").trim(); return org ? <span className="text-xs font-medium" style={{ color: "var(--text-2)" }}>{tr("by {org}", { org })}</span> : <span />; })()}
           <span className="text-xs font-semibold text-violet-400 group-hover:text-violet-300 transition-colors">
@@ -254,6 +261,7 @@ function EventLightbox({ event, onClose }: { event: EventItem; onClose: () => vo
               {event.description && (
                 <p style={{ margin: 0, fontSize: 14, lineHeight: 1.7, color: "var(--text-2)" }}>{tr(event.description)}</p>
               )}
+              <Tags tags={event.hashtags} />
 
               {event.url && (
                 <div style={{ marginTop: "auto", paddingTop: 8, borderTop: "1px solid var(--border-2)" }}>
@@ -314,6 +322,7 @@ function FeaturedEventCard({ event, onOpen }: { event: EventItem; onOpen: (e: Ev
         {event.location && <p className="text-sm" style={{ color: "var(--text-2)" }}>📍 {event.location}</p>}
         {event.organiser && <p className="text-xs" style={{ color: "var(--text-2)" }}>{tr("by {org}", { org: event.organiser.replace(/^by[:\s]+/i, "").trim() })}</p>}
         {event.description && <p className="text-sm leading-relaxed line-clamp-3" style={{ color: "var(--text-2)" }}>{tr(event.description)}</p>}
+        <Tags tags={event.hashtags} />
         <span className="text-sm font-semibold mt-auto" style={{ color: "var(--acc-purple)" }}>{tr("View details ↗")}</span>
       </div>
     </button>
