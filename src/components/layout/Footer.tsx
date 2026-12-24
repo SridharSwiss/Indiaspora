@@ -47,7 +47,9 @@ const NAV_COLS = [
       { label: "Professional Services", href: "/business/services" },
       { label: "Zurich", href: "/cities/zurich" },
       { label: "Geneva", href: "/cities/geneva" },
-      { label: "Basel · Bern · Lausanne", href: "/cities/basel" },
+      { label: "Basel", href: "/cities/basel" },
+      { label: "Bern", href: "/cities/bern" },
+      { label: "Lausanne", href: "/cities/lausanne" },
     ],
   },
 ];

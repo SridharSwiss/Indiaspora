@@ -9,11 +9,11 @@ export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
   return {
     alternates: await seoAlternates("/events"),
-  title: tr("Indian Community Events in Switzerland"),
-  description: tr("Upcoming Indian events in Switzerland: Diwali in Zurich, Navratri Garba, Durga Puja, SICC networking evenings and festivals in Geneva, Basel and Bern."),
-  keywords: ["Indian events Switzerland 2026", "Diwali events Zurich 2026", "Navratri Switzerland", "Indian cultural events Zurich", "Durga Puja Switzerland", "Indian festival events Switzerland", "SICC events", "IAGZ events Zurich"],
+  title: tr("Indian Events in Switzerland 2027"),
+  description: tr("Indian events in Switzerland in 2027: festivals, temple celebrations, Ratha-yatra, concerts and community meet-ups in Zurich, Geneva, Basel, Bern and Lausanne."),
+  keywords: ["Indian events Switzerland 2027", "Diwali events Zurich 2027", "Navratri Switzerland", "Indian cultural events Zurich", "Durga Puja Switzerland", "Indian festival events Switzerland", "SICC events", "IAGZ events Zurich"],
   openGraph: { images: ["/opengraph-image.jpg"],
-    title: tr("Indian Community Events Switzerland 2026"),
+    title: tr("Indian Events in Switzerland 2027"),
     description: tr("Diwali, Navratri Garba, Durga Puja, and Indian cultural events across Zurich, Geneva, Basel and Bern."),
   },
 };
@@ -222,7 +222,7 @@ export default async function EventsPage() {
     <div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(eventsLd) }} />
       <PageHeader
-        title={tr("Indian Events in Switzerland 2026")}
+        title={tr("Indian Events in Switzerland 2027")}
         subtitle={tr("From Diwali melas and Garba nights to business summits and food festivals — never miss an event in the Swiss-Indian calendar.")}
         gradient="from-violet-500 to-purple-600"
         heroImage="/images/ai/events.webp"

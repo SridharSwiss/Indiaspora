@@ -74,16 +74,16 @@ export default function Hero() {
         }}
       >
         <div style={{ maxWidth: 680 }}>
-          <p style={{
+          <h1 style={{
             display: "inline-block", marginBottom: 24,
             padding: "6px 16px", borderRadius: 999,
             background: "rgba(201,169,110,0.10)", border: "1px solid rgba(201,169,110,0.30)",
             fontSize: 12, fontWeight: 700, color: "#E0C48E", fontFamily: SANS, letterSpacing: "0.06em",
           }}>
-            {tr("Free community guide · 14 languages")}
-          </p>
+            {tr("Indians in Switzerland · Free community guide · 14 languages")}
+          </h1>
 
-          <h1 className="hero-title"
+          <p className="hero-title"
             style={{
               fontFamily: "'Playfair Display', Georgia, serif",
               fontSize: "clamp(2.3rem, 6.6vw, 6.2rem)",
@@ -110,7 +110,7 @@ export default function Hero() {
                 </>
               );
             })()}
-          </h1>
+          </p>
 
           <p style={{ fontSize: "clamp(0.95rem, 1.6vw, 1.1rem)", color: "rgba(225,215,198,0.92)", lineHeight: 1.7, maxWidth: 520, marginBottom: 36, fontFamily: SANS }}>
             {tr("Upcoming events, Indian grocery stores and restaurants, temples and associations, and step-by-step guides for permits, insurance and passports.")}

@@ -55,7 +55,7 @@ export default async function Events() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={opt(event.image ?? "", 640)}
-                      alt=""
+                      alt={event.title}
                       style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.4s cubic-bezier(0.16,1,0.3,1)" }}
                       className="event-img"
                     />

@@ -155,7 +155,7 @@ export default function ImageCards() {
               src={opt(card.img, 1080)}
               srcSet={optSet(card.img, [640, 1080, 1920])}
               sizes="(min-width: 1024px) 70vw, 100vw"
-              alt=""
+              alt={tr(card.title)}
               style={{
                 width: "100%",
                 aspectRatio: "16/9",
