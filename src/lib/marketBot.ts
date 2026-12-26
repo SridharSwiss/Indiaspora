@@ -73,11 +73,11 @@ export async function draftListing(input: Input): Promise<MarketDraft> {
       if (r.ok) { const j = await r.json(); return clean(parseJson(j.content?.[0]?.text ?? ""), input, model); }
     }
     if (process.env.NVIDIA_API_KEY) {
-      const model = process.env.MARKET_AI_MODEL || process.env.NVIDIA_MODEL || "meta/llama-3.3-70b-instruct";
+      const model = process.env.MARKET_AI_MODEL || process.env.NVIDIA_CHAT_MODEL || "nvidia/nemotron-3.5-super-vl-120b-a12b";
       const r = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
         method: "POST",
         headers: { Authorization: `Bearer ${process.env.NVIDIA_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ model, max_tokens: 800, temperature: 0.2, messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }] }),
+        body: JSON.stringify({ model, max_tokens: 800, temperature: 0.1, ...(/nemotron-3\.5-super/.test(model) ? { reasoning_effort: "none" } : {}), messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }] }),
         signal: AbortSignal.timeout(30000),
       });
       if (r.ok) { const j = await r.json(); return clean(parseJson(j.choices?.[0]?.message?.content ?? ""), input, model); }

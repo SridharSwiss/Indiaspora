@@ -2,10 +2,12 @@ import "server-only"; // the build fails if this file is ever pulled into browse
 // Streaming client for NVIDIA's hosted models (OpenAI-compatible chat completions). Server only; needs NVIDIA_API_KEY.
 // Which hosted model is quick, busy or withdrawn changes often, so the client remembers how each one behaved: the quickest
 // is asked first, the next one joins after a short head start (or at once if one fails), and the first to write is used.
-// NVIDIA_MODEL, if set, is tried first until it has been measured.
+// Default: Nemotron 3.5 Super. NVIDIA_CHAT_MODEL, if set, replaces it.
 const MODELS = ["nvidia/nemotron-3.5-super-vl-120b-a12b", "qwen/qwen4-35b-a3b", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash"];
 // Reasoning models answer directly: with reasoning on, the answer starts late or the allowance is used up before it
 const DIRECT = /^(qwen|nvidia\/nemotron|z-ai)\//;
+// Nemotron Super has a switch of its own; with the general one it kept reasoning for seconds before each answer
+const SUPER = /nemotron-3\.5-super/;
 const API = process.env.NVIDIA_BASE_URL || "https://integrate.api.nvidia.com/v1";
 
 export class ModelError extends Error { constructor(public status: number, message: string) { super(message); } }
@@ -23,7 +25,7 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
     const r = await fetch(`${API}/chat/completions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "text/event-stream", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model, messages: /nemotron/.test(model) ? messages.map((m) => (m.role === "system" ? { ...m, content: `${m.content}\n/no_think` } : m)) : messages, max_tokens: o.maxTokens, temperature: o.temperature, stream: true, ...(DIRECT.test(model) ? { chat_template_kwargs: { enable_thinking: false } } : {}) }),
+      body: JSON.stringify({ model, messages, max_tokens: o.maxTokens, temperature: o.temperature, stream: true, ...(SUPER.test(model) ? { reasoning_effort: "none" } : DIRECT.test(model) ? { chat_template_kwargs: { enable_thinking: false } } : {}) }),
       signal: ctl.signal,
     });
     if (!r.ok || !r.body) throw new ModelError(r.status, `${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
@@ -90,7 +92,7 @@ function note(model: string, ms: number | null, status = 0) {
   seen.set(model, { ms: Math.max(old?.ms ?? 0, 6000), downUntil: Date.now() + pause });
 }
 function order(): string[] {
-  const preferred = process.env.NVIDIA_MODEL?.trim();
+  const preferred = process.env.NVIDIA_CHAT_MODEL?.trim();
   const all = [...new Set([...(preferred ? [preferred] : []), ...MODELS, ...RESERVES.filter((m) => seen.get(m)?.okAt)])];
   const now = Date.now();
   const up = all.filter((m) => (seen.get(m)?.downUntil ?? 0) < now);

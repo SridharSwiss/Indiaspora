@@ -134,7 +134,7 @@ export async function search(query: string, context = "", path = "", member = fa
     if (n >= (h.path === "/events" ? 7 : 3)) continue;
     per.set(h.path, n + 1);
     hits.push(h);
-    if (hits.length - shut >= 6) break;
+    if (hits.length - shut >= 8) break;
   }
   // Event questions always see the next live events, soonest first
   if (wantsEvents) {
