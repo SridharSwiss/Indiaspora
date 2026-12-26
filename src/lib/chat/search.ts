@@ -7,7 +7,7 @@ import { getHomeEvents } from "@/lib/homeEvents";
 import { getMessages } from "@/lib/i18n/messages";
 import type { Locale } from "@/lib/i18n/config";
 
-type Page = { path: string; title: string; desc: string; chunks: { h: string; t: string; m?: 1 }[] };
+type Page = { path: string; title: string; desc: string; chunks: { h: string; t: string; m?: 1 }[]; faq?: { q: string; a: string }[] };
 export type Doc = { path: string; title: string; h: string; t: string; locked: boolean };
 export type Hit = Doc & { score: number };
 
@@ -94,6 +94,7 @@ function rank(ix: Index, terms: Map<string, number>): Hit[] {
   return hits.sort((a, b) => b.score - a.score);
 }
 
+const WANTS_EVENTS = /event|(on|happening|in|this|next) (january|february|march|april|may|june|july|august|september|october|november|december|month|week)|festival|diwali|holi|navratri|garba|puja|concert|happening|weekend|celebrat|onam|pongal|ugadi|mela|workshop|sankranti|lohri|republic|new year/i;
 export type Found = { hits: Hit[]; coverage: number; known: number };
 /** Best passages for a question. `context` (the previous question) counts less; `path` is the page the visitor is reading. */
 export async function search(query: string, context = "", path = "", member = false): Promise<Found> {
@@ -108,8 +109,10 @@ export async function search(query: string, context = "", path = "", member = fa
   const known = own.filter((t) => ix.df.has(t) || ev.df.has(t) || SYN[t]).length;
   const evTerms = new Map(terms);
   for (const [t, w] of terms) if (MONTHS[t]) evTerms.set(MONTHS[t], w * 1.5);
-  const wantsEvents = /event|(on|happening|in|this|next) (january|february|march|april|may|june|july|august|september|october|november|december|month|week)|festival|diwali|holi|navratri|garba|puja|concert|happening|weekend|celebrat|onam|pongal|ugadi|mela|workshop|sankranti|lohri|republic|new year/i.test(query);
-  const ranked = [...rank(ix, terms).map((h) => (h.path === path ? { ...h, score: h.score * 1.25 } : h)), ...rank(ev, evTerms).map((h) => ({ ...h, score: h.score * (wantsEvents ? 1.3 : 0.6) }))].sort((a, b) => b.score - a.score);
+  const wantsEvents = WANTS_EVENTS.test(query);
+  // A city or subject named in the question that is also in a page's address points to that page
+  const named = (p: string) => own.some((t) => t.length > 3 && p.split("?")[0].includes(t));
+  const ranked = [...rank(ix, terms).map((h) => ({ ...h, score: h.score * (h.path === path ? 1.25 : 1) * (named(h.path) ? 1.3 : 1) })), ...rank(ev, evTerms).map((h) => ({ ...h, score: h.score * (wantsEvents ? 1.3 : 0.6) }))].sort((a, b) => b.score - a.score);
   const per = new Map<string, number>();
   const hits: Hit[] = [];
   let shut = 0; // members-only passages only show their heading to visitors, so they do not use up the places
@@ -167,17 +170,54 @@ async function phrasesOf(l: Locale): Promise<Phrases> {
   return p;
 }
 /** English search words for a question: for each of its words, the English words that keep appearing in the same sentences. */
+const EVENT_WORDS = /veranstaltung|anlässe|événement|evenement|manifestation|event[io]|occurrenz|कार्यक्रम|निकट.*उत्सव|நிகழ்வு|కార్యక్రమ|പരിപാടി|অনুষ্ঠান|કાર્યક્રમ|ಕಾರ್ಯಕ್ರಮ|ਸਮਾਗਮ/i;
+const PLACES: [string, RegExp][] = [["Zurich", /z(ü|u)rich|zurigo|turitg|ज़?्?यूरिख/i], ["Geneva", /gen(f|(è|e)v[ea])|ginevra/i], ["Basel", /basel|b(â|a)le|basilea/i], ["Bern", /\bbern[ea]?\b/i], ["Lausanne", /lausanne|losanna/i]];
 export async function toEnglish(q: string, l: Locale): Promise<string> {
+  const places = PLACES.filter(([, re]) => re.test(q)).map(([p]) => p).join(" ");
+  if (EVENT_WORDS.test(q)) return `upcoming events ${places}`.trim();
   const p = await phrasesOf(l);
   const out: string[] = q.match(/[A-Za-z][A-Za-z-]+/g) ?? [];
   for (const w of new Set(parts(q))) {
     const where = p.byWord.get(w);
-    if (!where || where.length > p.n * 0.05) continue; // unknown, or a filler word
+    if (!where || where.length > p.n * 0.12) continue; // unknown, or a filler word
     const together = new Map<string, number>();
     for (const i of where) for (const e of p.en[i]) together.set(e, (together.get(e) ?? 0) + 1);
     // Short sentences and strong pairs decide (Dice coefficient)
     const best = [...together].map(([e, n]) => [e, (2 * n) / (where.length + p.enDf.get(e)!)] as const).sort((a, b) => b[1] - a[1]);
     for (const [e, d] of best.slice(0, 2)) if (d > 0.15 && d >= best[0][1] * 0.6) out.push(e);
   }
-  return [...new Set(out)].join(" ");
+  return [...new Set([...out, ...places.split(" ").filter(Boolean)])].join(" ");
+}
+
+// ── Answers without a model ──
+// Used when the AI service is down: the next events, or a question and answer written on one of our pages.
+type Faq = { q: string; a: string; path: string; words: string[] };
+const FAQS: Faq[] = PAGES.flatMap((p) => (p.faq ?? []).map((f) => ({ ...f, path: p.path, words: [...new Set(tokens(f.q))] })));
+const FAQ_DF = new Map<string, number>();
+for (const f of FAQS) for (const w of f.words) FAQ_DF.set(w, (FAQ_DF.get(w) ?? 0) + 1);
+
+export function writtenAnswer(query: string): Faq | null {
+  const own = [...new Set(tokens(query))];
+  if (own.length < 2) return null; // one word names a subject, not a question: its page answers better
+  const idf = (w: string) => Math.log(1 + FAQS.length / (FAQ_DF.get(w) ?? 0.5));
+  const total = own.reduce((n, w) => n + idf(w), 0);
+  let best: Faq | null = null, top = 0;
+  for (const f of FAQS) {
+    const hit = own.filter((w) => f.words.includes(w) || (SYN[w] && f.words.includes(stem(SYN[w])))).reduce((n, w) => n + idf(w), 0) / total;
+    const share = f.words.filter((w) => own.includes(w) || own.some((o) => SYN[o] && stem(SYN[o]) === w)).length / f.words.length;
+    const s = hit * 0.6 + share * 0.4;
+    if (hit >= 0.66 && share >= 0.4 && s > top) { top = s; best = f; }
+  }
+  return best;
+}
+export async function nextEvents(query: string, n = 4): Promise<string | null> {
+  if (!WANTS_EVENTS.test(query)) return null;
+  const all = await getHomeEvents(80).catch(() => []);
+  const own = tokens(query).filter((t) => !/^(event|festival|indian|upcoming|coming|next)/.test(t));
+  const has = (s: string, t: string) => s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").includes(t);
+  const month = own.find((t) => MONTHS[t]), city = own.find((t) => all.some((e) => has(e.city, t)));
+  const subject = own.filter((t) => t !== month && t !== city && !/^\d+$|^(stand|happen|weekend|week|month|celebrat|date|take|place)/.test(t));
+  // Every part of the question has to fit: a garba in Basel is not answered with another event in Basel
+  const list = all.filter((e) => (!month || has(e.date, MONTHS[month])) && (!city || has(`${e.city} ${e.location}`, city)) && (!subject.length || subject.some((t) => has(`${e.title} ${e.category} ${e.description}`, t)))).slice(0, n);
+  return list.length ? list.map((e) => `- **${e.title}**: ${e.date}, ${e.city}`).join("\n") : null;
 }

@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import { LOCALE_INFO, isLocale, localizeHref, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { ModelError, startFastest, struggling, type Msg, type Started } from "@/lib/nvidia";
-import { PAGE_SUMMARY, linkTitle, questionLocale, search, toEnglish, type Found } from "@/lib/chat/search";
+import { PAGE_SUMMARY, linkTitle, nextEvents, questionLocale, search, toEnglish, writtenAnswer, type Found } from "@/lib/chat/search";
 import { MODEL_RULES, contextBlock } from "@/lib/chat/prompt";
 import { COOKIE, KEEP_DAYS, allowed, dropOldSessions, ipOf, readSession } from "@/lib/chat/session";
 import { MAX_QUESTION } from "@/lib/chat/bot";
@@ -80,7 +80,12 @@ const languageRule = (l: Locale, q: string) => l === "en"
   : `Write the whole answer in ${LOCALE_INFO[l].english}, in simple everyday words and only in the script ${LOCALE_INFO[l].english} is normally written in, whatever language the question is in. Translate ordinary words (shop, vegetables, temple, event); but keep names of cities, streets, organisations and official Swiss terms exactly as in the passages, in Latin letters. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`;
 
 // Greetings, thanks and "what can you do": no search needed. If no model answers, the chat window shows a fixed welcome.
-const HELLO = /^\s*(hi+( there)?|hello( there)?|hey( there)?|hallo|hoi|gr(ü|u)ezi|salut|bonjour|ciao|namaste|namaskar\w*|vanakkam|namaskaram|sat sri akaal|good (morning|afternoon|evening|night)|(good)?bye( bye)?|bye|ok bye|नमस्ते|नमस्कार|வணக்கம்|నమస్కారం|నమస్తే|നമസ്കാരം|নমস্কার|નમસ્તે|ನಮಸ್ಕಾರ|ਸਤ ਸ੍ਰੀ ਅਕਾਲ)?[\s,.!]*((what|how) can you (do|help)( me| for me)?|who are you|what are you|what is alpsetu|help( me)?|thanks?( you)?|thank you( very much| so much)?|danke|merci|grazie|धन्यवाद|நன்றி)?[\s?.!🙏👋😊]*$/iu;
+const CHAT_WORDS = new Set("hi hii hello hey hallo hoi grüezi gruezi salut bonjour ciao namaste namaskar namaskaram vanakkam there good great nice cool wow super perfect awesome wonderful morning afternoon evening night well done bye goodbye tschüss tschuess ade adieu see ya later ok okay yes no thanks thank thankyou thx danke merci grazie you u so much very many a lot are is that thats that's it im i'm i am how your ur name what who can do help me with please pls alpsetu doing today नमस्ते नमस्कार धन्यवाद शुक्रिया வணக்கம் நன்றி నమస్తే నమస్కారం ధన్యవాదాలు നമസ്കാരം നന്ദി নমস্কার ধন্যবাদ નમસ્તે આભાર ನಮಸ್ಕಾರ ಧನ್ಯವಾದ ਧੰਨਵਾਦ".split(" "));
+function smallTalk(q: string): "hello" | "thanks" | null {
+  const w = q.toLowerCase().match(/[\p{L}\p{M}']+/gu) ?? [];
+  if (w.length > 9 || !w.every((x) => CHAT_WORDS.has(x)) || /^(yes|no|ok|okay)( please| pls)?$/.test(w.join(" "))) return null;
+  return w.some((x) => /^(thank|thx|danke|merci|grazie|bye|goodbye|tsch|night|great|well|nice|awesome|wow|perfect|धन्य|शुक्र|நன்றி|ధన్య|നന്ദി|ধন্য|આભાર|ಧನ್ಯ|ਧੰਨ)/.test(x)) ? "thanks" : "hello";
+}
 
 export async function POST(req: NextRequest) {
   const key = process.env.NVIDIA_API_KEY;
@@ -121,20 +126,23 @@ export async function POST(req: NextRequest) {
     }
     return out;
   };
+  const tr = (en: string) => messages[en] ?? en;
   let won: Started | null = null, closed = false;
 
   const stream = new ReadableStream<Uint8Array>({
     async start(c) {
       const send = (o: unknown) => { if (!closed) c.enqueue(line(o)); };
       let answer = "", outcome: "answered" | "offtopic" | "notfound" | "error" = "answered", links: Link[] = [];
+      let english = question;
       let found: Found = { hits: [], coverage: 0, known: 0 };
       try {
-        const greeting = HELLO.test(question);
+        const greeting = !!smallTalk(question);
         send({ s: greeting ? "hello" : "searching" });
         const written = questionLocale(question, locale);
         if (!greeting) found = await search(question, about, path, !!user);
         if (greeting) { /* nothing to look up */ } else if (written !== "en") {
           const [q, before] = await Promise.all([toEnglish(question, written), about ? toEnglish(about, written) : ""]);
+          if (q) english = q;
           if ((q || before) && (found.coverage < 0.8 || /[^\u0000-\u024f]/.test(question))) found = await search(q, before, path, !!user);
         } else if (found.known && found.coverage < 0.5 && !struggling()) {
           const extra = await englishKeywords(key, question, previous);
@@ -148,7 +156,7 @@ export async function POST(req: NextRequest) {
           ...history.slice(-4).map((m) => ({ role: m.role, content: m.content.slice(0, 900) })),
           { role: "user", content: `${question}\n\n(${languageRule(locale, question.slice(0, 80))})` },
         ];
-        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1500, startMs: 12_000, totalMs: 45_000, deadlineMs: struggling() ? 3000 : greeting ? 6000 : 10_000 });
+        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1500, startMs: 12_000, totalMs: 45_000, deadlineMs: struggling() ? 3000 : greeting ? 6000 : 7_000 });
         let raw = won.first, sent = 0;
         const visible = (final: boolean) => {
           if (/^\s*\[/.test(raw) && !raw.includes("]]")) return "";     // status codes are never shown
@@ -176,14 +184,27 @@ export async function POST(req: NextRequest) {
         const all: unknown[] = e instanceof AggregateError ? e.errors : [e];
         console.error("chat:", all.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : String(x))).join(" | "));
         // The assistant is down: still help with the closest pages
-        if (!answer && found.coverage >= 0.5 && found.hits[0]?.score > 5) {
+        const small = smallTalk(question);
+        if (!answer && small) { outcome = "answered"; if (small === "thanks") { answer = tr("Happy to help! Come back any time you need something about Indian life in Switzerland."); send({ t: answer }); } }
+        if (!answer && !small) {
+          const asked = /\b(events?|coming up|upcoming|happening)\b/i.test(english);
+          const written = writtenAnswer(english);
+          const events = written && !asked ? null : await nextEvents(english);
+          const faq = events ? null : written;
+          const page = events ? "/events" : faq?.path;
+          if (page) {
+            answer = events ?? messages[faq!.a] ?? faq!.a; outcome = "answered"; send({ t: answer });
+            links = [...(page === "/" ? [] : [label(page, linkTitle(page) ?? "")]), ...closest(found, 2).filter((l) => l.path !== page)];
+          }
+        }
+        if (!answer && !small && found.coverage >= 0.5 && found.hits[0]?.score > 5) {
           links = closest(found, 3);
           // The best page's own summary, which exists in all languages, is a real answer in most cases
           const texts = links.map((l) => PAGE_SUMMARY.get(l.path)).filter((x): x is string => !!x);
           const about = texts.find((x) => messages[x]) ?? texts[0];
           if (about) { answer = messages[about] ?? about; outcome = "answered"; send({ t: answer }); }
         }
-        if (!answer) outcome = HELLO.test(question) ? "answered" : "error";
+        if (!answer && !small) outcome = "error";
       } finally { won?.stop(); }
       const { data } = await db.from("chat_messages").insert({ session_id: session.id, role: "assistant", content: answer, links, outcome, path, model: won?.model ?? null, ms: Date.now() - began }).select("id").single();
       send({ links, outcome, id: data?.id ?? null });

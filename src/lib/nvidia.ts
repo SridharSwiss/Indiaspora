@@ -90,11 +90,28 @@ function note(model: string, ms: number | null, status = 0) {
 }
 function order(): string[] {
   const preferred = process.env.NVIDIA_MODEL?.trim();
-  const all = [...new Set([...(preferred ? [preferred] : []), ...MODELS])];
+  const all = [...new Set([...(preferred ? [preferred] : []), ...MODELS, ...RESERVES.filter((m) => seen.get(m)?.okAt)])];
   const now = Date.now();
   const up = all.filter((m) => (seen.get(m)?.downUntil ?? 0) < now);
   // Models without a measurement keep their place in the list
   return (up.length ? up : all).map((m, i) => ({ m, k: seen.get(m)?.ms ?? 900 + i * 150 })).sort((a, b) => a.k - b.k).map((x) => x.m);
+}
+
+// While nothing answers, a one-word question to every candidate finds out which hosted model works at the moment.
+const RESERVES = ["nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", "nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3.5-bolt-e4b", "moonshotai/kimi-k3.1-pro"];
+let probedAt = 0;
+async function probe(key: string) {
+  if (Date.now() - probedAt < 120_000) return;
+  probedAt = Date.now();
+  const report = await Promise.all([...MODELS, ...RESERVES].map(async (m) => {
+    const t = Date.now();
+    try {
+      const s = await start(m, key, [{ role: "user", content: "Reply with the word yes." }], { maxTokens: 60, temperature: 0, headStartMs: 0, startMs: 20_000, totalMs: 22_000 });
+      s.stop(); note(m, Date.now() - t);
+      return `${m} ${Date.now() - t} ms`;
+    } catch (e) { note(m, null, e instanceof ModelError ? e.status : 0); return `${m} ${e instanceof Error ? e.message.replace(m, "").slice(0, 160) : "failed"}`; }
+  }));
+  console.info(`nvidia check: ${report.join(" | ")}`);
 }
 
 /** Resolves with the first model to start writing. A new model joins every `headStartMs`, or at once when one fails. */
@@ -129,7 +146,7 @@ export function startFastest(key: string, messages: Msg[], o: Opts): Promise<Sta
       });
       if (queue.length) timer = setTimeout(launch, o.headStartMs);
     };
-    if (o.deadlineMs) setTimeout(() => { if (!done) { done = true; clearTimeout(timer); failedAt = Date.now(); errors.push(new ModelError(504, "no model started in time")); reject(new AggregateError(errors)); } }, o.deadlineMs);
+    if (o.deadlineMs) setTimeout(() => { if (!done) { done = true; clearTimeout(timer); failedAt = Date.now(); void probe(key); errors.push(new ModelError(504, "no model started in time")); reject(new AggregateError(errors)); } }, o.deadlineMs);
     launch();
   });
 }

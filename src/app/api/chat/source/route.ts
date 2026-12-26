@@ -41,5 +41,9 @@ export async function GET(req: NextRequest) {
   const { open, locked, faqs } = splitPage(main, "", isGatedPath(path));
   const a = chunks(open, false), b = chunks(locked, true, a.last);
   const f = faqs.flatMap((x) => chunks(x.split(/\n{2,}/), false, "FAQ").out);
-  return NextResponse.json({ path, title, desc: title === pageTitle || path === "/" ? desc : "", chunks: [...a.out, ...b.out, ...f] }, { status: res.status });
+  // Questions and answers written on the page (its FAQPage data); their translations exist in every language
+  const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => {
+    try { const d = JSON.parse(m[1]); return d["@type"] === "FAQPage" ? d.mainEntity.map((q: { name: string; acceptedAnswer: { text: string } }) => ({ q: q.name, a: q.acceptedAnswer.text })) : []; } catch { return []; }
+  });
+  return NextResponse.json({ path, title, desc: title === pageTitle || path === "/" ? desc : "", chunks: [...a.out, ...b.out, ...f], faq }, { status: res.status });
 }

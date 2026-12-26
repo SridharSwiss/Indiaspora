@@ -150,7 +150,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
   return (
     <div ref={panel} className="cb-panel" role="dialog" aria-modal="true" aria-label={tr("Chat with {bot}", { bot: BOT })} hidden={!open} tabIndex={-1} onKeyDown={onKey}>
       <header className="cb-head">
-        <span className="cb-mark"><BotMark size={30} /></span>
+        <span className="cb-mark"><BotMark size={46} /></span>
         <div className="cb-id"><h2>{BOT}</h2><p>{tr("Your bridge between India and Switzerland")}</p></div>
         {state === "chat" && <button type="button" className="cb-icon" onClick={end} aria-label={tr("End chat")} title={tr("End chat")}><LogOut size={18} aria-hidden /></button>}
         <button type="button" className="cb-icon" onClick={onClose} aria-label={tr("Close chat")} title={tr("Close chat")}><X size={20} aria-hidden /></button>

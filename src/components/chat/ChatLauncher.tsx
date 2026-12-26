@@ -30,7 +30,7 @@ export default function ChatLauncher() {
     <>
       <button ref={btn} type="button" className="cb-launch" aria-haspopup="dialog" aria-expanded={open} aria-label={tr("Ask {bot}, the Indiaspora assistant", { bot: BOT })}
         onPointerEnter={() => { import("./ChatPanel"); }} onClick={() => { setLoaded(true); setOpen(true); }}>
-        <BotMark size={30} />
+        <BotMark size={42} />
         <span className="cb-launch-label">{tr("Ask {bot}", { bot: BOT })}</span>
       </button>
       {loaded && <ChatPanel open={open} onClose={close} />}

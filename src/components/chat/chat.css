@@ -4,7 +4,7 @@
 .cb-launch:focus-visible { outline: 3px solid var(--in-hi); outline-offset: 3px; }
 .cb-launch-label { display: none; font-size: 15px; font-weight: 700; white-space: nowrap; }
 @media (min-width: 1024px) {
-  .cb-launch { right: 24px; bottom: 24px; width: auto; padding: 0 22px 0 16px; }
+  .cb-launch { right: 24px; bottom: 24px; width: auto; padding: 0 22px 0 10px; }
   .cb-launch-label { display: inline; }
 }
 /* "On this page" sits above the assistant button */
@@ -18,7 +18,7 @@ html.menu-open .cb-launch, html.chat-open .cb-launch, html.chat-open .toc-wrap, 
 @media (prefers-reduced-motion: no-preference) { .cb-panel { animation: cb-in 0.24s cubic-bezier(.22,1,.36,1); } }
 @keyframes cb-in { from { opacity: 0; transform: translateY(14px); } }
 .cb-head { display: flex; align-items: center; gap: 12px; padding: 14px 10px 14px 16px; background: #2B1D12; color: #FFF6E6; flex: none; }
-.cb-mark { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: rgba(255,246,230,0.09); flex: none; }
+.cb-mark { display: grid; place-items: center; width: 44px; height: 44px; flex: none; }
 .cb-id { flex: 1; min-width: 0; }
 .cb-id h2 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.25; color: #FFF6E6; font-family: 'Playfair Display', Georgia, serif; }
 .cb-id p { margin: 2px 0 0; font-size: 12.5px; line-height: 1.35; color: #E3CFAE; }
