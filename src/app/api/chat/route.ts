@@ -148,7 +148,7 @@ export async function POST(req: NextRequest) {
           ...history.slice(-4).map((m) => ({ role: m.role, content: m.content.slice(0, 900) })),
           { role: "user", content: `${question}\n\n(${languageRule(locale, question.slice(0, 80))})` },
         ];
-        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1500, startMs: 12_000, totalMs: 45_000 });
+        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1500, startMs: 12_000, totalMs: 45_000, deadlineMs: greeting ? 6000 : 10_000 });
         let raw = won.first, sent = 0;
         const visible = (final: boolean) => {
           if (/^\s*\[/.test(raw) && !raw.includes("]]")) return "";     // status codes are never shown

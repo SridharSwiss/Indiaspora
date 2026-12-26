@@ -11,7 +11,7 @@ const API = process.env.NVIDIA_BASE_URL || "https://integrate.api.nvidia.com/v1"
 export class ModelError extends Error { constructor(public status: number, message: string) { super(message); } }
 export type Msg = { role: "system" | "user" | "assistant"; content: string };
 export type Started = { model: string; first: string; next: () => Promise<string | null>; stop: () => void };
-export type Opts = { maxTokens: number; temperature: number; headStartMs: number; startMs: number; totalMs: number };
+export type Opts = { maxTokens: number; temperature: number; headStartMs: number; startMs: number; totalMs: number; deadlineMs?: number };
 
 // Opens a streamed completion and resolves once the model has produced its first visible text.
 async function start(model: string, key: string, messages: Msg[], o: Opts): Promise<Started> {
@@ -29,7 +29,7 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
     if (!r.ok || !r.body) throw new ModelError(r.status, `${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
     const reader = r.body.getReader();
     const dec = new TextDecoder();
-    let pending = "", raw = "", sent = 0, ended = false;
+    let pending = "", raw = "", notes = "", sample = "", sent = 0, ended = false;
     // Reasoning models may wrap their notes in <think> tags; only the answer is passed on.
     const visible = () => {
       let t = raw.replace(/<think>[\s\S]*?<\/think>/g, "");
@@ -43,10 +43,13 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
       for (;;) {
         const t = visible();
         if (t.length > sent) { const out = t.slice(sent); sent = t.length; return out; }
+        // Asked to answer directly, some servers still file the answer under "reasoning"
+        if (ended && !raw && notes && DIRECT.test(model)) { raw = notes; notes = ""; continue; }
         if (ended) return null;
         const { done, value } = await reader.read();
-        if (done) { ended = true; continue; }
-        pending += dec.decode(value, { stream: true });
+        if (done) { ended = true; if (!pending.trim()) continue; }
+        if (done) pending += "\n"; else pending += dec.decode(value, { stream: true });
+        if (sample.length < 300) sample += pending.slice(0, 300);
         const lines = pending.split("\n");
         pending = lines.pop() ?? "";
         for (const line of lines) {
@@ -54,12 +57,16 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
           if (!l.startsWith("data:")) continue;
           const d = l.slice(5).trim();
           if (d === "[DONE]") { ended = true; continue; }
-          try { raw += (JSON.parse(d) as { choices?: { delta?: { content?: string | null } }[] }).choices?.[0]?.delta?.content ?? ""; } catch { /* partial keep-alive line */ }
+          try {
+            const delta = (JSON.parse(d) as { choices?: { delta?: { content?: string | null; reasoning_content?: string | null; reasoning?: string | null } }[] }).choices?.[0]?.delta;
+            raw += delta?.content ?? "";
+            notes += delta?.reasoning_content ?? delta?.reasoning ?? "";
+          } catch { /* partial keep-alive line */ }
         }
       }
     };
     const first = await next();
-    if (first === null) throw new ModelError(502, `${model}: empty answer`);
+    if (first === null) throw new ModelError(502, `${model}: empty answer, received: ${sample.replace(/\s+/g, " ").slice(0, 300)}`);
     clearTimeout(startTimer);
     return { model, first, next, stop };
   } catch (e) {
@@ -119,6 +126,7 @@ export function startFastest(key: string, messages: Msg[], o: Opts): Promise<Sta
       });
       if (queue.length) timer = setTimeout(launch, o.headStartMs);
     };
+    if (o.deadlineMs) setTimeout(() => { if (!done) { done = true; clearTimeout(timer); errors.push(new ModelError(504, "no model started in time")); reject(new AggregateError(errors)); } }, o.deadlineMs);
     launch();
   });
 }
