@@ -77,9 +77,9 @@ async function englishKeywords(key: string, question: string, previous: string):
 // Answers follow the language the visitor uses the site in. On the English site a question in another language is answered in it.
 const languageRule = (l: Locale) => l === "en"
   ? "Answer in the language this question is written in, in its own script. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are."
-  : `Write the whole answer in ${LOCALE_INFO[l].english}, in simple everyday words and only in the script ${LOCALE_INFO[l].english} is normally written in, whatever language the question is in. Translate ordinary words (shop, vegetables, temple, event); only names of places, organisations and official Swiss terms may stay in Latin letters. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`;
+  : `Write the whole answer in ${LOCALE_INFO[l].english}, in simple everyday words and only in the script ${LOCALE_INFO[l].english} is normally written in, whatever language the question is in. Translate ordinary words (shop, vegetables, temple, event); but keep names of cities, streets, organisations and official Swiss terms exactly as in the passages, in Latin letters. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`;
 
-// Greetings, thanks and "what can you do" get an instant, fixed answer in the visitor's language (shown by the chat window).
+// Greetings, thanks and "what can you do": no search needed. If no model answers, the chat window shows a fixed welcome.
 const HELLO = /^\s*(hi+|hello|hey|hallo|hoi|gr(ü|u)ezi|salut|bonjour|ciao|namaste|namaskar\w*|vanakkam|namaskaram|sat sri akaal|good (morning|afternoon|evening)|नमस्ते|नमस्कार|வணக்கம்|నమస్కారం|నమస్తే|നമസ്കാരം|নমস্কার|નમસ્તે|ನಮಸ್ಕಾರ|ਸਤ ਸ੍ਰੀ ਅਕਾਲ)?[\s,.!]*((what|how) can you (do|help)( me| for me)?|who are you|what are you|what is alpsetu|help( me)?|thanks?( you)?|thank you( very much| so much)?|danke|merci|grazie|धन्यवाद|நன்றி)?[\s?.!🙏👋😊]*$/iu;
 
 export async function POST(req: NextRequest) {
@@ -100,8 +100,11 @@ export async function POST(req: NextRequest) {
     db.from("chat_messages").select("role,content,outcome").eq("session_id", session.id).in("role", ["user", "assistant"]).order("created_at", { ascending: false }).limit(6),
     getUser(), getMessages(locale),
   ]);
-  const history = (past ?? []).reverse().filter((m) => m.content && m.outcome !== "offtopic" && m.outcome !== "error") as { role: "user" | "assistant"; content: string }[];
+  const history = (past ?? []).reverse().filter((m) => m.content && m.outcome !== "error") as { role: "user" | "assistant"; content: string }[];
   const previous = [...history].reverse().find((m) => m.role === "user")?.content ?? "";
+  // "Yes please" or "and in Basel?" only make sense with what was said just before
+  const lastReply = history[history.length - 1]?.role === "assistant" ? history[history.length - 1].content.split(/(?<=[.!?।])\s+/).slice(-2).join(" ") : "";
+  const about = question.split(/\s+/).length <= 4 ? `${previous} ${lastReply}`.trim() : previous;
   const { error: saveError } = await db.from("chat_messages").insert({ session_id: session.id, role: "user", content: question, path });
   if (saveError) console.error("chat save:", saveError.message);
   db.from("chat_sessions").update({ last_at: new Date().toISOString() }).eq("id", session.id).then(() => {});
@@ -124,16 +127,16 @@ export async function POST(req: NextRequest) {
     async start(c) {
       const send = (o: unknown) => { if (!closed) c.enqueue(line(o)); };
       let answer = "", outcome: "answered" | "offtopic" | "notfound" | "error" = "answered", links: Link[] = [];
-      let found: Found = { hits: [], coverage: 0 };
-      try { work: {
-        if (HELLO.test(question)) { send({ s: "hello" }); break work; }
-        send({ s: "searching" });
+      let found: Found = { hits: [], coverage: 0, known: 0 };
+      try {
+        const greeting = HELLO.test(question);
+        send({ s: greeting ? "hello" : "searching" });
         const written = questionLocale(question, locale);
-        found = await search(question, previous, path, !!user);
-        if (written !== "en") {
-          const [q, before] = await Promise.all([toEnglish(question, written), previous ? toEnglish(previous, written) : ""]);
-          if (q && (found.coverage < 0.8 || /[^\u0000-\u024f]/.test(question))) found = await search(q, before, path, !!user);
-        } else if (found.coverage < 0.5) {
+        if (!greeting) found = await search(question, about, path, !!user);
+        if (greeting) { /* nothing to look up */ } else if (written !== "en") {
+          const [q, before] = await Promise.all([toEnglish(question, written), about ? toEnglish(about, written) : ""]);
+          if ((q || before) && (found.coverage < 0.8 || /[^\u0000-\u024f]/.test(question))) found = await search(q, before, path, !!user);
+        } else if (found.known && found.coverage < 0.5) {
           const extra = await englishKeywords(key, question, previous);
           if (extra) found = await search(`${extra} ${question}`, "", path, !!user);
         }
@@ -145,10 +148,10 @@ export async function POST(req: NextRequest) {
           ...history.slice(-4).map((m) => ({ role: m.role, content: m.content.slice(0, 900) })),
           { role: "user", content: `${question}\n\n(${languageRule(locale)})` },
         ];
-        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.2, headStartMs: 1500, startMs: 12_000, totalMs: 45_000 });
+        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1500, startMs: 12_000, totalMs: 45_000 });
         let raw = won.first, sent = 0;
         const visible = (final: boolean) => {
-          if (/^\s*\[\[/.test(raw)) return "";                         // status codes are never shown
+          if (/^\s*\[/.test(raw) && !raw.includes("]]")) return "";     // status codes are never shown
           const cut = raw.search(/\n?[\s*_]*LINKS?\s*:/i);
           let t = cut >= 0 ? raw.slice(0, cut) : raw;
           if (cut < 0 && !final) { const nl = t.lastIndexOf("\n"); const last = t.slice(nl + 1).replace(/[\s*_]/g, ""); if ("LINKS:".startsWith(last.toUpperCase())) t = t.slice(0, Math.max(0, nl)); }
@@ -161,17 +164,18 @@ export async function POST(req: NextRequest) {
         }
         const code = raw.match(/^\s*\[\[\s*(OFFTOPIC|NOTFOUND)/i)?.[1]?.toUpperCase();
         if (code) outcome = code === "OFFTOPIC" ? "offtopic" : "notfound";
-        else { answer = visible(true).trimEnd(); if (answer.length > sent) send({ t: answer.slice(sent) }); }
+        answer = visible(true).trimEnd();
+        if (answer.length > sent) send({ t: answer.slice(sent) });
         if (!code && !answer) throw new ModelError(502, "empty answer");
 
         // Only real pages of this site are ever linked, whatever the model wrote
         const wanted = (raw.match(/LINKS?\s*:([\s\S]*)$/i)?.[1] ?? "").match(/\/[\w\-/]*(?:\?[\w=&-]+)?/g) ?? [];
         const pick = outcome === "offtopic" ? [] : wanted.length || outcome === "answered" ? wanted : found.hits.map((h) => h.path);
         for (const p of pick) { if (p === "/") continue; const title = linkTitle(p); if (title && links.length < 3 && !links.some((l) => l.path === p)) links.push(label(p, title)); }
-      } } catch (e) {
+      } catch (e) {
         const all: unknown[] = e instanceof AggregateError ? e.errors : [e];
         console.error("chat:", all.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : String(x))).join(" | "));
-        if (!answer) outcome = "error";
+        if (!answer) outcome = HELLO.test(question) ? "answered" : "error";
         // The assistant is down: still help with the closest pages
         links = closest(found, 3);
       } finally { won?.stop(); }

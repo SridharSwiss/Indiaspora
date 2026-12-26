@@ -93,7 +93,7 @@ function rank(ix: Index, terms: Map<string, number>): Hit[] {
   return hits.sort((a, b) => b.score - a.score);
 }
 
-export type Found = { hits: Hit[]; coverage: number };
+export type Found = { hits: Hit[]; coverage: number; known: number };
 /** Best passages for a question. `context` (the previous question) counts less; `path` is the page the visitor is reading. */
 export async function search(query: string, context = "", path = "", member = false): Promise<Found> {
   const terms = new Map<string, number>();
@@ -127,7 +127,7 @@ export async function search(query: string, context = "", path = "", member = fa
     const n = 8 - hits.filter((h) => h.h.startsWith("Event: ")).length;
     if (n > 0) hits.push(...more.slice(0, n).map((d) => ({ ...d, score: 0 })));
   }
-  return { hits, coverage: own.length ? known / own.length : 0 };
+  return { hits, coverage: own.length ? known / own.length : 0, known: own.length };
 }
 
 const TEXT_LINK = /^\/community\/spiritual\?tab=(stotras|bhajans)(&text=[\w-]+)?$/;
