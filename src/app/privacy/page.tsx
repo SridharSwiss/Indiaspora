@@ -34,7 +34,7 @@ export default async function PrivacyPage() {
         {tr("Privacy Policy")}
       </h1>
       <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 32, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-        {tr("Last updated: 1 September 2026")}
+        {tr("Last updated: 26 December 2026")}
       </p>
 
       <div style={{ padding: "14px 18px", borderRadius: 12, background: "rgba(201,169,110,0.07)", border: "1px solid rgba(201,169,110,0.22)", marginBottom: 36 }}>
@@ -55,6 +55,7 @@ export default async function PrivacyPage() {
           <li style={{ marginBottom: 5 }}>{rich(tr("<b>Advertise With Us form:</b> name, email, phone, company name, website, campaign details."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           <li style={{ marginBottom: 5 }}>{rich(tr("<b>Event submission:</b> event details and your contact information."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           <li style={{ marginBottom: 5 }}>{rich(tr("<b>Newsletter sign-up:</b> email address only."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>AI assistant:</b> your name, email, language, your questions, the answers and the page you asked from. See “AI assistant” below."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           <li>{rich(tr("<b>Usage data:</b> anonymised analytics (page views, referral source). We do not use invasive tracking or advertising cookies."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
         </ul>
       </Section>
@@ -108,6 +109,12 @@ export default async function PrivacyPage() {
           <li style={{ marginBottom: 5 }}>{rich(tr("<b>Vercel</b> — website hosting (edge network, EU/US). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://vercel.com/legal/privacy-policy" style={{ color: GOLD }}>{chunk}</a> })}</li>
           <li>{rich(tr("<b>Google Fonts</b> — typeface delivery (may log IP). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://policies.google.com/privacy" style={{ color: GOLD }}>{chunk}</a> })}</li>
         </ul>
+      </Section>
+
+      <Section title={tr("AI assistant (AlpSetu)")} id="assistant">
+        <p>{tr("AlpSetu answers questions about the content of this website. You start a chat by giving your name and email and agreeing to this processing. We use the chat to answer you, to see which information people look for, to improve the site and to prevent abuse. We do not add you to the newsletter.")}</p>
+        <p style={{ marginTop: 10 }}>{tr("Your questions and the matching passages from this website are sent to NVIDIA Corporation (USA), which hosts the AI models that write the answers. Your name and email are not sent. Please do not enter sensitive details such as health information, passport or permit numbers.")}</p>
+        <p style={{ marginTop: 10 }}>{tr("Chats are stored in our database and deleted 12 months after your last message, or earlier if you ask us. A strictly necessary cookie keeps your chat open on your device for 7 days; “End chat” removes it. Answers are written by a computer and can be wrong; no decisions about you are made with them.")}</p>
       </Section>
 
       <Section title={tr("10. Indiaspora Android App")} id="app">

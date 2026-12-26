@@ -234,7 +234,7 @@ export default function BannerManager() {
 
       {/* ── SIGN-IN PROMPT — card on desktop, slim bar on mobile ── */}
       {active === "signin" && (
-        <div role="region" aria-label={tr("Join Indiaspora")} className="bm-signin" style={bannerStyle}>
+        <div role="region" aria-label={tr("Join Indiaspora")} className="bm-signin" data-banner style={bannerStyle}>
           <button onClick={dismissSignin} aria-label={tr("Dismiss")} className="bm-close" style={{
             background: "none", border: "none", cursor: "pointer",
             color: "var(--text-2)", padding: 0, borderRadius: 6, lineHeight: 1,

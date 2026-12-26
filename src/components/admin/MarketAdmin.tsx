@@ -17,7 +17,7 @@ export default function MarketAdmin({ onPending }: { onPending?: (n: number) => 
 
   const load = useCallback(async () => {
     const r = await fetch("/api/admin/market");
-    if (r.ok) { const d = await r.json(); const all: Row[] = d.data || []; setRows(all); onPending?.(all.filter((x) => x.status === "pending").length); }
+    if (r.ok) { const d = await r.json(); const all: Row[] = d.listings || []; setRows(all); onPending?.(all.filter((x) => x.status === "pending").length); }
   }, [onPending]);
   useEffect(() => { load(); }, [load]);
 

@@ -4,6 +4,7 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import CampaignComposer from "@/components/admin/CampaignComposer";
 import MarketAdmin from "@/components/admin/MarketAdmin";
+import ChatAdmin from "@/components/admin/ChatAdmin";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -13,7 +14,7 @@ import {
   MapPin, Mail, Briefcase, Calendar, CheckCircle, XCircle, Clock,
   LayoutDashboard, Search, ChevronRight, TrendingUp, UserCheck, UserX, Bell,
   CalendarPlus, ImagePlus, Sparkles, ThumbsUp, ThumbsDown, Loader2, ExternalLink, Home,
-  MessageSquare, ChevronDown, Megaphone, Building2,
+  MessageSquare, MessageCircle, ChevronDown, Megaphone, Building2,
 } from "lucide-react";
 
 type Member = {
@@ -81,7 +82,7 @@ const STATUS_CONFIG = {
 
 export default function AdminPage() {
   const router = useRouter();
-  const [tab, setTab] = useState<"overview" | "members" | "analytics" | "newsletter" | "events" | "advice" | "advertise" | "market">("overview");
+  const [tab, setTab] = useState<"overview" | "members" | "analytics" | "newsletter" | "events" | "advice" | "advertise" | "market" | "assistant">("overview");
   const [marketPending, setMarketPending] = useState(0);
   const [members, setMembers] = useState<Member[]>([]);
   const [emailTo, setEmailTo] = useState<{ email: string; n: number } | undefined>();
@@ -201,6 +202,7 @@ export default function AdminPage() {
     { id: "analytics" as const,   icon: BarChart3,       label: "Analytics",   badge: null },
     { id: "newsletter" as const,  icon: Bell,            label: "Newsletter",  badge: subscribers.length > 0 ? subscribers.length : null },
     { id: "events" as const,      icon: CalendarPlus,    label: "Events",      badge: events.filter(e => e.event_status === "pending").length > 0 ? events.filter(e => e.event_status === "pending").length : null },
+    { id: "assistant" as const,   icon: MessageCircle,   label: "AI Assistant", badge: null },
     { id: "market" as const,      icon: Store,           label: "Apna Market", badge: marketPending > 0 ? marketPending : null },
     { id: "advice" as const,      icon: MessageSquare,   label: "Advice",      badge: adviceItems.filter(a => a.status === "new").length > 0 ? adviceItems.filter(a => a.status === "new").length : null },
     { id: "advertise" as const,   icon: Megaphone,       label: "Advertise",   badge: adItems.filter(a => a.status === "new").length > 0 ? adItems.filter(a => a.status === "new").length : null },
@@ -1344,6 +1346,7 @@ export default function AdminPage() {
             </div>
           )}
 
+          {tab === "assistant" && <ChatAdmin />}
           {tab === "market" && <MarketAdmin onPending={setMarketPending} />}
 
           {/* ── Advertise Tab ── */}

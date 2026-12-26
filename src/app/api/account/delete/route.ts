@@ -17,6 +17,8 @@ export async function POST(req: NextRequest) {
     admin.from("members").delete().eq("user_id", user.id),
     email ? admin.from("members").delete().ilike("email", email) : Promise.resolve({ error: null }),
     email ? admin.from("newsletter_subscribers").delete().ilike("email", email) : Promise.resolve({ error: null }),
+    admin.from("chat_sessions").delete().eq("user_id", user.id),
+    email ? admin.from("chat_sessions").delete().ilike("email", email) : Promise.resolve({ error: null }),
   ]);
   const failed = steps.find(s => s.error);
   if (failed?.error) return NextResponse.json({ error: "Could not delete your data. Please contact us." }, { status: 500 });

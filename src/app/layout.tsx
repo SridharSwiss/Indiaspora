@@ -11,6 +11,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BottomNav from "@/components/layout/BottomNav";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import ChatLauncher from "@/components/chat/ChatLauncher";
 import WebMcpTools from "@/components/WebMcpTools";
 import CookieBanner from "@/components/CookieBanner";
 import { isGatedPath } from "@/lib/gating";
@@ -160,6 +161,7 @@ export default async function RootLayout({
         <PageToc />
         <div className="app-chrome"><Footer /></div>
         <div className="app-chrome"><BottomNav /></div>
+        <div className="app-chrome"><ChatLauncher /></div>
         <div className="app-chrome"><BannerManager /></div>
         <div className="app-chrome"><DiwaliGreeting /></div>
         </LocaleProvider>

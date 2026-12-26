@@ -10,23 +10,27 @@ export const stripLocale = (path: string) => {
 // see GateTrim) plus the FAQ, which is always open. The rest needs a free account.
 const SHARE = 0.25;
 const MIN_WORDS = 200;
-const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+export const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 
-export function openPart(html: string, origin: string, path: string): string {
+/** Splits a page into Markdown blocks: open part, members-only part, and FAQ sections. */
+export function splitPage(html: string, origin: string, gated: boolean): { open: string[]; locked: string[]; faqs: string[] } {
   const faqs: string[] = [];
-  const rest = html.replace(/<section[^>]*\bdata-seo-open\b[^>]*>[\s\S]*?<\/section>/gi, (m) => { faqs.push(m); return ""; });
+  const rest = html.replace(/<section[^>]*\bdata-seo-open\b[^>]*>[\s\S]*?<\/section>/gi, (m) => { faqs.push(htmlToMarkdown(m, origin).trim()); return ""; });
   const blocks = htmlToMarkdown(rest, origin).split(/\n{2,}/).filter((b) => b.trim());
+  if (!gated) return { open: blocks, locked: [], faqs };
   const budget = Math.max(MIN_WORDS, blocks.reduce((n, b) => n + words(b), 0) * SHARE);
-  const open: string[] = [];
-  let used = 0;
-  for (const b of blocks) {
-    const n = words(b);
+  let used = 0, i = 0;
+  for (; i < blocks.length; i++) {
+    const n = words(blocks[i]);
     if (used + n > budget && used > 0) break;
-    open.push(b);
     used += n;
   }
-  while (open.length && /^#{1,6} /.test(open[open.length - 1])) open.pop(); // no heading without its text
-  const cut = open.length < blocks.length;
-  const note = cut ? `*The full guide is free for members: [sign in or join](${origin}/login?redirect=${encodeURIComponent(path)}).*` : "";
-  return [...open, note, ...faqs.map((f) => htmlToMarkdown(f, origin).trim())].filter(Boolean).join("\n\n") + "\n";
+  while (i > 0 && i < blocks.length && /^#{1,6} /.test(blocks[i - 1])) i--; // no heading without its text
+  return { open: blocks.slice(0, i), locked: blocks.slice(i), faqs };
+}
+
+export function openPart(html: string, origin: string, path: string): string {
+  const { open, locked, faqs } = splitPage(html, origin, true);
+  const note = locked.length ? `*The full guide is free for members: [sign in or join](${origin}/login?redirect=${encodeURIComponent(path)}).*` : "";
+  return [...open, note, ...faqs].filter(Boolean).join("\n\n") + "\n";
 }
