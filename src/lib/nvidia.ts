@@ -1,7 +1,7 @@
 import "server-only"; // the build fails if this file is ever pulled into browser code
 // Streaming client for NVIDIA's hosted models (OpenAI-compatible chat completions). Server only; needs NVIDIA_API_KEY.
-// Which hosted model is quick, busy or withdrawn changes often, so the client remembers how each one behaved: the quickest
-// is asked first, the next one joins after a short head start (or at once if one fails), and the first to write is used.
+// Which hosted model is quick, busy or withdrawn changes often, so the client remembers how each one behaved: the default
+// is asked first, a stand-in joins after a short head start (or at once if one fails), and the first to write is used.
 // Default: Nemotron 3.5 Super. NVIDIA_CHAT_MODEL, if set, replaces it.
 const MODELS = ["nvidia/nemotron-3.5-super-vl-120b-a12b", "qwen/qwen4-35b-a3b", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash"];
 // Reasoning models answer directly: with reasoning on, the answer starts late or the allowance is used up before it
@@ -96,8 +96,10 @@ function order(): string[] {
   const all = [...new Set([...(preferred ? [preferred] : []), ...MODELS, ...RESERVES.filter((m) => seen.get(m)?.okAt)])];
   const now = Date.now();
   const up = all.filter((m) => (seen.get(m)?.downUntil ?? 0) < now);
+  // The default model always comes first; the others only stand in while it is down, quickest first
+  const rank = (m: string) => (m === (preferred || MODELS[0]) ? 0 : 1);
   // Models without a measurement keep their place in the list
-  return (up.length ? up : all).map((m, i) => ({ m, k: seen.get(m)?.ms ?? 900 + i * 150 })).sort((a, b) => a.k - b.k).map((x) => x.m);
+  return (up.length ? up : all).map((m, i) => ({ m, k: seen.get(m)?.ms ?? 900 + i * 150 })).sort((a, b) => rank(a.m) - rank(b.m) || a.k - b.k).map((x) => x.m);
 }
 
 // While nothing answers, a one-word question to every candidate finds out which hosted model works at the moment.
