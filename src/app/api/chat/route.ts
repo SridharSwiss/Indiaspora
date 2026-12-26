@@ -74,10 +74,11 @@ async function englishKeywords(key: string, question: string, previous: string):
   } catch { return ""; } finally { s?.stop(); }
 }
 
+const COUNTRY: Partial<Record<Locale, string>> = { hi: "स्विट्ज़रलैंड", mr: "स्वित्झर्लंड", gu: "સ્વિટ્ઝર્લેન્ડ", ta: "சுவிட்சர்லாந்து", te: "స్విట్జర్లాండ్", ml: "സ്വിറ്റ്സർലൻഡ്", kn: "ಸ್ವಿಟ್ಜರ್ಲೆಂಡ್", bn: "সুইজারল্যান্ড", pa: "ਸਵਿਟਜ਼ਰਲੈਂਡ" };
 // Answers follow the language the visitor uses the site in. On the English site a question in another language is answered in it.
 const languageRule = (l: Locale, q: string) => l === "en"
   ? `Answer in the language of this question itself ("${q}"), in its own script, even if earlier messages were in another language; if unclear, in English. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`
-  : `Write the whole answer in ${LOCALE_INFO[l].english}, in simple everyday words and only in the script ${LOCALE_INFO[l].english} is normally written in, whatever language the question is in. Translate ordinary words (shop, vegetables, temple, event); but keep names of cities, streets, organisations and official Swiss terms exactly as in the passages, in Latin letters. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`;
+  : `Write the whole answer in ${LOCALE_INFO[l].english}, in simple everyday words and only in the script ${LOCALE_INFO[l].english} is normally written in, whatever language the question is in. Translate ordinary words (shop, vegetables, temple, event); but keep names of cities, streets, organisations and official Swiss terms exactly as in the passages, in Latin letters. ${COUNTRY[l] ? `Write Switzerland as "${COUNTRY[l]}" and never mix two scripts inside one word. ` : ""}Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`;
 
 // Greetings, thanks and "what can you do": no search needed. If no model answers, the chat window shows a fixed welcome.
 const CHAT_WORDS = new Set("hi hii hello hey hallo hoi grüezi gruezi salut bonjour ciao namaste namaskar namaskaram vanakkam there good great nice cool wow super perfect awesome wonderful morning afternoon evening night well done bye goodbye tschüss tschuess ade adieu see ya later ok okay yes no thanks thank thankyou thx danke merci grazie you u so much very many a lot are is that thats that's it im i'm i am how your ur name what who can do help me with please pls alpsetu doing today नमस्ते नमस्कार धन्यवाद शुक्रिया வணக்கம் நன்றி నమస్తే నమస్కారం ధన్యవాదాలు നമസ്കാരം നന്ദി নমস্কার ধন্যবাদ નમસ્તે આભાર ನಮಸ್ಕಾರ ಧನ್ಯವಾದ ਧੰਨਵਾਦ".split(" "));
@@ -208,6 +209,8 @@ export async function POST(req: NextRequest) {
         const wanted = (raw.match(/LINKS?\s*:([\s\S]*)$/i)?.[1] ?? "").match(/\/[\w\-/]*(?:\?[\w=&-]+)?/g) ?? [];
         const pick = outcome === "offtopic" ? [] : wanted.length || outcome === "answered" ? wanted : found.hits.map((h) => h.path);
         for (const p of pick) { if (p === "/") continue; const title = linkTitle(p); if (title && links.length < 3 && !links.some((l) => l.path === p)) links.push(label(p, title)); }
+        // The model sometimes forgets the pages; a visitor should always have somewhere to go
+        if (!links.length && outcome === "answered" && !greeting) links = ready?.links.slice(0, 2) ?? (found.hits[0]?.score > 5 ? closest(found, 2) : []);
       } catch (e) {
         const all: unknown[] = e instanceof AggregateError ? e.errors : [e];
         console.error("chat:", all.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : String(x))).join(" | "));
