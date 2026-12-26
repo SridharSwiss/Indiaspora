@@ -77,7 +77,7 @@ async function englishKeywords(key: string, question: string, previous: string):
 // Answers follow the language the visitor uses the site in. On the English site a question in another language is answered in it.
 const languageRule = (l: Locale) => l === "en"
   ? "Answer in the language this question is written in, in its own script. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are."
-  : `Write the whole answer in ${LOCALE_INFO[l].english}, in simple everyday words and only in the script ${LOCALE_INFO[l].english} is normally written in, whatever language the question is in. Names of places, organisations and official Swiss terms may stay in Latin letters. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`;
+  : `Write the whole answer in ${LOCALE_INFO[l].english}, in simple everyday words and only in the script ${LOCALE_INFO[l].english} is normally written in, whatever language the question is in. Translate ordinary words (shop, vegetables, temple, event); only names of places, organisations and official Swiss terms may stay in Latin letters. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`;
 
 // Greetings, thanks and "what can you do" get an instant, fixed answer in the visitor's language (shown by the chat window).
 const HELLO = /^\s*(hi+|hello|hey|hallo|hoi|gr(ü|u)ezi|salut|bonjour|ciao|namaste|namaskar\w*|vanakkam|namaskaram|sat sri akaal|good (morning|afternoon|evening)|नमस्ते|नमस्कार|வணக்கம்|నమస్కారం|నమస్తే|നമസ്കാരം|নমস্কার|નમસ્તે|ನಮಸ್ಕಾರ|ਸਤ ਸ੍ਰੀ ਅਕਾਲ)?[\s,.!]*((what|how) can you (do|help)( me| for me)?|who are you|what are you|what is alpsetu|help( me)?|thanks?( you)?|thank you( very much| so much)?|danke|merci|grazie|धन्यवाद|நன்றி)?[\s?.!🙏👋😊]*$/iu;
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
           ...history.slice(-4).map((m) => ({ role: m.role, content: m.content.slice(0, 900) })),
           { role: "user", content: `${question}\n\n(${languageRule(locale)})` },
         ];
-        won = await startFastest(key, chat, { maxTokens: 700, temperature: 0.2, headStartMs: 1500, startMs: 12_000, totalMs: 45_000 });
+        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.2, headStartMs: 1500, startMs: 12_000, totalMs: 45_000 });
         let raw = won.first, sent = 0;
         const visible = (final: boolean) => {
           if (/^\s*\[\[/.test(raw)) return "";                         // status codes are never shown
