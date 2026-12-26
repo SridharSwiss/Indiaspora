@@ -3,7 +3,7 @@ import "server-only"; // the build fails if this file is ever pulled into browse
 // Which hosted model is quick, busy or withdrawn changes often, so the client remembers how each one behaved: the quickest
 // is asked first, the next one joins after a short head start (or at once if one fails), and the first to write is used.
 // NVIDIA_MODEL, if set, is tried first until it has been measured.
-const MODELS = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-lightning-30b-a3b", "google/gemma-3-12b-it", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash"];
+const MODELS = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-lightning-30b-a3b", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash"];
 // Reasoning models answer directly: with reasoning on, the answer starts late or the allowance is used up before it
 const DIRECT = /^(qwen|nvidia\/nemotron|z-ai)\//;
 const API = process.env.NVIDIA_BASE_URL || "https://integrate.api.nvidia.com/v1";
@@ -69,10 +69,12 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
   }
 }
 
-const seen = new Map<string, { ms: number; downUntil: number }>();
+const seen = new Map<string, { ms: number; downUntil: number; okAt?: number }>();
 function note(model: string, ms: number | null, status = 0) {
   const old = seen.get(model);
-  if (ms !== null) { seen.set(model, { ms: old?.ms ? old.ms * 0.6 + ms * 0.4 : ms, downUntil: 0 }); return; }
+  if (ms !== null) { seen.set(model, { ms: old?.ms ? old.ms * 0.6 + ms * 0.4 : ms, downUntil: 0, okAt: Date.now() }); return; }
+  // A model that worked minutes ago is not rested because one request got stuck
+  if (!status || status === 504 || status === 502) { if (old?.okAt && Date.now() - old.okAt < 600_000) return; }
   const pause = status === 404 || status === 410 || status === 400 ? 6 * 3600_000 : status === 429 ? 20_000 : 120_000;
   seen.set(model, { ms: Math.max(old?.ms ?? 0, 6000), downUntil: Date.now() + pause });
 }
@@ -87,7 +89,10 @@ function order(): string[] {
 
 /** Resolves with the first model to start writing. A new model joins every `headStartMs`, or at once when one fails. */
 export function startFastest(key: string, messages: Msg[], o: Opts): Promise<Started> {
-  const queue = order().slice(0, 4);
+  // Single requests sometimes get stuck, so a model that has proved itself is asked again before slower ones are tried
+  const [best, ...others] = order();
+  const proven = !!seen.get(best)?.okAt;
+  const queue = proven ? [best, best, ...others.slice(0, 1), best, ...others.slice(1, 2)] : [best, ...others.slice(0, 3)];
   return new Promise((resolve, reject) => {
     const errors: unknown[] = [];
     const began = Date.now();
