@@ -75,8 +75,8 @@ async function englishKeywords(key: string, question: string, previous: string):
 }
 
 // Answers follow the language the visitor uses the site in. On the English site a question in another language is answered in it.
-const languageRule = (l: Locale) => l === "en"
-  ? "Answer in the language this question is written in, in its own script. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are."
+const languageRule = (l: Locale, q: string) => l === "en"
+  ? `Answer in the language of this question itself ("${q}"), in its own script, even if earlier messages were in another language; if unclear, in English. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`
   : `Write the whole answer in ${LOCALE_INFO[l].english}, in simple everyday words and only in the script ${LOCALE_INFO[l].english} is normally written in, whatever language the question is in. Translate ordinary words (shop, vegetables, temple, event); but keep names of cities, streets, organisations and official Swiss terms exactly as in the passages, in Latin letters. Codes such as [[OFFTOPIC]] and the LINKS line stay as they are.`;
 
 // Greetings, thanks and "what can you do": no search needed. If no model answers, the chat window shows a fixed welcome.
@@ -146,7 +146,7 @@ export async function POST(req: NextRequest) {
         const chat: Msg[] = [
           { role: "system", content: `${MODEL_RULES}\n\n${contextBlock(found.hits, { member: !!user, path })}` },
           ...history.slice(-4).map((m) => ({ role: m.role, content: m.content.slice(0, 900) })),
-          { role: "user", content: `${question}\n\n(${languageRule(locale)})` },
+          { role: "user", content: `${question}\n\n(${languageRule(locale, question.slice(0, 80))})` },
         ];
         won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1500, startMs: 12_000, totalMs: 45_000 });
         let raw = won.first, sent = 0;
