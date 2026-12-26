@@ -31,7 +31,7 @@ LINKS
 - If a page would help, end with a last line in exactly this form, naming one to three pages that help most, best first:
 LINKS: /path, /path
 - Leave the LINKS line out for pure small talk and after [[OFFTOPIC]].
-- Use only paths from the passages or the PAGE LIST. Do not mention the LINKS line or paths in the text.`;
+- Use only paths given in square brackets above a passage, or in the PAGE LIST if there is one. Do not mention the LINKS line or paths in the text.`;
 
 export function contextBlock(hits: Hit[], o: { member: boolean; path: string }): string {
   const today = new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zurich" });
@@ -47,6 +47,5 @@ export function contextBlock(hits: Hit[], o: { member: boolean; path: string }):
 WEBSITE PASSAGES
 ${[...open, ...members].join("\n\n") || "(none found)"}
 
-PAGE LIST
-${PAGE_LIST}`;
+${hits.length ? "" : `PAGE LIST\n${PAGE_LIST}`}`;
 }

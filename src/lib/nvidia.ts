@@ -23,7 +23,7 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
     const r = await fetch(`${API}/chat/completions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "text/event-stream", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model, messages, max_tokens: o.maxTokens, temperature: o.temperature, stream: true, ...(DIRECT.test(model) ? { chat_template_kwargs: { enable_thinking: false } } : {}) }),
+      body: JSON.stringify({ model, messages: /nemotron/.test(model) ? messages.map((m) => (m.role === "system" ? { ...m, content: `${m.content}\n/no_think` } : m)) : messages, max_tokens: o.maxTokens, temperature: o.temperature, stream: true, ...(DIRECT.test(model) ? { chat_template_kwargs: { enable_thinking: false } } : {}) }),
       signal: ctl.signal,
     });
     if (!r.ok || !r.body) throw new ModelError(r.status, `${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
@@ -68,6 +68,7 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
     const first = await next();
     if (first === null) throw new ModelError(502, `${model}: empty answer, received: ${sample.replace(/\s+/g, " ").slice(0, 300)}`);
     clearTimeout(startTimer);
+    if (notes) console.info(`nvidia: ${model} wrote ${notes.length} characters of reasoning first`);
     return { model, first, next, stop };
   } catch (e) {
     const reason = ctl.signal.aborted && ctl.signal.reason instanceof ModelError ? ctl.signal.reason : e;

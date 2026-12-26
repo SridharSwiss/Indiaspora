@@ -1,19 +1,24 @@
-// AlpSetu's mark: the Indiaspora lotus with its snowy peak, speaking (the same shapes and colours as the logo).
+// AlpSetu's mark: a friendly robot wearing the Indiaspora lotus with its snowy peak (the logo's shapes and colours).
 export default function BotMark({ size = 28 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" fill="none" aria-hidden focusable="false">
-      <path d="M50 3C23 3 4 20 4 43c0 14 7 25 18 32l-3 18a2 2 0 0 0 3 2l19-13c3 .5 6 .7 9 .7 27 0 46-17 46-40S77 3 50 3Z" fill="#FFF8EC" />
-      <g transform="translate(13.4 15.5) scale(.2815)" strokeLinejoin="round">
-        <path d="M130 6 166 44l18-6 10 40-64 62-64-62 10-40 18 6Z" fill="#C6A165" stroke="#B4211D" strokeWidth="9" />
-        <path d="m130 14 20 22-8 7-12-9-12 11-9-9Zm-48 33 10 8-7 9-8-5Zm96 0-10 8 7 9 8-5Z" fill="#fff" />
-        <path d="M6 84 42 90l6 28-26 2Zm248 0-36 6-6 28 26 2Z" fill="#D8281E" stroke="#B4211D" strokeWidth="5" />
-        <path d="m44 46 58 46 20 84-62-46Zm172 0-58 46-20 84 62-46Z" fill="#C6A165" stroke="#B4211D" strokeWidth="8" />
-        <path d="m44 46 58 46-14 22-34-24Zm172 0-58 46 14 22 34-24Z" fill="#D8281E" />
-        <path d="m2 150 48-32 60 34 18 32-82-3Zm256 0-48-32-60 34-18 32 82-3Z" fill="#D8281E" stroke="#B4211D" strokeWidth="5" />
-        <path d="m2 150 126 34-82-3Zm256 0-126 34 82-3Z" fill="#B4211D" />
-        <path d="m130 60 40 52-18 40-22 34-22-34-18-40Z" fill="#E03226" stroke="#FFF8EC" strokeWidth="7" />
-        <path d="m130 66 36 47-17 38-19 30Z" fill="#B4211D" />
+      {/* lotus crown with the snowy peak */}
+      <g strokeLinejoin="round">
+        <path d="M50 3 61 15l7-3 4 26H28l4-26 7 3Z" fill="#D0A868" stroke="#B4211D" strokeWidth="3" />
+        <path d="m50 6.5 6.6 7.4-2.6 2.6-4-3-4 3.6-3-3.2Z" fill="#fff" />
+        <path d="M14 15 35 28l7 14H24Zm72 0L65 28l-7 14h18Z" fill="#E03226" stroke="#B4211D" strokeWidth="2.6" />
+        <path d="m50 18 13 15-13 13-13-13Z" fill="#E03226" stroke="#FFF8EC" strokeWidth="2.6" />
+        <path d="m50 19.5 11.4 13.4L50 44Z" fill="#B4211D" />
       </g>
+      {/* ears */}
+      <rect x="4" y="54" width="12" height="22" rx="5" fill="#E03226" />
+      <rect x="84" y="54" width="12" height="22" rx="5" fill="#E03226" />
+      {/* head and face screen */}
+      <rect x="11" y="38" width="78" height="56" rx="20" fill="#FFF8EC" stroke="#D0A868" strokeWidth="3" />
+      <rect x="20" y="48" width="60" height="36" rx="14" fill="#2B1D12" />
+      <circle cx="37" cy="62" r="6" fill="#F7C869" />
+      <circle cx="63" cy="62" r="6" fill="#F7C869" />
+      <path d="M41 73.5c5 4.6 13 4.6 18 0" stroke="#F7C869" strokeWidth="3.6" strokeLinecap="round" />
     </svg>
   );
 }

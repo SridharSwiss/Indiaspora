@@ -157,7 +157,7 @@ export async function POST(req: NextRequest) {
           ...history.slice(-4).map((m) => ({ role: m.role, content: m.content.slice(0, 900) })),
           { role: "user", content: `${question}\n\n(${languageRule(locale, question.slice(0, 80))})` },
         ];
-        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1500, startMs: 12_000, totalMs: 45_000, deadlineMs: struggling() ? 3000 : greeting ? 6000 : 7_000 });
+        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1000, startMs: 12_000, totalMs: 45_000, deadlineMs: struggling() ? 3000 : greeting ? 6000 : 7_000 });
         let raw = won.first, sent = 0;
         const visible = (final: boolean) => {
           if (/^\s*\[/.test(raw) && !raw.includes("]]")) return "";     // status codes are never shown
@@ -202,7 +202,10 @@ export async function POST(req: NextRequest) {
           links = closest(found, 3);
           // The best page's own summary, which exists in all languages, is a real answer in most cases
           const texts = links.map((l) => PAGE_SUMMARY.get(l.path)).filter((x): x is string => !!x);
-          const about = texts.find((x) => messages[x]) ?? texts[0];
+          // "Yes please" gets the next page instead of the same words again
+          const said = history[history.length - 1]?.content;
+          const fresh = texts.filter((x) => (messages[x] ?? x) !== said);
+          const about = fresh.find((x) => messages[x]) ?? fresh[0];
           if (about) { answer = messages[about] ?? about; outcome = "answered"; send({ t: answer }); }
         }
         if (!answer && !small) outcome = "error";

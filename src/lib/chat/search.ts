@@ -112,7 +112,8 @@ export async function search(query: string, context = "", path = "", member = fa
   const wantsEvents = WANTS_EVENTS.test(query);
   // A city or subject named in the question that is also in a page's address points to that page
   const named = (p: string) => own.some((t) => t.length > 3 && p.split("?")[0].includes(t));
-  const ranked = [...rank(ix, terms).map((h) => ({ ...h, score: h.score * (h.path === path ? 1.25 : 1) * (named(h.path) ? 1.3 : 1) })), ...rank(ev, evTerms).map((h) => ({ ...h, score: h.score * (wantsEvents ? 1.3 : 0.6) }))].sort((a, b) => b.score - a.score);
+  const titled = (t: string) => { const w = tokens(t); return own.some((x) => w.includes(x)); };
+  const ranked = [...rank(ix, terms).map((h) => ({ ...h, score: h.score * (h.path === path ? 1.25 : 1) * (named(h.path) ? 1.3 : 1) * (titled(h.title) ? 1.2 : 1) })), ...rank(ev, evTerms).map((h) => ({ ...h, score: h.score * (wantsEvents ? 1.3 : 0.6) }))].sort((a, b) => b.score - a.score);
   const per = new Map<string, number>();
   const hits: Hit[] = [];
   let shut = 0; // members-only passages only show their heading to visitors, so they do not use up the places
@@ -122,7 +123,7 @@ export async function search(query: string, context = "", path = "", member = fa
     if (n >= (h.path === "/events" ? 7 : 3)) continue;
     per.set(h.path, n + 1);
     hits.push(h);
-    if (hits.length - shut >= 9) break;
+    if (hits.length - shut >= 6) break;
   }
   // Event questions always see the next live events, soonest first
   if (wantsEvents) {
@@ -184,7 +185,7 @@ export async function toEnglish(q: string, l: Locale): Promise<string> {
     for (const i of where) for (const e of p.en[i]) together.set(e, (together.get(e) ?? 0) + 1);
     // Short sentences and strong pairs decide (Dice coefficient)
     const best = [...together].map(([e, n]) => [e, (2 * n) / (where.length + p.enDf.get(e)!)] as const).sort((a, b) => b[1] - a[1]);
-    for (const [e, d] of best.slice(0, 2)) if (d > 0.15 && d >= best[0][1] * 0.6) out.push(e);
+    for (const [e, d] of best.slice(0, 2)) if (d > 0.2 && d >= best[0][1] * 0.6) out.push(e);
   }
   return [...new Set([...out, ...places.split(" ").filter(Boolean)])].join(" ");
 }
