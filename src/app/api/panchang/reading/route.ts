@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
   ];
   let won: Started;
   try {
-    won = await startFastest(key, messages, { maxTokens: 4000, temperature: 0.3, headStartMs: 8_000, startMs: 75_000, totalMs: 170_000 });
+    won = await startFastest(key, messages, { maxTokens: 4000, temperature: 0.3, headStartMs: 5_000, startMs: 75_000, totalMs: 170_000 });
   } catch (e) {
     const failures: unknown[] = e instanceof AggregateError ? e.errors : [e];
     console.error("panchang reading:", failures.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : String(x))).join(" | "));

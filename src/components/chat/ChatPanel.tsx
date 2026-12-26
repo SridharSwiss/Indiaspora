@@ -10,8 +10,8 @@ import { BOT, MAX_QUESTION } from "@/lib/chat/bot";
 import BotMark from "./BotMark";
 
 type LinkT = { path: string; href: string; title: string };
-type Outcome = "answered" | "offtopic" | "notfound" | "error" | "rate_limited" | "stopped";
-type Message = { key: string; id?: string | null; role: "user" | "assistant"; content: string; links: LinkT[]; outcome?: Outcome | null; rating?: number | null; busy?: "searching" | "writing" };
+type Outcome = "hello" | "answered" | "offtopic" | "notfound" | "error" | "rate_limited" | "stopped";
+type Message = { key: string; id?: string | null; role: "user" | "assistant"; content: string; links: LinkT[]; outcome?: Outcome | null; rating?: number | null; hello?: boolean; busy?: "searching" | "writing" };
 
 let n = 0;
 const key = () => `m${++n}`;
@@ -106,7 +106,9 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
         for (const l of lines) {
           if (!l) continue;
           const d = JSON.parse(l);
-          if (d.s) set((m) => ({ ...m, busy: d.s }));
+          if (d.s === "hello") set((m) => ({ ...m, hello: true }));
+          else if (d.s) set((m) => ({ ...m, busy: d.s }));
+          if (d.links && !d.outcome) set((m) => ({ ...m, links: d.links }));
           if (d.t) set((m) => ({ ...m, busy: undefined, content: m.content + d.t }));
           if (d.outcome) { ended = true; set((m) => ({ ...m, busy: undefined, outcome: d.outcome, links: d.links ?? [], id: d.id })); }
         }
@@ -136,9 +138,11 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
     : s === "living" || s === "business" || s === "guides" ? [tr("How do I renew my Indian passport in Switzerland?"), tr("How does Swiss health insurance work?"), tr("Can my parents visit me from India?")]
     : [tr("Which Indian events are coming up?"), tr("How do I renew my Indian passport in Switzerland?"), tr("Where can I buy Indian groceries in Zurich?"), tr("I have just arrived in Switzerland. Where do I start?")];
   const note = (m: Message) =>
-    m.outcome === "offtopic" ? tr("I can only help with what is on Indiaspora: life in Switzerland, events, food, community, culture and travel. What would you like to find?")
+    m.hello || (m.outcome === "answered" && !m.content) ? tr("I can find events, shops, restaurants, temples, guides and prayers on Indiaspora, explain them briefly and take you to the page. What are you looking for?")
+    : m.outcome === "offtopic" ? tr("I can only help with what is on Indiaspora: life in Switzerland, events, food, community, culture and travel. What would you like to find?")
     : m.outcome === "notfound" ? tr("I could not find that on Indiaspora. These pages come closest, or you can ask the community through Seek Advice.")
     : m.outcome === "rate_limited" ? tr("You have asked many questions in a short time. Please try again in an hour.")
+    : m.outcome === "error" && m.links.length ? tr("These pages on Indiaspora fit your question best.")
     : m.outcome === "error" ? tr("I could not write an answer just now. Please try again in a moment.")
     : m.outcome === "stopped" && !m.content ? tr("Stopped.") : null;
   const last = msgs[msgs.length - 1];
@@ -191,7 +195,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                     ))}
                   </ul>
                 )}
-                {m.id && m.outcome === "answered" && (
+                {m.id && m.outcome === "answered" && m.content && (
                   <div className="cb-rate">
                     <button type="button" aria-pressed={m.rating === 1} aria-label={tr("Helpful")} title={tr("Helpful")} onClick={() => rate(m, 1)}><ThumbsUp size={15} aria-hidden /></button>
                     <button type="button" aria-pressed={m.rating === -1} aria-label={tr("Not helpful")} title={tr("Not helpful")} onClick={() => rate(m, -1)}><ThumbsDown size={15} aria-hidden /></button>
@@ -199,7 +203,7 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
                 )}
               </div>
             ))}
-            {last?.outcome === "offtopic" && <div className="cb-ideas">{ideas.slice(0, 3).map((i) => <button key={i} type="button" onClick={() => ask(i)}>{i}</button>)}</div>}
+            {(last?.outcome === "offtopic" || last?.hello) && !busy && <div className="cb-ideas">{ideas.slice(0, 3).map((i) => <button key={i} type="button" onClick={() => ask(i)}>{i}</button>)}</div>}
           </div>
           <form className="cb-ask" onSubmit={(e) => { e.preventDefault(); ask(draft); }}>
             <div className="cb-field">

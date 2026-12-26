@@ -1,7 +1,11 @@
+import "server-only"; // the build fails if this file is ever pulled into browser code
 // Streaming client for NVIDIA's hosted models (OpenAI-compatible chat completions). Server only; needs NVIDIA_API_KEY.
-// The preferred model (NVIDIA_MODEL, or the first in the list) gets a head start; if it has not started writing by then,
-// more models are asked as well and the first one to start writing is used.
-const MODELS = ["nvidia/nemotron-3.5-lightning-30b-a3b", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash", "mistralai/mistral-large-4-1t-a52b"];
+// Which hosted model is quick, busy or withdrawn changes often, so the client remembers how each one behaved: the quickest
+// is asked first, the next one joins after a short head start (or at once if one fails), and the first to write is used.
+// NVIDIA_MODEL, if set, is tried first until it has been measured.
+const MODELS = ["qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-lightning-30b-a3b", "google/gemma-3-12b-it", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash"];
+// Reasoning models answer directly: with reasoning on, the answer starts late or the allowance is used up before it
+const DIRECT = /^(qwen|nvidia\/nemotron|z-ai)\//;
 const API = process.env.NVIDIA_BASE_URL || "https://integrate.api.nvidia.com/v1";
 
 export class ModelError extends Error { constructor(public status: number, message: string) { super(message); } }
@@ -19,7 +23,7 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
     const r = await fetch(`${API}/chat/completions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "text/event-stream", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ model, messages, max_tokens: o.maxTokens, temperature: o.temperature, stream: true }),
+      body: JSON.stringify({ model, messages, max_tokens: o.maxTokens, temperature: o.temperature, stream: true, ...(DIRECT.test(model) ? { chat_template_kwargs: { enable_thinking: false } } : {}) }),
       signal: ctl.signal,
     });
     if (!r.ok || !r.body) throw new ModelError(r.status, `${model}: ${r.status} ${(await r.text()).slice(0, 200)}`);
@@ -65,13 +69,50 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
   }
 }
 
-/** Asks the preferred model, then the others if it is slow; resolves with the first one to start writing. */
-export async function startFastest(key: string, messages: Msg[], o: Opts): Promise<Started> {
-  const first = process.env.NVIDIA_MODEL?.trim() || MODELS[0];
-  const tries: Promise<Started>[] = [start(first, key, messages, o)];
-  const headStart = await Promise.race([tries[0].then(() => true, () => false), new Promise<false>((r) => setTimeout(() => r(false), o.headStartMs))]);
-  if (!headStart) for (const m of MODELS.filter((x) => x !== first).slice(0, 3)) tries.push(start(m, key, messages, o));
-  const won = await Promise.any(tries);
-  for (const t of tries) t.then((x) => { if (x !== won) x.stop(); }, () => {});
-  return won;
+const seen = new Map<string, { ms: number; downUntil: number }>();
+function note(model: string, ms: number | null, status = 0) {
+  const old = seen.get(model);
+  if (ms !== null) { seen.set(model, { ms: old?.ms ? old.ms * 0.6 + ms * 0.4 : ms, downUntil: 0 }); return; }
+  const pause = status === 404 || status === 410 || status === 400 ? 6 * 3600_000 : status === 429 ? 20_000 : 120_000;
+  seen.set(model, { ms: Math.max(old?.ms ?? 0, 6000), downUntil: Date.now() + pause });
+}
+function order(): string[] {
+  const preferred = process.env.NVIDIA_MODEL?.trim();
+  const all = [...new Set([...(preferred ? [preferred] : []), ...MODELS])];
+  const now = Date.now();
+  const up = all.filter((m) => (seen.get(m)?.downUntil ?? 0) < now);
+  // Models without a measurement keep their place in the list
+  return (up.length ? up : all).map((m, i) => ({ m, k: seen.get(m)?.ms ?? 900 + i * 150 })).sort((a, b) => a.k - b.k).map((x) => x.m);
+}
+
+/** Resolves with the first model to start writing. A new model joins every `headStartMs`, or at once when one fails. */
+export function startFastest(key: string, messages: Msg[], o: Opts): Promise<Started> {
+  const queue = order().slice(0, 4);
+  return new Promise((resolve, reject) => {
+    const errors: unknown[] = [];
+    const began = Date.now();
+    let running = 0, done = false, timer: ReturnType<typeof setTimeout> | undefined;
+    const launch = () => {
+      clearTimeout(timer);
+      const model = queue.shift();
+      if (!model || done) return;
+      const t = Date.now();
+      running++;
+      start(model, key, messages, o).then((s) => {
+        note(model, Date.now() - t);
+        if (done) { s.stop(); return; }
+        done = true; clearTimeout(timer);
+        console.info(`nvidia: ${model} started in ${Date.now() - t} ms (${Date.now() - began} ms in all)`);
+        resolve(s);
+      }, (e) => {
+        note(model, null, e instanceof ModelError ? e.status : 0);
+        errors.push(e); running--;
+        if (done) return;
+        if (queue.length) launch();
+        else if (!running) { done = true; reject(new AggregateError(errors)); }
+      });
+      if (queue.length) timer = setTimeout(launch, o.headStartMs);
+    };
+    launch();
+  });
 }

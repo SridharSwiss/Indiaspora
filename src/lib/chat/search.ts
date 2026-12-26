@@ -1,8 +1,11 @@
+import "server-only"; // the build fails if this file is ever pulled into browser code
 // Finds the parts of indiaspora.ch that answer a question. Keyword ranking (BM25) over the page index built at release time,
 // plus live upcoming events and the devotional library. Server only.
 import pages from "./index.json";
 import devotional from "../../../public/devotional/index.json";
 import { getHomeEvents } from "@/lib/homeEvents";
+import { getMessages } from "@/lib/i18n/messages";
+import type { Locale } from "@/lib/i18n/config";
 
 type Page = { path: string; title: string; desc: string; chunks: { h: string; t: string; m?: 1 }[] };
 export type Doc = { path: string; title: string; h: string; t: string; locked: boolean };
@@ -17,10 +20,11 @@ const STOP = new Set("a an and are as at be been but by can could do does did fo
 const SYN: Record<string, string> = {
   visa: "permit", shop: "grocery", store: "grocery", supermarket: "grocery", mandir: "temple", kovil: "temple", gurudwara: "gurdwara", rent: "housing", flat: "housing", apartment: "housing", tax: "taxes", doctor: "healthcare", hospital: "healthcare",
   krankenkasse: "insurance", quellensteuer: "source", dtaa: "treaty", ahv: "pension", retirement: "pension", school: "education", kindergarten: "education", job: "jobs", work: "working", remittance: "money", transfer: "sending", licence: "license",
-  parent: "parents", mother: "parents", father: "parents", mom: "parents", mum: "parents", dad: "parents", amma: "parents", appa: "parents", movie: "cinema", film: "cinema", bus: "transport", saree: "fashion", clothes: "fashion", caterer: "catering", lawyer: "legal", dentist: "healthcare", mantra: "stotra", priest: "pandit", sbb: "transport", daycare: "childcare", creche: "childcare", garbage: "recycling",
-  january: "jan", february: "feb", march: "mar", april: "apr", june: "jun", july: "jul", august: "aug", september: "sep", october: "oct", november: "nov", december: "dec",
+  visit: "visiting", parent: "parents", mother: "parents", father: "parents", mom: "parents", mum: "parents", dad: "parents", amma: "parents", appa: "parents", movie: "cinema", film: "cinema", bus: "transport", saree: "fashion", clothes: "fashion", caterer: "catering", lawyer: "legal", dentist: "healthcare", mantra: "stotra", priest: "pandit", sbb: "transport", daycare: "childcare", creche: "childcare", garbage: "recycling",
   baby: "baby", wife: "spouse", husband: "spouse", citizen: "citizenship", naturalisation: "citizenship", naturalization: "citizenship", kid: "children", child: "children", train: "transport", consulate: "embassy", horoscope: "kundali", diwali: "festival", eat: "restaurant", dosa: "restaurant", biryani: "restaurant", trash: "recycling", waste: "recycling",
 };
+// Events carry short month names
+const MONTHS: Record<string, string> = { january: "jan", february: "feb", march: "mar", april: "apr", june: "jun", july: "jul", august: "aug", september: "sep", october: "oct", november: "nov", december: "dec" };
 const stem = (w: string) => (w.length > 4 ? w.replace(/(ies)$/, "y").replace(/(?<=[^s])s$/, "") : w);
 export function tokens(s: string): string[] {
   return s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").split(/[^a-z0-9]+/).filter((w) => w.length > 1 && !STOP.has(w)).map(stem);
@@ -91,24 +95,30 @@ function rank(ix: Index, terms: Map<string, number>): Hit[] {
 
 export type Found = { hits: Hit[]; coverage: number };
 /** Best passages for a question. `context` (the previous question) counts less; `path` is the page the visitor is reading. */
-export async function search(query: string, context = "", path = ""): Promise<Found> {
+export async function search(query: string, context = "", path = "", member = false): Promise<Found> {
   const terms = new Map<string, number>();
   const add = (s: string, w: number) => { for (const t of tokens(s)) { terms.set(t, Math.max(terms.get(t) ?? 0, w)); const y = SYN[t]; if (y) terms.set(stem(y), Math.max(terms.get(stem(y)) ?? 0, w * 0.7)); } };
   add(context, 0.35); add(query, 1);
+  if (/(swiss|schweizer|red) passport|become swiss|swiss nationality/i.test(query)) add("citizenship naturalisation", 1.5);
+  if (/\b[LBCG][ -]?(permit|bewilligung|ausweis)|permis [LBCG]\b|permesso [LBCG]\b/i.test(query)) add("permits residence", 1.5);
   const own = [...new Set(tokens(query))];
   const ix = fixedIndex();
   const ev = await eventIndex();
   const known = own.filter((t) => ix.df.has(t) || ev.df.has(t) || SYN[t]).length;
-  const wantsEvents = /event|festival|diwali|holi|navratri|garba|puja|concert|happening|weekend|celebrat|onam|pongal|ugadi|mela|workshop|sankranti|lohri|republic|new year/i.test(query);
-  const ranked = [...rank(ix, terms).map((h) => (h.path === path ? { ...h, score: h.score * 1.25 } : h)), ...rank(ev, terms).map((h) => ({ ...h, score: h.score * (wantsEvents ? 1.3 : 0.6) }))].sort((a, b) => b.score - a.score);
+  const evTerms = new Map(terms);
+  for (const [t, w] of terms) if (MONTHS[t]) evTerms.set(MONTHS[t], w * 1.5);
+  const wantsEvents = /event|(on|happening|in|this|next) (january|february|march|april|may|june|july|august|september|october|november|december|month|week)|festival|diwali|holi|navratri|garba|puja|concert|happening|weekend|celebrat|onam|pongal|ugadi|mela|workshop|sankranti|lohri|republic|new year/i.test(query);
+  const ranked = [...rank(ix, terms).map((h) => (h.path === path ? { ...h, score: h.score * 1.25 } : h)), ...rank(ev, evTerms).map((h) => ({ ...h, score: h.score * (wantsEvents ? 1.3 : 0.6) }))].sort((a, b) => b.score - a.score);
   const per = new Map<string, number>();
   const hits: Hit[] = [];
+  let shut = 0; // members-only passages only show their heading to visitors, so they do not use up the places
   for (const h of ranked) {
+    if (h.locked && !member) { if (shut < 4 && h.score > (ranked[0]?.score ?? 0) * 0.45) { shut++; hits.push(h); } continue; }
     const n = per.get(h.path) ?? 0;
     if (n >= (h.path === "/events" ? 7 : 3)) continue;
     per.set(h.path, n + 1);
     hits.push(h);
-    if (hits.length >= 10) break;
+    if (hits.length - shut >= 9) break;
   }
   // Event questions always see the next live events, soonest first
   if (wantsEvents) {
@@ -126,4 +136,47 @@ const TEXTS = new Map((devotional as { items: { id: string; title: string }[] })
 export function linkTitle(path: string): string | null {
   if (TEXT_LINK.test(path)) { const id = path.split("&text=")[1]; return id ? TEXTS.get(id) ?? null : PAGE_TITLES.get("/community/spiritual") ?? null; }
   return PAGE_TITLES.get(path) ?? null;
+}
+
+// ── Questions in the site's other languages ──
+// Every sentence of the site exists in 14 languages. Words that keep appearing in the same sentences are translations of
+// each other, which turns a question into English search words. No model call, no waiting.
+const SCRIPTS: [Locale, RegExp][] = [["ta", /[\u0b80-\u0bff]/], ["te", /[\u0c00-\u0c7f]/], ["kn", /[\u0c80-\u0cff]/], ["ml", /[\u0d00-\u0d7f]/], ["bn", /[\u0980-\u09ff]/], ["gu", /[\u0a80-\u0aff]/], ["pa", /[\u0a00-\u0a7f]/], ["hi", /[\u0900-\u097f]/]];
+/** The language a question is written in, as far as its script (or the site language) tells. */
+export function questionLocale(q: string, site: Locale): Locale {
+  if (site === "mr" && /[\u0900-\u097f]/.test(q)) return "mr";
+  return SCRIPTS.find(([, re]) => re.test(q))?.[0] ?? site;
+}
+const parts = (s: string) => (s.toLowerCase().replace(/<[^>]+>|\{\w+\}/g, " ").match(/[\p{L}\p{M}\p{N}]+/gu) ?? []).filter((w) => w.length > 2).map((w) => w.slice(0, 6));
+type Phrases = { n: number; byWord: Map<string, number[]>; en: string[][]; enDf: Map<string, number> };
+const phrases = new Map<Locale, Phrases>();
+async function phrasesOf(l: Locale): Promise<Phrases> {
+  const had = phrases.get(l);
+  if (had) return had;
+  const p: Phrases = { n: 0, byWord: new Map(), en: [], enDf: new Map() };
+  for (const [en, t] of Object.entries(await getMessages(l))) {
+    const w = new Set(parts(t)), e = [...new Set(tokens(en))];
+    if (!w.size || !e.length || e.length > 50) continue;
+    const i = p.n++;
+    p.en.push(e);
+    for (const x of w) { const list = p.byWord.get(x); if (list) list.push(i); else p.byWord.set(x, [i]); }
+    for (const x of e) p.enDf.set(x, (p.enDf.get(x) ?? 0) + 1);
+  }
+  phrases.set(l, p);
+  return p;
+}
+/** English search words for a question: for each of its words, the English words that keep appearing in the same sentences. */
+export async function toEnglish(q: string, l: Locale): Promise<string> {
+  const p = await phrasesOf(l);
+  const out: string[] = q.match(/[A-Za-z][A-Za-z-]+/g) ?? [];
+  for (const w of new Set(parts(q))) {
+    const where = p.byWord.get(w);
+    if (!where || where.length > p.n * 0.05) continue; // unknown, or a filler word
+    const together = new Map<string, number>();
+    for (const i of where) for (const e of p.en[i]) together.set(e, (together.get(e) ?? 0) + 1);
+    // Short sentences and strong pairs decide (Dice coefficient)
+    const best = [...together].map(([e, n]) => [e, (2 * n) / (where.length + p.enDf.get(e)!)] as const).sort((a, b) => b[1] - a[1]);
+    for (const [e, d] of best.slice(0, 2)) if (d > 0.15 && d >= best[0][1] * 0.6) out.push(e);
+  }
+  return [...new Set(out)].join(" ");
 }

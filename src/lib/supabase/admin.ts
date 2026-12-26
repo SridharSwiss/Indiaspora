@@ -1,3 +1,4 @@
+import "server-only"; // the build fails if this file is ever pulled into browser code
 import { createClient } from "@supabase/supabase-js";
 
 export function createAdminClient() {
