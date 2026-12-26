@@ -77,9 +77,12 @@ async function start(model: string, key: string, messages: Msg[], o: Opts): Prom
 }
 
 const seen = new Map<string, { ms: number; downUntil: number; okAt?: number }>();
+// While the service as a whole is down, visitors wait only briefly; the first model to answer again ends this
+let failedAt = 0;
+export const struggling = () => Date.now() - failedAt < 180_000;
 function note(model: string, ms: number | null, status = 0) {
   const old = seen.get(model);
-  if (ms !== null) { seen.set(model, { ms: old?.ms ? old.ms * 0.6 + ms * 0.4 : ms, downUntil: 0, okAt: Date.now() }); return; }
+  if (ms !== null) { failedAt = 0; seen.set(model, { ms: old?.ms ? old.ms * 0.6 + ms * 0.4 : ms, downUntil: 0, okAt: Date.now() }); return; }
   // A model that worked minutes ago is not rested because one request got stuck
   if (!status || status === 504 || status === 502) { if (old?.okAt && Date.now() - old.okAt < 600_000) return; }
   const pause = status === 404 || status === 410 || status === 400 ? 6 * 3600_000 : status === 429 ? 20_000 : 120_000;
@@ -122,11 +125,11 @@ export function startFastest(key: string, messages: Msg[], o: Opts): Promise<Sta
         errors.push(e); running--;
         if (done) return;
         if (queue.length) launch();
-        else if (!running) { done = true; reject(new AggregateError(errors)); }
+        else if (!running) { done = true; failedAt = Date.now(); reject(new AggregateError(errors)); }
       });
       if (queue.length) timer = setTimeout(launch, o.headStartMs);
     };
-    if (o.deadlineMs) setTimeout(() => { if (!done) { done = true; clearTimeout(timer); errors.push(new ModelError(504, "no model started in time")); reject(new AggregateError(errors)); } }, o.deadlineMs);
+    if (o.deadlineMs) setTimeout(() => { if (!done) { done = true; clearTimeout(timer); failedAt = Date.now(); errors.push(new ModelError(504, "no model started in time")); reject(new AggregateError(errors)); } }, o.deadlineMs);
     launch();
   });
 }

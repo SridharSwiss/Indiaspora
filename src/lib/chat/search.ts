@@ -13,6 +13,7 @@ export type Hit = Doc & { score: number };
 
 const PAGES = (pages as Page[]).filter((p) => p.title);
 export const PAGE_TITLES = new Map<string, string>(PAGES.map((p) => [p.path, p.title]));
+export const PAGE_SUMMARY = new Map<string, string>(PAGES.filter((p) => p.desc).map((p) => [p.path, p.desc]));
 export const PAGE_LIST = PAGES.map((p) => `${p.path} — ${p.title}`).join("\n");
 
 const STOP = new Set("a an and are as at be been but by can could do does did for from get give has have how i if in into is it its me my of on or our please should so some tell that the their them there these they this to was we were what when where which who why will with would you your about any also need want know find show list much many swiss switzerland indian india indiaspora website site page link".split(" "));
