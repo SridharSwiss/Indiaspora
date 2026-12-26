@@ -32,8 +32,11 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
   if (/text\/markdown/i.test(accept) && !request.headers.get("x-md-render") && !/^\/(api|_next|\.well-known)\//.test(p) && !/\.[a-z0-9]{2,5}$/i.test(p)) {
     const url = request.nextUrl.clone();
     url.pathname = "/api/md";
-    url.search = `?path=${encodeURIComponent(p)}`;
-    return NextResponse.rewrite(url);
+    url.search = "";
+    // The handler sees the original request URL, not the rewritten query, so the page path travels in a header
+    const h = new Headers(request.headers);
+    h.set("x-md-path", p);
+    return NextResponse.rewrite(url, { request: { headers: h } });
   }
   if (isCountableView(request)) event.waitUntil(countView());
   return await updateSession(request);

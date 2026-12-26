@@ -11,6 +11,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import BottomNav from "@/components/layout/BottomNav";
 import AnalyticsTracker from "@/components/AnalyticsTracker";
+import WebMcpTools from "@/components/WebMcpTools";
 import CookieBanner from "@/components/CookieBanner";
 import { isGatedPath } from "@/lib/gating";
 import GateTrim from "@/components/ui/GateTrim";
@@ -76,11 +77,14 @@ export async function generateMetadata(): Promise<Metadata> {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://www.indiaspora.ch/#organization",
   "name": "Indiaspora",
-  "alternateName": ["IndiaSwiss", "Swiss Indian Community Hub"],
+  "alternateName": ["Indiaspora.ch", "Swiss Indiaspora", "Indiaspora Community Hub"],
   "url": "https://www.indiaspora.ch",
   "logo": "https://www.indiaspora.ch/logo.png",
   "description": "The community hub for Indians living in Switzerland. Indian community hub covering restaurants, events, temples, associations, business networking, and living guides.",
+  "disambiguatingDescription": "The Swiss website indiaspora.ch for Indians living in Switzerland, based in Zurich.",
+  "knowsAbout": ["Indian community in Switzerland", "Swiss residence permits for Indian nationals", "Indian passport and OCI services in Switzerland", "Indian restaurants and grocery stores in Switzerland", "Indian festivals and events in Switzerland", "Hindu temples and gurdwaras in Switzerland"],
   "foundingLocation": { "@type": "Place", "name": "Switzerland" },
   "areaServed": { "@type": "Country", "name": "Switzerland" },
   "email": "hello@indiaspora.ch",
@@ -92,6 +96,8 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": "https://www.indiaspora.ch/#website",
+  "publisher": { "@id": "https://www.indiaspora.ch/#organization" },
   "name": "Indiaspora",
   "url": "https://www.indiaspora.ch",
   "description": "The community hub for Indians in Switzerland in 14 languages: restaurants, grocery shops, events, temples, associations and living guides.",
@@ -136,6 +142,7 @@ export default async function RootLayout({
         <TableEnhancer />
         <ContrastGuard />
         <AnalyticsTracker />
+        <WebMcpTools />
         <div className="app-chrome"><Navbar /></div>
         <main id="main-content" tabIndex={-1} className="flex-1" data-gated={gated ? "1" : undefined}>
           {children}

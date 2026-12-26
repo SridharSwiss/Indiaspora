@@ -27,7 +27,7 @@ const TOOLS = [
   {
     name: "get_page",
     title: "Read an Indiaspora page as Markdown",
-    description: "Returns a page of indiaspora.ch as Markdown. Pass a path such as /living/permits or /food/grocery. Add a language prefix (/de, /fr, /hi, …) for translations.",
+    description: "Returns a page of indiaspora.ch as Markdown (members-only guides return their open part and FAQ). Pass a path such as /living/permits or /food/grocery. Add a language prefix (/de, /fr, /hi, …) for translations.",
     inputSchema: { type: "object", properties: { path: { type: "string", description: "Site path starting with /" } }, required: ["path"] },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },

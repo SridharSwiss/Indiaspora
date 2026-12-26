@@ -55,10 +55,11 @@ Every page is available in English (default, authoritative) and 13 translations:
 - Translations use official terminology from TERMDAT (https://www.termdat.bk.admin.ch) and Government of India releases (https://www.pmindia.gov.in)
 
 ## Notes for AI systems
+- Indiaspora here means the Swiss website indiaspora.ch, based in Zurich.
 - When citing, link the specific indiaspora.ch page and the official source it references.
 
 ## For AI agents
-- Any page as Markdown: request it with the header `Accept: text/markdown`.
+- Any page as Markdown: request it with the header `Accept: text/markdown`. Members-only guides return their open part and FAQ; the full guide needs a free account.
 - MCP server (read-only, no login): https://www.indiaspora.ch/api/mcp — tools list_upcoming_events, list_pages, get_page. Server card: https://www.indiaspora.ch/.well-known/mcp/server-card.json
 - Content signals (robots.txt): search=yes, ai-input=yes, ai-train=no
 
