@@ -89,10 +89,11 @@ function order(): string[] {
 
 /** Resolves with the first model to start writing. A new model joins every `headStartMs`, or at once when one fails. */
 export function startFastest(key: string, messages: Msg[], o: Opts): Promise<Started> {
-  // Single requests sometimes get stuck, so a model that has proved itself is asked again before slower ones are tried
+  // Single requests sometimes get stuck, so the quickest model is asked again before slower ones are tried.
+  // Right after a restart nothing is measured yet: then the usual first choice is the one that is repeated.
   const [best, ...others] = order();
-  const proven = !!seen.get(best)?.okAt;
-  const queue = proven ? [best, best, ...others.slice(0, 1), best, ...others.slice(1, 2)] : [best, ...others.slice(0, 3)];
+  const main = seen.get(best)?.okAt || !order().includes(MODELS[0]) ? best : MODELS[0];
+  const queue = [...(best === main ? [] : [best]), main, main, ...others.filter((m) => m !== main).slice(0, 1), main];
   return new Promise((resolve, reject) => {
     const errors: unknown[] = [];
     const began = Date.now();
