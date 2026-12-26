@@ -10,7 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import { LOCALE_INFO, isLocale, localizeHref, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
 import { ModelError, probe, startFastest, struggling, type Msg, type Started } from "@/lib/nvidia";
-import { PAGE_SUMMARY, linkTitle, nextEvents, questionLocale, search, toEnglish, writtenAnswer, type Found } from "@/lib/chat/search";
+import { PAGE_SUMMARY, feeling, linkTitle, nextEvents, questionLocale, search, toEnglish, writtenAnswer, type Found } from "@/lib/chat/search";
 import { MODEL_RULES, contextBlock } from "@/lib/chat/prompt";
 import { COOKIE, KEEP_DAYS, allowed, dropOldSessions, ipOf, readSession } from "@/lib/chat/session";
 import { MAX_QUESTION } from "@/lib/chat/bot";
@@ -110,7 +110,8 @@ export async function POST(req: NextRequest) {
   const previous = [...history].reverse().find((m) => m.role === "user")?.content ?? "";
   // "Yes please" or "and in Basel?" only make sense with what was said just before
   const lastReply = history[history.length - 1]?.role === "assistant" ? history[history.length - 1].content.split(/(?<=[.!?।])\s+/).slice(-2).join(" ") : "";
-  const about = question.split(/\s+/).length <= 4 ? `${previous} ${lastReply}`.trim() : previous;
+  const followUp = /^\s*(and|what about|how about|yes|yeah|yep|sure|ok(ay)?|please|more|und|ja|et|oui|e|s(i|ì)|हाँ|हां|और|आणि|हो|ஆம்|మరి|అవును|അതെ|হ্যাঁ|আর|હા|અને|ಹೌದು|ಮತ್ತು|ਹਾਂ|ਅਤੇ)(?=[\s,.!?]|$)|\b(it|that|this|they|them|there|those)\b/iu.test(question);
+  const about = followUp ? `${previous} ${/^\s*(yes|yeah|yep|sure|ok|please|ja|oui|s(i|ì)|हाँ|हां)/iu.test(question) ? lastReply : ""}`.trim() : "";
   const { error: saveError } = await db.from("chat_messages").insert({ session_id: session.id, role: "user", content: question, path });
   if (saveError) console.error("chat save:", saveError.message);
   db.from("chat_sessions").update({ last_at: new Date().toISOString() }).eq("id", session.id).then(() => {});
@@ -136,6 +137,27 @@ export async function POST(req: NextRequest) {
       let answer = "", outcome: "answered" | "offtopic" | "notfound" | "error" = "answered", links: Link[] = [];
       let english = question;
       let found: Found = { hits: [], coverage: 0, known: 0 };
+      let ready: { text: string; links: Link[] } | null = null;
+      // An answer without a model: a question and answer from our pages, the next events, or the best page's own summary
+      const prepared = async () => {
+        const home = feeling(question)?.[1];
+        const homeText = home && PAGE_SUMMARY.get(home);
+        if (home && homeText) return { text: messages[homeText] ?? homeText, links: [label(home, linkTitle(home) ?? ""), ...closest(found, 3).filter((l) => l.path !== home)].slice(0, 3) };
+        const asked = /\b(events?|coming up|upcoming|happening)\b/i.test(english);
+        const written = writtenAnswer(about && !writtenAnswer(english) ? `${english} ${about}` : english);
+        const events = written && !asked ? null : await nextEvents(english);
+        const page = events ? "/events" : written?.path;
+        const said = history[history.length - 1]?.content;
+        if (page) {
+          const text = events ?? messages[written!.a] ?? written!.a;
+          if (text !== said) return { text, links: [...(page === "/" ? [] : [label(page, linkTitle(page) ?? "")]), ...closest(found, 2).filter((l) => l.path !== page)] };
+        }
+        if (found.coverage < 0.5 || !(found.hits[0]?.score > 5)) return null;
+        const near = closest(found, 3);
+        const summary = near[0] && PAGE_SUMMARY.get(near[0].path);
+        const text = summary && (messages[summary] ?? summary);
+        return text && text !== said ? { text, links: near } : null;
+      };
       try {
         const greeting = !!smallTalk(question);
         send({ s: greeting ? "hello" : "searching" });
@@ -151,13 +173,16 @@ export async function POST(req: NextRequest) {
         }
         // The best pages are shown straight away, while the answer is being written
         if (found.coverage >= 0.5 && found.hits[0]?.score > 5) send({ links: closest(found, 2) });
+        // The site's own written answer is ready before the model is asked. A model that is awake starts within a second or two
+        // and answers more personally; one that is not must not keep the visitor waiting.
+        if (!greeting) ready = await prepared();
         send({ s: "writing" });
         const chat: Msg[] = [
           { role: "system", content: `${MODEL_RULES}\n\n${contextBlock(found.hits, { member: !!user, path })}` },
           ...history.slice(-4).map((m) => ({ role: m.role, content: m.content.slice(0, 900) })),
           { role: "user", content: `${question}\n\n(${languageRule(locale, question.slice(0, 80))})` },
         ];
-        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1000, startMs: 12_000, totalMs: 45_000, deadlineMs: struggling() ? 3000 : greeting ? 6000 : 7_000 });
+        won = await startFastest(key, chat, { maxTokens: 600, temperature: 0.5, headStartMs: 1000, startMs: 12_000, totalMs: 45_000, deadlineMs: struggling() ? 1500 : greeting || ready ? 2800 : 6000 });
         let raw = won.first, sent = 0;
         const visible = (final: boolean) => {
           if (/^\s*\[/.test(raw) && !raw.includes("]]")) return "";     // status codes are never shown
@@ -184,31 +209,11 @@ export async function POST(req: NextRequest) {
       } catch (e) {
         const all: unknown[] = e instanceof AggregateError ? e.errors : [e];
         console.error("chat:", all.map((x) => (x instanceof Error ? `${x.name}: ${x.message}` : String(x))).join(" | "));
-        // The assistant is down: still help with the closest pages
         const small = smallTalk(question);
         if (!answer && small) { outcome = "answered"; if (small === "thanks") { answer = tr("Happy to help! Come back any time you need something about Indian life in Switzerland."); send({ t: answer }); } }
-        if (!answer && !small) {
-          const asked = /\b(events?|coming up|upcoming|happening)\b/i.test(english);
-          const written = writtenAnswer(english);
-          const events = written && !asked ? null : await nextEvents(english);
-          const faq = events ? null : written;
-          const page = events ? "/events" : faq?.path;
-          if (page) {
-            answer = events ?? messages[faq!.a] ?? faq!.a; outcome = "answered"; send({ t: answer });
-            links = [...(page === "/" ? [] : [label(page, linkTitle(page) ?? "")]), ...closest(found, 2).filter((l) => l.path !== page)];
-          }
-        }
-        if (!answer && !small && found.coverage >= 0.5 && found.hits[0]?.score > 5) {
-          links = closest(found, 3);
-          // The best page's own summary, which exists in all languages, is a real answer in most cases
-          const texts = links.map((l) => PAGE_SUMMARY.get(l.path)).filter((x): x is string => !!x);
-          // "Yes please" gets the next page instead of the same words again
-          const said = history[history.length - 1]?.content;
-          const fresh = texts.filter((x) => (messages[x] ?? x) !== said);
-          const about = fresh.find((x) => messages[x]) ?? fresh[0];
-          if (about) { answer = messages[about] ?? about; outcome = "answered"; send({ t: answer }); }
-        }
-        if (!answer && !small) outcome = "error";
+        if (!answer && !small && ready) { answer = ready.text; links = ready.links; outcome = "answered"; send({ t: answer }); }
+        else if (!answer && !small && found.coverage >= 0.5 && found.hits[0]?.score > 5) links = closest(found, 3);
+        if (!answer && !small) outcome = links.length ? "error" : "notfound"; // nothing on the site fits: say so
       } finally { won?.stop(); }
       const { data } = await db.from("chat_messages").insert({ session_id: session.id, role: "assistant", content: answer, links, outcome, path, model: won?.model ?? null, ms: Date.now() - began }).select("id").single();
       send({ links, outcome, id: data?.id ?? null });

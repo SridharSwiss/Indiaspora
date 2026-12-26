@@ -21,7 +21,7 @@ const STOP = new Set("a an and are as at be been but by can could do does did fo
 const SYN: Record<string, string> = {
   visa: "permit", shop: "grocery", store: "grocery", supermarket: "grocery", mandir: "temple", kovil: "temple", gurudwara: "gurdwara", rent: "housing", flat: "housing", apartment: "housing", tax: "taxes", doctor: "healthcare", hospital: "healthcare",
   krankenkasse: "insurance", quellensteuer: "source", dtaa: "treaty", ahv: "pension", retirement: "pension", school: "education", kindergarten: "education", job: "jobs", work: "working", remittance: "money", transfer: "sending", licence: "license",
-  visit: "visiting", parent: "parents", mother: "parents", father: "parents", mom: "parents", mum: "parents", dad: "parents", amma: "parents", appa: "parents", movie: "cinema", film: "cinema", bus: "transport", saree: "fashion", clothes: "fashion", caterer: "catering", lawyer: "legal", dentist: "healthcare", mantra: "stotra", priest: "pandit", sbb: "transport", daycare: "childcare", creche: "childcare", garbage: "recycling",
+  lonely: "associations", alone: "associations", friend: "associations", meet: "associations", bored: "events", sick: "healthcare", ill: "healthcare", hungry: "restaurant", food: "restaurant", visit: "visiting", parent: "parents", mother: "parents", father: "parents", mom: "parents", mum: "parents", dad: "parents", amma: "parents", appa: "parents", movie: "cinema", film: "cinema", bus: "transport", saree: "fashion", clothes: "fashion", caterer: "catering", lawyer: "legal", dentist: "healthcare", mantra: "stotra", priest: "pandit", sbb: "transport", daycare: "childcare", creche: "childcare", garbage: "recycling",
   baby: "baby", wife: "spouse", husband: "spouse", citizen: "citizenship", naturalisation: "citizenship", naturalization: "citizenship", kid: "children", child: "children", train: "transport", consulate: "embassy", horoscope: "kundali", diwali: "festival", eat: "restaurant", dosa: "restaurant", biryani: "restaurant", trash: "recycling", waste: "recycling",
 };
 // Events carry short month names
@@ -95,6 +95,15 @@ function rank(ix: Index, terms: Map<string, number>): Hit[] {
 }
 
 const WANTS_EVENTS = /event|(on|happening|in|this|next) (january|february|march|april|may|june|july|august|september|october|november|december|month|week)|festival|diwali|holi|navratri|garba|puja|concert|happening|weekend|celebrat|onam|pongal|ugadi|mela|workshop|sankranti|lohri|republic|new year/i;
+// What people say about themselves rather than ask: the page that helps, and the words to search with
+const FEELINGS: [RegExp, string, string][] = [
+  [/\b(lonely|alone|homesick|friends?|meet (people|indians))\b|einsam|solitaire|seul(e)?\b|अकेला|தனிமை/i, "/community/associations", "associations clubs community"],
+  [/\b(hungry|starving|craving)\b|hunger|faim|भूख|பசி/i, "/food/restaurants", "restaurants"],
+  [/\b(bored|weekend plans?)\b|langweilig/i, "/events", "upcoming events"],
+  [/\b(sick|ill|unwell|need a doctor)\b|krank\b|malade|बीमार/i, "/living/healthcare", "healthcare doctor emergency"],
+  [/\b(new here|just (moved|arrived|landed)|newcomer)\b|neu hier|viens d'arriver/i, "/living/first-30-days", "first 30 days arrival checklist"],
+];
+export const feeling = (q: string) => FEELINGS.find(([re]) => re.test(q));
 export type Found = { hits: Hit[]; coverage: number; known: number };
 /** Best passages for a question. `context` (the previous question) counts less; `path` is the page the visitor is reading. */
 export async function search(query: string, context = "", path = "", member = false): Promise<Found> {
@@ -103,6 +112,8 @@ export async function search(query: string, context = "", path = "", member = fa
   add(context, 0.35); add(query, 1);
   if (/(swiss|schweizer|red) passport|become swiss|swiss nationality/i.test(query)) add("citizenship naturalisation", 1.5);
   if (/\b[LBCG][ -]?(permit|bewilligung|ausweis)|permis [LBCG]\b|permesso [LBCG]\b/i.test(query)) add("permits residence", 1.5);
+  const felt = feeling(query);
+  if (felt) add(felt[2], 2);
   const own = [...new Set(tokens(query))];
   const ix = fixedIndex();
   const ev = await eventIndex();
@@ -112,7 +123,7 @@ export async function search(query: string, context = "", path = "", member = fa
   const wantsEvents = WANTS_EVENTS.test(query);
   // A city or subject named in the question that is also in a page's address points to that page
   const named = (p: string) => own.some((t) => t.length > 3 && p.split("?")[0].includes(t));
-  const titled = (t: string) => { const w = tokens(t); return own.some((x) => w.includes(x)); };
+  const titled = (t: string) => { const w = tokens(t); return own.some((x) => w.includes(x) && !/^(zurich|geneva|basel|bern|lausanne)$/.test(x)); };
   const ranked = [...rank(ix, terms).map((h) => ({ ...h, score: h.score * (h.path === path ? 1.25 : 1) * (named(h.path) ? 1.3 : 1) * (titled(h.title) ? 1.2 : 1) })), ...rank(ev, evTerms).map((h) => ({ ...h, score: h.score * (wantsEvents ? 1.3 : 0.6) }))].sort((a, b) => b.score - a.score);
   const per = new Map<string, number>();
   const hits: Hit[] = [];

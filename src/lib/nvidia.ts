@@ -3,7 +3,7 @@ import "server-only"; // the build fails if this file is ever pulled into browse
 // Which hosted model is quick, busy or withdrawn changes often, so the client remembers how each one behaved: the quickest
 // is asked first, the next one joins after a short head start (or at once if one fails), and the first to write is used.
 // NVIDIA_MODEL, if set, is tried first until it has been measured.
-const MODELS = ["nvidia/nemotron-3.5-super-vl-120b-a12b", "qwen/qwen4-35b-a3b", "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash"];
+const MODELS = ["nvidia/nemotron-3.5-super-vl-120b-a12b", "qwen/qwen4-35b-a3b", "z-ai/glm-5.3-flash", "minimaxai/minimax-m3.1-flash"];
 // Reasoning models answer directly: with reasoning on, the answer starts late or the allowance is used up before it
 const DIRECT = /^(qwen|nvidia\/nemotron|z-ai)\//;
 const API = process.env.NVIDIA_BASE_URL || "https://integrate.api.nvidia.com/v1";
