@@ -9,7 +9,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { LOCALE_INFO, isLocale, localizeHref, type Locale } from "@/lib/i18n/config";
 import { getMessages } from "@/lib/i18n/messages";
-import { ModelError, startFastest, struggling, type Msg, type Started } from "@/lib/nvidia";
+import { ModelError, probe, startFastest, struggling, type Msg, type Started } from "@/lib/nvidia";
 import { PAGE_SUMMARY, linkTitle, nextEvents, questionLocale, search, toEnglish, writtenAnswer, type Found } from "@/lib/chat/search";
 import { MODEL_RULES, contextBlock } from "@/lib/chat/prompt";
 import { COOKIE, KEEP_DAYS, allowed, dropOldSessions, ipOf, readSession } from "@/lib/chat/session";
@@ -48,6 +48,7 @@ export async function PUT(req: NextRequest) {
   }).select("id").single();
   if (error || !data) { console.error("chat start:", error?.message); return bad("unavailable", 500); }
   dropOldSessions().catch(() => {});
+  if (process.env.NVIDIA_API_KEY) void probe(process.env.NVIDIA_API_KEY, 600_000);
   const res = NextResponse.json({ session: { name } });
   res.cookies.set(COOKIE, data.id, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" && !req.nextUrl.hostname.includes("localhost"), path: "/api/chat", maxAge: KEEP_DAYS * 86400 });
   return res;

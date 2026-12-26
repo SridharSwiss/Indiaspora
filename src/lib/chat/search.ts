@@ -219,5 +219,5 @@ export async function nextEvents(query: string, n = 4): Promise<string | null> {
   const subject = own.filter((t) => t !== month && t !== city && !/^\d+$|^(stand|happen|weekend|week|month|celebrat|date|take|place)/.test(t));
   // Every part of the question has to fit: a garba in Basel is not answered with another event in Basel
   const list = all.filter((e) => (!month || has(e.date, MONTHS[month])) && (!city || has(`${e.city} ${e.location}`, city)) && (!subject.length || subject.some((t) => has(`${e.title} ${e.category} ${e.description}`, t)))).slice(0, n);
-  return list.length ? list.map((e) => `- **${e.title}**: ${e.date}, ${e.city}`).join("\n") : null;
+  return list.length ? list.map((e) => `- **${e.title.replace(/[*_]+|\p{Extended_Pictographic}/gu, "").trim()}**: ${e.date}${/^switzerland$/i.test(e.city) ? "" : `, ${e.city}`}`).join("\n") : null;
 }
