@@ -125,6 +125,7 @@ export default async function PrivacyPage() {
       <Section title={tr("AI assistant (AlpSetu)")} id="assistant">
         <p>{tr("AlpSetu answers questions about the content of this website. You start a chat by giving your name and email and agreeing to this processing. We use the chat to answer you, to see which information people look for, to improve the site and to prevent abuse. We do not add you to the newsletter.")}</p>
         <p style={{ marginTop: 10 }}>{tr("Your questions and the matching passages from this website are sent to NVIDIA Corporation (USA), which hosts the AI models that write the answers. Your name and email are not sent. Please do not enter sensitive details such as health information, passport or permit numbers.")}</p>
+        <p style={{ marginTop: 10 }}>{tr("Voice input is optional. Your browser turns your speech into text. Many browsers, such as Chrome, Edge or Safari, may send the recording to their own provider for this, also outside Switzerland; the provider’s privacy policy applies. Indiaspora receives only the text, never the recording. You can withdraw microphone access in your browser settings at any time.")}</p>
         <p style={{ marginTop: 10 }}>{tr("Chats are stored in our database and deleted 12 months after your last message, or earlier if you ask us. A strictly necessary cookie keeps your chat open on your device for 7 days; “End chat” removes it. Answers are written by a computer and can be wrong; no decisions about you are made with them.")}</p>
       </Section>
 

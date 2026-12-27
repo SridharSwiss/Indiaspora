@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowRight, ArrowUp, Loader2, LogOut, ShieldCheck, Square, ThumbsDown, ThumbsUp, X } from "lucide-react";
+import { ArrowRight, ArrowUp, Loader2, LogOut, Mic, ShieldCheck, Square, ThumbsDown, ThumbsUp, X } from "lucide-react";
 import { useTr } from "@/lib/i18n/client";
 import { rich } from "@/lib/i18n/rich";
 import { BOT, MAX_QUESTION } from "@/lib/chat/bot";
 import BotMark from "./BotMark";
+import { useVoice } from "./useVoice";
 
 type LinkT = { path: string; href: string; title: string };
 type Outcome = "hello" | "answered" | "offtopic" | "notfound" | "error" | "rate_limited" | "stopped";
@@ -121,8 +122,29 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
     if (window.matchMedia("(pointer: fine)").matches) box.current?.focus();
   }, [busy, locale, path, tr]);
 
+  // Voice: the text appears while speaking and is sent after a pause; "Stop listening" leaves it in the box for changes
+  const before = useRef("");
+  const voice = useVoice(locale, (t) => setDraft(`${before.current}${t}`.slice(0, MAX_QUESTION)), (t) => ask(`${before.current}${t}`.slice(0, MAX_QUESTION)));
+  const [voiceInfo, setVoiceInfo] = useState(false);
+  const { cancel: cancelVoice } = voice;
+  useEffect(() => { const b = box.current; if (b && voice.listening) { b.style.height = "auto"; b.style.height = `${Math.min(b.scrollHeight, 120)}px`; b.scrollTop = b.scrollHeight; } }, [draft, voice.listening]);
+  useEffect(() => { if (!open) cancelVoice(); }, [open, cancelVoice]);
+  const speak = () => {
+    try { localStorage.setItem("indiaspora_voice_ok", "1"); } catch {}
+    setVoiceInfo(false); before.current = draft.trim() ? `${draft.trim()} ` : ""; voice.start();
+  };
+  const mic = () => {
+    if (voice.listening) { voice.stop(); box.current?.focus(); return; }
+    let known = false;
+    try { known = !!localStorage.getItem("indiaspora_voice_ok"); } catch {}
+    if (known) speak(); else setVoiceInfo((v) => !v);
+  };
+  const voiceNote = voice.error === "blocked" ? tr("Microphone access is blocked. Allow it in your browser settings to speak your question.")
+    : voice.error === "silent" ? tr("I did not hear anything. Please try again.")
+    : voice.error ? tr("Voice input is not available right now. Please type your question.") : null;
+
   const end = async () => {
-    abort.current?.abort();
+    abort.current?.abort(); voice.cancel();
     await fetch("/api/chat", { method: "DELETE" }).catch(() => {});
     setMsgs([]); setConsent(false); setDraft(""); setState("form");
   };
@@ -205,11 +227,19 @@ export default function ChatPanel({ open, onClose }: { open: boolean; onClose: (
             ))}
             {(last?.outcome === "offtopic" || last?.hello) && !busy && <div className="cb-ideas">{ideas.slice(0, 3).map((i) => <button key={i} type="button" onClick={() => ask(i)}>{i}</button>)}</div>}
           </div>
-          <form className="cb-ask" onSubmit={(e) => { e.preventDefault(); ask(draft); }}>
-            <div className="cb-field">
-              <textarea ref={box} rows={1} value={draft} maxLength={MAX_QUESTION} aria-label={tr("Your question")} placeholder={tr("Ask about Indiaspora…")}
-                onChange={(e) => { setDraft(e.target.value); e.target.style.height = "auto"; e.target.style.height = `${Math.min(e.target.scrollHeight, 120)}px`; }}
-                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); ask(draft); } }} />
+          <form className="cb-ask" onSubmit={(e) => { e.preventDefault(); voice.cancel(); ask(draft); }}>
+            {voiceInfo && (
+              <div className="cb-voice" role="group" aria-label={tr("Speak your question")}>
+                <p>{tr("Your browser turns your speech into text. Many browsers, such as Chrome, Edge or Safari, may send the recording to their own provider for this. Indiaspora receives only the text, never the recording. When you pause, your question is sent.")}</p>
+                <button type="button" className="cb-start" onClick={speak}><Mic size={17} aria-hidden />{tr("Start speaking")}</button>
+              </div>
+            )}
+            {voiceNote && <p className="cb-voice-note" role="alert">{voiceNote}</p>}
+            <div className={`cb-field${voice.listening ? " cb-listening" : ""}`}>
+              <textarea ref={box} rows={1} value={draft} maxLength={MAX_QUESTION} aria-label={tr("Your question")} placeholder={voice.listening ? tr("Listening…") : tr("Ask about Indiaspora…")} readOnly={voice.listening}
+                onChange={(e) => { voice.clear(); setDraft(e.target.value); e.target.style.height = "auto"; e.target.style.height = `${Math.min(e.target.scrollHeight, 120)}px`; }}
+                onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); voice.cancel(); ask(draft); } }} />
+              {voice.supported && !busy && <button type="button" className="cb-mic" aria-pressed={voice.listening} onClick={mic} aria-label={voice.listening ? tr("Stop listening") : tr("Speak your question")} title={voice.listening ? tr("Stop listening") : tr("Speak your question")}><Mic size={19} aria-hidden /></button>}
               {busy ? <button type="button" onClick={() => abort.current?.abort()} aria-label={tr("Stop")}><Square size={15} fill="currentColor" aria-hidden /></button>
                 : <button type="submit" disabled={draft.trim().length < 2} aria-label={tr("Send")}><ArrowUp size={19} aria-hidden /></button>}
             </div>
