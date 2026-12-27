@@ -15,7 +15,7 @@ const INTERESTS = [
 
 const EMPTY_FORM = {
   full_name: "", email: "", city: "", profession: "",
-  interests: [] as string[], newsletter: true,
+  interests: [] as string[], newsletter: false,
 };
 
 interface Props {
@@ -351,7 +351,7 @@ export default function JoinModal({ open, onClose }: Props) {
                 style={{ width: 16, height: 16, accentColor: "var(--sf)", cursor: "pointer", marginTop: 2, flexShrink: 0 }}
               />
               <span style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.55 }}>
-                {tr("Send me the monthly Indiaspora newsletter with events, news and community highlights.")}
+                {tr("Send me the Indiaspora newsletter with events, news and community highlights. It may contain clearly marked advertising. I can unsubscribe at any time.")}
               </span>
             </label>
 

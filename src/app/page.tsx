@@ -4,6 +4,7 @@ import Hero from "@/components/sections/Hero";
 import Categories from "@/components/sections/Categories";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
+import SponsorSlot from "@/components/sponsor/SponsorSlot";
 import AboutIndiaspora from "@/components/sections/AboutIndiaspora";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +47,7 @@ export default async function Home() {
       <Hero />
       <ImageCards />
       <Categories />
+      <SponsorSlot placement="home_banner" className="max-w-6xl mx-4 lg:mx-auto my-12" />
       <Events />
       <Cities />
       <LivingGuide />

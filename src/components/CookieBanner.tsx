@@ -7,6 +7,8 @@ import { Shield, ChevronDown, ChevronUp } from "lucide-react";
 
 import { rich } from "@/lib/i18n/rich";
 const CONSENT_KEY = "indiaspora_cookie_consent";
+// Raised when the meaning of "Accept all" changes: everyone who accepted an older version is asked again.
+const VERSION_KEY = "indiaspora_consent_v", VERSION = "2";
 
 export type ConsentState = "all" | "necessary" | null;
 
@@ -27,15 +29,23 @@ export default function CookieBanner() {
 
   useEffect(() => {
     try {
-      const stored = localStorage.getItem(CONSENT_KEY);
-      if (!stored) setVisible(true);
+      if (localStorage.getItem(CONSENT_KEY) === "all" && localStorage.getItem(VERSION_KEY) !== VERSION) localStorage.removeItem(CONSENT_KEY);
+      if (!localStorage.getItem(CONSENT_KEY)) setVisible(true);
     } catch {
       setVisible(true);
     }
+    // "Change my cookie choice" on the privacy page
+    const again = () => { setClosing(false); setExpanded(true); setVisible(true); };
+    window.addEventListener("indiaspora:consent-open", again);
+    return () => window.removeEventListener("indiaspora:consent-open", again);
   }, []);
 
   const accept = (level: "all" | "necessary") => {
-    try { localStorage.setItem(CONSENT_KEY, level); } catch {}
+    try {
+      localStorage.setItem(CONSENT_KEY, level); localStorage.setItem(VERSION_KEY, VERSION);
+      // Refusing also removes the analytics ID stored by an earlier "Accept all"
+      if (level === "necessary") { localStorage.removeItem("indiaspora_vid"); sessionStorage.removeItem("indiaspora_sid"); sessionStorage.removeItem("indiaspora_sess_counted"); }
+    } catch {}
     window.dispatchEvent(new Event("indiaspora:consent"));
     setClosing(true);
     setTimeout(() => setVisible(false), 350);
@@ -72,7 +82,7 @@ export default function CookieBanner() {
           <div style={{ display: "flex", alignItems: "flex-start", gap: 12, marginBottom: 10 }}>
             <Shield className="cookie-banner-icon" size={18} aria-hidden style={{ color: "var(--sf)", flexShrink: 0, marginTop: 2 }} />
             <p style={{ margin: 0, fontSize: 13, color: "var(--text-2)", lineHeight: 1.5 }}>
-              {rich(tr("<b>We use cookies</b> for essential site functions and, with your consent, anonymous analytics. See our <link>Privacy Policy</link> and <link2>Cookie Policy</link2>."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <Link href={href("/privacy")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{chunk}</Link>, link2: (chunk) => <Link href={href("/privacy#cookies")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{chunk}</Link> })}</p>
+              {rich(tr("<b>We use cookies</b> for essential site functions and, if you agree, to measure visits. If you are signed in, these visits are linked to your account. See our <link>Privacy Policy</link> and <link2>Cookie Policy</link2>."), { b: (chunk) => <strong style={{ color: "var(--text)" }}>{chunk}</strong>, link: (chunk) => <Link href={href("/privacy")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{chunk}</Link>, link2: (chunk) => <Link href={href("/privacy#cookies")} style={{ color: "var(--sf)", textDecoration: "underline", fontWeight: 600 }}>{chunk}</Link> })}</p>
           </div>
 
           <button onClick={() => setExpanded(v => !v)} aria-expanded={expanded} style={{
@@ -88,7 +98,7 @@ export default function CookieBanner() {
             <div style={{ marginBottom: 12, display: "flex", flexDirection: "column", gap: 8 }}>
               {[
                 { name: "Essential cookies", desc: "Required for the site to function: authentication, security and session management. Always active.", required: true },
-                { name: "Analytics cookies", desc: "Help us understand which pages are visited and how visitors navigate the site. No personal data is sold.", required: false },
+                { name: "Analytics cookies", desc: "Measure which pages are visited, with a random ID stored on your device. If you are signed in, visits are linked to your account. Deleted after 24 months. You can change your choice at any time on the privacy page.", required: false },
               ].map(({ name, desc, required }) => (
                 <div key={name} style={{ padding: "10px 12px", borderRadius: 10, background: "var(--surface-2)", border: "1px solid var(--border-2)" }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 4 }}>

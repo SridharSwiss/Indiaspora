@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import SponsorSlot from "@/components/sponsor/SponsorSlot";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection from "@/components/ui/FaqSection";
 import KeyFacts from "@/components/guide/KeyFacts";
@@ -95,6 +96,8 @@ export default async function TripsToIndiaPage() {
         <p className="text-lg" style={p}>
           {tr("You can fly nonstop from Zurich to Mumbai, Delhi and Bengaluru. Family members without Indian citizenship or OCI need an Indian visa, usually the e-Visa. On the way back, Swiss customs limits apply to food and goods you bring home.")}
         </p>
+
+        <SponsorSlot placement="trips_guide" />
 
         <KeyFacts checked={CHECKED} facts={facts} />
 

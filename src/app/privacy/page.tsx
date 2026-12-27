@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
 
+import CookieChoice from "@/components/CookieChoice";
 import { rich } from "@/lib/i18n/rich";
 export async function generateMetadata(): Promise<Metadata> {
   const tr = await getTr();
@@ -34,7 +35,7 @@ export default async function PrivacyPage() {
         {tr("Privacy Policy")}
       </h1>
       <p style={{ fontSize: 13, color: "var(--text-3)", marginBottom: 32, fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
-        {tr("Last updated: 26 December 2026")}
+        {tr("Last updated: 27 December 2026")}
       </p>
 
       <div style={{ padding: "14px 18px", borderRadius: 12, background: "rgba(201,169,110,0.07)", border: "1px solid rgba(201,169,110,0.22)", marginBottom: 36 }}>
@@ -56,7 +57,7 @@ export default async function PrivacyPage() {
           <li style={{ marginBottom: 5 }}>{rich(tr("<b>Event submission:</b> event details and your contact information."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           <li style={{ marginBottom: 5 }}>{rich(tr("<b>Newsletter sign-up:</b> email address only."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
           <li style={{ marginBottom: 5 }}>{rich(tr("<b>AI assistant:</b> your name, email, language, your questions, the answers and the page you asked from. See “AI assistant” below."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
-          <li>{rich(tr("<b>Usage data:</b> anonymised analytics (page views, referral source). We do not use invasive tracking or advertising cookies."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
+          <li>{rich(tr("<b>Visit measurement, only if you choose “Accept all”:</b> pages visited, time spent, referring page, country, device and browser type, with a random ID stored on your device. If you are signed in, these visits are linked to your account, name and email. We do not use advertising cookies."), { b: (chunk) => <strong>{chunk}</strong> })}</li>
         </ul>
       </Section>
 
@@ -65,7 +66,7 @@ export default async function PrivacyPage() {
           <li style={{ marginBottom: 5 }}>{tr("To respond to your advice enquiry or advertising request.")}</li>
           <li style={{ marginBottom: 5 }}>{tr("To send the newsletter (if subscribed — unsubscribe any time).")}</li>
           <li style={{ marginBottom: 5 }}>{tr("To review and publish community event submissions.")}</li>
-          <li>{tr("To improve the platform using anonymised analytics.")}</li>
+          <li>{tr("To see how the site is used and to improve it.")}</li>
         </ul>
         <p style={{ marginTop: 10 }}>{rich(tr("We do <b>not</b> sell, rent, or share your personal data with third parties for marketing purposes. We do not use it for automated profiling or decision-making."), { b: (chunk) => <strong>{chunk}</strong> })}</p>
       </Section>
@@ -84,6 +85,7 @@ export default async function PrivacyPage() {
 
       <Section title={tr("6. Data Retention")}>
         <p>{tr("Advice and advertising enquiries are retained for up to 2 years or until you request deletion, whichever comes first. Newsletter data is retained until you unsubscribe. Event submissions are retained while they remain relevant to the platform.")}</p>
+        <p style={{ marginTop: 10 }}>{tr("Visit measurement data is deleted after 24 months. Anonymous daily totals (page views, clicks and impressions) contain no personal data and are kept without a time limit.")}</p>
       </Section>
 
       <Section title={tr("7. Your Rights")}>
@@ -100,15 +102,24 @@ export default async function PrivacyPage() {
       </Section>
 
       <Section title={tr("8. Cookies")} id="cookies">
-        <p>{tr("We use only strictly necessary cookies required for the site to function (session management). We do not use advertising or third-party tracking cookies. You may disable cookies in your browser, though this may affect site functionality.")}</p>
+        <p>{tr("We use strictly necessary cookies for signing in, your language and an open chat. Only if you choose “Accept all” do we also store a random ID in your browser to measure visits. You can refuse this without any disadvantage. We do not use advertising or third-party tracking cookies.")}</p>
+        <CookieChoice />
       </Section>
 
       <Section title={tr("9. Third-Party Services")}>
         <ul style={{ paddingLeft: 20, margin: 0 }}>
           <li style={{ marginBottom: 5 }}>{rich(tr("<b>Supabase</b> — database (EU-hosted). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://supabase.com/privacy" style={{ color: GOLD }}>{chunk}</a> })}</li>
-          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Vercel</b> — website hosting (edge network, EU/US). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://vercel.com/legal/privacy-policy" style={{ color: GOLD }}>{chunk}</a> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Hostinger</b> — website hosting (EU). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://www.hostinger.com/legal/privacy-policy" style={{ color: GOLD }}>{chunk}</a> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>Resend</b> — sending emails and newsletters (USA). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://resend.com/legal/privacy-policy" style={{ color: GOLD }}>{chunk}</a> })}</li>
+          <li style={{ marginBottom: 5 }}>{rich(tr("<b>NVIDIA</b> — AI answers in the chat and in the Kundali reading (USA). See “AI assistant” below. <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://www.nvidia.com/en-us/about-nvidia/privacy-policy/" style={{ color: GOLD }}>{chunk}</a> })}</li>
           <li>{rich(tr("<b>Google Fonts</b> — typeface delivery (may log IP). <link>Privacy policy</link>"), { b: (c) => <strong>{c}</strong>, link: (chunk) => <a href="https://policies.google.com/privacy" style={{ color: GOLD }}>{chunk}</a> })}</li>
         </ul>
+      </Section>
+
+      <Section title={tr("Advertising and campaign measurement")} id="advertising">
+        <p>{tr("Some pages and newsletters contain advertising. It is always marked “Advertisement” with the name of the sponsor. Sponsors do not receive any data about individual visitors, members or subscribers.")}</p>
+        <p style={{ marginTop: 10 }}>{tr("To show a sponsor how a campaign performed, we count how often an advertisement was seen, how often its link was clicked and how often a newsletter was opened. We keep only daily totals per page, placement, language and mailing. For these counts we use no cookies and store no IP address, device, name or email address, so they cannot be traced back to you.")}</p>
+        <p style={{ marginTop: 10 }}>{tr("Links in advertisements first go to indiaspora.ch/go/… and then to the sponsor’s website. The link tells the sponsor that the visit came from Indiaspora and from which campaign and placement, not who you are. On the sponsor’s website its own privacy policy applies. We send newsletters with advertising only to people who agreed to receive our newsletter; every newsletter has an unsubscribe link.")}</p>
       </Section>
 
       <Section title={tr("AI assistant (AlpSetu)")} id="assistant">

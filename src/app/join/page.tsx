@@ -23,7 +23,7 @@ function JoinForm() {
   const [showPw, setShowPw] = useState(false);
   const [city, setCity] = useState("");
   const [profession, setProfession] = useState("");
-  const [newsletter, setNewsletter] = useState(true);
+  const [newsletter, setNewsletter] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [fieldErrors, setFieldErrors] = useState<{ name?: string; email?: string; password?: string }>({});
@@ -270,7 +270,7 @@ function JoinForm() {
                   <input type="checkbox" checked={newsletter} onChange={e => setNewsletter(e.target.checked)}
                     style={{ marginTop: 3, accentColor: "var(--sf)", flexShrink: 0 }} />
                   <span style={{ fontSize: 13, color: "var(--text-2)", lineHeight: 1.5 }}>
-                    {tr("Subscribe to the weekly Indiaspora newsletter — events, community news and more across Switzerland.")}
+                    {tr("Send me the Indiaspora newsletter with events, news and community highlights. It may contain clearly marked advertising. I can unsubscribe at any time.")}
                   </span>
                 </label>
 

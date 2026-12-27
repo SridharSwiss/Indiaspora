@@ -2,20 +2,24 @@ import { NextResponse, type NextRequest, type NextFetchEvent } from "next/server
 
 // Server-side page-view count: every real page load or in-app navigation, minus known bots,
 // prefetches, API/admin calls and files. Feeds the "page views in 2026" footer counter.
-const BOT_UA = /bot|crawl|spider|slurp|bingpreview|facebookexternalhit|embedly|preview|monitor|uptime|pingdom|headless|lighthouse|python|curl|wget|go-http|java\/|axios|node-fetch|okhttp|scrapy|semrush|ahrefs|mj12|dataforseo|petal|bytespider|gptbot|claude|anthropic|perplexity|ccbot|chatgpt|meta-external|applebot|yandex|baidu/i;
+import { isBot } from "@/lib/bots";
+import { LOCALES } from "@/lib/i18n/config";
 function isCountableView(req: NextRequest) {
   if (req.method !== "GET") return false;
   const h = req.headers, p = req.nextUrl.pathname;
-  if (/^\/(api|admin|_next|\.well-known|auth)(\/|$)/.test(p) || /\.[a-z0-9]{2,5}$/i.test(p)) return false;
+  if (/^\/(api|admin|go|_next|\.well-known|auth)(\/|$)/.test(p) || /\.[a-z0-9]{2,5}$/i.test(p)) return false;
   if (h.get("next-router-prefetch") || h.get("purpose") === "prefetch" || h.get("sec-purpose")?.includes("prefetch")) return false;
   const ua = h.get("user-agent") || "";
-  if (!ua || BOT_UA.test(ua)) return false;
+  if (isBot(ua)) return false;
   return /text\/html/.test(h.get("accept") || "") || h.get("rsc") === "1";
 }
-function countView() {
+// Counted per day and page only (language prefix removed): no visitor, address or device is recorded
+function countView(raw: string) {
+  const seg = raw.split("/")[1];
+  const path = ((LOCALES as readonly string[]).includes(seg) ? raw.slice(seg.length + 1) : raw).replace(/(?<=.)\/$/, "") || "/";
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) return Promise.resolve();
-  return fetch(`${url}/rest/v1/rpc/bump_server_view`, { method: "POST", headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: "{}" }).then(() => {}, () => {});
+  return fetch(`${url}/rest/v1/rpc/bump_page_view`, { method: "POST", headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" }, body: JSON.stringify({ p_path: path }) }).then(() => {}, () => {});
 }
 import { updateSession } from "@/lib/supabase/middleware";
 
@@ -26,6 +30,8 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
     const url = new URL(request.nextUrl.pathname + request.nextUrl.search, "https://www.indiaspora.ch");
     return NextResponse.redirect(url, 308);
   }
+  // Sponsor links and counters need no session, language or page view
+  if (/^\/(go|api\/sponsor)\//.test(request.nextUrl.pathname)) return NextResponse.next();
   // Agents asking for Markdown (Accept: text/markdown) get a Markdown rendering of the page
   const accept = request.headers.get("accept") || "";
   const p = request.nextUrl.pathname;
@@ -38,7 +44,7 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
     h.set("x-md-path", p);
     return NextResponse.rewrite(url, { request: { headers: h } });
   }
-  if (isCountableView(request)) event.waitUntil(countView());
+  if (isCountableView(request)) event.waitUntil(countView(p));
   return await updateSession(request);
 }
 

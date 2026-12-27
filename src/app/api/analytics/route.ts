@@ -3,10 +3,14 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { parseUA } from "@/lib/ua";
 
+// Visit records are deleted after 24 months, as the privacy policy says (checked once a day)
+let purged = 0;
+
 export async function POST(req: NextRequest) {
   try {
     const { path, referrer, sessionId, visitorId, newSession, prevPath, prevDuration } = await req.json();
     const supabase = createAdminClient();
+    if (Date.now() - purged > 864e5) { purged = Date.now(); supabase.rpc("purge_old_analytics").then(({ error }) => { if (error) console.error("analytics purge:", error.message); }); }
 
     const country = req.headers.get("x-vercel-ip-country") || null;
     const ua = req.headers.get("user-agent") || null;

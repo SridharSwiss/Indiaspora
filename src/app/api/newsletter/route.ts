@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-const CONSENT_TEXT = "I agree to receive the weekly Indiaspora newsletter. I can unsubscribe at any time.";
+const CONSENT_TEXT = "I agree to receive the weekly Indiaspora newsletter. It may contain clearly marked advertising. I can unsubscribe at any time.";
 
 export async function POST(req: NextRequest) {
   try {

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
+import SponsorSlot from "@/components/sponsor/SponsorSlot";
 import PageHeader from "@/components/ui/PageHeader";
 import FaqSection, { type Faq } from "@/components/ui/FaqSection";
 import { getTr, seoAlternates } from "@/lib/i18n/server";
@@ -46,6 +47,7 @@ export default async function TravelHubPage() {
         breadcrumbs={[{ label: tr("Travel") }]}
       />
 
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 empty:hidden"><SponsorSlot placement="travel_hub" className="mt-12" /></div>
       <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14" aria-labelledby="travel-guides-h">
         <h2 id="travel-guides-h" className="text-2xl font-bold mb-2" style={{ color: "var(--text)" }}>{tr("Travel guides")}</h2>
         <p className="text-sm mb-8 max-w-2xl" style={{ color: "var(--text-2)" }}>{tr("Practical guides built from the questions Indians in Switzerland ask most, with facts checked against official sources.")}</p>

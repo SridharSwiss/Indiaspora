@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { fetchDigestNews } from "@/lib/campaigns/feeds";
 import { upcomingForDigest } from "@/lib/campaigns/events";
-import { digestHtml, loginNudgeHtml, festivalHtml, customHtml, welcomeHtml, welcomeSubject, SITE, esc, type WelcomeVariant } from "@/lib/campaigns/templates";
+import { digestHtml, loginNudgeHtml, festivalHtml, customHtml, welcomeHtml, welcomeSubject, sponsorBlock, withSponsor, SITE, esc, type WelcomeVariant } from "@/lib/campaigns/templates";
 import { FESTIVALS } from "@/lib/campaigns/festivals";
 
 export const maxDuration = 60;
@@ -72,7 +72,7 @@ async function loadAudiences(includeUnopted = false) {
     const email = norm(m.email);
     people.set(email, {
       email, name: first(m.full_name), group: classify(email, m.full_name ?? "", m.interests),
-      optedIn: m.newsletter !== false, isMember: true, isSub: false, loggedIn: !!m.user_id && signedIn.has(m.user_id),
+      optedIn: m.newsletter === true, isMember: true, isSub: false, loggedIn: !!m.user_id && signedIn.has(m.user_id),
     });
   }
   for (const s of subs ?? []) {
@@ -123,7 +123,15 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null);
   if (!body?.action) return NextResponse.json({ error: "Bad request" }, { status: 400 });
 
-  if (body.action === "generate") return generate(body);
+  if (body.action === "generate") {
+    const res = await generate(body);
+    if (!body.sponsorId || !res.ok) return res;
+    const { data: c } = await createAdminClient().from("sponsor_campaigns").select("slug,sponsor,texts,image_url,status,placements").eq("id", body.sponsorId).maybeSingle();
+    const t = c?.texts?.en;
+    if (!c || !t?.headline || c.status !== "active" || !c.placements.includes("newsletter")) return NextResponse.json({ error: "This sponsor campaign is not active for newsletters" }, { status: 400 });
+    const draft = await res.json();
+    return NextResponse.json({ ...draft, html: withSponsor(draft.html, sponsorBlock({ slug: c.slug, sponsor: c.sponsor, headline: t.headline, text: t.text, cta: t.cta, image: c.image_url })) });
+  }
   if (body.action === "send") return send(body, admin.email!);
   return NextResponse.json({ error: "Unknown action" }, { status: 400 });
 }
@@ -207,18 +215,36 @@ async function send(body: { type: string; subject: string; html: string; audienc
   if (!subject?.trim() || !html?.includes("{{UNSUB}}")) return NextResponse.json({ error: "Subject and a template with an unsubscribe link are required" }, { status: 400 });
   if (!process.env.RESEND_API_KEY) return NextResponse.json({ error: "RESEND_API_KEY is not set" }, { status: 500 });
 
+  // Advertising by email needs the recipient's prior consent (Art. 3 para. 1 let. o UCA), so a mailing with a sponsor never goes to
+  // contacts who did not agree to receive the newsletter.
+  const sponsorSlug = html.match(/<!--sponsor:([a-z0-9-]+)-->/)?.[1];
+  if (sponsorSlug && body.includeUnopted && !body.testOnly) return NextResponse.json({ error: "A newsletter with advertising may only go to people who agreed to receive it. Untick “Include contacts who haven't ticked the email box”." }, { status: 400 });
+  let sponsorId: string | null = null;
+  if (sponsorSlug) {
+    const { data: sc } = await createAdminClient().from("sponsor_campaigns").select("id").eq("slug", sponsorSlug).maybeSingle();
+    sponsorId = sc?.id ?? null;
+    if (!sponsorId) return NextResponse.json({ error: "The sponsor campaign in this email no longer exists" }, { status: 400 });
+  }
+  const mailingId = crypto.randomUUID();
+
   // "One contact" mode: an admin-chosen address from the known contact list (test goes to the admin inboxes first, addressed with that contact's name).
   let contact: Recipient | null = null;
   if (body.contactEmail) {
     const wanted = body.contactEmail.trim().toLowerCase();
-    contact = (await loadAudiences(true)).everyone.find(r => r.email === wanted) ?? null;
-    if (!contact) return NextResponse.json({ error: "That contact is not in the Indiaspora list" }, { status: 400 });
+    contact = (await loadAudiences(!sponsorSlug)).everyone.find(r => r.email === wanted) ?? null;
+    if (!contact) return NextResponse.json({ error: sponsorSlug ? "That contact has not agreed to receive newsletters, so an email with advertising cannot be sent" : "That contact is not in the Indiaspora list" }, { status: 400 });
   }
   const list: Recipient[] = body.testOnly
     ? testRecipients(adminEmail).map(r => contact ? { ...r, name: contact!.name } : r)
     : contact ? [contact] : (await loadAudiences(!!body.includeUnopted))[audience] ?? [];
   if (!list.length) return NextResponse.json({ error: "No recipients in this audience" }, { status: 400 });
 
+  const db = createAdminClient();
+  if (!body.testOnly) {
+    // Saved before sending, so the first opens already find their mailing
+    const { error } = await db.from("email_campaigns").insert({ id: mailingId, type, subject, html, audience: contact ? `contact:${contact.email}` : audience, status: "sending", recipients: 0, failed: 0, ai_model: body.aiModel ?? null, sponsor_campaign_id: sponsorId, sent_at: new Date().toISOString() });
+    if (error) return NextResponse.json({ error: "The mailing could not be saved, so nothing was sent" }, { status: 500 });
+  }
   const resend = new Resend(process.env.RESEND_API_KEY);
   let sent = 0, failed = 0;
   for (let i = 0; i < list.length; i += 100) {
@@ -227,7 +253,7 @@ async function send(body: { type: string; subject: string; html: string; audienc
       return {
         from: "Indiaspora <hello@indiaspora.ch>", replyTo: "hello@indiaspora.ch", to: r.email,
         subject: body.testOnly ? `[TEST] ${subject}` : subject,
-        html: html.replace(/\{\{UNSUB\}\}/g, unsub).replace(/\{\{NAME\}\}/g, esc(r.name)),
+        html: html.replace(/\{\{EID\}\}/g, body.testOnly ? "test" : mailingId).replace(/\{\{UNSUB\}\}/g, unsub).replace(/\{\{NAME\}\}/g, esc(r.name)),
         headers: { "List-Unsubscribe": `<${unsub}>` },
       };
     });
@@ -237,10 +263,6 @@ async function send(body: { type: string; subject: string; html: string; audienc
     } catch { failed += chunk.length; }
   }
 
-  if (!body.testOnly) {
-    await createAdminClient().from("email_campaigns").insert({
-      type, subject, html, audience: contact ? `contact:${contact.email}` : audience, status: "sent", recipients: sent, failed, ai_model: body.aiModel ?? null, sent_at: new Date().toISOString(),
-    });
-  }
+  if (!body.testOnly) await db.from("email_campaigns").update({ status: "sent", recipients: sent, failed }).eq("id", mailingId);
   return NextResponse.json({ ok: failed === 0, sent, failed, test: !!body.testOnly });
 }

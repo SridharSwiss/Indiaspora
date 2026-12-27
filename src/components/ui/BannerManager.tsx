@@ -41,6 +41,7 @@ export default function BannerManager() {
   const pathname = usePathname();
   const { tr, href } = useTr();
   const [active, setActive]     = useState<ActiveBanner>(null);
+  const choosing = useRef(false); // the visitor is changing the cookie choice: no prompt may cover it
   const [isLoggedIn, setIsLoggedIn] = useState<boolean | null>(null); // null = unknown
 
   // Newsletter form state
@@ -75,6 +76,12 @@ export default function BannerManager() {
       pageViewsRef.current = n;
     } catch { pageViewsRef.current += 1; }
   }, [pathname]);
+
+  useEffect(() => {
+    const open = () => { choosing.current = true; setActive(null); }, done = () => { choosing.current = false; };
+    window.addEventListener("indiaspora:consent-open", open); window.addEventListener("indiaspora:consent", done);
+    return () => { window.removeEventListener("indiaspora:consent-open", open); window.removeEventListener("indiaspora:consent", done); };
+  }, []);
 
   useEffect(() => {
     if (isLoggedIn === null) return; // still loading auth
@@ -121,13 +128,13 @@ export default function BannerManager() {
           } catch { /* network error — fall through and show banner */ }
         }
         if (cancelled) return;
-        whenEngaged(() => { if (!cancelled) setActive("newsletter"); });
+        whenEngaged(() => { if (!cancelled && !choosing.current) setActive("newsletter"); });
         return;
       }
 
       // Not logged in — sign-in prompt only
       if (!recentlyDismissed(STORAGE_SIGNIN)) {
-        whenEngaged(() => { if (!cancelled) setActive("signin"); });
+        whenEngaged(() => { if (!cancelled && !choosing.current) setActive("signin"); });
       }
     };
 
@@ -337,7 +344,7 @@ export default function BannerManager() {
                   <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)}
                     style={{ marginTop: 2, accentColor: "#B08D57", flexShrink: 0 }} />
                   <span style={{ fontSize: 12, color: "var(--text-3, rgba(200,185,165,0.6))", lineHeight: 1.5 }}>
-                    {tr("I agree to receive the weekly Indiaspora newsletter. I can unsubscribe at any time.")}
+                    {tr("I agree to receive the weekly Indiaspora newsletter. It may contain clearly marked advertising. I can unsubscribe at any time.")}
                   </span>
                 </label>
                 {nlError && <p style={{ margin: "8px 0 0", fontSize: 12, color: "#f87171" }}>{nlError}</p>}

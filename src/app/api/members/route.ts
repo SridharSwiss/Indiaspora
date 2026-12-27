@@ -24,7 +24,7 @@ export async function POST(req: NextRequest) {
       city: city || null,
       profession: profession || null,
       interests: interests || [],
-      newsletter: newsletter ?? true,
+      newsletter: newsletter === true,
       tier: tier || "Community",
       status: "pending",
     });

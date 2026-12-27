@@ -4,6 +4,7 @@ import EmojiIcon from "@/components/ui/EmojiIcon";
 import { useState, useEffect, useCallback, useMemo } from "react";
 import CampaignComposer from "@/components/admin/CampaignComposer";
 import MarketAdmin from "@/components/admin/MarketAdmin";
+import SponsorAdmin from "@/components/admin/SponsorAdmin";
 import ChatAdmin from "@/components/admin/ChatAdmin";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -82,7 +83,7 @@ const STATUS_CONFIG = {
 
 export default function AdminPage() {
   const router = useRouter();
-  const [tab, setTab] = useState<"overview" | "members" | "analytics" | "newsletter" | "events" | "advice" | "advertise" | "market" | "assistant">("overview");
+  const [tab, setTab] = useState<"overview" | "members" | "analytics" | "newsletter" | "events" | "advice" | "advertise" | "market" | "assistant" | "sponsors">("overview");
   const [marketPending, setMarketPending] = useState(0);
   const [members, setMembers] = useState<Member[]>([]);
   const [emailTo, setEmailTo] = useState<{ email: string; n: number } | undefined>();
@@ -202,6 +203,7 @@ export default function AdminPage() {
     { id: "analytics" as const,   icon: BarChart3,       label: "Analytics",   badge: null },
     { id: "newsletter" as const,  icon: Bell,            label: "Newsletter",  badge: subscribers.length > 0 ? subscribers.length : null },
     { id: "events" as const,      icon: CalendarPlus,    label: "Events",      badge: events.filter(e => e.event_status === "pending").length > 0 ? events.filter(e => e.event_status === "pending").length : null },
+    { id: "sponsors" as const,    icon: TrendingUp,      label: "Sponsors",    badge: null },
     { id: "assistant" as const,   icon: MessageCircle,   label: "AI Assistant", badge: null },
     { id: "market" as const,      icon: Store,           label: "Apna Market", badge: marketPending > 0 ? marketPending : null },
     { id: "advice" as const,      icon: MessageSquare,   label: "Advice",      badge: adviceItems.filter(a => a.status === "new").length > 0 ? adviceItems.filter(a => a.status === "new").length : null },
@@ -858,7 +860,7 @@ export default function AdminPage() {
 
               {/* Consent note */}
               <div style={{ padding: "14px 18px", borderRadius: 12, background: "rgba(176,141,87,0.06)", border: "1px solid rgba(176,141,87,0.15)", fontSize: 12, color: "var(--text-3)", lineHeight: 1.6 }}>
-                <strong style={{ color: "var(--text-2)" }}>Consent record:</strong> Every subscriber ticked the consent box with the text — "I agree to receive the weekly Indiaspora newsletter. I can unsubscribe at any time." Stored in the <code>consent_text</code> column alongside the subscription timestamp.
+                <strong style={{ color: "var(--text-2)" }}>Consent record:</strong> Every subscriber ticked the consent box with the text — "I agree to receive the weekly Indiaspora newsletter. It may contain clearly marked advertising. I can unsubscribe at any time." Stored in the <code>consent_text</code> column alongside the subscription timestamp.
               </div>
             </div>
           )}
@@ -1346,6 +1348,7 @@ export default function AdminPage() {
             </div>
           )}
 
+          {tab === "sponsors" && <SponsorAdmin />}
           {tab === "assistant" && <ChatAdmin />}
           {tab === "market" && <MarketAdmin onPending={setMarketPending} />}
 

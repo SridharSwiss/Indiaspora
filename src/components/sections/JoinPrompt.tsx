@@ -99,7 +99,7 @@ export default function JoinPrompt() {
                 </div>
                 <label style={{ display: "flex", gap: 8, alignItems: "flex-start", marginTop: 12, fontSize: 13, color: "var(--text-2)", cursor: "pointer" }}>
                   <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ marginTop: 3 }} />
-                  {tr("I agree to receive the weekly Indiaspora newsletter. I can unsubscribe at any time.")}
+                  {tr("I agree to receive the weekly Indiaspora newsletter. It may contain clearly marked advertising. I can unsubscribe at any time.")}
                 </label>
                 {error && <p role="alert" style={{ color: "#c0392b", fontSize: 13, marginTop: 8 }}>{error}</p>}
               </form>

@@ -7,6 +7,7 @@ Allow: /
 Disallow: /gated-preview
 Disallow: /admin
 Disallow: /api/
+Disallow: /go/
 Disallow: /login
 Disallow: /unsubscribe
 Disallow: /account/

@@ -1071,3 +1071,19 @@ main:has([data-pw="6xl"]) .faq-sec { max-width: 72rem; }
 
 /* Apna Market category chips: swipe on phones without a visible scrollbar */
 .market-chips::-webkit-scrollbar { display: none; }
+
+/* Sponsor advertisement: always labelled, set apart from editorial content */
+.sp-card { border: 1px solid var(--border-2); border-radius: 18px; background: var(--surface); overflow: hidden; }
+.sp-card .sp-label { margin: 0; padding: 9px 20px; font-size: 13px; line-height: 1.5; color: var(--text-2); background: var(--surface-2); border-bottom: 1px solid var(--border-2); max-width: none !important; }
+.sp-label strong { color: var(--text); }
+.sp-body { display: flex; align-items: stretch; }
+.sp-body > img { width: 40%; max-width: 420px; min-height: 200px; object-fit: cover; flex: none; }
+.sp-text { padding: 24px 26px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 10px; min-width: 0; }
+.sp-text h2 { margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.25; font-weight: 700; color: var(--text); font-family: 'Playfair Display', Georgia, serif; text-wrap: balance; }
+.sp-text p { margin: 0; color: var(--text-2); line-height: 1.65; }
+.sp-text a { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; margin-top: 4px; padding: 10px 22px; border-radius: 999px; background: #2B1D12; color: #FFF6E6; font-weight: 700; font-size: 15px; text-decoration: none; }
+.sp-text a:hover { background: #3D2A1B; }
+.sp-text a:focus-visible { outline: 3px solid var(--in-hi); outline-offset: 3px; }
+:root[data-theme="dark"] .sp-text a { background: #CEB07A; color: #1A1410; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sp-text a { background: #CEB07A; color: #1A1410; } }
+@media (max-width: 639px) { .sp-body { flex-direction: column; } .sp-body > img { width: 100%; max-width: none; height: 180px; min-height: 0; } .sp-text { padding: 20px; } }

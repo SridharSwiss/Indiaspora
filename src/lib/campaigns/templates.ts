@@ -43,6 +43,23 @@ export function shareRow(text: string) {
   </div>`;
 }
 
+/**
+ * Advertisement for a newsletter. {{EID}} becomes the id of the mailing when it is sent: the same for every recipient, so opens
+ * and clicks are totals per mailing and never show who read or clicked.
+ */
+export function sponsorBlock(p: { slug: string; sponsor: string; headline: string; text: string; cta: string; image: string | null }) {
+  const href = `${SITE}/go/${p.slug}?p=newsletter&amp;e={{EID}}`;
+  const img = p.image ? `<img src="${esc(p.image.startsWith("/") ? SITE + p.image : p.image)}" alt="" width="530" style="display:block;width:100%;height:auto;border:0">` : "";
+  return `<!--sponsor:${p.slug}--><div style="margin-top:28px;border:1px solid #E3D8C8;border-radius:14px;overflow:hidden">
+    <div style="padding:9px 18px;background:#FBF3E8;font-size:12px;color:#5C524A"><strong style="color:#1A1410">Advertisement</strong> · Paid for by ${esc(p.sponsor)}</div>${img}
+    <div style="padding:18px"><div style="font-size:18px;font-weight:800;color:#1A1410;line-height:1.35">${esc(p.headline)}</div>
+    ${p.text ? `<p style="margin:8px 0 0;font-size:14px;color:#3F3832;line-height:1.6">${esc(p.text)}</p>` : ""}
+    <a href="${href}" style="display:inline-block;margin-top:14px;padding:11px 22px;border-radius:999px;background:#2B1D12;color:#FFF6E6;font-size:14px;font-weight:700;text-decoration:none">${esc(p.cta || p.sponsor)}</a></div>
+    <img src="${SITE}/api/sponsor/open?e={{EID}}" alt="" width="1" height="1" style="display:block;width:1px;height:1px;border:0"></div>`;
+}
+/** Puts the block before the greeting at the end of any Indiaspora email. */
+export const withSponsor = (html: string, block: string) => html.replace(/(<p style="[^"]*">Warm regards,)/, `${block.replace(/\$/g, "$$$$")}\n    $1`);
+
 const h2 = (t: string) => `<h2 style="margin:28px 0 12px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1A1410">${esc(t)}</h2>`;
 const link = (i: FeedItem) =>
   `<div style="padding:10px 0;border-top:1px solid #F2F0EB"><a href="${esc(i.url)}" style="color:#1A1410;font-weight:600;font-size:14px;text-decoration:none;line-height:1.45">${esc(i.title)}</a><div style="font-size:11px;color:#A1A1AA;margin-top:3px">${esc(i.source)}</div></div>`;

@@ -46,6 +46,9 @@ export default function CampaignComposer({ preselect }: { preselect?: { email: s
   const [contactEmail, setContactEmail] = useState("");
   const [contactQuery, setContactQuery] = useState("");
   const [notes, setNotes] = useState("");
+  const [sponsors, setSponsors] = useState<{ id: string; name: string }[]>([]);
+  const [sponsorId, setSponsorId] = useState("");
+  useEffect(() => { fetch("/api/admin/sponsors").then((r) => r.json()).then((d) => setSponsors((d.campaigns ?? []).filter((c: { status: string; placements: string[] }) => c.status === "active" && c.placements.includes("newsletter")))).catch(() => {}); }, []);
   const [subject, setSubject] = useState("");
   const [subjectOptions, setSubjectOptions] = useState<string[]>([]);
   const [html, setHtml] = useState("");
@@ -74,7 +77,7 @@ export default function CampaignComposer({ preselect }: { preselect?: { email: s
 
   const generate = async () => {
     setBusy("gen"); setMsg(null);
-    const r = await fetch("/api/admin/campaigns", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "generate", type, festivalId, notes, variant }) });
+    const r = await fetch("/api/admin/campaigns", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "generate", type, festivalId, notes, variant, sponsorId: sponsorId || undefined }) });
     const j = await r.json();
     setBusy("");
     if (!r.ok) return setMsg({ ok: false, text: j.error ?? "Could not generate" });
@@ -140,10 +143,18 @@ export default function CampaignComposer({ preselect }: { preselect?: { email: s
           )}
         </div>
         <label style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: 12, color: "var(--text-2)", alignSelf: "end", lineHeight: 1.45 }}>
-          <input type="checkbox" checked={includeUnopted} onChange={e => setIncludeUnopted(e.target.checked)} style={{ marginTop: 2 }} />
+          <input type="checkbox" checked={includeUnopted} disabled={!!sponsorId} onChange={e => setIncludeUnopted(e.target.checked)} style={{ marginTop: 2 }} />
           <span>Include contacts who haven&apos;t ticked the email box (imported lists). Only do this if you have their permission to write to them.
             {meta && <> <strong>{meta.countsAll.everyone - meta.counts.everyone}</strong> more people.</>}</span>
         </label>
+        {sponsors.length > 0 && (
+          <label style={{ fontSize: 11, fontWeight: 700, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Advertisement
+            <select value={sponsorId} onChange={e => { setSponsorId(e.target.value); setHtml(""); if (e.target.value) setIncludeUnopted(false); }} style={{ ...input, marginTop: 6 }}>
+              <option value="">None</option>
+              {sponsors.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+            </select>
+          </label>
+        )}
         {type === "welcome" && (
           <label style={{ fontSize: 11, fontWeight: 700, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Version
             <select value={variant} onChange={e => { const v = e.target.value as Variant; setVariant(v); setAudience(v); setHtml(""); }} style={{ ...input, marginTop: 6 }}>
