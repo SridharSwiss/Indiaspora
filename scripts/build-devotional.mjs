@@ -71,3 +71,5 @@ console.log(`${index.length} texts → ${OUT}`);
 
 // The texts from Sanskrit Wikisource (CC BY-SA 4.0) are added from the stored download, so a rebuild keeps them.
 execFileSync("python3", ["scripts/stotras/convert-wikisource.py", "scripts/stotras/wikisource-pages.json", OUT], { stdio: "inherit" });
+// Further texts with our own introductions (same licence), kept as finished documents.
+execFileSync("python3", ["scripts/stotras/add-texts.py", "scripts/stotras/added-texts.json", OUT], { stdio: "inherit" });

@@ -8,14 +8,14 @@ import { SCRIPTS, toScript, type Script } from "@/lib/panchang/script";
 import { Card, useP } from "./shared";
 
 type Item = { id: string; cat: string; kind?: string; title: string; titleDeva: string; deity: string; review: boolean; n: number; src?: string; poet?: string };
-type Doc = Item & { author?: string; url?: string; about?: string; source?: string; sections: { t?: string; d: string[]; r?: string[] }[] };
+type Doc = Item & { author?: string; url?: string; about?: string; ref?: string; fixed?: boolean; source?: string; sections: { t?: string; d: string[]; r?: string[] }[] };
 type Index = { source: string; version: string; license: string; items: Item[] };
 
 const FORMS = ["stotra", "ashtakam", "kavacham", "stuti", "ashtottara", "sahasranama", "aarti", "chalisa", "mantra", "sukta", "prayer", "more"] as const;
 const PAGE = 90;
 const cap = (s: string) => s.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 // One browsing category per text: the form of the hymn.
-const formOf = (i: Item) => (i.src === "ws" ? (i.kind === "stotram" ? "stotra" : ["ashtakam", "kavacham", "stuti", "ashtottara", "sahasranama"].includes(i.kind ?? "") ? i.kind! : "more") : i.cat);
+const formOf = (i: Item) => (i.src === "ws" ? (i.kind === "stotram" ? "stotra" : ["ashtakam", "kavacham", "stuti", "ashtottara", "sahasranama", "sukta"].includes(i.kind ?? "") ? i.kind! : "more") : i.cat);
 const initial = (i: Item) => { const c = i.title.replace(/^(Sri|Shri|Shree)\s+/i, "").charAt(0).toUpperCase(); return c >= "A" && c <= "Z" ? c : "#"; };
 
 /** mode "stotras": every text except bhajans; mode "bhajans": only bhajans (cat "bhajan"). */
@@ -193,6 +193,7 @@ function Reader({ id, onBack }: { id: string; onBack: () => void }) {
             <p className="text-sm mt-1" style={{ color: "var(--text-2)" }}>{doc.title}</p>
             {doc.poet && <p className="text-sm mt-1 font-semibold" style={{ color: "var(--in)" }}>{doc.poet}</p>}
             {doc.about && <p className="text-sm mt-4 mx-auto text-left" style={{ color: "var(--text-2)", maxWidth: 620, lineHeight: 1.7 }}>{doc.about}</p>}
+            {doc.ref && <p className="text-sm mt-2 font-semibold" style={{ color: "var(--in)" }}>{tr("Found in {source}", { source: doc.ref })}</p>}
           </header>
           {doc.sections.map((s, si) => (
             <section key={si} className="mb-8">
@@ -210,8 +211,10 @@ function Reader({ id, onBack }: { id: string; onBack: () => void }) {
             <p className="text-xs text-center mx-auto" style={{ color: "var(--text-3)", lineHeight: 1.6, maxWidth: "64ch" }}>
               {rich(doc.url.includes("te.wikisource.org")
                 ? tr("Source: <link>this page on Telugu Wikisource</link>, used under the CC BY-SA 4.0 licence and converted from Telugu script to Devanagari. The text has not been checked against a printed edition, so please compare it with your own book before relying on it.")
+                : doc.fixed ? tr("Source: <link>this page on Sanskrit Wikisource</link>, used under the CC BY-SA 4.0 licence. The formatting was changed and a few clear typing errors were corrected. The text has not been checked against a printed edition, so please compare it with your own book before relying on it.")
                 : tr("Source: <link>this page on Sanskrit Wikisource</link>, used under the CC BY-SA 4.0 licence. Only the formatting was changed. The text has not been checked against a printed edition, so please compare it with your own book before relying on it."),
                 { link: (c) => <a href={doc.url} target="_blank" rel="noopener noreferrer" className="underline">{c}</a> })}
+              {doc.fixed && doc.url.includes("te.wikisource.org") ? ` ${tr("A few clear typing errors were corrected.")}` : ""}
             </p>
           ) : doc.review && <p className="text-xs text-center" style={{ color: "var(--text-3)" }}>{tr("The source marks this text as still under review against printed editions.")}</p>}
         </div>
