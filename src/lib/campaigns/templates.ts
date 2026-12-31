@@ -128,7 +128,7 @@ export function newYearHtml(p: { note?: string }) {
     ["नव वर्ष की शुभकामनाएँ", "hi", "#4338A8", "#4338A8"], ["புத்தாண்டு வாழ்த்துகள்", "ta", "#B83232", "#B83232"], ["నూతన సంవత్సర శుభాకాంక్షలు", "te", "#D4A03A", "#80590A"],
   ].map(([w, lang, border, color]) => `<span lang="${lang}" style="display:inline-block;margin:0 3px 10px;padding:9px 16px;border:2px solid ${border};border-radius:999px;background:#FFFFFF;font-family:${sans};font-size:15px;line-height:1.35;font-weight:bold;color:${color}">${w}</span>`).join(" ");
   const cards = [
-    ["📚", "Guides", "Practical guides for life in Switzerland, from permits and banking to housing and healthcare.", "#0F7B75", "#E5F3F2", "#0F7B75", "/guides"],
+    ["📚", "Guides", "Practical guides for life in Switzerland, from permits and banking to housing and healthcare.", "#0F7B75", "#E5F3F2", "#0F7B75", "/living"],
     ["🎉", "Events", "Community events, festivals and celebrations across Swiss cities throughout the year.", "#C2185B", "#FBE8F1", "#C2185B", "/events"],
     ["🤝", "Business", "A growing directory of businesses and professionals serving the Indian community.", "#F28C28", "#FDEEDD", "#A65200", "/business"],
   ].map(([icon, title, desc, top, bg, color, path]) => `<td class="ny-card" width="32%" valign="top" bgcolor="${bg}" style="padding:18px 16px;background:${bg};border-top:4px solid ${top};border-radius:10px">
