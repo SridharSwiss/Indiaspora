@@ -13,6 +13,11 @@
  * - ECI Form 6A guidelines (overseas electors, vote in person with original passport, no EPIC): https://voters.eci.gov.in/guidelines/Form-6a_en.pdf
  * - India–Switzerland DTA Art. 6 and 23 (rent from Indian property): https://res.cloudinary.com/adminch/image/private/s--w3vQjBbj--/v1719844893/Bundespublikationen/0-672-942-31d.pdf
  * - ESTV India country page (DTA): https://www.estv.admin.ch/en/india-en
+ * New rules from 1 January 2027 (checked 31 December 2026):
+ * - RBI Commercial Banks Responsible Business Conduct Third Amendment Directions, 2026, paras 76C-76T (alerts, five-day reporting): https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0
+ * - DoT/PIB 12 Dec 2026, SIM binding from 1.1.2027: https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1 ; roaming with the SIM in the handset: PIB 1 Dec 2025, PRID=2197146
+ * - Income Tax Department ITR-1 FAQ 20-21 (revised return until 31 March, fee u/s 234I): https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ
+ * - Central Motor Vehicles (Eighteenth Amendment) Rules, 2026 (SCC Times summary); TRAI press release 167/2026 and Deccan Chronicle (rebates)
  */
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -31,6 +36,12 @@ const MHA_OCI = "https://www.mha.gov.in/files/documents/OCIIntroduction_23072021
 const OCI_BERN = "https://www.indembassybern.gov.in/content/General-Instructions-for-New-OCI-Registration.pdf";
 const EOCI = "https://www.indembassybern.gov.in/page/launch-of-electronic-overseas-citizen-of-india-e-oci-cards/";
 const ECI = "https://voters.eci.gov.in/guidelines/Form-6a_en.pdf";
+const RBI_ALERTS = "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13543&Mode=0";
+const SIM_2026 = "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2348812&reg=48&lang=1";
+const SIM_ROAMING = "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2197146&reg=3&lang=1";
+const ITD_REVISED = "https://www.incometax.gov.in/iec/foportal/help/all-topics/e-filing-services/ITR1-FAQ";
+const CAR_RULES = "https://www.scconline.com/blog/post/2026/12/29/central-motor-vehicles-amendment-rules-2026/";
+const OUTAGES = "https://www.deccanchronicle.com/nation/trai-mandates-telecom-companies-to-offer-rebates-compensate-subscribers-for-network-outages-2009774";
 const ESTV = "https://www.estv.admin.ch/en/india-en";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -44,7 +55,16 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const A = "text-orange-400 hover:underline";
 
+const RULES_2027: { icon: string; title: string; text: string; todo: string; sources: string[] }[] = [
+  { icon: "💬", title: "WhatsApp on an Indian number", text: "Messaging apps may open new accounts only if the SIM of that number is in the phone. Existing accounts are checked step by step: you may first see prompts, then limits, and in the end be logged out. You can log in again once the SIM is verified.", todo: "<b>What to do:</b> keep your Indian SIM active and in the phone you use for WhatsApp, for example a dual-SIM phone. Roaming with the SIM in the phone is allowed. The government's notice has no separate rule for Indians living abroad.", sources: [SIM_2026, SIM_ROAMING] },
+  { icon: "🧾", title: "Correcting your Indian tax return", text: "You can revise your return for AY 2026-27 until 31 March 2027. From 1 January 2027 this costs ₹1,000 if your total income is up to ₹5 lakh, otherwise ₹5,000. A late first return was possible only until 31 December 2026.", todo: "<b>What to do:</b> compare your return with your Indian bank statements now, and declare the same income in your Swiss tax return.", sources: [ITD_REVISED] },
+  { icon: "🏦", title: "Bank alerts and fraud", text: "Banks must send an SMS only for electronic payments above ₹500; for smaller ones each bank decides. Email alerts are required for every electronic payment if the bank has your email address. If neither you nor the bank caused the fraud, you owe nothing if you report it within five calendar days.", todo: "<b>What to do:</b> give your Indian bank your current email address and mobile number, and report any fraud to the bank at once.", sources: [RBI_ALERTS] },
+];
+
 const PAGE_FAQS: Faq[] = [
+  { q: "Will WhatsApp on my Indian number stop working in Switzerland in 2027?", a: "Not at once. From 1 January 2027 the app checks whether the SIM of your Indian number is in the phone. You may first see prompts and limits, and an account that is never verified can be logged out. Keep the Indian SIM active and in that phone." },
+  { q: "Can I still correct my Indian tax return for AY 2026-27?", a: "Yes, until 31 March 2027. A revised return filed from 1 January 2027 costs ₹1,000 if your total income is up to ₹5 lakh, otherwise ₹5,000." },
+  { q: "Will I still get SMS alerts from my Indian bank in 2027?", a: "For electronic payments above ₹500, yes. For smaller payments each bank decides. Email alerts are required for every electronic payment if the bank has your email address, so keep it up to date." },
   { q: "Am I an NRI for Indian income tax?", a: "Residence is decided each year under section 6 of the Income Tax Act. You are resident if you spend 182 days or more in India in the year, or 60 days in the year and 365 days in the four years before; Indian citizens visiting India get 182 days instead of 60 in the second test, with a 120-day rule if Indian income is above ₹15 lakh." },
   { q: "Do I have to file an Indian tax return if I live in Switzerland?", a: "If you have taxable income in India, such as rent, NRO interest or capital gains, check whether you must file. Non-residents normally use ITR-2, or ITR-3 if they have business income." },
   { q: "When is the Indian tax return due?", a: "For the assessment year 2026-27, the e-filing portal gives 31 July 2026 for non-audit cases. Check the e-filing calendar every year." },
@@ -74,6 +94,28 @@ export default async function NriIndiaMattersPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10 text-sm" style={{ color: "var(--text-2)" }}>
         <p className="text-base" style={{ color: "var(--text)" }}>{tr("Once you live in Switzerland, India treats you as a person resident outside India. Your Indian bank accounts should become NRE, NRO or FCNR(B) accounts, your Indian tax residence is decided by the days you spend in India, and you may still need to file an Indian return for Indian income. If you become Swiss, the OCI card keeps lifelong visa-free access to India.")}</p>
+
+        <section id="india-2027" style={{ scrollMarginTop: 110 }}>
+          <h2 className="text-xl font-bold mb-3" style={{ color: "var(--text)" }}>{tr("What changes in India in 2027")}</h2>
+          <p className="mb-4">{tr("New rules apply in India from 1 January 2027. Three of them matter if you live in Switzerland: WhatsApp on an Indian number, corrections to your Indian tax return, and bank alerts.")}</p>
+          <div className="space-y-4">
+            {RULES_2027.map((r) => (
+              <div key={r.title} className="glass rounded-2xl p-5 sm:p-6">
+                <h3 className="text-base font-bold mb-2" style={{ color: "var(--text)" }}><span aria-hidden>{r.icon}</span> {tr(r.title)}</h3>
+                <p>{tr(r.text)}</p>
+                <p className="mt-2">{rich(tr(r.todo), { b })}</p>
+                <p className="text-xs mt-2 flex gap-3">{r.sources.map((u, i) => <a key={u} href={u} target="_blank" rel="noopener noreferrer" className={A}>{new URL(u).hostname.replace(/^www\./, "")}{r.sources.length > 1 && ` (${i + 1})`}</a>)}</p>
+              </div>
+            ))}
+            <div className="glass rounded-2xl p-5 sm:p-6">
+              <h3 className="text-base font-bold mb-2" style={{ color: "var(--text)" }}><span aria-hidden>🏡</span> {tr("For your family in India")}</h3>
+              <ul className="space-y-2 list-disc list-inside">
+                <li>{rich(tr("<b>Selling a vehicle to a dealer:</b> the owner reports the handover online with Form 29C and can take the vehicle back within ten days. If the dealer has not transferred it within six months, it becomes the dealer's. <link>Summary of the rules</link>"), { b, link: (c) => <a href={CAR_RULES} target="_blank" rel="noopener noreferrer" className={A}>{c}</a> })}</li>
+                <li>{rich(tr("<b>Phone and internet outages:</b> according to news reports, customers get a rebate or extra validity if a major outage lasts more than 24 hours. <link>Report</link>"), { b, link: (c) => <a href={OUTAGES} target="_blank" rel="noopener noreferrer" className={A}>{c}</a> })}</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
         <KeyFacts checked="2026-12-05" facts={[
           { text: "An NRI is an Indian citizen resident outside India; an OCI cardholder living abroad counts as a PIO under RBI rules.", source: RBI_ACC },

@@ -27,7 +27,7 @@ export default function KeyFacts({ facts, checked, title = "Key facts" }: { fact
           </li>
         ))}
       </ul>
-      {date && <p className="text-xs mt-4" style={{ color: "var(--text-3, var(--text-2))" }}>{tr("Last checked against official sources: {date}", { date })}</p>}
+      {date && <p suppressHydrationWarning className="text-xs mt-4" style={{ color: "var(--text-3, var(--text-2))" }}>{tr("Last checked against official sources: {date}", { date })}</p>}
     </aside>
   );
 }

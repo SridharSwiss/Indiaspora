@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, useCallback } from "react";
 import type { NewsItem } from "@/app/api/news/route";
 import { useTr } from "@/lib/i18n/client";
@@ -96,7 +97,7 @@ function Section({ title, items }: { title: string; items: NewsItem[] }) {
 }
 
 export default function NewsPage() {
-  const { tr } = useTr();
+  const { tr, href } = useTr();
   const [items, setItems] = useState<NewsItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [fetchedAt, setFetchedAt] = useState("");
@@ -164,6 +165,10 @@ export default function NewsPage() {
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <Link href={href("/living/nri-india-matters#india-2027")} style={{ display: "block", padding: "16px 18px", marginBottom: 28, borderRadius: 14, border: "1px solid var(--border-2)", borderLeft: "4px solid var(--in)", background: "var(--surface)", color: "var(--text)", textDecoration: "none", lineHeight: 1.5 }}>
+          <strong style={{ display: "block", fontSize: 16 }}>{tr("What changes in India in 2027")}</strong>
+          <span style={{ fontSize: 14, color: "var(--text-2)" }}>{tr("New rules for WhatsApp on Indian numbers, Indian tax returns and bank alerts, explained for Indians in Switzerland.")}</span>
+        </Link>
         {loading && (
           <div style={{ textAlign: "center", padding: "60px 0", color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
             {tr("Loading news…")}
