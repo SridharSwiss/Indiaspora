@@ -58,7 +58,7 @@ export function sponsorBlock(p: { slug: string; sponsor: string; headline: strin
     <img src="${SITE}/api/sponsor/open?e={{EID}}" alt="" width="1" height="1" style="display:block;width:1px;height:1px;border:0"></div>`;
 }
 /** Puts the block before the greeting at the end of any Indiaspora email. */
-export const withSponsor = (html: string, block: string) => html.replace(/(<p style="[^"]*">Warm regards,)/, `${block.replace(/\$/g, "$$$$")}\n    $1`);
+export const withSponsor = (html: string, block: string) => html.replace(/(<p style="[^"]*">(?:Warm regards|With warm wishes),)/, `${block.replace(/\$/g, "$$$$")}\n    $1`);
 
 const h2 = (t: string) => `<h2 style="margin:28px 0 12px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#1A1410">${esc(t)}</h2>`;
 const link = (i: FeedItem) =>
@@ -106,6 +106,69 @@ export function festivalHtml(f: Festival, p: { message: string }) {
     `<p style="font-size:15px;color:#3F3832;line-height:1.7;margin:16px 0 0">With warm wishes from all of us at Indiaspora.</p>`,
   ].join("");
   return shell({ colors: f.colors, emoji: f.emoji, title: f.greeting, sub: f.fixed ? `${f.name} · ${f.fixed}` : f.name, preheader: f.preheader, image: f.image ? { src: f.image, alt: `${f.greeting} from Indiaspora` } : undefined, body, cta: { label: "Find celebrations near you", href: `${SITE}/events` }, share: shareRow(`${f.greeting}! Warm ${f.name} wishes from the Swiss Indian community.`) });
+}
+
+/** The year being welcomed: from October onwards it is the next one (Swiss time). */
+export const newYear = () => {
+  const [y, m] = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Zurich", year: "numeric", month: "2-digit" }).format(new Date()).split("-").map(Number);
+  return m >= 10 ? y + 1 : y;
+};
+
+/** New Year greeting in the brand's six colours. Table layout with solid fallback colours, so Outlook and Gmail show it too. */
+export function newYearHtml(p: { note?: string }) {
+  const year = newYear();
+  const sans = "Arial,Helvetica,sans-serif", serif = "Georgia,'Times New Roman',serif", ink = "#1A1410";
+  const bar = (cols: string[], h: number) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="table-layout:fixed"><tr>${cols.map(c => `<td height="${h}" bgcolor="${c}" style="height:${h}px;background:${c};font-size:0;line-height:0">&nbsp;</td>`).join("")}</tr></table>`;
+  const rainbow = bar(["#F28C28", "#C2185B", "#0F7B75", "#4338A8", "#D4A03A", "#B83232"], 6);
+  const text = (t: string) => `<p style="margin:0 0 16px;font-family:${sans};font-size:16px;line-height:1.65;color:${ink}">${t}</p>`;
+  const h = (t: string, align: string) => `<h2 style="margin:28px 0 14px;font-family:${serif};font-size:20px;line-height:1.3;color:${ink};text-align:${align}">${t}</h2>`;
+  // [wish, language code, border colour, text colour dark enough to read on white]
+  const wishes = [
+    ["Ein gutes neues Jahr", "de", "#F28C28", "#A65200"], ["Bonne année", "fr", "#C2185B", "#C2185B"], ["Buon anno", "it", "#0F7B75", "#0F7B75"],
+    ["नव वर्ष की शुभकामनाएँ", "hi", "#4338A8", "#4338A8"], ["புத்தாண்டு வாழ்த்துகள்", "ta", "#B83232", "#B83232"], ["నూతన సంవత్సర శుభాకాంక్షలు", "te", "#D4A03A", "#80590A"],
+  ].map(([w, lang, border, color]) => `<span lang="${lang}" style="display:inline-block;margin:0 3px 10px;padding:9px 16px;border:2px solid ${border};border-radius:999px;background:#FFFFFF;font-family:${sans};font-size:15px;line-height:1.35;font-weight:bold;color:${color}">${w}</span>`).join(" ");
+  const cards = [
+    ["📚", "Guides", "Practical guides for life in Switzerland, from permits and banking to housing and healthcare.", "#0F7B75", "#E5F3F2", "#0F7B75", "/guides"],
+    ["🎉", "Events", "Community events, festivals and celebrations across Swiss cities throughout the year.", "#C2185B", "#FBE8F1", "#C2185B", "/events"],
+    ["🤝", "Business", "A growing directory of businesses and professionals serving the Indian community.", "#F28C28", "#FDEEDD", "#A65200", "/business"],
+  ].map(([icon, title, desc, top, bg, color, path]) => `<td class="ny-card" width="32%" valign="top" bgcolor="${bg}" style="padding:18px 16px;background:${bg};border-top:4px solid ${top};border-radius:10px">
+        <div style="font-size:28px;line-height:1.2">${icon}</div>
+        <div style="margin:8px 0 4px;font-family:${serif};font-size:18px;font-weight:bold"><a href="${SITE}${path}" style="color:${color};text-decoration:none">${title}</a></div>
+        <div style="font-family:${sans};font-size:14px;line-height:1.5;color:${ink}">${desc}</div></td>`).join(`<td class="ny-gap" width="2%" style="width:2%;font-size:0;line-height:0">&nbsp;</td>`);
+  const note = p.note?.trim() ? p.note.trim().split(/\n{2,}/).map(x => text(esc(x).replace(/\n/g, "<br>"))).join("") : "";
+  return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Happy New Year ${year}</title>
+<style>@media (max-width:560px){.ny-pad{padding-left:22px!important;padding-right:22px!important}.ny-card{display:block!important;width:auto!important}.ny-gap{display:block!important;width:auto!important;height:10px!important}.ny-title{font-size:38px!important}.ny-year{font-size:68px!important}}</style></head>
+<body style="margin:0;padding:0;background:#EFE9DF">
+<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px">Thank you for being part of our community. Warm wishes for ${year}.${"&#847;&zwnj;&nbsp;".repeat(40)}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#EFE9DF"><tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFF8EE" style="max-width:700px;background:#FFF8EE">
+  <tr><td>${rainbow}</td></tr>
+  <tr><td class="ny-pad" bgcolor="#1A1410" style="padding:22px 40px;background:#1A1410"><table role="presentation" cellpadding="0" cellspacing="0"><tr>
+    <td style="padding-right:14px"><img src="${SITE}/logo.png" alt="" width="54" style="display:block;width:54px;height:auto;border:0"></td>
+    <td><div style="font-family:${serif};font-size:24px;font-weight:bold;line-height:1.2;color:#FFFFFF">Indiaspora</div><div style="margin-top:3px;font-family:${sans};font-size:11px;letter-spacing:.14em;color:#D4A03A">THE HUB FOR INDIANS IN SWITZERLAND</div></td></tr></table></td></tr>
+  <tr><td class="ny-pad" align="center" bgcolor="#A8185E" style="padding:52px 40px 46px;background-color:#A8185E;background-image:linear-gradient(125deg,#F28C28 0%,#C2185B 48%,#4338A8 100%)">
+    <div style="font-family:${sans};font-size:13px;font-weight:bold;letter-spacing:.26em;color:#FFFFFF">✦ SEASON’S GREETINGS ✦</div>
+    <h1 style="margin:14px 0 0;font-family:${serif};font-weight:bold;color:#FFFFFF"><span class="ny-title" style="display:block;font-size:50px;line-height:1.15">Happy New Year</span><span class="ny-year" style="display:block;font-size:88px;line-height:1.1;letter-spacing:.05em;color:#FFD166">${year}</span></h1>
+    <p style="margin:16px 0 0;font-family:${sans};font-size:17px;line-height:1.5;color:#FFFFFF">Wishing you a joyful, healthy and prosperous year ahead</p>
+    <div aria-hidden="true" style="margin-top:14px;font-size:22px;letter-spacing:.9em;padding-left:.9em;color:#FFD166">✽✽✽</div></td></tr>
+  <tr><td>${bar(["#D4A03A", "#0F7B75", "#F28C28"], 4)}</td></tr>
+  <tr><td class="ny-pad" style="padding:40px 40px 36px">
+    ${text("Dear friends and partners,")}
+    ${text(`As we welcome ${year}, we would like to thank you for being part of the Indiaspora community. Your trust, your contributions and your support have helped us build a place where Indians in Switzerland can find guidance, connect with one another and celebrate our shared culture.`)}
+    ${text("May the new year bring you and your loved ones good health, happiness and success, and may it be a year of new beginnings, new friendships and shared celebrations.")}
+    ${note}
+    ${h("One wish, many languages", "center")}
+    <div style="text-align:center">${wishes}</div>
+    ${h(`Looking ahead to ${year}`, "left")}
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate"><tr>${cards}</tr></table>
+    <div style="height:28px;line-height:28px;font-size:0">&nbsp;</div>
+    ${text("Thank you for being with us. We look forward to celebrating, learning and growing together in the year ahead.")}
+    <table role="presentation" align="center" cellpadding="0" cellspacing="0" style="margin:26px auto 34px"><tr><td bgcolor="#C2185B" style="border-radius:999px;background:#C2185B"><a href="${SITE}" style="display:inline-block;padding:14px 32px;font-family:${sans};font-size:15px;font-weight:bold;color:#FFFFFF;text-decoration:none">Visit indiaspora.ch</a></td></tr></table>
+    <div style="border-top:2px solid #D4A03A;font-size:0;line-height:0">&nbsp;</div>
+    <p style="margin:18px 0 0;font-family:${sans};font-size:15px;line-height:1.6;color:${ink}">With warm wishes,<br><strong style="font-family:${serif};font-size:19px">The Indiaspora Team</strong><br><a href="mailto:hello@indiaspora.ch" style="color:#0F7B75">hello@indiaspora.ch</a> · <a href="${SITE}" style="color:#0F7B75">www.indiaspora.ch</a></p></td></tr>
+  <tr><td class="ny-pad" align="center" bgcolor="#1A1410" style="padding:22px 40px;background:#1A1410;font-family:${sans};font-size:12px;line-height:1.8;color:#C9BFB2"><span style="color:#D4A03A">Indiaspora · indiaspora.ch · Switzerland</span><br>Guides, events and business directory for the Indian community in Switzerland, in 14 languages.<br><a href="${SITE}/privacy" style="color:#F3E3C3">Privacy</a> · <a href="{{UNSUB}}" style="color:#F3E3C3">Unsubscribe</a></td></tr>
+  <tr><td>${rainbow}</td></tr>
+</table></td></tr></table></body></html>`;
 }
 
 export function customHtml(p: { title: string; message: string }) {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { Mail, Send, FlaskConical, Loader2, Wand2 } from "lucide-react";
 
 type Type = "digest" | "login_nudge" | "festival" | "custom" | "welcome";
@@ -31,6 +31,9 @@ const GROUPS: { label: string; items: Audience[] }[] = [
   { label: "By group", items: ["associations", "businesses", "individuals"] },
   { label: "By status", items: ["members", "subscribers", "not_logged_in"] },
 ];
+
+// Around New Year the composer opens with the New Year greeting already drafted.
+const newYearSeason = () => { const d = new Date(), m = d.getMonth(), n = d.getDate(); return (m === 11 && n >= 28) || (m === 0 && n <= 10); };
 
 const card = { background: "var(--surface)", borderRadius: 16, border: "1px solid var(--border)", padding: 20 } as const;
 const input = { width: "100%", padding: "10px 12px", borderRadius: 10, border: "1px solid var(--border-2)", background: "var(--surface-2)", color: "var(--text)", fontSize: 13, outline: "none", boxSizing: "border-box", fontFamily: "inherit" } as const;
@@ -75,14 +78,21 @@ export default function CampaignComposer({ preselect }: { preselect?: { email: s
   const count = oneContact ? (chosen ? 1 : 0) : (includeUnopted ? meta?.countsAll : meta?.counts)?.[audience] ?? 0;
   const pick = (t: Type) => { setType(t); setAudience(t === "welcome" ? variant : TYPES.find(x => x.id === t)!.audience); setHtml(""); setMsg(null); };
 
-  const generate = async () => {
+  const generate = async (t: Type = type, festival = festivalId) => {
     setBusy("gen"); setMsg(null);
-    const r = await fetch("/api/admin/campaigns", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "generate", type, festivalId, notes, variant, sponsorId: sponsorId || undefined }) });
+    const r = await fetch("/api/admin/campaigns", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "generate", type: t, festivalId: festival, notes, variant, sponsorId: sponsorId || undefined }) });
     const j = await r.json();
     setBusy("");
     if (!r.ok) return setMsg({ ok: false, text: j.error ?? "Could not generate" });
     setSubject(j.subject); setSubjectOptions(Array.isArray(j.subjects) ? j.subjects : []); setHtml(j.html); setTested(false); setModel(j.model ?? null); setSocial(j.social ?? null);
   };
+
+  const started = useRef(false);
+  useEffect(() => {
+    if (started.current || !newYearSeason()) return;
+    started.current = true;
+    setType("festival"); setFestivalId("new-year"); generate("festival", "new-year");
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const send = async (testOnly: boolean) => {
     const n = count;
@@ -166,7 +176,7 @@ export default function CampaignComposer({ preselect }: { preselect?: { email: s
         )}
         {type === "festival" && (
           <label style={{ fontSize: 11, fontWeight: 700, color: "var(--text-3)", textTransform: "uppercase", letterSpacing: "0.06em" }}>Festival
-            <select value={festivalId} onChange={e => setFestivalId(e.target.value)} style={{ ...input, marginTop: 6 }}>
+            <select value={festivalId} onChange={e => { setFestivalId(e.target.value); setHtml(""); }} style={{ ...input, marginTop: 6 }}>
               {(meta?.festivals ?? []).map(f => <option key={f.id} value={f.id}>{f.emoji} {f.name}{f.fixed ? ` (${f.fixed})` : ""}</option>)}
             </select>
           </label>
@@ -179,7 +189,7 @@ export default function CampaignComposer({ preselect }: { preselect?: { email: s
       </label>
 
       <div style={{ display: "flex", gap: 10, marginTop: 14, flexWrap: "wrap" }}>
-        <button onClick={generate} disabled={!!busy} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 18px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#F97316,#DC2626)", color: "#fff", fontWeight: 700, fontSize: 13, cursor: busy ? "default" : "pointer", opacity: busy ? 0.7 : 1 }}>
+        <button onClick={() => generate()} disabled={!!busy} style={{ display: "flex", alignItems: "center", gap: 8, padding: "10px 18px", borderRadius: 10, border: "none", background: "linear-gradient(135deg,#F97316,#DC2626)", color: "#fff", fontWeight: 700, fontSize: 13, cursor: busy ? "default" : "pointer", opacity: busy ? 0.7 : 1 }}>
           {busy === "gen" ? <Loader2 size={14} className="animate-spin" /> : <Wand2 size={14} />} {html ? "Regenerate draft" : "Generate draft"}
         </button>
       </div>

@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { fetchDigestNews } from "@/lib/campaigns/feeds";
 import { upcomingForDigest } from "@/lib/campaigns/events";
-import { digestHtml, loginNudgeHtml, festivalHtml, customHtml, welcomeHtml, welcomeSubject, sponsorBlock, withSponsor, SITE, esc, type WelcomeVariant } from "@/lib/campaigns/templates";
+import { digestHtml, loginNudgeHtml, festivalHtml, newYearHtml, newYear, customHtml, welcomeHtml, welcomeSubject, sponsorBlock, withSponsor, SITE, esc, type WelcomeVariant } from "@/lib/campaigns/templates";
 import { FESTIVALS } from "@/lib/campaigns/festivals";
 
 export const maxDuration = 60;
@@ -186,6 +186,13 @@ async function generate(body: { type: string; festivalId?: string; notes?: strin
   if (body.type === "festival") {
     const f = FESTIVALS.find(x => x.id === body.festivalId);
     if (!f) return NextResponse.json({ error: "Choose a festival" }, { status: 400 });
+    if (f.id === "new-year") {
+      const y = newYear();
+      return NextResponse.json({
+        subject: `Happy New Year ${y} from Indiaspora`, subjects: [`Happy New Year ${y} from Indiaspora`, `Thank you, and warm wishes for ${y}`, `✨ A joyful and healthy ${y} to you and your family`],
+        html: newYearHtml({ note: notes }), social: socialKit(`Happy New Year ${y} from the Indiaspora Team`, [f.blurb]), aiUsed, model: null,
+      });
+    }
     const message = `Namaste {{NAME}},\n\n${f.blurb}${notes.trim() ? `\n\n${notes.trim()}` : ""}`;
     const firstSentence = f.meaning.split(/(?<=\.)\s/)[0];
     return NextResponse.json({
@@ -241,8 +248,8 @@ async function send(body: { type: string; subject: string; html: string; audienc
 
   const db = createAdminClient();
   if (!body.testOnly) {
-    // Saved before sending, so the first opens already find their mailing
-    const { error } = await db.from("email_campaigns").insert({ id: mailingId, type, subject, html, audience: contact ? `contact:${contact.email}` : audience, status: "sending", recipients: 0, failed: 0, ai_model: body.aiModel ?? null, sponsor_campaign_id: sponsorId, sent_at: new Date().toISOString() });
+    // Saved before sending, so the first opens already find their mailing. It stays "draft" (the database allows draft, test_sent and sent) until the sending is finished.
+    const { error } = await db.from("email_campaigns").insert({ id: mailingId, type, subject, html, audience: contact ? `contact:${contact.email}` : audience, status: "draft", recipients: 0, failed: 0, ai_model: body.aiModel ?? null, sponsor_campaign_id: sponsorId, sent_at: new Date().toISOString() });
     if (error) return NextResponse.json({ error: "The mailing could not be saved, so nothing was sent" }, { status: 500 });
   }
   const resend = new Resend(process.env.RESEND_API_KEY);
