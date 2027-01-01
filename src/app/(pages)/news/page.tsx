@@ -43,12 +43,6 @@ function NewsCard({ item }: { item: NewsItem }) {
       borderBottom: "1px solid var(--border)",
       textDecoration: "none", color: "inherit", alignItems: "flex-start",
     }}>
-      {item.imageUrl && (
-        <img src={item.imageUrl} alt="" aria-hidden width={80} height={60} loading="lazy" decoding="async"
-          style={{ width: 80, height: 60, objectFit: "cover", borderRadius: 4, flexShrink: 0, background: "var(--surface)" }}
-          onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }}
-        />
-      )}
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 6, marginBottom: 4, flexWrap: "wrap" }}>
           <span style={{
@@ -95,6 +89,9 @@ function Section({ title, items }: { title: string; items: NewsItem[] }) {
     </div>
   );
 }
+
+/** Stories per section on the "All" tab; each language tab shows the full list. */
+const PER_SECTION = 4;
 
 export default function NewsPage() {
   const { tr, href } = useTr();
@@ -182,11 +179,11 @@ export default function NewsPage() {
         {!loading && !error && (
           activeTab === "All" ? (
             <>
-              <Section title={tr("National")} items={nationalItems} />
+              <Section title={tr("National")} items={nationalItems.slice(0, PER_SECTION)} />
               {LANG_ORDER.map(lang =>
-                byLang(lang).length ? <Section key={lang} title={tr(lang)} items={byLang(lang)} /> : null
+                byLang(lang).length ? <Section key={lang} title={tr(lang)} items={byLang(lang).slice(0, PER_SECTION)} /> : null
               )}
-              <Section title={tr("NRI & Diaspora")} items={nriItems} />
+              <Section title={tr("NRI & Diaspora")} items={nriItems.slice(0, PER_SECTION)} />
               {items.length === 0 && (
                 <div style={{ textAlign: "center", padding: "60px 0", color: "var(--text-3)", fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif" }}>
                   {tr("No stories loaded yet.")}
