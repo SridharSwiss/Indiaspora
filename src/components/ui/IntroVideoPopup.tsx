@@ -4,8 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useTr } from "@/lib/i18n/client";
 import ChristmasCard, { isChristmas } from "@/components/ui/ChristmasCard";
+import { isNewYear } from "@/components/ui/NewYearBanner";
 
 // Shows the Indiaspora intro video in a popup once per day per visitor (stored in localStorage).
+// It pauses until 6 January 2027, while the New Year banner greets visitors.
 // The video file only downloads when the popup opens.
 // On 25 and 26 December 2026 the Christmas card takes its place (also on phones: it is only one image).
 const KEY = "intro-video-last-shown";
@@ -20,6 +22,7 @@ export default function IntroVideoPopup() {
   useEffect(() => {
     let today = "";
     const christmas = isChristmas();
+    if (!christmas && isNewYear()) return;
     const key = christmas ? XMAS_KEY : KEY;
     try {
       today = new Date().toISOString().slice(0, 10);

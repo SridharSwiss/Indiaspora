@@ -21,6 +21,7 @@ import ContrastGuard from "@/components/ui/ContrastGuard";
 import PageToc from "@/components/ui/PageToc";
 import BannerManager from "@/components/ui/BannerManager";
 import DiwaliGreeting from "@/components/ui/DiwaliGreeting";
+import NewYearBanner from "@/components/ui/NewYearBanner";
 import DiwaliSplash from "@/components/ui/DiwaliSplash";
 
 const inter = Inter({
@@ -164,6 +165,7 @@ export default async function RootLayout({
         <div className="app-chrome"><ChatLauncher /></div>
         <div className="app-chrome"><BannerManager /></div>
         <div className="app-chrome"><DiwaliGreeting /></div>
+        <div className="app-chrome"><NewYearBanner /></div>
         </LocaleProvider>
       </body>
     </html>
